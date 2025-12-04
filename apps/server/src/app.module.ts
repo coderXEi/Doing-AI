@@ -12,6 +12,7 @@ import { FeatureModule } from './module/feature/feature.module';
 import { CommonModule } from './module/common/common.module';
 import { MonitorModule } from './module/monitor/monitor.module';
 import { SocketModule } from './module/socket/socket.module';
+import { AiModule } from './module/ai/ai.module';
 import configuration from './config/index';
 @Global()
 @Module({
@@ -44,6 +45,7 @@ import configuration from './config/index';
     CommonModule,
     SystemModule,
     MonitorModule,
+    AiModule,
   ],
   providers: [
     {
