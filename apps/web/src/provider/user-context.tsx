@@ -1,0 +1,24 @@
+"use client";
+
+import { createContext, useContext, ReactNode } from "react";
+
+interface User {
+  id: string;
+  userName: string;
+  // 其他字段
+}
+
+const UserContext = createContext<User | null>(null);
+
+export function UserProvider({ user, children }: { user: User; children: ReactNode }) {
+  return <UserContext.Provider value={user}>{children}</UserContext.Provider>;
+}
+
+export function useUser() {
+  const context = useContext(UserContext);
+  if (!context) {
+    // throw new Error("useUser must be used within a UserProvider")
+    return {}
+  };
+  return context;
+}

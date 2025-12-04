@@ -1,0 +1,148 @@
+/**
+ * User related models.
+ */
+export interface User {
+  username: string;
+  email: string;
+}
+export interface CreateUserPayload {
+  username: string;
+  password: string;
+}
+
+export interface LoginPayload {
+  username: string;
+  password: string;
+}
+
+export interface LoginRes {
+  access_token: string;
+}
+
+export interface CurrentUserRes {
+  username: string;
+  email: string;
+}
+
+/**
+ * Application related models.
+ */
+export type ApplicationType = "vanilla" | "react" | "vue";
+
+export interface ApplicationData {
+  type: ApplicationType;
+  appId: string;
+  name: string;
+  bugs: number;
+  transactions: number;
+  data: {
+    date: string;
+    resting: number;
+  }[];
+  createdAt: Date;
+}
+/**
+ * Application list response payload.
+ */
+export interface ApplicationListRes {
+  data: { applications: ApplicationData[] };
+}
+
+/**
+ * Payload for creating a new application.
+ */
+export interface CreateApplicationPayload {
+  name: string;
+  type: ApplicationType;
+}
+
+/**
+ * Page related models.
+ */
+export interface Page {
+  id: number;
+  documentId: string;
+  emoji: string;
+  title: string;
+  version: number;
+  delFlag: string;
+  createdAt: string;
+}
+/**
+ * Payload for creating a page.
+ */
+export interface CreatePagePayload {
+  emoji: string;
+  title: string;
+}
+
+/**
+ * Payload for updating a page.
+ */
+export interface UpdatePagePayload {
+  documentId: string;
+  title: string;
+}
+
+/**
+ * Payload for publishing a page.
+ */
+export interface PublishPagePayload {
+  documentId: string;
+}
+
+/**
+ * Payload for restoring a soft-deleted page.
+ */
+export interface RestorePagePayload {
+  documentId: string;
+}
+
+/**
+ * Page list response payload.
+ */
+export interface PageListRes {
+  data: any[];
+}
+
+/**
+ * Page publish response payload.
+ */
+export interface PublishPageRes {
+  data: {
+    documentId: string;
+    version: number;
+    publishedAt: string;
+  };
+}
+
+/**
+ * Payload for saving document content.
+ */
+export interface SaveDocumentContentPayload {
+  documentId: string;
+  jsonContent: any;
+}
+
+/**
+ * Save document content response payload.
+ */
+export interface SaveDocumentContentRes {
+  data: {
+    documentId: string;
+    blockId: number;
+    characterCount: number;
+    wordCount: number;
+    savedAt: string;
+  };
+}
+
+/**
+ * Page relationship graph response payload.
+ */
+export interface WithLinksPage extends Page {
+  links: string[];
+}
+export interface PageGraphRes {
+  data: WithLinksPage[];
+}

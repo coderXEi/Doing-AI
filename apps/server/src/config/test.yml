@@ -1,0 +1,81 @@
+# 开发环境配置
+app:
+  prefix: '/api'
+  port: 8080
+  logger:
+    # 项目日志存储路径，相对路径（相对本项目根目录）或绝对路径
+    dir: '../logs'
+  # 文件相关
+  file:
+    # 是否为本地文件服务或cos
+    isLocal: true
+    # location 文件上传后存储目录，相对路径（相对本项目根目录）或绝对路径
+    location: '../upload'
+    # 文件服务器地址，这是开发环境的配置 生产环境请自行配置成可访问域名
+    domain: 'http://localhost:8080'
+    # 文件虚拟路径, 必须以 / 开头， 如 http://localhost:8080/profile/****.jpg  , 如果不需要则 设置 ''
+    serveRoot: '/profile'
+    # 文件大小限制，单位M
+    maxSize: 10
+# 腾讯云cos配置
+cos:
+  secretId: ''
+  secretKey: ''
+  bucket: ''
+  region: ''
+  domain: ''
+  location: ''
+
+# y-postgresql config
+yjs:
+  # tableName can be changed to a different table if you want to separate yjs persistence;
+  # recommended to use underscores instead of hyphens to avoid quoting issues: doing_y_writings
+  tableName: 'doing-y-writings'
+  # Whether to fail application startup if y-postgresql initialization fails. Default: true
+  failFast: true
+
+db:
+  postgres:
+    host: 'ep-hidden-salad-aei7w92u-pooler.c-2.us-east-2.aws.neon.tech'
+    username: 'neondb_owner'
+    password: 'npg_8kzP3DHvsMGy'
+    database: 'doing'
+    port: 5432
+    ssl: true
+    logger: false
+    logging: true
+    dropSchema: false
+    synchronize: true
+
+# redis 配置
+redis:
+  host: 'redis-18662.c83.us-east-1-2.ec2.redns.redis-cloud.com'
+  username: 'default'
+  password: 'SuJCdUgEwWZOzS12oy1OGagzsIW5kIcJ'
+  port: 18662
+  # db: 2
+  keyPrefix: ''
+
+# jwt 配置
+jwt:
+  secretkey: 'you_secretkey'
+  expiresin: '1h'
+  refreshExpiresIn: '2h'
+# 权限 白名单配置
+perm:
+  router:
+    whitelist:
+      [
+        { path: '/captchaImage', method: 'GET' },
+        { path: '/registerUser', method: 'GET' },
+        { path: '/register', method: 'POST' },
+        { path: '/login', method: 'POST' },
+        { path: '/logout', method: 'POST' },
+        { path: '/perm/{id}', method: 'GET' },
+        { path: '/upload', method: 'POST' },
+      ]
+
+# 用户相关
+# 初始密码， 重置密码
+user:
+  initialPassword: '123456'

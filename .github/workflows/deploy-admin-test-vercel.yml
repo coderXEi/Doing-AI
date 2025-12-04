@@ -1,0 +1,60 @@
+# -------- Build Only Admin to env test --------
+
+name: Deploy Next Admin to env test path apps/admin
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/admin/**"
+  pull_request:
+    paths:
+      - "apps/admin/**"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Node 22
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Install dependencies (root)
+      - name: Install Dependencies
+        working-directory: apps/admin
+        run: npm install --legacy-peer-deps
+
+      # Build Web App
+      - name: Build Web App
+        working-directory: apps/admin
+        run: npm run build:test
+
+      # Install Vercel CLI
+      - name: Install Vercel CLI
+        working-directory: apps/admin
+        run: npm install -g vercel
+
+      # Preview Deploy (PR only)
+      - name: Vercel Deploy (Preview)
+        if: github.event_name == 'pull_request'
+        working-directory: apps/admin
+        run: |
+          vercel deploy \
+            --token ${{ secrets.VERCEL_TOKEN }} \
+
+      # Production Deploy (main)
+      - name: Vercel Deploy (Production)
+        if: github.ref == 'refs/heads/main'
+        working-directory: apps/admin
+        run: |
+          vercel deploy \
+            --prod \
+            --token ${{ secrets.VERCEL_TOKEN }} \

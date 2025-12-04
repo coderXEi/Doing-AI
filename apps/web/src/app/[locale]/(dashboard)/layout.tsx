@@ -1,0 +1,27 @@
+import { SidebarWrapper } from "@/components/dashboard/sidebar";
+
+import { cn } from "@/lib/utils";
+import { RootClientProvider } from "@/provider/query-client";
+import { UserProvider } from "@/provider/user-context";
+
+import * as srv from "@/services";
+
+export default async function RootLayout({ children }) {
+  const res = await srv.currentUser();
+  return (
+    <RootClientProvider>
+      <UserProvider user={res?.data?.user}>
+        <div
+          className={cn(
+            "rounded-md flex flex-col md:flex-row bg-gray-100 dark:bg-neutral-800 w-full flex-1 border-neutral-200 dark:border-neutral-700 overflow-hidden",
+            "h-screen",
+            "w-screen"
+          )}
+        >
+          <SidebarWrapper />
+          {children}
+        </div>
+      </UserProvider>
+    </RootClientProvider>
+  );
+}

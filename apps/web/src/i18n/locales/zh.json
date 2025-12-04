@@ -1,0 +1,306 @@
+{
+  "common": {
+    "languageDetection": {
+      "title": "语言建议",
+      "description": "检测到你的浏览器语言和当前语言不一样，你随时都可切换语言。",
+      "countdown": "将在 {countdown} 秒后关闭",
+      "switchTo": "切换到"
+    },
+    "navbar": {
+      "features": "功能特性",
+      "aboutUs": "关于我们",
+      "pricing": "定价",
+      "faq": "常见问题",
+      "contact": "联系我们",
+      "login": "登录",
+      "github": "GitHub",
+      "modernTeams": "现代产品团队",
+      "modernTeamsDescription": "Doing 基于成功产品团队的习惯构建",
+      "resourceAllocation": "资源配置",
+      "resourceAllocationDescription": "优化您的资源配置和执行"
+    },
+    "footer": {
+      "title": "立即开始免费试用",
+      "description": "Doing 是专为规划和构建现代软件产品而设计的工具。",
+      "getTemplate": "开始",
+      "product": "产品",
+      "aboutUs": "关于我们",
+      "pricing": "定价",
+      "faq": "常见问题",
+      "contact": "联系我们",
+      "xwitter": "Xwitter",
+      "linkedin": "LinkedIn",
+      "privacyPolicy": "隐私政策"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Doing",
+      "description": "Doing 是基于 shadcn/ui、Tailwind 4 和 Next.js",
+      "getTemplate": "开始",
+      "builtBy": "由 Doing 构建",
+      "features": {
+        "tailoredWorkflows": {
+          "title": "定制化工作流",
+          "description": "为您的团队跟踪自定义问题流程的进度。"
+        },
+        "crossTeamProjects": {
+          "title": "跨团队项目",
+          "description": "跨团队和部门协作。"
+        },
+        "milestones": {
+          "title": "里程碑",
+          "description": "将项目分解为具体阶段。"
+        },
+        "progressInsights": {
+          "title": "进度洞察",
+          "description": "跟踪范围、速度和随时间变化的进度。"
+        }
+      }
+    },
+    "features": {
+      "tagline": "三思而后行。",
+      "title": "为现代产品团队而生",
+      "description": "Doing 基于成功产品团队的习惯构建：保持专注、快速行动，始终追求高质量的工作。",
+      "items": {
+        "purposeBuilt": "专为产品开发而构建",
+        "endToEnd": "端到端项目管理",
+        "buildMomentum": "建立动力和健康习惯"
+      }
+    },
+    "resourceAllocation": {
+      "title": "优化您的资源配置和执行",
+      "reusableTemplates": {
+        "title": "可重复使用的问题模板。",
+        "description": "使用我们的智能指令和模板快速起草文档。"
+      },
+      "simplifyStack": {
+        "title": "简化您的技术栈。",
+        "description": "不再需要 Confluence、SharePoint 或 Microsoft Word。"
+      },
+      "graveyard": {
+        "title": "归档处理。",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do."
+      },
+      "taskDiscussions": {
+        "title": "任务讨论。",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod."
+      },
+      "notifications": {
+        "title": "通知。",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod."
+      }
+    },
+    "testimonials": {
+      "title": "受产品构建者信赖",
+      "description": "Doing 基于成功产品团队的习惯构建：保持专注、快速行动，始终追求高质量的工作。",
+      "readStories": "阅读我们的客户故事",
+      "quotes": [
+        "我们把 Doing 误用作 CRM，但它仍然有效！",
+        "我能够用 Doing 机器人替换 80% 的团队。",
+        "创始人模式已经够难了，没有一个好用的 PM 应用。",
+        "我可以用这个工具代替我的产品经理。"
+      ],
+      "authors": [
+        {
+          "name": "Amy Chase",
+          "role": "产品经理",
+          "company": "Mercury Finance"
+        },
+        {
+          "name": "Jonas Kotara",
+          "role": "首席工程师",
+          "company": "Mercury Finance"
+        },
+        {
+          "name": "Kevin Yam",
+          "role": "创始人",
+          "company": "Mercury Finance"
+        },
+        {
+          "name": "Kundo Marta",
+          "role": "创始人",
+          "company": "Mercury Finance"
+        }
+      ]
+    },
+    "pricing": {
+      "title": "定价",
+      "description": "与整个团队免费使用 Mainline。升级以启用无限问题、增强安全控制和其他功能。",
+      "plans": {
+        "free": {
+          "name": "免费版",
+          "price": "$0",
+          "description": "对所有人免费",
+          "features": "无限成员|2个团队|500个问题|Slack 和 Github 集成"
+        },
+        "startup": {
+          "name": "创业版",
+          "monthlyPrice": "$8",
+          "yearlyPrice": "$6",
+          "features": "免费版的所有功能及...|Doing AI|无限团队|无限问题和文件上传|Doing 洞察|管理员角色"
+        },
+        "enterprise": {
+          "name": "企业版",
+          "monthlyPrice": "$8",
+          "yearlyPrice": "$6",
+          "features": "免费版的所有功能及...|Doing AI|Supermainline AGI|免费每日配送午餐|随机 HIPPA 审核"
+        }
+      },
+      "perUser": "每用户",
+      "perMonth": "月",
+      "perYear": "年",
+      "billedAnnually": "按年计费",
+      "getStarted": "开始使用"
+    },
+    "faq": {
+      "title": "有问题吗？",
+      "description": "如果您找不到所需内容，{link}。",
+      "getInTouch": "联系我们",
+      "categories": {
+        "support": "支持",
+        "account": "您的账户",
+        "other": "其他问题"
+      },
+      "questions": [
+        {
+          "question": "如何在不损坏笔记本电脑的情况下更新我的账户？",
+          "answer": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus voluptates deserunt officia temporibus dignissimos."
+        },
+        {
+          "question": "支持是免费的，还是我需要搜索所有内容？",
+          "answer": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus voluptates deserunt officia temporibus dignissimos."
+        },
+        {
+          "question": "你们会被 AI 取代吗？",
+          "answer": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus voluptates deserunt officia temporibus dignissimos."
+        }
+      ]
+    }
+  },
+  "about": {
+    "hero": {
+      "title": "让优质软件民主化",
+      "subtitle": "Doing 正在通过 AI 魔法将现代软件变为现实。",
+      "description1": "在 Mainline，我们致力于改变团队规划、执行和交付项目的方式。我们的使命是通过可操作的洞察和无缝协作，为客户提供在延迟、低效和混乱方面无与伦比的优势。我们将不遗余力地为您提供所需的工具，让每个项目都能冲过终点线。",
+      "description2": "我们以客户为中心——投入时间了解您工作流程的每个方面，以便我们能够帮助您比以往任何时候都运行得更好。我们齐心协力，因为您的成功就是我们的成功。在我们公司的历史中，我们从未失去过一个客户，因为当您的项目成功时，我们也会成功。",
+      "stats": {
+        "raised": "$150M",
+        "companies": "20K",
+        "monthlyTransactions": "1.3B",
+        "connectionsPerMinute": "1.5K",
+        "raisedLabel": "融资",
+        "companiesLabel": "公司",
+        "monthlyTransactionsLabel": "月交易量",
+        "connectionsPerMinuteLabel": "每分钟连接数"
+      }
+    },
+    "content": {
+      "teamTitle": "团队",
+      "teamDescription1": "我们从 2019 年开始构建 Mainline，并于 2022 年推出。每个端点都是从头设计的——没有技术债务或遗留系统。我们专门构建以为下一个一百年的项目管理创新提供动力。",
+      "teamDescription2": "我们是 100% 创始人和团队拥有的，盈利的，我们保持团队精简。随着时间的推移，这个页面会变得更加精致，但现在我们专注于为开发者交付。",
+      "teamDescription3": "如果您有兴趣构建 PM 的未来，请查看下面的开放职位。",
+      "viewOpenRoles": "查看开放职位",
+      "description1": "在 Mainline，我们致力于改变团队规划、执行和交付项目的方式。我们的使命是通过可操作的洞察和无缝协作，为客户提供在延迟、低效和混乱方面无与伦比的优势。我们将不遗余力地为您提供所需的工具，让每个项目都能冲过终点线。",
+      "description2": "我们以客户为中心——投入时间了解您工作流程的每个方面，以便我们能够帮助您比以往任何时候都运行得更好。我们齐心协力，因为您的成功就是我们的成功。在我们公司的历史中，我们从未失去过一个客户，因为当您的项目成功时，我们也会成功。"
+    },
+    "investors": {
+      "title": "获得世界级投资者支持"
+    }
+  },
+  "contact": {
+    "title": "联系我们",
+    "subtitle": "希望这个表单能通过我们的垃圾邮件过滤器。",
+    "info": {
+      "corporateOffice": "公司办公室",
+      "address": "1 Carlsberg Close\n1260 Hillview, Australia",
+      "emailUs": "邮件联系",
+      "careers": "招聘",
+      "careersEmail": "careers@example.com",
+      "press": "媒体",
+      "pressEmail": "press@example.com",
+      "followUs": "关注我们"
+    },
+    "form": {
+      "inquiries": "咨询",
+      "fullName": "全名",
+      "fullNamePlaceholder": "名和姓",
+      "emailAddress": "邮箱地址",
+      "emailPlaceholder": "me@company.com",
+      "companyName": "公司名称",
+      "companyPlaceholder": "公司名称",
+      "employeeCount": "员工数量",
+      "employeeCountPlaceholder": "例如 11-50",
+      "employeeOptions": {
+        "1": "1",
+        "2-10": "2-10",
+        "11-50": "11-50",
+        "51-500": "51-500"
+      },
+      "message": "您的消息",
+      "messagePlaceholder": "写下您的消息",
+      "agreeTerms": "我同意条款和条件",
+      "submit": "提交",
+      "submitting": "提交中...",
+      "thankYou": "谢谢您",
+      "successMessage": "表单提交成功，我们会尽快与您联系",
+      "required": "*"
+    }
+  },
+  "login": {
+    "title": "欢迎回来",
+    "subtitle": "请输入您的详细信息。",
+    "email": "输入您的邮箱",
+    "username": "请输入用户名",
+    "password": "输入您的密码",
+    "rememberMe": "记住我",
+    "forgotPassword": "忘记密码",
+    "createAccount": "创建账户",
+    "signUpWithGoogle": "使用 Google 注册",
+    "noAccount": "没有账户？",
+    "signUp": "注册",
+    "login": "登录"
+  },
+  "signup": {
+    "title": "开始您的免费试用",
+    "subtitle": "不到 2 分钟即可注册。",
+    "name": "输入您的姓名",
+    "email": "输入您的邮箱",
+    "password": "输入您的密码",
+    "passwordHint": "至少 8 个字符。",
+    "createAccount": "创建账户",
+    "signUpWithGoogle": "使用 Google 注册",
+    "haveAccount": "已有账户？",
+    "logIn": "登录"
+  },
+  "pricing": {
+    "title": "定价",
+    "description": "与整个团队免费使用 Mainline。升级以启用无限问题、增强安全控制和其他功能。",
+    "getStarted": "开始使用",
+    "getDemo": "获取演示",
+    "table": {
+      "usage": "使用量",
+      "features": "功能",
+      "support": "支持",
+      "members": "成员",
+      "transactions": "交易",
+      "teams": "团队",
+      "reporting": "报告",
+      "analytics": "分析",
+      "importExport": "导入和导出",
+      "integrations": "集成",
+      "mainlineAI": "Doing AI",
+      "adminRoles": "管理员角色",
+      "auditLog": "审核日志",
+      "prioritySupport": "优先支持",
+      "accountManager": "客户经理",
+      "uptimeSLA": "正常运行时间 SLA",
+      "unlimited": "无限"
+    }
+  },
+  "faq": {
+    "title": "有问题吗？",
+    "description": "如果您找不到所需内容，{link}。",
+    "getInTouch": "联系我们"
+  }
+}
