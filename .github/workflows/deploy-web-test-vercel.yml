@@ -8,9 +8,6 @@ on:
       - main
     paths:
       - 'apps/web/**'
-  pull_request:
-    paths:
-      - 'apps/web/**'
 
 jobs:
   deploy:
@@ -41,14 +38,6 @@ jobs:
       - name: Install Vercel CLI
         working-directory: apps/web
         run: npm install -g vercel
-
-      # Preview Deploy (PR only)
-      - name: Vercel Deploy (Preview)
-        if: github.event_name == 'pull_request'
-        working-directory: apps/web
-        run: |
-          vercel deploy \
-            --token ${{ secrets.VERCEL_TOKEN }} \
 
       # Production Deploy (main)
       - name: Vercel Deploy (Production)

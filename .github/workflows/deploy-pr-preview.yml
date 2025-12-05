@@ -1,0 +1,78 @@
+# -------- Deploy Pr Preview --------
+
+name: Deploy Pr Preview
+
+on:
+  pull_request:
+    paths:
+      - 'apps/web/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Node 22
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Install dependencies (root)
+      - name: Install Dependencies
+        working-directory: apps/web
+        run: npm install --legacy-peer-deps
+
+      # Build Web App
+      - name: Build Web App
+        working-directory: apps/web
+        run: npm run build:test
+
+      # Install Vercel CLI
+      - name: Install Vercel CLI
+        working-directory: apps/web
+        run: npm install -g vercel
+
+      # Preview Deploy (PR only)
+      - name: Vercel Deploy (Preview)
+        if: github.event_name == 'pull_request'
+        working-directory: apps/web
+        continue-on-error: true
+        id: preview-web
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+       run: |
+          URL=$(vercel deploy \
+            --token ${{ secrets.VERCEL_TOKEN }} \)
+
+          echo "url=$URL" >> $GITHUB_OUTPUT
+          echo "Preview URL: $URL"
+      # 向 PR 评论区写入预览链接（自动更新）
+
+      - name: Comment Preview URL
+        uses: actions-cool/maintain-one-comment@v3
+        if: ${{ steps.preview-web.outcome == 'success' }}
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          number: ${{ steps.pr.outputs.id }}
+          body: |
+            🚀 **Preview is ready!**
+            👉 ${{ steps.preview-web.outputs.url }}
+            <!-- AUTO_PREVIEW_HOOK -->
+          body-include: <!-- AUTO_PREVIEW_HOOK -->
+
+      # 部署失败时写失败评论
+      - name: Comment Failed Preview
+        uses: actions-cool/maintain-one-comment@v3
+        if: ${{ steps.preview-web.outcome == 'failure' }}
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          number: ${{ steps.pr.outputs.id }}
+          body: |
+            ❌ Preview deploy failed.
+            <!-- AUTO_PREVIEW_HOOK -->
+          body-include: <!-- AUTO_PREVIEW_HOOK -->
