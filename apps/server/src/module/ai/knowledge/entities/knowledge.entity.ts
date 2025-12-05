@@ -33,6 +33,4 @@ export class KnowledgeBaseEntity {
   @UpdateDateColumn({ type: 'timestamptz', name: 'updated_at' })
   public updatedAt: Date;
 
-  @OneToMany(() => KnowledgeBaseFileEntity, (kbf) => kbf.knowledgeBase)
-  public files: KnowledgeBaseFileEntity[];
 }

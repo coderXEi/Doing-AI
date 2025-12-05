@@ -1,19 +1,19 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsString, IsEnum, IsOptional, IsUrl, IsNumber, IsBoolean, IsArray, IsObject, Max, Min } from 'class-validator';
-import { PROVIDER_TYPE } from '../entities/provider.entity';
+// import { PROVIDER_TYPE } from '../entities/provider.entity';
 
 export class CreateProviderDto {
   @ApiProperty({ description: '服务商名称', example: 'OpenAI Official' })
   @IsString()
   name: string;
 
-  @ApiProperty({ 
-    description: '服务商类型', 
-    enum: PROVIDER_TYPE,
-    example: PROVIDER_TYPE.OPENAI 
-  })
-  @IsEnum(PROVIDER_TYPE)
-  type: PROVIDER_TYPE;
+  // @ApiProperty({ 
+  //   description: '服务商类型', 
+  //   enum: PROVIDER_TYPE,
+  //   example: PROVIDER_TYPE.OPENAI 
+  // })
+  // @IsEnum(PROVIDER_TYPE)
+  // type: PROVIDER_TYPE;
 
   @ApiProperty({ description: '服务商描述', required: false, example: 'OpenAI 官方 API' })
   @IsOptional()
@@ -136,10 +136,10 @@ export class UpdateProviderDto {
   @IsString()
   name?: string;
 
-  @ApiProperty({ description: '服务商类型', enum: PROVIDER_TYPE, required: false })
+  // @ApiProperty({ description: '服务商类型', enum: PROVIDER_TYPE, required: false })
   @IsOptional()
-  @IsEnum(PROVIDER_TYPE)
-  type?: PROVIDER_TYPE;
+  // @IsEnum(PROVIDER_TYPE)
+  // type?: PROVIDER_TYPE;
 
   @ApiProperty({ description: '服务商描述', required: false })
   @IsOptional()

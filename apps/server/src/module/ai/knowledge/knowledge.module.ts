@@ -36,4 +36,4 @@
 //   providers: [KnowledgeService],
 //   exports: [KnowledgeService],
 // })
-// export class KnowledgeModule {}
+export class KnowledgeModule {}
