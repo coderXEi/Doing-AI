@@ -1,11 +1,12 @@
+import type { Response } from 'express';
+import type { Repository } from 'typeorm';
+import type { ListJobLogDto } from './dto/create-job.dto';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Like } from 'typeorm';
-import { JobLog } from './entities/job-log.entity';
-import { ListJobLogDto } from './dto/create-job.dto';
-import { ResultData } from 'src/common/utils/result';
 import { ExportTable } from 'src/common/utils/export';
-import { Response } from 'express';
+import { ResultData } from 'src/common/utils/result';
+import { Like } from 'typeorm';
+import { JobLog } from './entities/job-log.entity';
 
 @Injectable()
 export class JobLogService {
@@ -37,7 +38,10 @@ export class JobLogService {
     }
 
     if (query.params?.beginTime && query.params?.endTime) {
-      entity.andWhere('entity.createTime BETWEEN :start AND :end', { start: query.params.beginTime, end: query.params.endTime });
+      entity.andWhere('entity.createTime BETWEEN :start AND :end', {
+        start: query.params.beginTime,
+        end: query.params.endTime,
+      });
     }
 
     entity.orderBy('entity.createTime', 'DESC');

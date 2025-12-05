@@ -1,4 +1,15 @@
-import { IsString, IsJSON, IsEnum, IsPhoneNumber, Min, IsOptional, IsBoolean, IsNumber, MinLength, MaxLength } from 'class-validator';
+import {
+  IsString,
+  IsJSON,
+  IsEnum,
+  IsPhoneNumber,
+  Min,
+  IsOptional,
+  IsBoolean,
+  IsNumber,
+  MinLength,
+  MaxLength,
+} from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export enum StatusEnum {

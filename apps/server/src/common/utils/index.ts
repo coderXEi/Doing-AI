@@ -110,7 +110,10 @@ export function Uniq<T extends number | string>(list: Array<T>): Array<T> {
  * @param filterParam optional filter parameters
  * @returns sliced page of data
  */
-export function Paginate(data: { list: Array<any>; pageSize: number; pageNum: number }, filterParam: any) {
+export function Paginate(
+  data: { list: Array<any>; pageSize: number; pageNum: number },
+  filterParam: any,
+) {
   // Check validity of pageSize and pageNumber
   if (data.pageSize <= 0 || data.pageNum < 0) {
     return [];
@@ -134,7 +137,10 @@ export function Paginate(data: { list: Array<any>; pageSize: number; pageNum: nu
   }
 
   // Get data for the specified page
-  const pageData = arrayData.slice((data.pageNum - 1) * data.pageSize, data.pageNum * data.pageSize);
+  const pageData = arrayData.slice(
+    (data.pageNum - 1) * data.pageSize,
+    data.pageNum * data.pageSize,
+  );
 
   return pageData;
 }

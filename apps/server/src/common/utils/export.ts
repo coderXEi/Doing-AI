@@ -54,7 +54,8 @@ export async function ExportTable(
       const dataIndex = field.dataIndex;
       const dataValue = Lodash.get(item, dataIndex);
       if (dictMap && dictMap[dataIndex]) {
-        newItem[dataIndex] = dictMap[dataIndex][dataValue] !== undefined ? dictMap[dataIndex][dataValue] : dataValue;
+        newItem[dataIndex] =
+          dictMap[dataIndex][dataValue] !== undefined ? dictMap[dataIndex][dataValue] : dataValue;
       } else {
         newItem[dataIndex] = dataValue;
       }
@@ -98,7 +99,10 @@ export async function ExportTable(
   });
 
   const buffer = await workbook.xlsx.writeBuffer();
-  res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  res.setHeader(
+    'Content-Type',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  );
   res.setHeader('Content-Disposition', 'attachment;filename=sheet.xlsx');
   res.setHeader('Access-Control-Expose-Headers', 'Content-Disposition');
   res.setHeader('X-Content-Type-Options', 'nosniff');

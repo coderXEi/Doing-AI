@@ -2,7 +2,13 @@ import { Injectable, BadRequestException } from '@nestjs/common';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 import { isNotEmpty } from 'class-validator';
-import { TableName, CreateGenTableDto, GenDbTableList, GenTableList, GenTableUpdate } from './dto/create-genTable-dto';
+import {
+  TableName,
+  CreateGenTableDto,
+  GenDbTableList,
+  GenTableList,
+  GenTableUpdate,
+} from './dto/create-genTable-dto';
 import { ResultData } from 'src/common/utils/result';
 import { FormatDate, GetNowDate } from 'src/common/utils/index';
 import { GenTableEntity } from './entities/gen-table.entity';
@@ -68,7 +74,11 @@ export class ToolService {
       const tableData: CreateGenTableDto = {
         tableName,
         tableComment: table.tableComment?.trim() || table.tableName,
-        className: toolConfig.autoRemovePre ? StringUtils.toPascalCase(tableName.replace(new RegExp(toolConfig.tablePrefix.join('|')), '')) : StringUtils.toPascalCase(tableName),
+        className: toolConfig.autoRemovePre
+          ? StringUtils.toPascalCase(
+              tableName.replace(new RegExp(toolConfig.tablePrefix.join('|')), ''),
+            )
+          : StringUtils.toPascalCase(tableName),
         packageName: toolConfig.packageName,
         moduleName: toolConfig.moduleName,
         businessName: tableName.slice(tableName.lastIndexOf('_') + 1), // Generate business name
@@ -100,7 +110,8 @@ export class ToolService {
     // Updated database table column info
     const columns: any = await this.getTableColumnInfo(tableName);
 
-    if (!columns || !columns?.length) throw new BadRequestException('同步数据失败，原表结构不存在！');
+    if (!columns || !columns?.length)
+      throw new BadRequestException('同步数据失败，原表结构不存在！');
     // Store previously generated column info
     const tableColumnMap = {};
     for (const v of tableColumns) {
@@ -132,7 +143,9 @@ export class ToolService {
     }
     // Delete data that no longer exists in the table
     if (tableColumns.length > 0) {
-      const delColumns = tableColumns.filter((v) => !columns.some((z) => z.columnName === v.columnName)).map((v) => v.columnId);
+      const delColumns = tableColumns
+        .filter((v) => !columns.some((z) => z.columnName === v.columnName))
+        .map((v) => v.columnId);
       if (delColumns.length > 0) {
         await this.genTableColumnEntityRep.delete(delColumns);
       }
@@ -168,10 +181,10 @@ export class ToolService {
       `SELECT column_name AS columnName,
       (CASE WHEN (is_nullable = 'no' && column_key != 'PRI') THEN '1' ELSE '0' END) AS isRequired,
       (CASE WHEN column_key = 'PRI' THEN '1' ELSE '0' END) AS isPk,
-      ordinal_position AS sort, 
-      column_comment AS columnComment, 
+      ordinal_position AS sort,
+      column_comment AS columnComment,
       column_default AS columnDefault,
-      (CASE WHEN extra = 'auto_increment' THEN '1' ELSE '0' END) AS isIncrement, 
+      (CASE WHEN extra = 'auto_increment' THEN '1' ELSE '0' END) AS isIncrement,
       SUBSTRING_INDEX(column_type, '(', 1) AS columnType
       FROM information_schema.columns WHERE table_schema = (SELECT DATABASE())  AND table_name = '${tableName}' ORDER BY ordinal_position`,
     );
@@ -184,7 +197,9 @@ export class ToolService {
    */
   async findOne(id: number) {
     const data = await this.genTableEntityRep.findOne({ where: { tableId: id, delFlag: '0' } });
-    const columns = await this.genTableColumnEntityRep.find({ where: { tableId: id, delFlag: '0' } });
+    const columns = await this.genTableColumnEntityRep.find({
+      where: { tableId: id, delFlag: '0' },
+    });
     return ResultData.ok({ info: { ...data, columns } });
   }
 
@@ -195,7 +210,9 @@ export class ToolService {
    */
   async findOneByTableName(tableName: string) {
     const data = await this.genTableEntityRep.findOne({ where: { tableName, delFlag: '0' } });
-    const columns = await this.genTableColumnEntityRep.find({ where: { tableId: data.tableId, delFlag: '0' } });
+    const columns = await this.genTableColumnEntityRep.find({
+      where: { tableId: data.tableId, delFlag: '0' },
+    });
     return { ...data, columns };
   }
 
@@ -206,7 +223,8 @@ export class ToolService {
    */
   async genUpdate(genTableUpdate: GenTableUpdate) {
     for (const item of genTableUpdate.columns) {
-      if (item.columnId) await this.genTableColumnEntityRep.update({ columnId: item.columnId }, item);
+      if (item.columnId)
+        await this.genTableColumnEntityRep.update({ columnId: item.columnId }, item);
     }
     delete genTableUpdate.columns;
     await this.genTableEntityRep.update({ tableId: +genTableUpdate.tableId }, genTableUpdate);
@@ -248,8 +266,12 @@ export class ToolService {
     const tableNamesList = table.tableNames.split(',');
     const tableList = await Promise.all(
       tableNamesList.map(async (item) => {
-        const data = await this.genTableEntityRep.findOne({ where: { tableName: item, delFlag: '0' } });
-        const columns = await this.genTableColumnEntityRep.find({ where: { tableId: data.tableId, delFlag: '0' } });
+        const data = await this.genTableEntityRep.findOne({
+          where: { tableName: item, delFlag: '0' },
+        });
+        const columns = await this.genTableColumnEntityRep.find({
+          where: { tableId: data.tableId, delFlag: '0' },
+        });
         const primaryKey = await this.getPrimaryKey(columns);
         return { primaryKey, BusinessName: data.businessName, ...data, columns };
       }),
@@ -259,14 +281,38 @@ export class ToolService {
     for (const item of tableList) {
       const list = templateIndex(item);
       const templates = [
-        { content: list['tool/template/nestjs/entity.ts.vm'], path: `nestjs/${item.BusinessName}/entities/${item.businessName}.entity.ts` },
-        { content: list['tool/template/nestjs/dto.ts.vm'], path: `nestjs/${item.BusinessName}/dto/${item.businessName}.dto.ts` },
-        { content: list['tool/template/nestjs/controller.ts.vm'], path: `nestjs/${item.BusinessName}/${item.businessName}.controller.ts` },
-        { content: list['tool/template/nestjs/service.ts.vm'], path: `nestjs/${item.BusinessName}/${item.businessName}.service.ts` },
-        { content: list['tool/template/nestjs/module.ts.vm'], path: `nestjs/${item.BusinessName}/${item.businessName}.module.ts` },
-        { content: list['tool/template/vue/api.js.vm'], path: `vue/${item.BusinessName}/${item.businessName}.js` },
-        { content: list['tool/template/vue/indexVue.vue.vm'], path: `vue/${item.BusinessName}/${item.businessName}/index.vue` },
-        { content: list['tool/template/vue/dialogVue.vue.vm'], path: `vue/${item.BusinessName}/${item.businessName}/components/indexDialog.vue` },
+        {
+          content: list['tool/template/nestjs/entity.ts.vm'],
+          path: `nestjs/${item.BusinessName}/entities/${item.businessName}.entity.ts`,
+        },
+        {
+          content: list['tool/template/nestjs/dto.ts.vm'],
+          path: `nestjs/${item.BusinessName}/dto/${item.businessName}.dto.ts`,
+        },
+        {
+          content: list['tool/template/nestjs/controller.ts.vm'],
+          path: `nestjs/${item.BusinessName}/${item.businessName}.controller.ts`,
+        },
+        {
+          content: list['tool/template/nestjs/service.ts.vm'],
+          path: `nestjs/${item.BusinessName}/${item.businessName}.service.ts`,
+        },
+        {
+          content: list['tool/template/nestjs/module.ts.vm'],
+          path: `nestjs/${item.BusinessName}/${item.businessName}.module.ts`,
+        },
+        {
+          content: list['tool/template/vue/api.js.vm'],
+          path: `vue/${item.BusinessName}/${item.businessName}.js`,
+        },
+        {
+          content: list['tool/template/vue/indexVue.vue.vm'],
+          path: `vue/${item.BusinessName}/${item.businessName}/index.vue`,
+        },
+        {
+          content: list['tool/template/vue/dialogVue.vue.vm'],
+          path: `vue/${item.BusinessName}/${item.businessName}/components/indexDialog.vue`,
+        },
       ];
 
       for (const template of templates) {
@@ -296,7 +342,9 @@ export class ToolService {
    */
   async preview(id: number) {
     const data = await this.genTableEntityRep.findOne({ where: { tableId: id, delFlag: '0' } });
-    const columns = await this.genTableColumnEntityRep.find({ where: { tableId: id, delFlag: '0' } });
+    const columns = await this.genTableColumnEntityRep.find({
+      where: { tableId: id, delFlag: '0' },
+    });
     const primaryKey = await this.getPrimaryKey(columns);
     const info = { primaryKey, BusinessName: capitalize(data.businessName), ...data, columns };
     return ResultData.ok(templateIndex(info));
@@ -391,7 +439,10 @@ export class ToolService {
       column.isList = GenConstants.REQUIRE;
     }
     // Query fields
-    if (!arraysContains(GenConstants.COLUMNNAME_NOT_QUERY, columnName) && column.htmlType != GenConstants.HTML_TEXTAREA) {
+    if (
+      !arraysContains(GenConstants.COLUMNNAME_NOT_QUERY, columnName) &&
+      column.htmlType != GenConstants.HTML_TEXTAREA
+    ) {
       column.isQuery = GenConstants.REQUIRE;
     }
 
@@ -417,7 +468,11 @@ export class ToolService {
       column.htmlType = GenConstants.HTML_SELECT;
     }
     // Date field set as date picker
-    else if (lowerColumnName.includes('time') || lowerColumnName.includes('_date') || lowerColumnName.includes('Date')) {
+    else if (
+      lowerColumnName.includes('time') ||
+      lowerColumnName.includes('_date') ||
+      lowerColumnName.includes('Date')
+    ) {
       column.htmlType = GenConstants.HTML_DATETIME;
       column.queryType = GenConstants.QUERY_BETWEEN;
     }

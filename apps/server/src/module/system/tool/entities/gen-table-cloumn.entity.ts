@@ -39,42 +39,102 @@ export class GenTableColumnEntity extends BaseEntity {
   public isPk: string;
 
   @ApiProperty({ type: String, description: '是否自增（1是）' })
-  @Column({ type: 'char', name: 'is_increment', default: '0', length: 1, comment: '是否自增（1是）' })
+  @Column({
+    type: 'char',
+    name: 'is_increment',
+    default: '0',
+    length: 1,
+    comment: '是否自增（1是）',
+  })
   public isIncrement: string;
 
   @ApiProperty({ type: String, description: '是否必填（1是）' })
-  @Column({ type: 'char', name: 'is_required', default: '0', length: 1, comment: '是否必填（1是）' })
+  @Column({
+    type: 'char',
+    name: 'is_required',
+    default: '0',
+    length: 1,
+    comment: '是否必填（1是）',
+  })
   public isRequired: string;
 
   @ApiProperty({ type: String, description: '是否为插入字段（1是）' })
-  @Column({ type: 'char', name: 'is_insert', default: '0', length: 1, comment: '是否为插入字段（1是）' })
+  @Column({
+    type: 'char',
+    name: 'is_insert',
+    default: '0',
+    length: 1,
+    comment: '是否为插入字段（1是）',
+  })
   public isInsert: string;
 
   @ApiProperty({ type: String, description: '是否编辑字段（1是）' })
-  @Column({ type: 'char', name: 'is_edit', nullable: true, default: '0', length: 1, comment: '是否编辑字段（1是）' })
+  @Column({
+    type: 'char',
+    name: 'is_edit',
+    nullable: true,
+    default: '0',
+    length: 1,
+    comment: '是否编辑字段（1是）',
+  })
   public isEdit: string;
 
   @ApiProperty({ type: String, description: '是否列表字段（1是）' })
-  @Column({ type: 'char', name: 'is_list', nullable: true, default: '0', length: 1, comment: '是否列表字段（1是）' })
+  @Column({
+    type: 'char',
+    name: 'is_list',
+    nullable: true,
+    default: '0',
+    length: 1,
+    comment: '是否列表字段（1是）',
+  })
   public isList: string;
 
   @ApiProperty({ type: String, description: '是否查询字段（1是）' })
-  @Column({ type: 'char', name: 'is_query', nullable: true, default: '1', length: 1, comment: '是否查询字段（1是）' })
+  @Column({
+    type: 'char',
+    name: 'is_query',
+    nullable: true,
+    default: '1',
+    length: 1,
+    comment: '是否查询字段（1是）',
+  })
   public isQuery: string;
 
   @ApiProperty({ type: String, description: '查询方式（等于、不等于、大于、小于、范围）' })
-  @Column({ type: 'varchar', name: 'query_type', length: 200, default: 'EQ', comment: '查询方式（等于、不等于、大于、小于、范围）' })
+  @Column({
+    type: 'varchar',
+    name: 'query_type',
+    length: 200,
+    default: 'EQ',
+    comment: '查询方式（等于、不等于、大于、小于、范围）',
+  })
   public queryType: string;
 
-  @ApiProperty({ type: String, description: '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）' })
-  @Column({ type: 'varchar', name: 'html_type', length: 200, default: '', comment: '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）' })
+  @ApiProperty({
+    type: String,
+    description: '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
+  })
+  @Column({
+    type: 'varchar',
+    name: 'html_type',
+    length: 200,
+    default: '',
+    comment: '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
+  })
   public htmlType: string;
 
   @ApiProperty({ type: String, description: '字典类型' })
   @Column({ type: 'varchar', name: 'dict_type', length: 200, default: '', comment: '字典类型' })
   public dictType: string;
 
-  @Column({ type: 'varchar', name: 'column_default', length: 200, default: null, comment: '默认值' })
+  @Column({
+    type: 'varchar',
+    name: 'column_default',
+    length: 200,
+    default: null,
+    comment: '默认值',
+  })
   public columnDefault: string;
 
   @ApiProperty({ type: Number, description: '排序' })

@@ -45,7 +45,10 @@ export class LoginlogService {
     }
 
     if (query.params?.beginTime && query.params?.endTime) {
-      entity.andWhere('entity.loginTime BETWEEN :start AND :end', { start: query.params.beginTime, end: query.params.endTime });
+      entity.andWhere('entity.loginTime BETWEEN :start AND :end', {
+        start: query.params.beginTime,
+        end: query.params.endTime,
+      });
     }
 
     if (query.orderByColumn && query.isAsc) {

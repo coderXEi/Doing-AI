@@ -1,4 +1,10 @@
-import { Column, Entity, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 import { BaseEntity } from 'src/common/entities/base';
 import { ApiProperty } from '@nestjs/swagger';
 
@@ -14,7 +20,13 @@ export class Job {
   public jobName: string;
 
   @ApiProperty({ description: '任务组名' })
-  @Column({ type: 'varchar', name: 'job_group', length: 64, comment: '任务组名', default: 'DEFAULT' })
+  @Column({
+    type: 'varchar',
+    name: 'job_group',
+    length: 64,
+    comment: '任务组名',
+    default: 'DEFAULT',
+  })
   public jobGroup: string;
 
   @ApiProperty({ description: '调用目标字符串' })
@@ -22,7 +34,13 @@ export class Job {
   public invokeTarget: string;
 
   @ApiProperty({ description: 'cron执行表达式' })
-  @Column({ type: 'varchar', name: 'cron_expression', length: 255, comment: 'cron执行表达式', nullable: true })
+  @Column({
+    type: 'varchar',
+    name: 'cron_expression',
+    length: 255,
+    comment: 'cron执行表达式',
+    nullable: true,
+  })
   public cronExpression: string;
 
   @ApiProperty({ description: '计划执行错误策略（1立即执行 2执行一次 3放弃执行）' })

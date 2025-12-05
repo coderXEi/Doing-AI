@@ -1,5 +1,16 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsEnum, IsOptional, IsUrl, IsNumber, IsBoolean, IsArray, IsObject, Max, Min } from 'class-validator';
+import {
+  IsString,
+  IsEnum,
+  IsOptional,
+  IsUrl,
+  IsNumber,
+  IsBoolean,
+  IsArray,
+  IsObject,
+  Max,
+  Min,
+} from 'class-validator';
 // import { PROVIDER_TYPE } from '../entities/provider.entity';
 
 export class CreateProviderDto {

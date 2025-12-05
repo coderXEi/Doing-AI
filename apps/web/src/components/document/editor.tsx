@@ -124,7 +124,7 @@ export function DocEditor(props: DocEditorProps) {
     const pages = res.data.pages;
 
     for (const page of pages) {
-      if (page.pageId !== pageId) {
+      if (String(page.pageId) !== pageId) {
         items.push({
           icon: <span>{page.emoji}</span>,
           title: page.title,
@@ -133,7 +133,7 @@ export function DocEditor(props: DocEditorProps) {
               {
                 type: 'mention',
                 props: {
-                  id: page.pageId,
+                  id: String(page.pageId),
                   title: page.title,
                   icon: page.emoji,
                 },

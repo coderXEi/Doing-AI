@@ -7,7 +7,14 @@ import { CacheEnum } from 'src/common/enum/index';
 import { ExportTable } from 'src/common/utils/export';
 import { SysDictTypeEntity } from './entities/dict.type.entity';
 import { SysDictDataEntity } from './entities/dict.data.entity';
-import { CreateDictTypeDto, UpdateDictTypeDto, ListDictType, CreateDictDataDto, UpdateDictDataDto, ListDictData } from './dto/index';
+import {
+  CreateDictTypeDto,
+  UpdateDictTypeDto,
+  ListDictType,
+  CreateDictDataDto,
+  UpdateDictDataDto,
+  ListDictData,
+} from './dto/index';
 import { RedisService } from 'src/module/common/redis/redis.service';
 @Injectable()
 export class DictService {
@@ -50,7 +57,10 @@ export class DictService {
     }
 
     if (query.params?.beginTime && query.params?.endTime) {
-      entity.andWhere('entity.createTime BETWEEN :start AND :end', { start: query.params.beginTime, end: query.params.endTime });
+      entity.andWhere('entity.createTime BETWEEN :start AND :end', {
+        start: query.params.beginTime,
+        end: query.params.endTime,
+      });
     }
 
     if (query.pageSize && query.pageNum) {
@@ -96,7 +106,10 @@ export class DictService {
   }
 
   async updateDictData(updateDictDataDto: UpdateDictDataDto) {
-    await this.sysDictDataEntityRep.update({ dictCode: updateDictDataDto.dictCode }, updateDictDataDto);
+    await this.sysDictDataEntityRep.update(
+      { dictCode: updateDictDataDto.dictCode },
+      updateDictDataDto,
+    );
     return ResultData.ok();
   }
 
@@ -242,7 +255,12 @@ export class DictService {
   async loadingDictCache() {
     const entity = this.sysDictTypeEntityRep.createQueryBuilder('entity');
     entity.where('entity.delFlag = :delFlag', { delFlag: '0' });
-    entity.leftJoinAndMapMany('entity.dictTypeList', SysDictDataEntity, 'dictType', 'dictType.dictType = entity.dictType');
+    entity.leftJoinAndMapMany(
+      'entity.dictTypeList',
+      SysDictDataEntity,
+      'dictType',
+      'dictType.dictType = entity.dictType',
+    );
     const list = await entity.getMany();
     list.forEach((item: any) => {
       if (item.dictType) {

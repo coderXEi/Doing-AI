@@ -14,7 +14,14 @@ import { SysPostEntity } from '../post/entities/post.entity';
 @Global()
 @Module({
   imports: [
-    TypeOrmModule.forFeature([UserEntity, SysDeptEntity, SysRoleEntity, SysPostEntity, SysUserWithPostEntity, SysUserWithRoleEntity]),
+    TypeOrmModule.forFeature([
+      UserEntity,
+      SysDeptEntity,
+      SysRoleEntity,
+      SysPostEntity,
+      SysUserWithPostEntity,
+      SysUserWithRoleEntity,
+    ]),
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: async (config: ConfigService) => ({

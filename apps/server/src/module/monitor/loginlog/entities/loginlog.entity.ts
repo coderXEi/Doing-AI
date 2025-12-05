@@ -14,7 +14,13 @@ export class MonitorLoginlogEntity extends BaseStatusEntity {
   @Column({ type: 'varchar', name: 'ipaddr', length: 128, default: '', comment: '登录IP地址' })
   public ipaddr: string;
 
-  @Column({ type: 'varchar', name: 'login_location', length: 255, default: '', comment: '登录地点' })
+  @Column({
+    type: 'varchar',
+    name: 'login_location',
+    length: 255,
+    default: '',
+    comment: '登录地点',
+  })
   public loginLocation: string;
 
   @Column({ type: 'varchar', name: 'browser', length: 50, default: '', comment: '浏览器类型' })

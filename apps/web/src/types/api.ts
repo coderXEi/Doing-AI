@@ -20,8 +20,11 @@ export interface LoginRes {
 }
 
 export interface CurrentUserRes {
-  username: string;
-  email: string;
+  user: {
+    id: string;
+    userName: string;
+    email: string;
+  };
 }
 
 /**
@@ -72,7 +75,7 @@ export interface Page {
  * Payload for creating a page.
  */
 export interface CreatePagePayload {
-  emoji: string;
+  icon: string;
   title: string;
 }
 
@@ -102,7 +105,9 @@ export interface RestorePagePayload {
  * Page list response payload.
  */
 export interface PageListRes {
-  data: any[];
+  data: {
+    pages: Page[];
+  };
 }
 
 /**

@@ -15,13 +15,26 @@ export class SpaceEntity extends BaseEntity {
   @Column({ type: 'varchar', length: 255, name: 'name', comment: '空间名称' })
   public name: string;
 
-  @Column({ type: 'varchar', length: 1024, name: 'description', comment: '空间描述', nullable: true })
+  @Column({
+    type: 'varchar',
+    length: 1024,
+    name: 'description',
+    comment: '空间描述',
+    nullable: true,
+  })
   public description: string;
 
   @Column({ type: 'varchar', length: 255, name: 'icon', comment: '空间图标', nullable: true })
   public icon: string;
 
-  @Column({ type: 'enum', enum: SPACE_TYPE, default: SPACE_TYPE.WORKSPACE, name: 'type', comment: '空间类型', enumName: 'space_type_enum' })
+  @Column({
+    type: 'enum',
+    enum: SPACE_TYPE,
+    default: SPACE_TYPE.WORKSPACE,
+    name: 'type',
+    comment: '空间类型',
+    enumName: 'space_type_enum',
+  })
   public type: SPACE_TYPE;
 
   @Column({ type: 'boolean', default: false, name: 'is_public', comment: '是否公开' })

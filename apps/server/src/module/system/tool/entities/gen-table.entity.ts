@@ -19,11 +19,23 @@ export class GenTableEntity extends BaseEntity {
   public tableComment: string;
 
   @ApiProperty({ type: String, description: '关联子表的表名' })
-  @Column({ type: 'varchar', name: 'sub_table_name', length: 64, nullable: true, comment: '关联子表的表名' })
+  @Column({
+    type: 'varchar',
+    name: 'sub_table_name',
+    length: 64,
+    nullable: true,
+    comment: '关联子表的表名',
+  })
   public subTableName: string;
 
   @ApiProperty({ type: String, description: '子表关联的外键名' })
-  @Column({ type: 'varchar', name: 'sub_table_fk_name', length: 64, nullable: true, comment: '子表关联的外键名' })
+  @Column({
+    type: 'varchar',
+    name: 'sub_table_fk_name',
+    length: 64,
+    nullable: true,
+    comment: '子表关联的外键名',
+  })
   public subTableFkName: string;
 
   @ApiProperty({ type: String, description: '实体类名称' })
@@ -31,11 +43,23 @@ export class GenTableEntity extends BaseEntity {
   public className: string;
 
   @ApiProperty({ type: String, description: '使用的模板（crud单表操作 tree树表操作）' })
-  @Column({ type: 'varchar', name: 'tpl_category', length: 200, default: 'crud', comment: '使用的模板（crud单表操作 tree树表操作）' })
+  @Column({
+    type: 'varchar',
+    name: 'tpl_category',
+    length: 200,
+    default: 'crud',
+    comment: '使用的模板（crud单表操作 tree树表操作）',
+  })
   public tplCategory: string;
 
   @ApiProperty({ type: String, description: '前端模板类型（element-ui模版 element-plus模版）' })
-  @Column({ type: 'varchar', name: 'tpl_web_type', length: 30, default: 'element-plus', comment: '前端模板类型（element-ui模版 element-plus模版）' })
+  @Column({
+    type: 'varchar',
+    name: 'tpl_web_type',
+    length: 30,
+    default: 'element-plus',
+    comment: '前端模板类型（element-ui模版 element-plus模版）',
+  })
   public tplWebType: string;
 
   @ApiProperty({ type: String, description: '生成包路径' })
@@ -59,11 +83,23 @@ export class GenTableEntity extends BaseEntity {
   public functionAuthor: string;
 
   @ApiProperty({ type: String, description: '生成代码方式（0zip压缩包 1自定义路径）' })
-  @Column({ type: 'char', name: 'gen_type', length: 1, default: '0', comment: '生成代码方式（0zip压缩包 1自定义路径）' })
+  @Column({
+    type: 'char',
+    name: 'gen_type',
+    length: 1,
+    default: '0',
+    comment: '生成代码方式（0zip压缩包 1自定义路径）',
+  })
   public genType: string;
 
   @ApiProperty({ type: String, description: '生成路径（不填默认项目路径）' })
-  @Column({ type: 'varchar', name: 'gen_path', length: 200, default: '/', comment: '生成路径（不填默认项目路径）' })
+  @Column({
+    type: 'varchar',
+    name: 'gen_path',
+    length: 200,
+    default: '/',
+    comment: '生成路径（不填默认项目路径）',
+  })
   public genPath: string;
 
   @ApiProperty({ type: String, description: '其它生成选项' })

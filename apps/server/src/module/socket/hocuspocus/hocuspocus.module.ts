@@ -20,7 +20,10 @@ function extractDocumentId(documentName: string): string | null {
     {
       provide: 'HOCUSPOCUS_SERVER',
       inject: [ConfigService, getRepositoryToken(DocumentCollaborateEntity)],
-      useFactory: async (configService: ConfigService, collaborateRepo: Repository<DocumentCollaborateEntity>): Promise<Hocuspocus> => {
+      useFactory: async (
+        configService: ConfigService,
+        collaborateRepo: Repository<DocumentCollaborateEntity>,
+      ): Promise<Hocuspocus> => {
         Logger.log('Initializing Hocuspocus Server');
 
         try {
@@ -102,7 +105,9 @@ function extractDocumentId(documentName: string): string | null {
                     }
 
                     await collaborateRepo.save(collaborate);
-                    Logger.log(`Stored document: ${documentId}, size: ${stateBuffer.length} bytes, version: ${collaborate.version}`);
+                    Logger.log(
+                      `Stored document: ${documentId}, size: ${stateBuffer.length} bytes, version: ${collaborate.version}`,
+                    );
                   } catch (error) {
                     Logger.error(`Error storing document ${documentName}:`, error);
                     throw error;

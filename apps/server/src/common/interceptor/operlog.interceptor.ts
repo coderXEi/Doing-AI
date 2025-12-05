@@ -13,7 +13,9 @@ export class OperlogInterceptor implements NestInterceptor {
   constructor(readonly logService: OperlogService) {}
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
-    const { summary } = this.reflector.getAllAndOverride(`swagger/apiOperation`, [context.getHandler()]);
+    const { summary } = this.reflector.getAllAndOverride(`swagger/apiOperation`, [
+      context.getHandler(),
+    ]);
     const logConfig: OperlogConfig = this.reflector.get('operlog', context.getHandler());
 
     const handlerName = context.getHandler().name;
@@ -26,10 +28,22 @@ export class OperlogInterceptor implements NestInterceptor {
         map((resultData) => {
           const costTime = Date.now() - now;
           if (resultData.code === 200) {
-            this.logService.logAction({ costTime, resultData, handlerName, title: summary, businessType: logConfig?.businessType });
+            this.logService.logAction({
+              costTime,
+              resultData,
+              handlerName,
+              title: summary,
+              businessType: logConfig?.businessType,
+            });
           } else {
             // Business error
-            this.logService.logAction({ costTime, errorMsg: resultData.msg, handlerName, title: summary, businessType: logConfig?.businessType });
+            this.logService.logAction({
+              costTime,
+              errorMsg: resultData.msg,
+              handlerName,
+              title: summary,
+              businessType: logConfig?.businessType,
+            });
           }
           return resultData;
         }),
@@ -37,7 +51,13 @@ export class OperlogInterceptor implements NestInterceptor {
       .pipe(
         catchError((err) => {
           const costTime = Date.now() - now;
-          this.logService.logAction({ costTime, errorMsg: err.response, handlerName, title: summary, businessType: logConfig?.businessType });
+          this.logService.logAction({
+            costTime,
+            errorMsg: err.response,
+            handlerName,
+            title: summary,
+            businessType: logConfig?.businessType,
+          });
           return throwError(() => err);
         }),
       );

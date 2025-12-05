@@ -1,4 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
 enum SPACE_ROLE {
   OWNER,
@@ -19,6 +25,13 @@ export class SpaceMemberEntity {
   @Column({ type: 'int', name: 'user_id', comment: '用户ID' })
   public userId: number;
 
-  @Column({ type: 'enum', enum: SPACE_ROLE, default: SPACE_ROLE.VIEWER, name: 'role', comment: '成员角色', enumName: 'space_role_enum' })
+  @Column({
+    type: 'enum',
+    enum: SPACE_ROLE,
+    default: SPACE_ROLE.VIEWER,
+    name: 'role',
+    comment: '成员角色',
+    enumName: 'space_role_enum',
+  })
   public role: SPACE_ROLE;
 }

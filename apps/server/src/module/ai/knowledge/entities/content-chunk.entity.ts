@@ -1,4 +1,11 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  ManyToOne,
+  JoinColumn,
+} from 'typeorm';
 
 @Entity('ai_content_chunks', { comment: '文档切片表' })
 export class ChunkEntity {
@@ -17,7 +24,12 @@ export class ChunkEntity {
   @Column({ type: 'int', name: 'token_count', default: 0, comment: '估算的 token 数' })
   public tokenCount: number;
 
-  @Column({ type: 'jsonb', name: 'metadata', nullable: true, comment: '切片级元数据 (source_pos, page 等)' })
+  @Column({
+    type: 'jsonb',
+    name: 'metadata',
+    nullable: true,
+    comment: '切片级元数据 (source_pos, page 等)',
+  })
   public metadata: Record<string, any> | null;
 
   @CreateDateColumn({ type: 'timestamptz', name: 'created_at' })

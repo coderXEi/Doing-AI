@@ -126,7 +126,11 @@ const getRouteName = (menu) => {
  * @return Result
  */
 const isMenuFrame = (menu): boolean => {
-  return menu.parentId === 0 && menu.menuType === UserConstants.TYPE_MENU && menu.isFrame === UserConstants.NO_FRAME;
+  return (
+    menu.parentId === 0 &&
+    menu.menuType === UserConstants.TYPE_MENU &&
+    menu.isFrame === UserConstants.NO_FRAME
+  );
 };
 
 /**
@@ -202,7 +206,11 @@ const getRouterPath = (menu): string => {
     routerPath = innerLinkReplaceEach(routerPath);
   }
   // Non-external link and is a first-level directory (type: directory)
-  if (menu.parentId === 0 && menu.menuType === UserConstants.TYPE_DIR && menu.isFrame === UserConstants.NO_FRAME) {
+  if (
+    menu.parentId === 0 &&
+    menu.menuType === UserConstants.TYPE_DIR &&
+    menu.isFrame === UserConstants.NO_FRAME
+  ) {
     routerPath = `/${menu.path}`;
   }
   // Non-external link and is a first-level directory (type: menu)

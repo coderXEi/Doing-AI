@@ -5,6 +5,11 @@ export class UserSettingsEntity {
   @PrimaryColumn({ type: 'text', name: 'id', comment: '用户 ID（主键，关联 users.id）' })
   public id: string;
 
-  @Column({ type: 'text', name: 'key_vaults', nullable: true, comment: '加密后的密钥 JSON（如 API Key）' })
+  @Column({
+    type: 'text',
+    name: 'key_vaults',
+    nullable: true,
+    comment: '加密后的密钥 JSON（如 API Key）',
+  })
   public keyVaults: string | null;
 }

@@ -13,7 +13,16 @@ export class JobController {
   @Get('list')
   @ApiOperation({ summary: '获取定时任务列表' })
   @RequirePermission('monitor:job:list')
-  list(@Query() query: { pageNum?: number; pageSize?: number; jobName?: string; jobGroup?: string; status?: string }) {
+  list(
+    @Query()
+    query: {
+      pageNum?: number;
+      pageSize?: number;
+      jobName?: string;
+      jobGroup?: string;
+      status?: string;
+    },
+  ) {
     return this.jobService.list(query);
   }
 
@@ -41,7 +50,11 @@ export class JobController {
   @Put('')
   @ApiOperation({ summary: '修改定时任务' })
   @RequirePermission('monitor:job:edit')
-  update(@Body('jobId') jobId: number, @Body() updateJobDto: Partial<CreateJobDto>, @Req() req: any) {
+  update(
+    @Body('jobId') jobId: number,
+    @Body() updateJobDto: Partial<CreateJobDto>,
+    @Req() req: any,
+  ) {
     return this.jobService.update(jobId, updateJobDto, req.user?.userName);
   }
 

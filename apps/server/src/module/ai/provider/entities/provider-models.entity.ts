@@ -24,7 +24,13 @@ export class AiModelEntity {
   @Column({ type: 'boolean', name: 'enabled', default: true })
   public enabled: boolean;
 
-  @Column({ type: 'varchar', length: 20, name: 'type', nullable: true, comment: 'chat/embedding/etc' })
+  @Column({
+    type: 'varchar',
+    length: 20,
+    name: 'type',
+    nullable: true,
+    comment: 'chat/embedding/etc',
+  })
   public type: string | null;
 
   @Column({ type: 'integer', name: 'sort', default: 0 })

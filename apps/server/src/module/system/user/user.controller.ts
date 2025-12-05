@@ -1,11 +1,39 @@
-import { Controller, Get, Post, Body, Put, Param, Query, Res, Delete, Request, UploadedFile, UseInterceptors } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBody, ApiConsumes, ApiQuery, ApiBearerAuth } from '@nestjs/swagger';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Put,
+  Param,
+  Query,
+  Res,
+  Delete,
+  Request,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiBody,
+  ApiConsumes,
+  ApiQuery,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
 import { UserService } from './user.service';
 import { Response } from 'express';
 import { RequirePermission } from 'src/common/decorators/require-premission.decorator';
 import { RequireRole } from 'src/common/decorators/require-role.decorator';
 import { UploadService } from 'src/module/upload/upload.service';
-import { CreateUserDto, UpdateUserDto, ListUserDto, ChangeStatusDto, ResetPwdDto, UpdateProfileDto, UpdatePwdDto } from './dto/index';
+import {
+  CreateUserDto,
+  UpdateUserDto,
+  ListUserDto,
+  ChangeStatusDto,
+  ResetPwdDto,
+  UpdateProfileDto,
+  UpdatePwdDto,
+} from './dto/index';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ResultData } from 'src/common/utils/result';
 import { User, UserDto, UserTool, UserToolType } from 'src/module/system/user/user.decorator';
@@ -184,7 +212,11 @@ export class UserController {
   @ApiOperation({ summary: '导出用户信息数据为xlsx' })
   @RequirePermission('system:user:export')
   @Post('/export')
-  async export(@Res() res: Response, @Body() body: ListUserDto, @User() user: UserDto): Promise<void> {
+  async export(
+    @Res() res: Response,
+    @Body() body: ListUserDto,
+    @User() user: UserDto,
+  ): Promise<void> {
     return this.userService.export(res, body, user.user);
   }
 }

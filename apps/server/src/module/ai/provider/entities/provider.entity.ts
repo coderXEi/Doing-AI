@@ -24,7 +24,12 @@ export class ProviderEntity {
   @Column({ type: 'boolean', name: 'enabled', default: true, comment: '是否启用' })
   public enabled: boolean;
 
-  @Column({ type: 'boolean', name: 'fetch_on_client', default: false, comment: '是否允许前端获取密钥' })
+  @Column({
+    type: 'boolean',
+    name: 'fetch_on_client',
+    default: false,
+    comment: '是否允许前端获取密钥',
+  })
   public fetchOnClient: boolean;
 
   @Column({ type: 'text', name: 'check_model', nullable: true, comment: '检查模型用字段' })
@@ -40,7 +45,13 @@ export class ProviderEntity {
   @Column({ type: 'text', name: 'key_vaults', nullable: true, comment: '加密后的密钥 JSON' })
   public keyVaults: string | null;
 
-  @Column({ type: 'varchar', length: 20, name: 'source', default: PROVIDER_SOURCE.CUSTOM, comment: '来源 (builtin/custom)' })
+  @Column({
+    type: 'varchar',
+    length: 20,
+    name: 'source',
+    default: PROVIDER_SOURCE.CUSTOM,
+    comment: '来源 (builtin/custom)',
+  })
   public source: PROVIDER_SOURCE;
 
   @Column({ type: 'jsonb', name: 'settings', nullable: true, comment: 'Provider 相关设置' })

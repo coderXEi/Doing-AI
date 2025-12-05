@@ -53,7 +53,12 @@ export class UploadService {
       res = await this.saveFileCos(targetDir, file);
     }
     const uploadId = GenerateUUID();
-    await this.sysUploadEntityRep.save({ uploadId, ...res, ext: path.extname(res.newFileName), size: file.size });
+    await this.sysUploadEntityRep.save({
+      uploadId,
+      ...res,
+      ext: path.extname(res.newFileName),
+      size: file.size,
+    });
     return res;
   }
 
@@ -78,7 +83,10 @@ export class UploadService {
     if (!fs.existsSync(chunckDirPath)) {
       this.mkdirsSync(chunckDirPath);
     }
-    const chunckFilePath = path.join(chunckDirPath, `${body.uploadId}${body.fileName}@${body.index}`);
+    const chunckFilePath = path.join(
+      chunckDirPath,
+      `${body.uploadId}${body.fileName}@${body.index}`,
+    );
     if (fs.existsSync(chunckFilePath)) {
       return ResultData.ok();
     } else {
@@ -96,7 +104,10 @@ export class UploadService {
     const rootPath = process.cwd();
     const baseDirPath = path.join(rootPath, this.config.get('app.file.location'));
     const chunckDirPath = path.join(baseDirPath, this.thunkDir, body.uploadId);
-    const chunckFilePath = path.join(chunckDirPath, `${body.uploadId}${body.fileName}@${body.index}`);
+    const chunckFilePath = path.join(
+      chunckDirPath,
+      `${body.uploadId}${body.fileName}@${body.index}`,
+    );
     if (!fs.existsSync(chunckFilePath)) {
       return ResultData.fail(500, '文件不存在');
     } else {
@@ -152,10 +163,21 @@ export class UploadService {
       this.uploadLargeFileCos(targetFile, key);
       data.url = path.join(this.config.get('cos.domain'), key);
       // Write upload record
-      await this.sysUploadEntityRep.save({ uploadId, ...data, ext: path.extname(data.newFileName), size: stats.size, status: '0' });
+      await this.sysUploadEntityRep.save({
+        uploadId,
+        ...data,
+        ext: path.extname(data.newFileName),
+        size: stats.size,
+        status: '0',
+      });
       return ResultData.ok(data);
     }
-    await this.sysUploadEntityRep.save({ uploadId, ...data, ext: path.extname(data.newFileName), size: stats.size });
+    await this.sysUploadEntityRep.save({
+      uploadId,
+      ...data,
+      ext: path.extname(data.newFileName),
+      size: stats.size,
+    });
     return ResultData.ok(data);
   }
 
@@ -254,7 +276,8 @@ export class UploadService {
       return originalname;
     }
     const newFileNameArr = originalname.split('.');
-    newFileNameArr[newFileNameArr.length - 1] = `${newFileNameArr[newFileNameArr.length - 1]}_${new Date().getTime()}`;
+    newFileNameArr[newFileNameArr.length - 1] =
+      `${newFileNameArr[newFileNameArr.length - 1]}_${new Date().getTime()}`;
     return newFileNameArr.join('.');
   }
 
@@ -336,7 +359,10 @@ export class UploadService {
         Region: this.config.get('cos.region'),
         Key: targetFile,
         FilePath: sourceFile,
-        SliceSize: 1024 * 1024 * 5 /* Threshold to trigger chunked upload, use chunked upload for files over 5MB, optional */,
+        SliceSize:
+          1024 *
+          1024 *
+          5 /* Threshold to trigger chunked upload, use chunked upload for files over 5MB, optional */,
         onProgress(progressData) {
           /* Optional */
           if (progressData.percent === 1) {

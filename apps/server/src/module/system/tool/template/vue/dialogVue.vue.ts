@@ -117,7 +117,14 @@ const generateTemplate = ({ columns }) => {
   `;
 };
 
-const generateScriptSetup = ({ columns, BusinessName, moduleName, businessName, primaryKey, functionName }) => {
+const generateScriptSetup = ({
+  columns,
+  BusinessName,
+  moduleName,
+  businessName,
+  primaryKey,
+  functionName,
+}) => {
   const dicts = indexScriptDicts(columns);
   const form = generateFormData(columns);
   const rules = generateRulesData(columns);
@@ -190,6 +197,9 @@ const generateFormData = (columns) => {
 const generateRulesData = (columns) => {
   return columns
     .filter((item) => item.isRequired === '1')
-    .map((item) => `${item.javaField}: [{ required: true, message: "${item.columnComment}不能为空", trigger: "blur" }]`)
+    .map(
+      (item) =>
+        `${item.javaField}: [{ required: true, message: "${item.columnComment}不能为空", trigger: "blur" }]`,
+    )
     .join(',\n');
 };

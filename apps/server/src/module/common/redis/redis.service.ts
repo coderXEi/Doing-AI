@@ -34,7 +34,11 @@ export class RedisService {
    * @returns list of cached items
    */
   async skipFind(data: { key: string; pageSize: number; pageNum: number }) {
-    const rawInfo = await this.client.lrange(data.key, (data.pageNum - 1) * data.pageSize, data.pageNum * data.pageSize);
+    const rawInfo = await this.client.lrange(
+      data.key,
+      (data.pageNum - 1) * data.pageSize,
+      data.pageNum * data.pageSize,
+    );
     return rawInfo;
   }
   /**
@@ -135,7 +139,11 @@ export class RedisService {
    * @param data key-value pairs to set
    * @param expire optional expiration in seconds
    */
-  async hmset(key: string, data: Record<string, string | number | boolean>, expire?: number): Promise<number | any> {
+  async hmset(
+    key: string,
+    data: Record<string, string | number | boolean>,
+    expire?: number,
+  ): Promise<number | any> {
     if (!key || !data) return 0;
     const result = await this.client.hmset(key, data);
     if (expire) {

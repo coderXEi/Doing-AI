@@ -5,7 +5,7 @@ import { Facebook, Linkedin, Twitter } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
 
-import { ContactForm } from '@/components/blocks/contact-form';
+// import { ContactForm } from '@/components/blocks/contact-form';
 import { DashedLine } from '@/components/dashed-line';
 
 export default function Contact() {
@@ -94,7 +94,7 @@ export default function Contact() {
         {/* Inquiry Form */}
         <div className="mx-auto">
           <h2 className="mb-4 text-lg font-semibold">{t('form.inquiries')}</h2>
-          <ContactForm />
+          {/* <ContactForm /> */}
         </div>
       </div>
     </section>

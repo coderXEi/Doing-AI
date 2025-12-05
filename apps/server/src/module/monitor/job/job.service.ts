@@ -32,7 +32,13 @@ export class JobService {
   }
 
   // Query job list
-  async list(query: { pageNum?: number; pageSize?: number; jobName?: string; jobGroup?: string; status?: string }) {
+  async list(query: {
+    pageNum?: number;
+    pageSize?: number;
+    jobName?: string;
+    jobGroup?: string;
+    status?: string;
+  }) {
     const { pageNum = 1, pageSize = 10, jobName, jobGroup, status } = query;
     const where: any = {};
 
@@ -93,14 +99,22 @@ export class JobService {
     }
 
     // If cron expression or status is updated, need to reschedule
-    if (updateJobDto.cronExpression !== job.cronExpression || updateJobDto.status !== job.status || updateJobDto.invokeTarget !== job.invokeTarget) {
+    if (
+      updateJobDto.cronExpression !== job.cronExpression ||
+      updateJobDto.status !== job.status ||
+      updateJobDto.invokeTarget !== job.invokeTarget
+    ) {
       const cronJob = this.getCronJob(job.jobName);
       if (cronJob) {
         this.deleteCronJob(job.jobName);
       }
 
       if (updateJobDto.status === '0') {
-        this.addCronJob(job.jobName, updateJobDto.cronExpression || job.cronExpression, updateJobDto.invokeTarget);
+        this.addCronJob(
+          job.jobName,
+          updateJobDto.cronExpression || job.cronExpression,
+          updateJobDto.invokeTarget,
+        );
       }
     }
 

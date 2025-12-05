@@ -21,6 +21,7 @@ ormlogs.log*
 
 # OS
 .DS_Store
+.eslintcache
 
 # Tests
 /coverage

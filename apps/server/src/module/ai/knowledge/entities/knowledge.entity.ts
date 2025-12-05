@@ -1,4 +1,11 @@
-import { Entity, PrimaryColumn, Column, CreateDateColumn, UpdateDateColumn, OneToMany } from 'typeorm';
+import {
+  Entity,
+  PrimaryColumn,
+  Column,
+  CreateDateColumn,
+  UpdateDateColumn,
+  OneToMany,
+} from 'typeorm';
 import { KnowledgeBaseFileEntity } from './knowledge-file.entity';
 
 export enum KnowledgeBaseVisibility {
@@ -21,7 +28,13 @@ export class KnowledgeBaseEntity {
   @Column({ type: 'text', name: 'description', nullable: true, comment: '可选说明' })
   public description: string | null;
 
-  @Column({ type: 'varchar', length: 32, name: 'visibility', default: KnowledgeBaseVisibility.PRIVATE, comment: '可见性 (private/public/team)' })
+  @Column({
+    type: 'varchar',
+    length: 32,
+    name: 'visibility',
+    default: KnowledgeBaseVisibility.PRIVATE,
+    comment: '可见性 (private/public/team)',
+  })
   public visibility: KnowledgeBaseVisibility;
 
   @Column({ type: 'jsonb', name: 'metadata', nullable: true, comment: '额外元数据' })

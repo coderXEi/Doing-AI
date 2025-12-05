@@ -1,4 +1,14 @@
-import { IsString, IsJSON, IsEnum, IsPhoneNumber, Min, Length, IsOptional, IsBoolean, IsNumber } from 'class-validator';
+import {
+  IsString,
+  IsJSON,
+  IsEnum,
+  IsPhoneNumber,
+  Min,
+  Length,
+  IsOptional,
+  IsBoolean,
+  IsNumber,
+} from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { PagingDto } from 'src/common/dto/index';
 

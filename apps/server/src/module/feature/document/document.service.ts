@@ -67,7 +67,10 @@ export class DocumentService {
     entity.where('entity.delFlag = :delFlag', { delFlag: '0' });
 
     if (query.params?.beginTime && query.params?.endTime) {
-      entity.andWhere('entity.createTime BETWEEN :start AND :end', { start: query.params.beginTime, end: query.params.endTime });
+      entity.andWhere('entity.createTime BETWEEN :start AND :end', {
+        start: query.params.beginTime,
+        end: query.params.endTime,
+      });
     }
 
     entity.skip(query.pageSize * (query.pageNum - 1)).take(query.pageSize);

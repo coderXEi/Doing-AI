@@ -33,25 +33,74 @@ export class GenConstants {
   public static readonly COLUMNTYPE_TIME: string[] = ['datetime', 'time', 'date', 'timestamp'];
 
   /** Database number types */
-  public static readonly COLUMNTYPE_NUMBER: string[] = ['tinyint', 'smallint', 'mediumint', 'int', 'number', 'integer', 'bit', 'bigint', 'float', 'double', 'decimal'];
+  public static readonly COLUMNTYPE_NUMBER: string[] = [
+    'tinyint',
+    'smallint',
+    'mediumint',
+    'int',
+    'number',
+    'integer',
+    'bit',
+    'bigint',
+    'float',
+    'double',
+    'decimal',
+  ];
 
   /** Fields not required for page insert */
-  public static readonly COLUMNNAME_NOT_INSERT: string[] = ['id', 'create_by', 'create_time', 'del_flag'];
+  public static readonly COLUMNNAME_NOT_INSERT: string[] = [
+    'id',
+    'create_by',
+    'create_time',
+    'del_flag',
+  ];
 
   /** Fields not required for page edit */
-  public static readonly COLUMNNAME_NOT_EDIT: string[] = ['id', 'create_by', 'create_time', 'del_flag'];
+  public static readonly COLUMNNAME_NOT_EDIT: string[] = [
+    'id',
+    'create_by',
+    'create_time',
+    'del_flag',
+  ];
 
   /** Fields not required for page list display */
-  public static readonly COLUMNNAME_NOT_LIST: string[] = ['id', 'create_by', 'create_time', 'del_flag', 'update_by', 'update_time'];
+  public static readonly COLUMNNAME_NOT_LIST: string[] = [
+    'id',
+    'create_by',
+    'create_time',
+    'del_flag',
+    'update_by',
+    'update_time',
+  ];
 
   /** Fields not required for page query */
-  public static readonly COLUMNNAME_NOT_QUERY: string[] = ['id', 'create_by', 'create_time', 'del_flag', 'update_by', 'update_time', 'remark'];
+  public static readonly COLUMNNAME_NOT_QUERY: string[] = [
+    'id',
+    'create_by',
+    'create_time',
+    'del_flag',
+    'update_by',
+    'update_time',
+    'remark',
+  ];
 
   /** Entity base class fields */
-  public static readonly BASE_ENTITY: string[] = ['createBy', 'createTime', 'updateBy', 'updateTime', 'remark'];
+  public static readonly BASE_ENTITY: string[] = [
+    'createBy',
+    'createTime',
+    'updateBy',
+    'updateTime',
+    'remark',
+  ];
 
   /** Tree base class fields */
-  public static readonly TREE_ENTITY: string[] = ['parentName', 'parentId', 'orderNum', 'ancestors', 'children'];
+  public static readonly TREE_ENTITY: string[] = [
+    'parentName',
+    'parentId',
+    'orderNum',
+    'ancestors',
+    'children',
+  ];
 
   /** Text input */
   public static readonly HTML_INPUT: string = 'input';

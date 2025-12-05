@@ -10,7 +10,11 @@ const baseTypeNames = ['String', 'Number', 'Boolean'];
  * @param isArray whether data is an array
  * @param isPager if true, data type is { list, total }; if false, data is a plain array
  */
-export const ApiDataResponse = <TModel extends Type<any>>(model?: TModel, isArray?: boolean, isPager?: boolean) => {
+export const ApiDataResponse = <TModel extends Type<any>>(
+  model?: TModel,
+  isArray?: boolean,
+  isPager?: boolean,
+) => {
   let items = null;
   const modelIsBaseType = model && baseTypeNames.includes(model.name);
   if (modelIsBaseType) {

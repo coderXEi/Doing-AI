@@ -45,7 +45,12 @@ async function bootstrap() {
 
   // Harden common web security concerns
   // Note: When using the Nest static module in development, keep crossOriginResourcePolicy false to avoid static asset CORS issues
-  app.use(helmet({ crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' }, crossOriginResourcePolicy: false }));
+  app.use(
+    helmet({
+      crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+      crossOriginResourcePolicy: false,
+    }),
+  );
 
   const swaggerOptions = new DocumentBuilder()
     .setTitle('Nest-Admin')

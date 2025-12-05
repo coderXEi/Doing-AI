@@ -7,7 +7,9 @@ import { DocumentEntity } from './entities/document.entity';
 import { DocumentCollaborateEntity } from './entities/document-collaborate.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([DocumentBlockEntity, DocumentEntity, DocumentCollaborateEntity])],
+  imports: [
+    TypeOrmModule.forFeature([DocumentBlockEntity, DocumentEntity, DocumentCollaborateEntity]),
+  ],
   controllers: [DocumentController],
   providers: [DocumentService],
 })

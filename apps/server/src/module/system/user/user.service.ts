@@ -11,7 +11,16 @@ import { ExportTable } from 'src/common/utils/export';
 import { CacheEnum, DelFlagEnum, StatusEnum, DataScopeEnum } from 'src/common/enum/index';
 import { LOGIN_TOKEN_EXPIRESIN, SYS_USER_TYPE } from 'src/common/constant/index';
 import { ResultData } from 'src/common/utils/result';
-import { CreateUserDto, UpdateUserDto, ListUserDto, ChangeStatusDto, ResetPwdDto, AllocatedListDto, UpdateProfileDto, UpdatePwdDto } from './dto/index';
+import {
+  CreateUserDto,
+  UpdateUserDto,
+  ListUserDto,
+  ChangeStatusDto,
+  ResetPwdDto,
+  AllocatedListDto,
+  UpdateProfileDto,
+  UpdatePwdDto,
+} from './dto/index';
 import { RegisterDto, LoginDto } from '../../main/dto/index';
 import { AuthUserCancelDto, AuthUserCancelAllDto, AuthUserSelectAllDto } from '../role/dto/index';
 
@@ -107,8 +116,14 @@ export class UserService {
         } else if (role.dataScope === DataScopeEnum.DATA_SCOPE_CUSTOM) {
           const roleWithDeptIds = await this.roleService.findRoleWithDeptIds(role.roleId);
           deptIds.push(...roleWithDeptIds);
-        } else if (role.dataScope === DataScopeEnum.DATA_SCOPE_DEPT || role.dataScope === DataScopeEnum.DATA_SCOPE_DEPT_AND_CHILD) {
-          const dataScopeWidthDeptIds = await this.deptService.findDeptIdsByDataScope(user.deptId, role.dataScope);
+        } else if (
+          role.dataScope === DataScopeEnum.DATA_SCOPE_DEPT ||
+          role.dataScope === DataScopeEnum.DATA_SCOPE_DEPT_AND_CHILD
+        ) {
+          const dataScopeWidthDeptIds = await this.deptService.findDeptIdsByDataScope(
+            user.deptId,
+            role.dataScope,
+          );
           deptIds.push(...dataScopeWidthDeptIds);
         } else if (role.dataScope === DataScopeEnum.DATA_SCOPE_SELF) {
           dataScopeSelf = true;
@@ -125,7 +140,10 @@ export class UserService {
     }
 
     if (query.deptId) {
-      const deptIds = await this.deptService.findDeptIdsByDataScope(+query.deptId, DataScopeEnum.DATA_SCOPE_DEPT_AND_CHILD);
+      const deptIds = await this.deptService.findDeptIdsByDataScope(
+        +query.deptId,
+        DataScopeEnum.DATA_SCOPE_DEPT_AND_CHILD,
+      );
       entity.andWhere('user.deptId IN (:...deptIds)', { deptIds });
     }
 
@@ -142,7 +160,10 @@ export class UserService {
     }
 
     if (query.params?.beginTime && query.params?.endTime) {
-      entity.andWhere('user.createTime BETWEEN :start AND :end', { start: query.params.beginTime, end: query.params.endTime });
+      entity.andWhere('user.createTime BETWEEN :start AND :end', {
+        start: query.params.beginTime,
+        end: query.params.endTime,
+      });
     }
 
     if (query.pageSize && query.pageNum) {
@@ -420,7 +441,11 @@ export class UserService {
       newMetaData = Object.assign(oldMetaData, metaData);
     }
 
-    await this.redisService.set(`${CacheEnum.LOGIN_TOKEN_KEY}${token}`, newMetaData, LOGIN_TOKEN_EXPIRESIN);
+    await this.redisService.set(
+      `${CacheEnum.LOGIN_TOKEN_KEY}${token}`,
+      newMetaData,
+      LOGIN_TOKEN_EXPIRESIN,
+    );
   }
 
   /**
@@ -460,7 +485,11 @@ export class UserService {
   /**
    * Get full user information including department, roles, and posts
    */
-  async getUserinfo(userId: number): Promise<{ dept: SysDeptEntity; roles: Array<SysRoleEntity>; posts: Array<SysPostEntity> } & UserEntity> {
+  async getUserinfo(
+    userId: number,
+  ): Promise<
+    { dept: SysDeptEntity; roles: Array<SysRoleEntity>; posts: Array<SysPostEntity> } & UserEntity
+  > {
     const entity = this.userRepo.createQueryBuilder('user');
     entity.where({
       userId,

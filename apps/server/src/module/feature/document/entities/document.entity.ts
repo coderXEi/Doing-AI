@@ -18,7 +18,13 @@ export class DocumentEntity extends BaseEntity {
   @Column({ type: 'varchar', length: 255, name: 'title', comment: '文档标题' })
   public title: string;
 
-  @Column({ type: 'enum', enum: DocumentType, default: DocumentType.FILE, comment: '文档类型', enumName: 'document_type_enum' })
+  @Column({
+    type: 'enum',
+    enum: DocumentType,
+    default: DocumentType.FILE,
+    comment: '文档类型',
+    enumName: 'document_type_enum',
+  })
   public type: DocumentType;
 
   @Column({ type: 'int', name: 'owner_id', comment: '作者和user_id' })

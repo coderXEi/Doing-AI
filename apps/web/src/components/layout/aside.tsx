@@ -54,14 +54,14 @@ export function Aside() {
   const { data: pages, refetch } = useQuery({
     queryKey: ['pages'],
     queryFn: async () => {
-      return (await srv.fetchPageList()).data;
+      return (await srv.fetchPageList()).data.pages;
     },
   });
 
   const { data: trashPages, refetch: refetchTrash } = useQuery({
     queryKey: ['trashPages'],
     queryFn: async () => {
-      return (await srv.fetchTrashPages()).data;
+      return (await srv.fetchTrashPages()).data.pages;
     },
   });
 

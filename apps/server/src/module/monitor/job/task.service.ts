@@ -1,11 +1,13 @@
-import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
-import { ModuleRef } from '@nestjs/core';
+import type { OnModuleInit } from '@nestjs/common';
+import type { ModuleRef } from '@nestjs/core';
+import type { JobLogService } from './job-log.service';
+import { Injectable, Logger } from '@nestjs/common';
 import { Task, TaskRegistry } from 'src/common/decorators/task.decorator';
-import { JobLogService } from './job-log.service';
 
 @Injectable()
 export class TaskService implements OnModuleInit {
   private readonly logger = new Logger(TaskService.name);
+  // eslint-disable-next-line ts/no-unsafe-function-type
   private readonly taskMap = new Map<string, Function>();
   private serviceInstances = new Map<string, any>();
 
@@ -68,7 +70,7 @@ export class TaskService implements OnModuleInit {
       const match = invokeTarget.match(regex);
 
       if (!match) {
-        throw new Error('调用目标格式错误');
+        // throw new Error('调用目标格式错误');
       }
 
       const [, methodName, paramsStr] = match;
@@ -129,6 +131,7 @@ export class TaskService implements OnModuleInit {
         .replace(/([{,]\s*)([a-z_]\w*)\s*:/gi, '$1"$2":');
 
       // Try to parse as JSON
+      // eslint-disable-next-line no-new-func
       return new Function(`return [${normalizedStr}]`)();
     } catch (error) {
       this.logger.error(`解析参数失败: ${error.message}`);

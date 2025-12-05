@@ -2,7 +2,13 @@ import { Reflector } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import { AuthGuard } from '@nestjs/passport';
 import { pathToRegexp } from 'path-to-regexp';
-import { ExecutionContext, ForbiddenException, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  ExecutionContext,
+  ForbiddenException,
+  Inject,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 
 import { UserService } from 'src/module/system/user/user.service';
 
@@ -23,7 +29,10 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
   }
 
   async canActivate(ctx: ExecutionContext): Promise<boolean> {
-    const notRequireAuth = this.reflector.getAllAndOverride('notRequireAuth', [ctx.getClass(), ctx.getHandler()]);
+    const notRequireAuth = this.reflector.getAllAndOverride('notRequireAuth', [
+      ctx.getClass(),
+      ctx.getHandler(),
+    ]);
 
     if (notRequireAuth) {
       await this.jumpActivate(ctx);

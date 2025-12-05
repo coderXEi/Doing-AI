@@ -26,7 +26,13 @@ export class JobLog {
   jobMessage: string;
 
   @ApiProperty({ description: '执行状态（0正常 1失败）' })
-  @Column({ name: 'status', type: 'char', length: 1, default: '0', comment: '执行状态（0正常 1失败）' })
+  @Column({
+    name: 'status',
+    type: 'char',
+    length: 1,
+    default: '0',
+    comment: '执行状态（0正常 1失败）',
+  })
   status: string;
 
   @ApiProperty({ description: '异常信息' })

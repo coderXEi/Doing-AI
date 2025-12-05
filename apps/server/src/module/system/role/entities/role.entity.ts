@@ -23,9 +23,19 @@ export class SysRoleEntity extends BaseEntity {
   @Column({ type: 'char', name: 'data_scope', length: 1, default: '1', comment: '数据范围' })
   public dataScope: string;
 
-  @Column({ type: 'boolean', name: 'menu_check_strictly', default: false, comment: '菜单树选择项是否关联显示' })
+  @Column({
+    type: 'boolean',
+    name: 'menu_check_strictly',
+    default: false,
+    comment: '菜单树选择项是否关联显示',
+  })
   public menuCheckStrictly: boolean;
 
-  @Column({ type: 'boolean', name: 'dept_check_strictly', default: false, comment: '部门树选择项是否关联显示' })
+  @Column({
+    type: 'boolean',
+    name: 'dept_check_strictly',
+    default: false,
+    comment: '部门树选择项是否关联显示',
+  })
   public deptCheckStrictly: boolean;
 }

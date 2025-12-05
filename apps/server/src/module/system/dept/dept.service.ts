@@ -28,7 +28,9 @@ export class DeptService {
       if (!parent) {
         return ResultData.fail(500, '父级部门不存在');
       }
-      const ancestors = parent.ancestors ? `${parent.ancestors},${createDeptDto.parentId}` : `${createDeptDto.parentId}`;
+      const ancestors = parent.ancestors
+        ? `${parent.ancestors},${createDeptDto.parentId}`
+        : `${createDeptDto.parentId}`;
       Object.assign(createDeptDto, { ancestors });
     }
     await this.sysDeptEntityRep.save(createDeptDto);
@@ -142,7 +144,9 @@ export class DeptService {
       if (!parent) {
         return ResultData.fail(500, '父级部门不存在');
       }
-      const ancestors = parent.ancestors ? `${parent.ancestors},${updateDeptDto.parentId}` : `${updateDeptDto.parentId}`;
+      const ancestors = parent.ancestors
+        ? `${parent.ancestors},${updateDeptDto.parentId}`
+        : `${updateDeptDto.parentId}`;
       Object.assign(updateDeptDto, { ancestors });
     }
     await this.sysDeptEntityRep.update({ deptId: updateDeptDto.deptId }, updateDeptDto);

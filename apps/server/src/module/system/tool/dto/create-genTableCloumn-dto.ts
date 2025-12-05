@@ -1,4 +1,16 @@
-import { IsString, IsJSON, IsEnum, IsPhoneNumber, IsArray, Min, Length, IsOptional, IsBoolean, IsNumber, IsNumberString } from 'class-validator';
+import {
+  IsString,
+  IsJSON,
+  IsEnum,
+  IsPhoneNumber,
+  IsArray,
+  Min,
+  Length,
+  IsOptional,
+  IsBoolean,
+  IsNumber,
+  IsNumberString,
+} from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { PagingDto } from 'src/common/dto/index';
 
@@ -29,7 +41,10 @@ export class CreateGenTableCloumnDto {
 
   @ApiProperty({ type: String, description: '是否为插入字段（1是）' })
   public isInsert: string;
-  @ApiProperty({ type: String, description: '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）' })
+  @ApiProperty({
+    type: String,
+    description: '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
+  })
   public htmlType: string;
   @ApiProperty({ type: String, description: '是否编辑字段（1是）' })
   public isEdit: string;
