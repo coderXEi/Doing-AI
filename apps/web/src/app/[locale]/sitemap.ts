@@ -1,18 +1,18 @@
 // import { siteConfig } from "@/config/site";
-import { DEFAULT_LOCALE, LOCALES } from "@/i18n/routing";
+import { DEFAULT_LOCALE, LOCALES } from '@/i18n/routing';
 // import { getPosts } from "@/lib/getBlogs";
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from 'next';
 
 // const siteUrl = siteConfig.url;
 
 type ChangeFrequency =
-  | "always"
-  | "hourly"
-  | "daily"
-  | "weekly"
-  | "monthly"
-  | "yearly"
-  | "never"
+  | 'always'
+  | 'hourly'
+  | 'daily'
+  | 'weekly'
+  | 'monthly'
+  | 'yearly'
+  | 'never'
   | undefined;
 
 // export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -53,7 +53,5 @@ type ChangeFrequency =
 // }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  return []
+  return [];
 }
-
-

@@ -62,7 +62,7 @@ const getAllBaseDto = (options) => {
       const decorators = [
         `@ApiProperty({${columnType === 'char' ? 'enum: CharEnum, ' : ''}required: ${isRequired == 1} , description: '${columnComment}'})`,
         isRequired != 1 && `\t@IsOptional()`,
-        '\t' + getValidatorDecorator(javaType),
+        `\t${getValidatorDecorator(javaType)}`,
       ]
         .filter(Boolean)
         .join('\n');

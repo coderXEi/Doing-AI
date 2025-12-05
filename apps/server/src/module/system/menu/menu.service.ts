@@ -73,7 +73,7 @@ export class MenuService {
       (m) => m.menuName,
     );
     const menuIds = await this.sysRoleWithMenuEntityRep.find({
-      where: { roleId: roleId },
+      where: { roleId },
       select: ['menuId'],
     });
     const checkedKeys = menuIds.map((item) => {
@@ -81,7 +81,7 @@ export class MenuService {
     });
     return ResultData.ok({
       menus: tree,
-      checkedKeys: checkedKeys,
+      checkedKeys,
     });
   }
 
@@ -89,7 +89,7 @@ export class MenuService {
     const res = await this.sysMenuEntityRep.findOne({
       where: {
         delFlag: '0',
-        menuId: menuId,
+        menuId,
       },
     });
     return ResultData.ok(res);
@@ -102,7 +102,7 @@ export class MenuService {
 
   async remove(menuId: number) {
     const data = await this.sysMenuEntityRep.update(
-      { menuId: menuId },
+      { menuId },
       {
         delFlag: '1',
       },

@@ -315,7 +315,7 @@ const indexTableTemplate = (columns, businessName, moduleName) => {
 
 export const indexScriptDicts = (columns) => {
   let script = '';
-  let dicts = [];
+  const dicts = [];
   columns.forEach((item) => {
     if (item.dictType != '') {
       dicts.push(item.dictType);
@@ -323,7 +323,7 @@ export const indexScriptDicts = (columns) => {
   });
   if (dicts.length > 0) {
     script += `
-    const { ${dicts.toString()} } = proxy.useDict(${"'" + dicts.join("','") + "'"});
+    const { ${dicts.toString()} } = proxy.useDict(${`'${dicts.join("','")}'`});
     
     `;
   } else {

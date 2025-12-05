@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ResultData } from 'src/common/utils/result';
-import os, { networkInterfaces } from 'os';
-import path from 'path';
+import os, { networkInterfaces } from 'node:os';
+import path from 'node:path';
 import * as nodeDiskInfo from 'node-disk-info';
 
 @Injectable()
@@ -33,9 +33,9 @@ export class ServerService {
       return {
         dirName: disk._mounted,
         typeName: disk._filesystem,
-        total: this.bytesToGB(disk._blocks) + 'GB',
-        used: this.bytesToGB(disk._used) + 'GB',
-        free: this.bytesToGB(disk._available) + 'GB',
+        total: `${this.bytesToGB(disk._blocks)}GB`,
+        used: `${this.bytesToGB(disk._used)}GB`,
+        free: `${this.bytesToGB(disk._available)}GB`,
         usage: ((disk._used / disk._blocks || 0) * 100).toFixed(2),
       };
     });

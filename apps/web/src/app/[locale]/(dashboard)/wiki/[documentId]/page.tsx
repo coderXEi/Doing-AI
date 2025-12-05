@@ -1,30 +1,30 @@
-"use client";
-import { useEffect, useMemo, useState } from "react";
+'use client';
+import { useEffect, useMemo, useState } from 'react';
 
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { useRouter, useParams } from "next/navigation";
-import { HocuspocusProvider } from "@hocuspocus/provider";
-import * as Y from "yjs";
-import "@blocknote/shadcn/style.css";
-import { toast } from "sonner";
+import { useQuery, useMutation } from '@tanstack/react-query';
+import { useRouter, useParams } from 'next/navigation';
+import { HocuspocusProvider } from '@hocuspocus/provider';
+import * as Y from 'yjs';
+import '@blocknote/shadcn/style.css';
+import { toast } from 'sonner';
 
-import * as srv from "@/services";
-import { debounce } from "@/utils/debounce";
-import { queryClient } from "@/utils/query-client";
+import * as srv from '@/services';
+import { debounce } from '@/utils/debounce';
+import { queryClient } from '@/utils/query-client';
 
-import { AvatarList } from "@/components/document/avatar-list";
-import { DocEditor } from "@/components/document/editor";
-import { SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
-import { Separator } from "@/components/ui/separator";
-import { Button } from "@/components/ui/button";
-import { Upload, CheckCircle } from "lucide-react";
+import { AvatarList } from '@/components/document/avatar-list';
+import { DocEditor } from '@/components/document/editor';
+import { SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
+import { Separator } from '@/components/ui/separator';
+import { Button } from '@/components/ui/button';
+import { Upload, CheckCircle } from 'lucide-react';
 
 const Page = () => {
   const params: any = useParams();
   const documentId = params?.documentId;
 
   const { data: page, refetch: refetchPage } = useQuery({
-    queryKey: ["pageInfo", documentId],
+    queryKey: ['pageInfo', documentId],
     queryFn: async () => {
       if (!documentId) {
         return;
@@ -42,10 +42,10 @@ const Page = () => {
     onSuccess: (data) => {
       toast.success(`文档已发布，当前版本: v${data.data.version}`);
       refetchPage();
-      queryClient.invalidateQueries({ queryKey: ["pages"] });
+      queryClient.invalidateQueries({ queryKey: ['pages'] });
     },
     onError: () => {
-      toast.error("发布失败，请重试");
+      toast.error('发布失败，请重试');
     },
   });
 
@@ -62,32 +62,32 @@ const Page = () => {
     // 获取用户认证 token
     const getUserToken = (): string => {
       // 方式1: 从 localStorage 获取
-      const token = localStorage.getItem("auth-token");
+      const token = localStorage.getItem('auth-token');
       // 方式2: 从 cookies 获取
       // const token = document.cookie.split('; ').find(row => row.startsWith('token='))?.split('=')[1];
       // 方式3: 临时使用固定 token 用于测试
-      return token || "valid-test-token";
+      return token || 'valid-test-token';
     };
 
     const newDoc = new Y.Doc();
     const newProvider = new HocuspocusProvider({
-      url: process.env.NEXT_PUBLIC_COLLABORATE_WS_URL || "",
+      url: process.env.NEXT_PUBLIC_COLLABORATE_WS_URL || '',
       name: `document-collaborate-${documentId}`, // 使用新的命名格式
       document: newDoc,
       // 传递认证 token
       token: getUserToken(),
       // 可选：添加连接回调
       onConnect: () => {
-        console.log("Connected to collaboration server");
+        console.log('Connected to collaboration server');
       },
       onDisconnect: () => {
-        console.log("Disconnected from collaboration server");
+        console.log('Disconnected from collaboration server');
       },
       onAuthenticated: () => {
-        console.log("Authentication successful");
+        console.log('Authentication successful');
       },
       onAuthenticationFailed: (error) => {
-        console.error("Authentication failed:", error);
+        console.error('Authentication failed:', error);
       },
     });
 
@@ -100,8 +100,7 @@ const Page = () => {
     };
   }, [documentId]);
 
-  const [remoteUsers, setRemoteUsers] =
-    useState<Map<number, { name: string; color: string }>>();
+  const [remoteUsers, setRemoteUsers] = useState<Map<number, { name: string; color: string }>>();
 
   // 标题自动保存 - 800ms 防抖
   const handleTitleInput = useMemo(() => {
@@ -109,12 +108,12 @@ const Page = () => {
       if (!page) {
         return;
       }
-      const title = (e.target as HTMLDivElement).innerText;
+      const title = (e.target as HTMLDivElement).textContent;
       srv.updatePage({
         documentId: page?.documentId,
         title,
       });
-      queryClient.invalidateQueries({ queryKey: ["pages"] });
+      queryClient.invalidateQueries({ queryKey: ['pages'] });
     }, 800);
   }, [page]);
 
@@ -122,6 +121,7 @@ const Page = () => {
     if (!provider) return;
 
     const changeHandler = () => {
+      if (!provider.awareness) return;
       const states = provider.awareness.getStates();
       const users = new Map<number, { name: string; color: string }>();
       const cursors = new Map<
@@ -136,15 +136,18 @@ const Page = () => {
         cursors.set(key, value.cursor);
       }
       // Update state asynchronously to avoid calling setState synchronously during render phase
+      // eslint-disable-next-line react-web-api/no-leaked-timeout
       setTimeout(() => {
         setRemoteUsers(users);
       }, 0);
     };
+    if (!provider.awareness) return;
 
-    provider.awareness.on("change", changeHandler);
+    provider.awareness.on('change', changeHandler);
 
     return () => {
-      provider.awareness.off("change", changeHandler);
+      if (!provider.awareness) return;
+      provider.awareness.off('change', changeHandler);
     };
   }, [provider]);
 
@@ -166,11 +169,7 @@ const Page = () => {
         </div>
         <div className="flex flex-row items-center gap-4">
           {remoteUsers && <AvatarList remoteUsers={remoteUsers} />}
-          {page?.version && (
-            <span className="text-xs text-muted-foreground">
-              v{page.version}
-            </span>
-          )}
+          {page?.version && <span className="text-xs text-muted-foreground">v{page.version}</span>}
           <Button
             size="sm"
             variant="outline"
@@ -199,16 +198,11 @@ const Page = () => {
             contentEditable
             className="inline-block flex-1 outline-none"
             onInput={handleTitleInput}
-            dangerouslySetInnerHTML={{ __html: page?.title ?? "" }}
+            dangerouslySetInnerHTML={{ __html: page?.title ?? '' }}
           />
         </h1>
         {page?.id && doc && provider && (
-          <DocEditor
-            key={page?.id}
-            pageId={page.documentId}
-            doc={doc}
-            provider={provider}
-          />
+          <DocEditor key={page?.id} pageId={page.documentId} doc={doc} provider={provider} />
         )}
       </div>
     </SidebarInset>

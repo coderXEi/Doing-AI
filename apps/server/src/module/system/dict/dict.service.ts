@@ -68,7 +68,7 @@ export class DictService {
   async findOneType(dictId: number) {
     const data = await this.sysDictTypeEntityRep.findOne({
       where: {
-        dictId: dictId,
+        dictId,
         delFlag: '0',
       },
     });
@@ -152,7 +152,7 @@ export class DictService {
     // Query dictionary data from database
     data = await this.sysDictDataEntityRep.find({
       where: {
-        dictType: dictType,
+        dictType,
         delFlag: '0',
       },
     });
@@ -165,7 +165,7 @@ export class DictService {
   async findOneDictData(dictCode: number) {
     const data = await this.sysDictDataEntityRep.findOne({
       where: {
-        dictCode: dictCode,
+        dictCode,
         delFlag: '0',
       },
     });

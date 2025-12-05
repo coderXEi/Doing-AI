@@ -3,9 +3,7 @@
   "collection": "@nestjs/schematics",
   "sourceRoot": "src",
   "compilerOptions": {
-    "assets": [
-      "**/*.yml"
-    ],
+    "assets": ["**/*.yml"],
     "watchAssets": true,
     "deleteOutDir": true
   }

@@ -1,0 +1,54 @@
+# production
+out
+dist
+build
+es
+lib
+logs
+
+# dependencies
+node_modules
+apps/admin
+
+# ci & test
+coverage
+.coverage
+jest*
+*.test.ts
+*.test.tsx
+
+# umi
+.umi
+.umi-production
+.umi-test
+.dumi/tmp*
+
+# Next.js
+.next
+.vercel
+
+# public & assets
+public
+assets
+*.min.js
+*.d.ts
+*.snap
+*.md
+*.yaml
+*.json
+
+# temporary directories
+tmp
+temp
+.temp
+.local
+docs/.local
+
+# cache directories
+.cache
+
+# config files
+pnpm-lock.yaml
+LICENSE.md
+tsconfig.json
+tsconfig.*.json

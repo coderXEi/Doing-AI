@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ResultData } from 'src/common/utils/result';
-import { SUCCESS_CODE } from 'src/common/utils/result';
+import { ResultData, SUCCESS_CODE } from 'src/common/utils/result';
 import { UserService } from '../system/user/user.service';
 import { LoginlogService } from '../monitor/loginlog/loginlog.service';
 import { AxiosService } from 'src/module/common/axios/axios.service';

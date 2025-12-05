@@ -78,7 +78,7 @@ export class RoleService {
   async findOne(roleId: number) {
     const res = await this.sysRoleEntityRep.findOne({
       where: {
-        roleId: roleId,
+        roleId,
         delFlag: '0',
       },
     });
@@ -177,7 +177,7 @@ export class RoleService {
       (m) => m.deptName,
     );
     const deptIds = await this.sysRoleWithDeptEntityRep.find({
-      where: { roleId: roleId },
+      where: { roleId },
       select: ['deptId'],
     });
     const checkedKeys = deptIds.map((item) => {
@@ -185,7 +185,7 @@ export class RoleService {
     });
     return ResultData.ok({
       depts: tree,
-      checkedKeys: checkedKeys,
+      checkedKeys,
     });
   }
 
@@ -221,7 +221,7 @@ export class RoleService {
     const res = await this.sysRoleWithDeptEntityRep.find({
       select: ['deptId'],
       where: {
-        roleId: roleId,
+        roleId,
       },
     });
     // Map the query result to an array containing only department IDs and return.

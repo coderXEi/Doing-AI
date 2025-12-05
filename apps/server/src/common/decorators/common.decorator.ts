@@ -11,8 +11,8 @@ export const ClientInfo = createParamDecorator((data: unknown, ctx: ExecutionCon
   const clientInfo = {
     userAgent: request.headers['user-agent'],
     ipaddr: request.ip,
-    browser: browser,
-    os: os,
+    browser,
+    os,
     loginLocation: '',
     dateTime: GetNowDate(),
     userName: request.user?.user?.userName,

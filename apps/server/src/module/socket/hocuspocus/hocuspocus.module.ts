@@ -47,6 +47,7 @@ function extractDocumentId(documentName: string): string | null {
               new Database({
                 // 获取数据 - 使用 TypeORM
                 fetch: async ({ documentName }) => {
+                  // eslint-disable-next-line no-async-promise-executor
                   return new Promise(async (resolve, reject) => {
                     try {
                       const documentId = extractDocumentId(documentName);

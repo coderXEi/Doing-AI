@@ -1,6 +1,7 @@
-"use client";
+'use client';
 
-import { createContext, useContext, ReactNode } from "react";
+import type { ReactNode } from 'react';
+import { createContext, useContext } from 'react';
 
 interface User {
   id: string;
@@ -18,7 +19,7 @@ export function useUser() {
   const context = useContext(UserContext);
   if (!context) {
     // throw new Error("useUser must be used within a UserProvider")
-    return {}
-  };
+    return {} as any;
+  }
   return context;
 }

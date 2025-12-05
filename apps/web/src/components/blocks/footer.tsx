@@ -1,42 +1,38 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from 'next-intl';
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from 'lucide-react';
 
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
 
 export function Footer() {
   const t = useTranslations('common.footer');
 
   const navigation = [
-    { name: t('product'), href: "/#feature-modern-teams" },
-    { name: t('aboutUs'), href: "/about" },
-    { name: t('pricing'), href: "/pricing" },
-    { name: t('faq'), href: "/faq" },
-    { name: t('contact'), href: "/contact" },
+    { name: t('product'), href: '/#feature-modern-teams' },
+    { name: t('aboutUs'), href: '/about' },
+    { name: t('pricing'), href: '/pricing' },
+    { name: t('faq'), href: '/faq' },
+    { name: t('contact'), href: '/contact' },
   ];
 
   const social = [
-    { name: t('xwitter'), href: "https://x.com" },
-    { name: t('linkedin'), href: "#" },
+    { name: t('xwitter'), href: 'https://x.com' },
+    { name: t('linkedin'), href: '#' },
   ];
 
-  const legal = [{ name: t('privacyPolicy'), href: "/privacy" }];
+  const legal = [{ name: t('privacyPolicy'), href: '/privacy' }];
 
   return (
     <footer className="flex flex-col items-center gap-14 pt-28 lg:pt-32">
       <div className="container space-y-3 text-center">
-        <h2 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">
-          {t('title')}
-        </h2>
+        <h2 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">{t('title')}</h2>
         <p className="text-muted-foreground mx-auto max-w-xl leading-snug text-balance">
           {t('description')}
         </p>
         <div>
           <Button size="lg" className="mt-4" asChild>
-            <a href="https://github.com/doing-magic/doing-ai">
-              {t('getTemplate')}
-            </a>
+            <a href="https://github.com/doing-magic/doing-ai">{t('getTemplate')}</a>
           </Button>
         </div>
       </div>
@@ -45,10 +41,7 @@ export function Footer() {
         <ul className="flex flex-wrap items-center justify-center gap-6">
           {navigation.map((item) => (
             <li key={item.name}>
-              <Link
-                href={item.href}
-                className="font-medium transition-opacity hover:opacity-75"
-              >
+              <Link href={item.href} className="font-medium transition-opacity hover:opacity-75">
                 {item.name}
               </Link>
             </li>

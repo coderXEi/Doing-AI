@@ -30,6 +30,7 @@ import configuration from './config/index';
       useFactory: (config: ConfigService) => {
         return {
           type: 'postgres',
+          // eslint-disable-next-line node/no-path-concat
           entities: [`${__dirname}/**/*.entity{.ts,.js}`],
           autoLoadEntities: true,
           keepConnectionAlive: true,

@@ -1,7 +1,6 @@
-import { Footer } from "@/components/blocks/footer";
-import { Navbar } from "@/components/blocks/navbar";
-import { StyleGlideProvider } from "@/components/styleglide-provider";
-
+import { Footer } from '@/components/blocks/footer';
+import { Navbar } from '@/components/blocks/navbar';
+import { StyleGlideProvider } from '@/components/styleglide-provider';
 
 export default async function RootLayout({
   children,
@@ -10,7 +9,6 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }>) {
-
   return (
     <>
       <StyleGlideProvider />

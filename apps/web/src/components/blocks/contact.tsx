@@ -1,14 +1,12 @@
-import React from "react";
-import { useTranslations } from "next-intl";
+import React from 'react';
+import { useTranslations } from 'next-intl';
 
-import { Facebook, Linkedin, Twitter } from "lucide-react";
+import { Facebook, Linkedin, Twitter } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
 
-import { ContactForm } from "@/components/blocks/contact-form";
-import { DashedLine } from "@/components/dashed-line";
-
-
+import { ContactForm } from '@/components/blocks/contact-form';
+import { DashedLine } from '@/components/dashed-line';
 
 export default function Contact() {
   const t = useTranslations('contact');
@@ -18,12 +16,14 @@ export default function Contact() {
       title: t('info.corporateOffice'),
       content: (
         <p className="text-muted-foreground mt-3">
-          {t('info.address').split('\n').map((line, i) => (
-            <React.Fragment key={i}>
-              {line}
-              {i === 0 && <br />}
-            </React.Fragment>
-          ))}
+          {t('info.address')
+            .split('\n')
+            .map((line, i) => (
+              <React.Fragment key={i}>
+                {line}
+                {i === 0 && <br />}
+              </React.Fragment>
+            ))}
         </p>
       ),
     },
@@ -59,10 +59,7 @@ export default function Contact() {
           <Link href="#" className="text-muted-foreground hover:text-foreground">
             <Facebook className="size-5" />
           </Link>
-          <Link
-            href="https://x.com"
-            className="text-muted-foreground hover:text-foreground"
-          >
+          <Link href="https://x.com" className="text-muted-foreground hover:text-foreground">
             <Twitter className="size-5" />
           </Link>
           <Link href="#" className="text-muted-foreground hover:text-foreground">

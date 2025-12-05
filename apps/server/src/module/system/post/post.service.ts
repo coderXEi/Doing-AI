@@ -49,7 +49,7 @@ export class PostService {
   async findOne(postId: number) {
     const res = await this.sysPostEntityRep.findOne({
       where: {
-        postId: postId,
+        postId,
         delFlag: '0',
       },
     });

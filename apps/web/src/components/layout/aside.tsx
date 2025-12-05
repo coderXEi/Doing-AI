@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from '@tanstack/react-query';
 import {
   ArrowUpRight,
   FileStack,
@@ -13,12 +13,12 @@ import {
   Trash,
   RotateCcw,
   Upload,
-} from "lucide-react";
-import { useRouter, usePathname } from "next/navigation";
-import Link from "next/link";
-import { toast } from "sonner";
-import { myConfetti } from "@/utils/myConfetti";
-import { randomEmoji } from "@/utils/randomEmoji";
+} from 'lucide-react';
+import { useRouter, usePathname } from 'next/navigation';
+import Link from 'next/link';
+import { toast } from 'sonner';
+import { myConfetti } from '@/utils/myConfetti';
+import { randomEmoji } from '@/utils/randomEmoji';
 import {
   Sidebar,
   SidebarContent,
@@ -32,34 +32,34 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/components/ui/sidebar";
-import { cn } from "@/lib/utils";
-import { Collapsible } from "../ui/collapsible";
+} from '@/components/ui/sidebar';
+import { cn } from '@/lib/utils';
+import { Collapsible } from '../ui/collapsible';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "../ui/dropdown-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { Button } from "../ui/button";
-import { queryClient } from "@/provider/query-client";
-import { useUser } from "@/provider/user-context";
+} from '../ui/dropdown-menu';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { Button } from '../ui/button';
+import { queryClient } from '@/provider/query-client';
+import { useUser } from '@/provider/user-context';
 
-import * as srv from "@/services";
+import * as srv from '@/services';
 
 export function Aside() {
   const user = useUser();
   const { data: pages, refetch } = useQuery({
-    queryKey: ["pages"],
+    queryKey: ['pages'],
     queryFn: async () => {
       return (await srv.fetchPageList()).data;
     },
   });
 
   const { data: trashPages, refetch: refetchTrash } = useQuery({
-    queryKey: ["trashPages"],
+    queryKey: ['trashPages'],
     queryFn: async () => {
       return (await srv.fetchTrashPages()).data;
     },
@@ -77,7 +77,7 @@ export function Aside() {
     const res = await srv.createPage({
       icon: randomEmoji(),
       // "Untitled shared doc @ <user>"
-      title: "未命名共享文档@" + (user?.userName ?? "User"),
+      title: `未命名共享文档@${user?.userName ?? 'User'}`,
     });
     router.push(`/wiki/${res.data.documentId}`);
     refetch();
@@ -89,11 +89,11 @@ export function Aside() {
    */
   const handleDelete = async (documentId: string) => {
     await srv.removePage(documentId);
-    toast.success("文档已移至回收站");
+    toast.success('文档已移至回收站');
     refetch();
     refetchTrash();
     if (activeDocId === documentId) {
-      router.push("/wiki");
+      router.push('/wiki');
     }
   };
 
@@ -103,7 +103,7 @@ export function Aside() {
    */
   const handleRestore = async (documentId: string) => {
     await srv.restorePage(documentId);
-    toast.success("文档已恢复");
+    toast.success('文档已恢复');
     refetch();
     refetchTrash();
   };
@@ -114,7 +114,7 @@ export function Aside() {
    */
   const handlePermanentDelete = async (documentId: string) => {
     await srv.permanentRemovePage(documentId);
-    toast.success("文档已永久删除");
+    toast.success('文档已永久删除');
     refetchTrash();
   };
 
@@ -122,8 +122,8 @@ export function Aside() {
     myConfetti.schoolPride();
   };
   const handleLogout = () => {
-    toast.success("退出登录！");
-    localStorage.removeItem("token");
+    toast.success('退出登录！');
+    localStorage.removeItem('token');
     queryClient.clear();
     router.push(`/login?redirect=${window.location.pathname}`);
   };
@@ -182,10 +182,7 @@ export function Aside() {
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
-                    className={cn(
-                      activeDocId === item.documentId &&
-                        "bg-zinc-100 font-bold",
-                    )}
+                    className={cn(activeDocId === item.documentId && 'bg-zinc-100 font-bold')}
                   >
                     <Link href={`/wiki/${item.documentId}`} title={item.title}>
                       <span className="text-lg">{item.icon}</span>
@@ -201,8 +198,8 @@ export function Aside() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                       className="w-56 rounded-lg"
-                      side={isMobile ? "bottom" : "right"}
-                      align={isMobile ? "end" : "start"}
+                      side={isMobile ? 'bottom' : 'right'}
+                      align={isMobile ? 'end' : 'start'}
                     >
                       <DropdownMenuItem disabled>
                         <StarOff className="text-muted-foreground" />

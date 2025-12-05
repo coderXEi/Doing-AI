@@ -41,7 +41,7 @@ export async function ExportTable(
     return {
       header: column.title,
       key: column.dataIndex,
-      width: isNaN(width) ? 16 : width,
+      width: Number.isNaN(width) ? 16 : width,
     };
   });
 

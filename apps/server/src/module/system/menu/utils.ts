@@ -203,7 +203,7 @@ const getRouterPath = (menu): string => {
   }
   // Non-external link and is a first-level directory (type: directory)
   if (menu.parentId === 0 && menu.menuType === UserConstants.TYPE_DIR && menu.isFrame === UserConstants.NO_FRAME) {
-    routerPath = '/' + menu.path;
+    routerPath = `/${menu.path}`;
   }
   // Non-external link and is a first-level directory (type: menu)
   else if (isMenuFrame(menu)) {

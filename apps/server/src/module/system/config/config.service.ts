@@ -57,7 +57,7 @@ export class ConfigService {
   async findOne(configId: number) {
     const data = await this.sysConfigEntityRep.findOne({
       where: {
-        configId: configId,
+        configId,
       },
     });
     return ResultData.ok(data);
@@ -76,7 +76,7 @@ export class ConfigService {
    */
   @Cacheable(CacheEnum.SYS_CONFIG_KEY, '{configKey}')
   async getConfigValue(configKey: string) {
-    const data = await this.sysConfigEntityRep.findOne({ where: { configKey: configKey } });
+    const data = await this.sysConfigEntityRep.findOne({ where: { configKey } });
     return data.configValue;
   }
 

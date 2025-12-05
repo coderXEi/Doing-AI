@@ -26,6 +26,6 @@ export class RolesGuard implements CanActivate {
    * @returns true if role is matched
    */
   hasRole(role: string, roles: string[]) {
-    return roles.some((v) => v === role);
+    return roles.includes(role);
   }
 }

@@ -4,7 +4,6 @@ import { KnowledgeModule } from './knowledge/knowledge.module';
 import { SessionModule } from './session/session.module';
 import { WorkFlowModule } from './workflow/workflow.module';
 
-
 @Module({
   imports: [ProviderModule, KnowledgeModule, SessionModule, WorkFlowModule],
   exports: [ProviderModule, KnowledgeModule, SessionModule, WorkFlowModule],

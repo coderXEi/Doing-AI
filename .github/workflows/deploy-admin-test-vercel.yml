@@ -7,10 +7,10 @@ on:
     branches:
       - main
     paths:
-      - "apps/admin/**"
+      - 'apps/admin/**'
   pull_request:
     paths:
-      - "apps/admin/**"
+      - 'apps/admin/**'
 
 jobs:
   deploy:

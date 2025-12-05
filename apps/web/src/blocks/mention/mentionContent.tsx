@@ -1,7 +1,7 @@
-import { Page } from "@/types/api";
-import { useQueryClient } from "@tanstack/react-query";
-import { useMemo } from "react";
-import { Link } from "react-router-dom";
+import type { Page } from '@/types/api';
+import { useQueryClient } from '@tanstack/react-query';
+import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 
 interface MentionContentProps {
   pageId: string;
@@ -10,10 +10,10 @@ interface MentionContentProps {
 export function MentionContent(props: MentionContentProps) {
   const { pageId } = props;
   const queryClient = useQueryClient();
-  const pages = queryClient.getQueryData<Page[]>(["pages"]);
+  const pages = queryClient.getQueryData<Page[]>(['pages']);
 
   const page = useMemo(() => {
-    return pages?.find(page => page.pageId === pageId);
+    return pages?.find((page) => page.pageId === +pageId);
   }, [pages, pageId]);
 
   return (

@@ -48,7 +48,7 @@ export class NoticeService {
   async findOne(noticeId: number) {
     const data = await this.sysNoticeEntityRep.findOne({
       where: {
-        noticeId: noticeId,
+        noticeId,
       },
     });
     return ResultData.ok(data);

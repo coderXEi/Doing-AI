@@ -19,7 +19,7 @@ export function arraysContains(array: string[], value: string): boolean {
 
 export function getColumnLength(columnType: string): number {
   const match = columnType.match(/\((\d+)\)/);
-  return match ? parseInt(match[1], 10) : 0;
+  return match ? Number.parseInt(match[1], 10) : 0;
 }
 
 export class StringUtils {

@@ -8,8 +8,8 @@ import { AppModule } from './app.module';
 import { HttpExceptionsFilter } from './common/filters/http-exceptions-filter';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { join } from 'path';
-import { writeFileSync } from 'fs';
+import { join } from 'node:path';
+import { writeFileSync } from 'node:fs';
 import { WsAdapter } from '@nestjs/platform-ws';
 
 async function bootstrap() {
@@ -84,16 +84,16 @@ async function bootstrap() {
   const wsUrl = `ws://localhost:${port}/document/collaborate`;
 
   console.log(
-    `🚀 ~ doing-ai server run on \x1b[1;31m${process.env.NODE_ENV}\x1b[0m`,
+    `🚀 ~ doing-ai server run on \x1B[1;31m${process.env.NODE_ENV}\x1B[0m`,
     '\n',
     'server on',
-    `\x1b[36m${serverUrl}\x1b[0m`,
+    `\x1B[36m${serverUrl}\x1B[0m`,
     '\n',
     'swagger api docs',
-    `\x1b[36m${swaggerUrl}\x1b[0m`,
+    `\x1B[36m${swaggerUrl}\x1B[0m`,
     '\n',
     'hocuspocus websocket on',
-    `\x1b[36m${wsUrl}\x1b[0m`,
+    `\x1B[36m${wsUrl}\x1B[0m`,
   );
 }
 bootstrap();

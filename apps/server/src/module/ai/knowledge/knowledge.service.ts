@@ -62,7 +62,7 @@
 //   async createChunk(dto: CreateChunkDto): Promise<DocumentChunkEntity> {
 //     // 使用原生 SQL 插入向量
 //     const result = await this.dataSource.query(
-//       `INSERT INTO document_chunks 
+//       `INSERT INTO document_chunks
 //        (collection_id, document_id, chunk_index, content, embedding, metadata, source_type, source_name)
 //        VALUES ($1, $2, $3, $4, $5::vector, $6, $7, $8)
 //        RETURNING *`,
@@ -106,7 +106,7 @@
 //     }
 
 //     const sql = `
-//       INSERT INTO document_chunks 
+//       INSERT INTO document_chunks
 //       (collection_id, document_id, chunk_index, content, embedding, metadata, source_type, source_name)
 //       VALUES ${placeholders.join(', ')}
 //     `;
@@ -133,8 +133,8 @@
 //     const { collectionId, embedding, topK = 10, threshold } = dto;
 
 //     let sql = `
-//       SELECT 
-//         id, collection_id, document_id, chunk_index, content, 
+//       SELECT
+//         id, collection_id, document_id, chunk_index, content,
 //         metadata, source_type, source_name, created_at,
 //         embedding <=> $1::vector AS distance
 //       FROM document_chunks
@@ -171,7 +171,7 @@
 //   // 获取集合统计信息
 //   async getCollectionStats(collectionId: number): Promise<{ totalChunks: number; totalDocuments: number }> {
 //     const result = await this.dataSource.query(
-//       `SELECT 
+//       `SELECT
 //         COUNT(*) as total_chunks,
 //         COUNT(DISTINCT document_id) as total_documents
 //        FROM document_chunks WHERE collection_id = $1`,

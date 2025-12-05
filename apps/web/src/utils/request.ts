@@ -1,35 +1,34 @@
-import axios from "axios";
-import type { CreateAxiosDefaults } from "axios";
+import axios from 'axios';
+import type { CreateAxiosDefaults } from 'axios';
 
 // Centralised axios configuration ensures every request uses the same base URL and timeout.
 const config: CreateAxiosDefaults = {
   baseURL: process.env.NEXT_PUBLIC_API_URL_PREFIX,
-  timeout: 5000
+  timeout: 5000,
 };
 
 export const request = axios.create(config);
 
 // Attach the bearer token to every request when present so protected endpoints stay accessible.
-request.interceptors.request.use(config => {
-  const token = localStorage.getItem("token");
+request.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
   if (token) {
     document.cookie = `token=${token}; path=/; max-age=604800`; // 7 days
-    console.log('🚀 ~ log token ~:', token);
-    
-    config.headers.Authorization = "Bearer " + token;
+
+    config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
 });
 
 request.interceptors.response.use(
-  response => {
+  (response) => {
     return response.data;
   },
-  error => {
+  (error) => {
     // Force re-authentication when the token expires to maintain a clean session state.
     if (error.response.status === 401) {
-      window.location.href = "/login"; // Redirect to login page
+      window.location.href = '/login'; // Redirect to login page
     }
     return Promise.reject(error);
-  }
+  },
 );

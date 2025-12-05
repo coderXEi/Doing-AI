@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo } from 'react';
 
 export interface AvatarListProps {
   remoteUsers: Map<
@@ -22,10 +22,14 @@ export const AvatarList = memo((props: AvatarListProps) => {
         {Array.from(remoteUsers).map(
           ([key, value]) =>
             value && (
-              <div key={key} style={{ backgroundColor: value.color }} className="size-8 overflow-hidden rounded-full">
+              <div
+                key={key}
+                style={{ backgroundColor: value.color }}
+                className="size-8 overflow-hidden rounded-full"
+              >
                 <img className="size-full" src={getIcon(value.name)} alt={value.name} />
               </div>
-            )
+            ),
         )}
       </div>
     )

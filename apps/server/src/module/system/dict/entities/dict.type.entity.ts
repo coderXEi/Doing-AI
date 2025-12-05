@@ -1,7 +1,7 @@
-export class Dict {}
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty } from '@nestjs/swagger';
 import { BaseEntity } from 'src/common/entities/base';
+export class Dict {}
 
 @Entity('sys_dict_type', {
   comment: '字典类型表',

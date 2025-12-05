@@ -6,8 +6,8 @@ import { ResultData } from 'src/common/utils/result';
 import { SysUploadEntity } from './entities/upload.entity';
 import { ChunkFileDto, ChunkMergeFileDto } from './dto/index';
 import { GenerateUUID } from 'src/common/utils/index';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import iconv from 'iconv-lite';
 import COS from 'cos-nodejs-sdk-v5';
 import Mime from 'mime-types';
@@ -64,7 +64,7 @@ export class UploadService {
   async getChunkUploadId() {
     const uploadId = GenerateUUID();
     return ResultData.ok({
-      uploadId: uploadId,
+      uploadId,
     });
   }
 
@@ -143,8 +143,8 @@ export class UploadService {
     const key = path.join('test', relativeFilePath);
     const data = {
       fileName: key,
-      newFileName: newFileName,
-      url: url,
+      newFileName,
+      url,
     };
     const stats = fs.statSync(targetFile);
 
@@ -168,7 +168,7 @@ export class UploadService {
     const fileList = fs
       .readdirSync(sourceFilesDir)
       .filter((file) => fs.lstatSync(path.join(sourceFilesDir, file)).isFile())
-      .sort((a, b) => parseInt(a.split('@')[1]) - parseInt(b.split('@')[1]))
+      .sort((a, b) => Number.parseInt(a.split('@')[1]) - Number.parseInt(b.split('@')[1]))
       .map((name) => ({
         name,
         filePath: path.join(sourceFilesDir, name),
@@ -222,7 +222,7 @@ export class UploadService {
     const originalname = iconv.decode(Buffer.from(file.originalname, 'binary'), 'utf8');
     const ext = Mime.extension(file.mimetype);
     // Regenerate file name with timestamp
-    const newFileName = this.getNewFileName(originalname) + '.' + ext;
+    const newFileName = `${this.getNewFileName(originalname)}.${ext}`;
     // File path
     const targetFile = path.join(baseDirPath, newFileName);
     // File directory
@@ -239,9 +239,9 @@ export class UploadService {
     const fileName = path.join(this.config.get('app.file.serveRoot'), relativeFilePath);
     const url = path.join(this.config.get('app.file.domain'), fileName);
     return {
-      fileName: fileName,
-      newFileName: newFileName,
-      url: url,
+      fileName,
+      newFileName,
+      url,
     };
   }
   /**
@@ -274,8 +274,8 @@ export class UploadService {
     const url = path.join(this.config.get('cos.domain'), targetFile);
     return {
       fileName: targetFile,
-      newFileName: newFileName,
-      url: url,
+      newFileName,
+      url,
     };
   }
 
@@ -313,7 +313,7 @@ export class UploadService {
 
     if (data) {
       return ResultData.ok({
-        data: data,
+        data,
         msg: data.status === '0' ? '上传成功' : '上传中',
       });
     } else {
@@ -337,7 +337,7 @@ export class UploadService {
         Key: targetFile,
         FilePath: sourceFile,
         SliceSize: 1024 * 1024 * 5 /* Threshold to trigger chunked upload, use chunked upload for files over 5MB, optional */,
-        onProgress: function (progressData) {
+        onProgress(progressData) {
           /* Optional */
           if (progressData.percent === 1) {
             this.sysUploadEntityRep.update({ filName: targetFile }, { status: 0 });
@@ -377,7 +377,7 @@ export class UploadService {
       SecretId: this.config.get('cos.secretId'),
       SecretKey: this.config.get('cos.secretKey'),
       Method: 'post',
-      Key: Key,
+      Key,
       Expires: 60,
     });
     return ResultData.ok({

@@ -15,12 +15,12 @@ export default getRequestConfig(async ({ requestLocale }) => {
   if (!locale || !routing.locales.includes(locale as any)) {
     return {
       locale: routing.defaultLocale,
-      messages: (await import(`./locales/${routing.defaultLocale}.json`)).default
+      messages: (await import(`./locales/${routing.defaultLocale}.json`)).default,
     };
   }
 
   return {
     locale,
-    messages: (await import(`./locales/${locale}.json`)).default
+    messages: (await import(`./locales/${locale}.json`)).default,
   };
 });

@@ -29,7 +29,7 @@ export class DeptService {
         return ResultData.fail(500, '父级部门不存在');
       }
       const ancestors = parent.ancestors ? `${parent.ancestors},${createDeptDto.parentId}` : `${createDeptDto.parentId}`;
-      Object.assign(createDeptDto, { ancestors: ancestors });
+      Object.assign(createDeptDto, { ancestors });
     }
     await this.sysDeptEntityRep.save(createDeptDto);
     return ResultData.ok();
@@ -53,7 +53,7 @@ export class DeptService {
   async findOne(deptId: number) {
     const data = await this.sysDeptEntityRep.findOne({
       where: {
-        deptId: deptId,
+        deptId,
         delFlag: '0',
       },
     });
@@ -101,7 +101,7 @@ export class DeptService {
    * @param deptId 部门ID
    */
   private addQueryForDeptDataScope(queryBuilder: SelectQueryBuilder<any>, deptId: number) {
-    queryBuilder.andWhere('dept.deptId = :deptId', { deptId: deptId });
+    queryBuilder.andWhere('dept.deptId = :deptId', { deptId });
   }
 
   /**
@@ -115,7 +115,7 @@ export class DeptService {
       .andWhere('dept.ancestors LIKE :ancestors', {
         ancestors: `%${deptId}%`,
       })
-      .orWhere('dept.deptId = :deptId', { deptId: deptId });
+      .orWhere('dept.deptId = :deptId', { deptId });
   }
 
   @Cacheable(CacheEnum.SYS_DEPT_KEY, 'findListExclude')
@@ -143,7 +143,7 @@ export class DeptService {
         return ResultData.fail(500, '父级部门不存在');
       }
       const ancestors = parent.ancestors ? `${parent.ancestors},${updateDeptDto.parentId}` : `${updateDeptDto.parentId}`;
-      Object.assign(updateDeptDto, { ancestors: ancestors });
+      Object.assign(updateDeptDto, { ancestors });
     }
     await this.sysDeptEntityRep.update({ deptId: updateDeptDto.deptId }, updateDeptDto);
     return ResultData.ok();
@@ -152,7 +152,7 @@ export class DeptService {
   @CacheEvict(CacheEnum.SYS_DEPT_KEY, '*')
   async remove(deptId: number) {
     const data = await this.sysDeptEntityRep.update(
-      { deptId: deptId },
+      { deptId },
       {
         delFlag: '1',
       },

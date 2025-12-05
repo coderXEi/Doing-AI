@@ -10,7 +10,7 @@ export class HttpExceptionsFilter implements ExceptionFilter {
     const exceptionResponse = exception.getResponse();
     let message = exceptionResponse.message ?? 'Service Error';
 
-    if (exceptionResponse?.message instanceof Array) {
+    if (Array.isArray(exceptionResponse?.message)) {
       message = exceptionResponse.message[0];
     }
 

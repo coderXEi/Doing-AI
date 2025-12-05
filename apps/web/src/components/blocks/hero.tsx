@@ -1,18 +1,10 @@
-import Image from "next/image";
-import { useTranslations } from "next-intl";
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
-import {
-  ArrowRight,
-  Blend,
-  ChartNoAxesColumn,
-  CircleDot,
-  Diamond,
-} from "lucide-react";
+import { ArrowRight, Blend, ChartNoAxesColumn, CircleDot, Diamond } from 'lucide-react';
 
-import { DashedLine } from "@/components/dashed-line";
-import { Button } from "@/components/ui/button";
-
-
+import { DashedLine } from '@/components/dashed-line';
+import { Button } from '@/components/ui/button';
 
 export const Hero = () => {
   const t = useTranslations('home.hero');
@@ -49,41 +41,27 @@ export const Hero = () => {
             {t('title')}
           </h1>
 
-          <p className="text-muted-foreground text-1xl mt-5 md:text-3xl">
-            {t('description')}
-          </p>
+          <p className="text-muted-foreground text-1xl mt-5 md:text-3xl">{t('description')}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4 lg:flex-nowrap">
             <Button asChild>
-              <a href="https://github.com/doing-magic/doing-ai">
-                {t('getTemplate')}
-              </a>
+              <a href="https://github.com/doing-magic/doing-ai">{t('getTemplate')}</a>
             </Button>
           </div>
         </div>
 
         {/* Right side - Features */}
         <div className="relative flex flex-1 flex-col justify-center space-y-5 max-lg:pt-10 lg:pl-10">
-          <DashedLine
-            orientation="vertical"
-            className="absolute top-0 left-0 max-lg:hidden"
-          />
-          <DashedLine
-            orientation="horizontal"
-            className="absolute top-0 lg:hidden"
-          />
+          <DashedLine orientation="vertical" className="absolute top-0 left-0 max-lg:hidden" />
+          <DashedLine orientation="horizontal" className="absolute top-0 lg:hidden" />
           {features.map((feature) => {
             const Icon = feature.icon;
             return (
               <div key={feature.title} className="flex gap-2.5 lg:gap-5">
                 <Icon className="text-foreground mt-1 size-4 shrink-0 lg:size-5" />
                 <div>
-                  <h2 className="font-text text-foreground font-semibold">
-                    {feature.title}
-                  </h2>
-                  <p className="text-muted-foreground max-w-76 text-sm">
-                    {feature.description}
-                  </p>
+                  <h2 className="font-text text-foreground font-semibold">{feature.title}</h2>
+                  <p className="text-muted-foreground max-w-76 text-sm">{feature.description}</p>
                 </div>
               </div>
             );

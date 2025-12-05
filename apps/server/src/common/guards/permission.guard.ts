@@ -27,6 +27,6 @@ export class PermissionGuard implements CanActivate {
    */
   hasPermission(permission: string, permissions: string[]) {
     const AllPermission = '*:*:*';
-    return permissions.includes(AllPermission) || permissions.some((v) => v === permission);
+    return permissions.includes(AllPermission) || permissions.includes(permission);
   }
 }

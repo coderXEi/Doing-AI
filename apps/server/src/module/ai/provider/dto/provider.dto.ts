@@ -7,10 +7,10 @@ export class CreateProviderDto {
   @IsString()
   name: string;
 
-  // @ApiProperty({ 
-  //   description: '服务商类型', 
+  // @ApiProperty({
+  //   description: '服务商类型',
   //   enum: PROVIDER_TYPE,
-  //   example: PROVIDER_TYPE.OPENAI 
+  //   example: PROVIDER_TYPE.OPENAI
   // })
   // @IsEnum(PROVIDER_TYPE)
   // type: PROVIDER_TYPE;
@@ -25,59 +25,59 @@ export class CreateProviderDto {
   @IsUrl()
   iconUrl?: string;
 
-  @ApiProperty({ 
-    description: 'API基础URL', 
+  @ApiProperty({
+    description: 'API基础URL',
     example: 'https://api.openai.com',
-    type: 'string'
+    type: 'string',
   })
   @IsUrl()
   baseUrl: string;
 
-  @ApiProperty({ 
+  @ApiProperty({
     description: 'API密钥',
-    example: 'sk-xxxxxxxxxxxxxxxxxxxxxx'
+    example: 'sk-xxxxxxxxxxxxxxxxxxxxxx',
   })
   @IsString()
   apiKey: string;
 
-  @ApiProperty({ 
-    description: 'API代理地址（可选）', 
+  @ApiProperty({
+    description: 'API代理地址（可选）',
     required: false,
-    example: 'https://proxy.example.com'
+    example: 'https://proxy.example.com',
   })
   @IsOptional()
   @IsUrl()
   proxyUrl?: string;
 
-  @ApiProperty({ 
-    description: '扩展配置信息（JSON）', 
+  @ApiProperty({
+    description: '扩展配置信息（JSON）',
     required: false,
     example: {
       apiVersion: '2023-12-01-preview',
       deployment: 'gpt-4',
-      organization: 'org-xxxxxx'
-    }
+      organization: 'org-xxxxxx',
+    },
   })
   @IsOptional()
   @IsObject()
   config?: Record<string, any>;
 
-  @ApiProperty({ 
-    description: '支持的模型列表', 
+  @ApiProperty({
+    description: '支持的模型列表',
     required: false,
-    example: ['gpt-3.5-turbo', 'gpt-4', 'gpt-4-turbo']
+    example: ['gpt-3.5-turbo', 'gpt-4', 'gpt-4-turbo'],
   })
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
   supportedModels?: string[];
 
-  @ApiProperty({ 
-    description: '优先级（0-100，数字越大优先级越高）', 
+  @ApiProperty({
+    description: '优先级（0-100，数字越大优先级越高）',
     required: false,
     example: 50,
     minimum: 0,
-    maximum: 100
+    maximum: 100,
   })
   @IsOptional()
   @IsNumber()
@@ -85,41 +85,41 @@ export class CreateProviderDto {
   @Max(100)
   priority?: number;
 
-  @ApiProperty({ 
-    description: '每分钟最大请求数', 
+  @ApiProperty({
+    description: '每分钟最大请求数',
     required: false,
     example: 60,
-    minimum: 1
+    minimum: 1,
   })
   @IsOptional()
   @IsNumber()
   @Min(1)
   maxRequestsPerMinute?: number;
 
-  @ApiProperty({ 
-    description: '每次请求最大token数', 
+  @ApiProperty({
+    description: '每次请求最大token数',
     required: false,
     example: 4096,
-    minimum: 1
+    minimum: 1,
   })
   @IsOptional()
   @IsNumber()
   @Min(1)
   maxTokensPerRequest?: number;
 
-  @ApiProperty({ 
-    description: '文档链接', 
+  @ApiProperty({
+    description: '文档链接',
     required: false,
-    example: 'https://platform.openai.com/docs'
+    example: 'https://platform.openai.com/docs',
   })
   @IsOptional()
   @IsUrl()
   docUrl?: string;
 
-  @ApiProperty({ 
-    description: '注册链接', 
+  @ApiProperty({
+    description: '注册链接',
     required: false,
-    example: 'https://platform.openai.com/signup'
+    example: 'https://platform.openai.com/signup',
   })
   @IsOptional()
   @IsUrl()
@@ -140,7 +140,6 @@ export class UpdateProviderDto {
   @IsOptional()
   // @IsEnum(PROVIDER_TYPE)
   // type?: PROVIDER_TYPE;
-
   @ApiProperty({ description: '服务商描述', required: false })
   @IsOptional()
   @IsString()

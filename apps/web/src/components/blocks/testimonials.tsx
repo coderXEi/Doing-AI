@@ -1,22 +1,20 @@
-import Image from "next/image";
-import { useTranslations } from "next-intl";
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from 'lucide-react';
 
-import { DashedLine } from "../dashed-line";
+import { DashedLine } from '../dashed-line';
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/components/ui/carousel";
-import { cn } from "@/lib/utils";
-
-
+} from '@/components/ui/carousel';
+import { cn } from '@/lib/utils';
 
 export const Testimonials = ({
   className,
@@ -33,70 +31,66 @@ export const Testimonials = ({
       author: t('authors.0.name'),
       role: t('authors.0.role'),
       company: t('authors.0.company'),
-      image: "/testimonials/amy-chase.webp",
+      image: '/testimonials/amy-chase.webp',
     },
     {
       quote: t('quotes.1'),
       author: t('authors.1.name'),
       role: t('authors.1.role'),
       company: t('authors.1.company'),
-      image: "/testimonials/jonas-kotara.webp",
+      image: '/testimonials/jonas-kotara.webp',
     },
     {
       quote: t('quotes.2'),
       author: t('authors.2.name'),
       role: t('authors.2.role'),
       company: t('authors.2.company'),
-      image: "/testimonials/kevin-yam.webp",
+      image: '/testimonials/kevin-yam.webp',
     },
     {
       quote: t('quotes.3'),
       author: t('authors.3.name'),
       role: t('authors.3.role'),
       company: t('authors.3.company'),
-      image: "/testimonials/kundo-marta.webp",
+      image: '/testimonials/kundo-marta.webp',
     },
     {
       quote: t('quotes.0'),
       author: t('authors.0.name'),
       role: t('authors.0.role'),
       company: t('authors.0.company'),
-      image: "/testimonials/amy-chase.webp",
+      image: '/testimonials/amy-chase.webp',
     },
     {
       quote: t('quotes.1'),
       author: t('authors.1.name'),
       role: t('authors.1.role'),
       company: t('authors.1.company'),
-      image: "/testimonials/jonas-kotara.webp",
+      image: '/testimonials/jonas-kotara.webp',
     },
     {
       quote: t('quotes.2'),
       author: t('authors.2.name'),
       role: t('authors.2.role'),
       company: t('authors.2.company'),
-      image: "/testimonials/kevin-yam.webp",
+      image: '/testimonials/kevin-yam.webp',
     },
     {
       quote: t('quotes.3'),
       author: t('authors.3.name'),
       role: t('authors.3.role'),
       company: t('authors.3.company'),
-      image: "/testimonials/kundo-marta.webp",
+      image: '/testimonials/kundo-marta.webp',
     },
   ];
 
   return (
     <>
-      <section className={cn("overflow-hidden py-28 lg:py-32", className)}>
+      <section className={cn('overflow-hidden py-28 lg:py-32', className)}>
         <div className="container">
           <div className="space-y-4">
-            <h2 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">
-              {t('title')}
-            </h2>
-            <p className="text-muted-foreground max-w-md leading-snug">
-              {t('description')}
-            </p>
+            <h2 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">{t('title')}</h2>
+            <p className="text-muted-foreground max-w-md leading-snug">{t('description')}</p>
             <Button variant="outline" className="shadow-md">
               {t('readStories')} <ArrowRight className="size-4" />
             </Button>
@@ -105,7 +99,7 @@ export const Testimonials = ({
           <div className="relative mt-8 -mr-[max(3rem,calc((100vw-80rem)/2+3rem))] md:mt-12 lg:mt-20">
             <Carousel
               opts={{
-                align: "start",
+                align: 'start',
                 loop: true,
               }}
               className="w-full"
@@ -154,7 +148,7 @@ export const Testimonials = ({
       </section>
       <DashedLine
         orientation="horizontal"
-        className={cn("mx-auto max-w-[80%]", dashedLineClassName)}
+        className={cn('mx-auto max-w-[80%]', dashedLineClassName)}
       />
     </>
   );

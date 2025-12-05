@@ -1,6 +1,6 @@
-import { readFileSync } from 'fs';
+import { readFileSync } from 'node:fs';
 import * as yaml from 'js-yaml';
-import { join } from 'path';
+import { join } from 'node:path';
 
 const configFileNameObj = {
   development: 'dev',

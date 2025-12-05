@@ -1,4 +1,4 @@
-import { xml2js } from "xml-js";
+import { xml2js } from 'xml-js';
 export type YjsXML = string;
 
 export const yjsXmlMentionCollect = (xml: YjsXML) => {
@@ -14,7 +14,7 @@ export const yjsXmlMentionCollect = (xml: YjsXML) => {
     if (!content) {
       return;
     }
-    if (content.name === "mention") {
+    if (content.name === 'mention') {
       mentionIds.push(content.attributes.id);
     } else {
       content.elements?.forEach(recMention);

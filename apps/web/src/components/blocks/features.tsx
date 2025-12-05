@@ -1,15 +1,13 @@
-import Image from "next/image";
-import { useTranslations } from "next-intl";
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
 
-import { DashedLine } from "../dashed-line";
+import { DashedLine } from '../dashed-line';
 
-import { Card, CardContent } from "@/components/ui/card";
-
-
+import { Card, CardContent } from '@/components/ui/card';
 
 export const Features = () => {
   const t = useTranslations('home.features');
@@ -17,15 +15,15 @@ export const Features = () => {
   const items = [
     {
       title: t('items.purposeBuilt'),
-      image: "/features/triage-card.svg",
+      image: '/features/triage-card.svg',
     },
     {
       title: t('items.endToEnd'),
-      image: "/features/cycle-card.svg",
+      image: '/features/cycle-card.svg',
     },
     {
       title: t('items.buildMomentum'),
-      image: "/features/overview-card.svg",
+      image: '/features/overview-card.svg',
     },
   ];
 
@@ -42,12 +40,8 @@ export const Features = () => {
 
         {/* Content */}
         <div className="mx-auto mt-10 grid max-w-4xl items-center gap-3 md:gap-0 lg:mt-24 lg:grid-cols-2">
-          <h2 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">
-            {t('title')}
-          </h2>
-          <p className="text-muted-foreground leading-snug">
-            {t('description')}
-          </p>
+          <h2 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">{t('title')}</h2>
+          <p className="text-muted-foreground leading-snug">{t('description')}</p>
         </div>
 
         {/* Features Card */}
@@ -69,7 +63,7 @@ export const Features = () => {
                   <Link
                     href="#"
                     className={
-                      "group flex items-center justify-between gap-4 pe-4 pt-4 md:pe-6 md:pt-6"
+                      'group flex items-center justify-between gap-4 pe-4 pt-4 md:pe-6 md:pt-6'
                     }
                   >
                     <h3 className="font-display max-w-60 text-2xl leading-tight font-bold tracking-tight">

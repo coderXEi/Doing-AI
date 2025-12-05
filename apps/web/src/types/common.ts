@@ -4,12 +4,12 @@ export interface HeaderLink {
   href: string;
   target?: string;
   rel?: string;
-};
+}
 
 export interface FooterLink {
   title: string;
   links: Link[];
-};
+}
 
 interface Link {
   id?: string;
@@ -18,4 +18,4 @@ interface Link {
   target?: string;
   rel?: string;
   useA?: boolean;
-};
+}

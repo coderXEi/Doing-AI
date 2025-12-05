@@ -1,14 +1,14 @@
-import Image from "next/image";
-import { useTranslations } from "next-intl";
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
-import { FcGoogle } from "react-icons/fc";
+import { FcGoogle } from 'react-icons/fc';
 
 import { Link } from '@/i18n/routing';
 
-import { Background } from "@/components/background";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { Background } from '@/components/background';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 
 const Signup = () => {
   const t = useTranslations('signup');
@@ -28,23 +28,15 @@ const Signup = () => {
                   className="mb-7 dark:invert"
                 />
                 <p className="mb-2 text-2xl font-bold">{t('title')}</p>
-                <p className="text-muted-foreground">
-                  {t('subtitle')}
-                </p>
+                <p className="text-muted-foreground">{t('subtitle')}</p>
               </CardHeader>
               <CardContent>
                 <div className="grid gap-4">
                   <Input type="text" placeholder={t('name')} required />
                   <Input type="email" placeholder={t('email')} required />
                   <div>
-                    <Input
-                      type="password"
-                      placeholder={t('password')}
-                      required
-                    />
-                    <p className="text-muted-foreground mt-1 text-sm">
-                      {t('passwordHint')}
-                    </p>
+                    <Input type="password" placeholder={t('password')} required />
+                    <p className="text-muted-foreground mt-1 text-sm">{t('passwordHint')}</p>
                   </div>
                   <Button type="submit" className="mt-2 w-full">
                     {t('createAccount')}

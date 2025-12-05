@@ -1,8 +1,8 @@
-import Image from "next/image";
-import { useTranslations } from "next-intl";
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { Link } from '@/i18n/routing';
 
 const About = () => {
@@ -14,21 +14,17 @@ const About = () => {
       <div className="flex flex-col gap-8 lg:gap-16 xl:gap-20">
         <ImageSection
           images={[
-            { src: "/about/1.webp", alt: "Team collaboration" },
-            { src: "/about/2.webp", alt: "Team workspace" },
+            { src: '/about/1.webp', alt: 'Team collaboration' },
+            { src: '/about/2.webp', alt: 'Team workspace' },
           ]}
           className="xl:-translate-x-10"
         />
 
         <TextSection
           title={t('teamTitle')}
-          paragraphs={[
-            t('teamDescription1'),
-            t('teamDescription2'),
-            t('teamDescription3'),
-          ]}
+          paragraphs={[t('teamDescription1'), t('teamDescription2'), t('teamDescription3')]}
           ctaButton={{
-            href: "/careers",
+            href: '/careers',
             text: t('viewOpenRoles'),
           }}
         />
@@ -36,16 +32,11 @@ const About = () => {
 
       {/* Text Left - Images Right */}
       <div className="flex flex-col gap-8 lg:gap-16 xl:gap-20">
-        <TextSection
-          paragraphs={[
-            t('description1'),
-            t('description2'),
-          ]}
-        />
+        <TextSection paragraphs={[t('description1'), t('description2')]} />
         <ImageSection
           images={[
-            { src: "/about/3.webp", alt: "Modern workspace" },
-            { src: "/about/4.webp", alt: "Team collaboration" },
+            { src: '/about/3.webp', alt: 'Modern workspace' },
+            { src: '/about/4.webp', alt: 'Team collaboration' },
           ]}
           className="hidden lg:flex xl:translate-x-10"
         />
@@ -63,18 +54,10 @@ interface ImageSectionProps {
 
 export function ImageSection({ images, className }: ImageSectionProps) {
   return (
-    <div className={cn("flex flex-col gap-6", className)}>
+    <div className={cn('flex flex-col gap-6', className)}>
       {images.map((image, index) => (
-        <div
-          key={index}
-          className="relative aspect-[2/1.5] overflow-hidden rounded-2xl"
-        >
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            className="object-cover"
-          />
+        <div key={index} className="relative aspect-[2/1.5] overflow-hidden rounded-2xl">
+          <Image src={image.src} alt={image.alt} fill className="object-cover" />
         </div>
       ))}
     </div>
@@ -90,11 +73,7 @@ interface TextSectionProps {
   };
 }
 
-export function TextSection({
-  title,
-  paragraphs,
-  ctaButton,
-}: TextSectionProps) {
+export function TextSection({ title, paragraphs, ctaButton }: TextSectionProps) {
   return (
     <section className="flex-1 space-y-4 text-lg md:space-y-6">
       {title && <h2 className="text-foreground text-4xl">{title}</h2>}

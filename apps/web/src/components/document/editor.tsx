@@ -1,33 +1,28 @@
 // shadcn theme
-import "@blocknote/shadcn/style.css";
+import '@blocknote/shadcn/style.css';
 // Language pack
-import { zh } from "@blocknote/core/locales";
-import {
-  BlockNoteSchema,
-  defaultBlockSpecs,
-  defaultInlineContentSpecs,
+import { zh } from '@blocknote/core/locales';
+import type {
   // filterSuggestionItems,
   PartialBlock,
-} from "@blocknote/core";
-import {
-  SuggestionMenuController,
-  useCreateBlockNote,
-  type DefaultReactSuggestionItem,
-} from "@blocknote/react";
+} from '@blocknote/core';
+import { BlockNoteSchema, defaultBlockSpecs, defaultInlineContentSpecs } from '@blocknote/core';
+import { SuggestionMenuController, useCreateBlockNote } from '@blocknote/react';
+import type { DefaultReactSuggestionItem } from '@blocknote/react';
 
-import { useQueryClient } from "@tanstack/react-query";
-import { useMemo, useEffect, useCallback, useRef } from "react";
-import { HocuspocusProvider } from "@hocuspocus/provider";
-import * as Y from "yjs";
+import { useQueryClient } from '@tanstack/react-query';
+import { useMemo, useEffect, useCallback, useRef } from 'react';
+import type { HocuspocusProvider } from '@hocuspocus/provider';
+import type * as Y from 'yjs';
 
-import { Mention } from "@/blocks/mention";
+import { Mention } from '@/blocks/mention';
 
-import * as srv from "@/services";
-import { User } from "@/types/api";
-import { debounce } from "@/utils/debounce";
+import * as srv from '@/services';
+import type { User } from '@/types/api';
+import { debounce } from '@/utils/debounce';
 
-import { cursorRender } from "./cursor-render";
-import { BlockNoteView } from "@blocknote/shadcn";
+import { cursorRender } from './cursor-render';
+import { BlockNoteView } from '@blocknote/shadcn';
 
 interface DocEditorProps {
   pageId: string;
@@ -49,17 +44,18 @@ const schema = BlockNoteSchema.create({
 export function DocEditor(props: DocEditorProps) {
   const { pageId, doc, provider } = props;
   const queryClient = useQueryClient();
-  const currentUser = queryClient.getQueryData<User>(["currentUser"]);
+  const currentUser = queryClient.getQueryData<User>(['currentUser']);
 
   const randomColor = useMemo(() => {
-    const storedColor = sessionStorage.getItem("user-color");
+    const storedColor = sessionStorage.getItem('user-color');
     if (storedColor) {
       return storedColor;
     }
+    // eslint-disable-next-line react-hooks/purity
     const color = `#${Math.floor(Math.random() * 0xffffff)
       .toString(16)
-      .padStart(6, "0")}`;
-    sessionStorage.setItem("user-color", color);
+      .padStart(6, '0')}`;
+    sessionStorage.setItem('user-color', color);
     return color;
   }, []);
 
@@ -71,7 +67,7 @@ export function DocEditor(props: DocEditorProps) {
         provider,
         fragment: doc.getXmlFragment(`document-collaborate-${pageId}`),
         user: {
-          name: "admin",
+          name: 'admin',
           color: randomColor,
         },
         renderCursor: cursorRender,
@@ -88,9 +84,9 @@ export function DocEditor(props: DocEditorProps) {
     saveContentRef.current = debounce(async (content: any) => {
       try {
         await srv.saveDocumentContent(pageId, content);
-        console.log("Document content auto-saved");
+        console.log('Document content auto-saved');
       } catch (error) {
-        console.error("Failed to auto-save document content:", error);
+        console.error('Failed to auto-save document content:', error);
       }
     }, 1000);
 
@@ -135,14 +131,14 @@ export function DocEditor(props: DocEditorProps) {
           onItemClick: () => {
             e.insertInlineContent([
               {
-                type: "mention",
+                type: 'mention',
                 props: {
                   id: page.pageId,
                   title: page.title,
                   icon: page.emoji,
                 },
               },
-              " ",
+              ' ',
             ]);
           },
         });

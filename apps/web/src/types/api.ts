@@ -27,7 +27,7 @@ export interface CurrentUserRes {
 /**
  * Application related models.
  */
-export type ApplicationType = "vanilla" | "react" | "vue";
+export type ApplicationType = 'vanilla' | 'react' | 'vue';
 
 export interface ApplicationData {
   type: ApplicationType;
@@ -60,7 +60,7 @@ export interface CreateApplicationPayload {
  * Page related models.
  */
 export interface Page {
-  id: number;
+  pageId: number;
   documentId: string;
   emoji: string;
   title: string;

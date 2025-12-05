@@ -1,22 +1,20 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from 'next-intl';
 
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
-import { cn } from "@/lib/utils";
+} from '@/components/ui/accordion';
+import { cn } from '@/lib/utils';
 import { Link } from '@/i18n/routing';
 
-
-
 export const FAQ = ({
-  headerTag = "h2",
+  headerTag = 'h2',
   className,
   className2,
 }: {
-  headerTag?: "h1" | "h2";
+  headerTag?: 'h1' | 'h2';
   className?: string;
   className2?: string;
 }) => {
@@ -69,32 +67,26 @@ export const FAQ = ({
   ];
 
   return (
-    <section className={cn("py-28 lg:py-32", className)}>
+    <section className={cn('py-28 lg:py-32', className)}>
       <div className="container max-w-5xl">
-        <div className={cn("mx-auto grid gap-16 lg:grid-cols-2", className2)}>
+        <div className={cn('mx-auto grid gap-16 lg:grid-cols-2', className2)}>
           <div className="space-y-4">
-            {headerTag === "h1" ? (
-              <h1 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">
-                {t('title')}
-              </h1>
+            {headerTag === 'h1' ? (
+              <h1 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">{t('title')}</h1>
             ) : (
-              <h2 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">
-                {t('title')}
-              </h2>
+              <h2 className="text-2xl tracking-tight md:text-4xl lg:text-5xl">{t('title')}</h2>
             )}
             <p className="text-muted-foreground max-w-md leading-snug lg:mx-auto">
-                  <Link href="/contact" className="underline underline-offset-4">
-                   {t('getInTouch')}
-                  </Link>
+              <Link href="/contact" className="underline underline-offset-4">
+                {t('getInTouch')}
+              </Link>
             </p>
           </div>
 
           <div className="grid gap-6 text-start">
             {categories.map((category, categoryIndex) => (
               <div key={category.title} className="">
-                <h3 className="text-muted-foreground border-b py-4">
-                  {category.title}
-                </h3>
+                <h3 className="text-muted-foreground border-b py-4">{category.title}</h3>
                 <Accordion type="single" collapsible className="w-full">
                   {category.questions.map((item, i) => (
                     <AccordionItem key={i} value={`${categoryIndex}-${i}`}>

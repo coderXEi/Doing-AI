@@ -6,7 +6,6 @@ import { JobLogService } from './job-log.service';
 @Injectable()
 export class TaskService implements OnModuleInit {
   private readonly logger = new Logger(TaskService.name);
-  // eslint-disable-next-line @typescript-eslint/ban-types
   private readonly taskMap = new Map<string, Function>();
   private serviceInstances = new Map<string, any>();
 
@@ -127,10 +126,10 @@ export class TaskService implements OnModuleInit {
       const normalizedStr = paramsStr
         .replace(/'/g, '"')
         // Handle unquoted strings
-        .replace(/([{,]\s*)([a-zA-Z_][a-zA-Z0-9_]*)\s*:/g, '$1"$2":');
+        .replace(/([{,]\s*)([a-z_]\w*)\s*:/gi, '$1"$2":');
 
       // Try to parse as JSON
-      return Function(`return [${normalizedStr}]`)();
+      return new Function(`return [${normalizedStr}]`)();
     } catch (error) {
       this.logger.error(`解析参数失败: ${error.message}`);
       return [];

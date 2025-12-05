@@ -23,9 +23,9 @@
 <!-- Thank you for your Pull Request. Please provide a description above. -->
 
 | Language   | Change |
-| ---------- | --------- |
-| 🇺🇸 English |           |
-| 🇨🇳 Chinese |           |
+| ---------- | ------ |
+| 🇺🇸 English |        |
+| 🇨🇳 Chinese |        |
 
 #### 🧪 How to Test
 

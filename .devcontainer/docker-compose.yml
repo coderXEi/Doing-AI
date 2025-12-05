@@ -3,7 +3,7 @@ services:
     image: bitnami/postgresql:17.5.0
     container_name: doing-postgres
     ports:
-      - "5432:5432"
+      - '5432:5432'
     environment:
       - POSTGRESQL_USERNAME=postgres
       - POSTGRESQL_PASSWORD=123456
@@ -17,8 +17,8 @@ services:
     image: redis:7.2.8
     container_name: doing-redis
     ports:
-      - "6379:6379"
-    command: ["redis-server", "--requirepass", "123456", "--appendonly", "yes"]
+      - '6379:6379'
+    command: [redis-server, --requirepass, '123456', --appendonly, yes]
     volumes:
       - doing_redis_data:/data
     networks:

@@ -1,7 +1,7 @@
 import { Inject, Logger } from '@nestjs/common';
 import { OnGatewayConnection, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import { Server, WebSocket } from 'ws';
-import { IncomingMessage } from 'http';
+import { IncomingMessage } from 'node:http';
 import { Hocuspocus } from '@hocuspocus/server';
 
 const documentWsPath = 'document/collaborate';

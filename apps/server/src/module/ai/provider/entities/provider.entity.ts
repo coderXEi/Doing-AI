@@ -2,7 +2,7 @@ import { Entity, Column, PrimaryColumn, CreateDateColumn, UpdateDateColumn } fro
 
 export enum PROVIDER_SOURCE {
   BUILTIN = 'builtin',
-  CUSTOM = 'custom'
+  CUSTOM = 'custom',
 }
 /** AI 服务商配置 */
 @Entity('ai_providers', { comment: 'AI providers table (per user)' })

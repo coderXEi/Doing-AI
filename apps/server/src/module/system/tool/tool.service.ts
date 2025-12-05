@@ -14,7 +14,7 @@ import { arraysContains, getColumnLength, StringUtils, capitalize } from './util
 import { index as templateIndex } from './template/index';
 import archiver from 'archiver';
 import * as fs from 'fs-extra';
-import * as path from 'path';
+import * as path from 'node:path';
 import { UserDto } from 'src/module/system/user/user.decorator';
 
 @Injectable()
@@ -49,7 +49,7 @@ export class ToolService {
       .getManyAndCount();
     return ResultData.ok({
       list,
-      total: total,
+      total,
     });
   }
 
@@ -66,7 +66,7 @@ export class ToolService {
     for (const table of tableList) {
       const tableName = table.tableName;
       const tableData: CreateGenTableDto = {
-        tableName: tableName,
+        tableName,
         tableComment: table.tableComment?.trim() || table.tableName,
         className: toolConfig.autoRemovePre ? StringUtils.toPascalCase(tableName.replace(new RegExp(toolConfig.tablePrefix.join('|')), '')) : StringUtils.toPascalCase(tableName),
         packageName: toolConfig.packageName,
@@ -194,7 +194,7 @@ export class ToolService {
    * @returns
    */
   async findOneByTableName(tableName: string) {
-    const data = await this.genTableEntityRep.findOne({ where: { tableName: tableName, delFlag: '0' } });
+    const data = await this.genTableEntityRep.findOne({ where: { tableName, delFlag: '0' } });
     const columns = await this.genTableColumnEntityRep.find({ where: { tableId: data.tableId, delFlag: '0' } });
     return { ...data, columns };
   }

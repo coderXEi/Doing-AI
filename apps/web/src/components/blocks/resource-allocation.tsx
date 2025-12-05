@@ -1,165 +1,7 @@
-import Image from "next/image";
-import { useTranslations } from "next-intl";
-
-import { DashedLine } from "../dashed-line";
-
-import { cn } from "@/lib/utils";
-
-
-
-export const ResourceAllocation = () => {
-  const t = useTranslations('home.resourceAllocation');
-
-  const topItems = [
-    {
-      title: t('reusableTemplates.title'),
-      description: t('reusableTemplates.description'),
-      images: [
-        {
-          src: "/resource-allocation/templates.webp",
-          alt: "Issue template interface",
-          width: 495,
-          height: 186,
-        },
-      ],
-      className:
-        "flex-1 [&>.title-container]:mb-5 md:[&>.title-container]:mb-8 xl:[&>.image-container]:translate-x-6 [&>.image-container]:translate-x-2",
-      fade: [""],
-    },
-    {
-      title: t('simplifyStack.title'),
-      description: t('simplifyStack.description'),
-      images: [
-        { src: "/logos/jira.svg", alt: "Jira logo", width: 48, height: 48 },
-        { src: "/logos/excel.svg", alt: "Excel logo", width: 48, height: 48 },
-        {
-          src: "/logos/notion.svg",
-          alt: "Notion logo",
-          width: 48,
-          height: 48,
-        },
-        { src: "/logos/word.svg", alt: "Word logo", width: 48, height: 48 },
-        {
-          src: "/logos/monday.svg",
-          alt: "Monday logo",
-          width: 48,
-          height: 48,
-        },
-        {
-          src: "/logos/drive.svg",
-          alt: "Google Drive logo",
-          width: 48,
-          height: 48,
-        },
-        {
-          src: "/logos/jira.svg",
-          alt: "Jira logo",
-          width: 48,
-          height: 48,
-        },
-        { src: "/logos/asana.svg", alt: "Asana logo", width: 48, height: 48 },
-      ],
-      className:
-        "flex-1 [&>.title-container]:mb-5 md:[&>.title-container]:mb-8 md:[&>.title-container]:translate-x-2 xl:[&>.title-container]:translate-x-4 [&>.title-container]:translate-x-0",
-      fade: [],
-    },
-  ];
-
-  const bottomItems = [
-    {
-      title: t('graveyard.title'),
-      description: t('graveyard.description'),
-      images: [
-        {
-          src: "/resource-allocation/graveyard.webp",
-          alt: "Graveyard interface",
-          width: 305,
-          height: 280,
-        },
-      ],
-      className:
-        "[&>.title-container]:mb-5 md:[&>.title-container]:mb-8 xl:[&>.image-container]:translate-x-6 [&>.image-container]:translate-x-2",
-      fade: ["bottom"],
-    },
-    {
-      title: t('taskDiscussions.title'),
-      description: t('taskDiscussions.description'),
-      images: [
-        {
-          src: "/resource-allocation/discussions.webp",
-          alt: "Task discussions interface",
-          width: 320,
-          height: 103,
-        },
-      ],
-      className:
-        "justify-normal [&>.title-container]:mb-5 md:[&>.title-container]:mb-0 [&>.image-container]:flex-1 md:[&>.image-container]:place-items-center md:[&>.image-container]:-translate-y-3",
-      fade: [""],
-    },
-    {
-      title: t('notifications.title'),
-      description: t('notifications.description'),
-      images: [
-        {
-          src: "/resource-allocation/notifications.webp",
-          alt: "Notifications interface",
-          width: 305,
-          height: 280,
-        },
-      ],
-      className:
-        "[&>.title-container]:mb-5 md:[&>.title-container]:mb-8 xl:[&>.image-container]:translate-x-6 [&>.image-container]:translate-x-2",
-      fade: ["bottom"],
-    },
-  ];
-
-  return (
-    <section
-      id="resource-allocation"
-      className="overflow-hidden pb-28 lg:pb-32"
-    >
-      <div className="">
-        <h2 className="container text-center text-3xl tracking-tight text-balance sm:text-4xl md:text-5xl lg:text-6xl">
-          {t('title')}
-        </h2>
-
-        <div className="mt-8 md:mt-12 lg:mt-20">
-          <DashedLine
-            orientation="horizontal"
-            className="container scale-x-105"
-          />
-
-          {/* Top Features Grid - 2 items */}
-          <div className="relative container flex max-md:flex-col">
-            {topItems.map((item, i) => (
-              <Item key={i} item={item} isLast={i === topItems.length - 1} />
-            ))}
-          </div>
-          <DashedLine
-            orientation="horizontal"
-            className="container max-w-7xl scale-x-110"
-          />
-
-          {/* Bottom Features Grid - 3 items */}
-          <div className="relative container grid max-w-7xl md:grid-cols-3">
-            {bottomItems.map((item, i) => (
-              <Item
-                key={i}
-                item={item}
-                isLast={i === bottomItems.length - 1}
-                className="md:pb-0"
-              />
-            ))}
-          </div>
-        </div>
-        <DashedLine
-          orientation="horizontal"
-          className="container max-w-7xl scale-x-110"
-        />
-      </div>
-    </section>
-  );
-};
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
+import { DashedLine } from '../dashed-line';
+import { cn } from '@/lib/utils';
 
 interface ItemProps {
   item: {
@@ -182,7 +24,7 @@ const Item = ({ item, isLast, className }: ItemProps) => {
   return (
     <div
       className={cn(
-        "relative flex flex-col justify-between px-0 py-6 md:px-6 md:py-8",
+        'relative flex flex-col justify-between px-0 py-6 md:px-6 md:py-8',
         className,
         item.className,
       )}
@@ -192,7 +34,7 @@ const Item = ({ item, isLast, className }: ItemProps) => {
         <span className="text-muted-foreground"> {item.description}</span>
       </div>
 
-      {item.fade.includes("bottom") && (
+      {item.fade.includes('bottom') && (
         <div className="from-muted/80 absolute inset-0 z-10 bg-linear-to-t via-transparent to-transparent md:hidden" />
       )}
       {item.images.length > 4 ? (
@@ -253,16 +95,147 @@ const Item = ({ item, isLast, className }: ItemProps) => {
 
       {!isLast && (
         <>
-          <DashedLine
-            orientation="vertical"
-            className="absolute top-0 right-0 max-md:hidden"
-          />
-          <DashedLine
-            orientation="horizontal"
-            className="absolute inset-x-0 bottom-0 md:hidden"
-          />
+          <DashedLine orientation="vertical" className="absolute top-0 right-0 max-md:hidden" />
+          <DashedLine orientation="horizontal" className="absolute inset-x-0 bottom-0 md:hidden" />
         </>
       )}
     </div>
+  );
+};
+
+export const ResourceAllocation = () => {
+  const t = useTranslations('home.resourceAllocation');
+
+  const topItems = [
+    {
+      title: t('reusableTemplates.title'),
+      description: t('reusableTemplates.description'),
+      images: [
+        {
+          src: '/resource-allocation/templates.webp',
+          alt: 'Issue template interface',
+          width: 495,
+          height: 186,
+        },
+      ],
+      className:
+        'flex-1 [&>.title-container]:mb-5 md:[&>.title-container]:mb-8 xl:[&>.image-container]:translate-x-6 [&>.image-container]:translate-x-2',
+      fade: [''],
+    },
+    {
+      title: t('simplifyStack.title'),
+      description: t('simplifyStack.description'),
+      images: [
+        { src: '/logos/jira.svg', alt: 'Jira logo', width: 48, height: 48 },
+        { src: '/logos/excel.svg', alt: 'Excel logo', width: 48, height: 48 },
+        {
+          src: '/logos/notion.svg',
+          alt: 'Notion logo',
+          width: 48,
+          height: 48,
+        },
+        { src: '/logos/word.svg', alt: 'Word logo', width: 48, height: 48 },
+        {
+          src: '/logos/monday.svg',
+          alt: 'Monday logo',
+          width: 48,
+          height: 48,
+        },
+        {
+          src: '/logos/drive.svg',
+          alt: 'Google Drive logo',
+          width: 48,
+          height: 48,
+        },
+        {
+          src: '/logos/jira.svg',
+          alt: 'Jira logo',
+          width: 48,
+          height: 48,
+        },
+        { src: '/logos/asana.svg', alt: 'Asana logo', width: 48, height: 48 },
+      ],
+      className:
+        'flex-1 [&>.title-container]:mb-5 md:[&>.title-container]:mb-8 md:[&>.title-container]:translate-x-2 xl:[&>.title-container]:translate-x-4 [&>.title-container]:translate-x-0',
+      fade: [],
+    },
+  ];
+
+  const bottomItems = [
+    {
+      title: t('graveyard.title'),
+      description: t('graveyard.description'),
+      images: [
+        {
+          src: '/resource-allocation/graveyard.webp',
+          alt: 'Graveyard interface',
+          width: 305,
+          height: 280,
+        },
+      ],
+      className:
+        '[&>.title-container]:mb-5 md:[&>.title-container]:mb-8 xl:[&>.image-container]:translate-x-6 [&>.image-container]:translate-x-2',
+      fade: ['bottom'],
+    },
+    {
+      title: t('taskDiscussions.title'),
+      description: t('taskDiscussions.description'),
+      images: [
+        {
+          src: '/resource-allocation/discussions.webp',
+          alt: 'Task discussions interface',
+          width: 320,
+          height: 103,
+        },
+      ],
+      className:
+        'justify-normal [&>.title-container]:mb-5 md:[&>.title-container]:mb-0 [&>.image-container]:flex-1 md:[&>.image-container]:place-items-center md:[&>.image-container]:-translate-y-3',
+      fade: [''],
+    },
+    {
+      title: t('notifications.title'),
+      description: t('notifications.description'),
+      images: [
+        {
+          src: '/resource-allocation/notifications.webp',
+          alt: 'Notifications interface',
+          width: 305,
+          height: 280,
+        },
+      ],
+      className:
+        '[&>.title-container]:mb-5 md:[&>.title-container]:mb-8 xl:[&>.image-container]:translate-x-6 [&>.image-container]:translate-x-2',
+      fade: ['bottom'],
+    },
+  ];
+
+  return (
+    <section id="resource-allocation" className="overflow-hidden pb-28 lg:pb-32">
+      <div className="">
+        <h2 className="container text-center text-3xl tracking-tight text-balance sm:text-4xl md:text-5xl lg:text-6xl">
+          {t('title')}
+        </h2>
+
+        <div className="mt-8 md:mt-12 lg:mt-20">
+          <DashedLine orientation="horizontal" className="container scale-x-105" />
+
+          {/* Top Features Grid - 2 items */}
+          <div className="relative container flex max-md:flex-col">
+            {topItems.map((item, i) => (
+              <Item key={i} item={item} isLast={i === topItems.length - 1} />
+            ))}
+          </div>
+          <DashedLine orientation="horizontal" className="container max-w-7xl scale-x-110" />
+
+          {/* Bottom Features Grid - 3 items */}
+          <div className="relative container grid max-w-7xl md:grid-cols-3">
+            {bottomItems.map((item, i) => (
+              <Item key={i} item={item} isLast={i === bottomItems.length - 1} className="md:pb-0" />
+            ))}
+          </div>
+        </div>
+        <DashedLine orientation="horizontal" className="container max-w-7xl scale-x-110" />
+      </div>
+    </section>
   );
 };

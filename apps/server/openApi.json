@@ -11,9 +11,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "文档管理"
-        ],
+        "tags": ["文档管理"],
         "security": [
           {
             "bearer": []
@@ -80,9 +78,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "文档管理"
-        ],
+        "tags": ["文档管理"],
         "security": [
           {
             "bearer": []
@@ -100,9 +96,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "文档管理"
-        ],
+        "tags": ["文档管理"],
         "security": [
           {
             "bearer": []
@@ -120,9 +114,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "文档管理"
-        ],
+        "tags": ["文档管理"],
         "security": [
           {
             "bearer": []
@@ -148,9 +140,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "文档管理"
-        ],
+        "tags": ["文档管理"],
         "security": [
           {
             "bearer": []
@@ -176,9 +166,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "文档管理"
-        ],
+        "tags": ["文档管理"],
         "security": [
           {
             "bearer": []
@@ -204,9 +192,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "文档管理"
-        ],
+        "tags": ["文档管理"],
         "security": [
           {
             "bearer": []
@@ -234,9 +220,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "文档管理"
-        ],
+        "tags": ["文档管理"],
         "security": [
           {
             "bearer": []
@@ -264,9 +248,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "文档管理"
-        ],
+        "tags": ["文档管理"],
         "security": [
           {
             "bearer": []
@@ -294,9 +276,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "文档管理"
-        ],
+        "tags": ["文档管理"],
         "security": [
           {
             "bearer": []
@@ -323,9 +303,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "文档管理"
-        ],
+        "tags": ["文档管理"],
         "security": [
           {
             "bearer": []
@@ -353,9 +331,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "文档管理"
-        ],
+        "tags": ["文档管理"],
         "security": [
           {
             "bearer": []
@@ -383,9 +359,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "根目录"
-        ]
+        "tags": ["根目录"]
       }
     },
     "/api/logout": {
@@ -408,9 +382,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "根目录"
-        ]
+        "tags": ["根目录"]
       }
     },
     "/api/register": {
@@ -433,9 +405,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "根目录"
-        ]
+        "tags": ["根目录"]
       }
     },
     "/api/registerUser": {
@@ -448,9 +418,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "根目录"
-        ]
+        "tags": ["根目录"]
       }
     },
     "/api/captchaImage": {
@@ -463,9 +431,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "根目录"
-        ]
+        "tags": ["根目录"]
       }
     },
     "/api/getInfo": {
@@ -478,9 +444,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "根目录"
-        ]
+        "tags": ["根目录"]
       }
     },
     "/api/getRouters": {
@@ -493,9 +457,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "根目录"
-        ]
+        "tags": ["根目录"]
       }
     },
     "/api/common/upload": {
@@ -518,9 +480,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "通用-文件上传"
-        ]
+        "tags": ["通用-文件上传"]
       }
     },
     "/api/common/upload/chunk/uploadId": {
@@ -543,9 +503,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "通用-文件上传"
-        ]
+        "tags": ["通用-文件上传"]
       }
     },
     "/api/common/upload/chunk": {
@@ -568,9 +526,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "通用-文件上传"
-        ]
+        "tags": ["通用-文件上传"]
       }
     },
     "/api/common/upload/chunk/merge": {
@@ -593,9 +549,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "通用-文件上传"
-        ]
+        "tags": ["通用-文件上传"]
       }
     },
     "/api/common/upload/chunk/result": {
@@ -617,9 +571,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "通用-文件上传"
-        ]
+        "tags": ["通用-文件上传"]
       }
     },
     "/api/common/upload/cos/authorization": {
@@ -642,9 +594,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "通用-文件上传"
-        ]
+        "tags": ["通用-文件上传"]
       }
     },
     "/api/system/config": {
@@ -667,9 +617,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "参数设置"
-        ]
+        "tags": ["参数设置"]
       },
       "put": {
         "operationId": "ConfigController_update",
@@ -690,9 +638,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "参数设置"
-        ]
+        "tags": ["参数设置"]
       }
     },
     "/api/system/config/list": {
@@ -754,9 +700,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "参数设置"
-        ]
+        "tags": ["参数设置"]
       }
     },
     "/api/system/config/{id}": {
@@ -778,9 +722,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "参数设置"
-        ]
+        "tags": ["参数设置"]
       },
       "delete": {
         "operationId": "ConfigController_remove",
@@ -800,9 +742,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "参数设置"
-        ]
+        "tags": ["参数设置"]
       }
     },
     "/api/system/config/configKey/{id}": {
@@ -824,9 +764,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "参数设置"
-        ]
+        "tags": ["参数设置"]
       }
     },
     "/api/system/config/refreshCache": {
@@ -839,9 +777,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "参数设置"
-        ]
+        "tags": ["参数设置"]
       }
     },
     "/api/system/config/export": {
@@ -864,9 +800,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "参数设置"
-        ]
+        "tags": ["参数设置"]
       }
     },
     "/api/system/dept": {
@@ -889,9 +823,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "部门管理"
-        ]
+        "tags": ["部门管理"]
       },
       "put": {
         "operationId": "DeptController_update",
@@ -912,9 +844,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "部门管理"
-        ]
+        "tags": ["部门管理"]
       }
     },
     "/api/system/dept/list": {
@@ -944,9 +874,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "部门管理"
-        ]
+        "tags": ["部门管理"]
       }
     },
     "/api/system/dept/{id}": {
@@ -968,9 +896,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "部门管理"
-        ]
+        "tags": ["部门管理"]
       },
       "delete": {
         "operationId": "DeptController_remove",
@@ -990,9 +916,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "部门管理"
-        ]
+        "tags": ["部门管理"]
       }
     },
     "/api/system/dept/list/exclude/{id}": {
@@ -1014,9 +938,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "部门管理"
-        ]
+        "tags": ["部门管理"]
       }
     },
     "/api/system/dict/type": {
@@ -1039,9 +961,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       },
       "put": {
         "operationId": "DictController_updateType",
@@ -1062,9 +982,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       }
     },
     "/api/system/dict/type/refreshCache": {
@@ -1077,9 +995,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       }
     },
     "/api/system/dict/type/{id}": {
@@ -1101,9 +1017,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       },
       "get": {
         "operationId": "DictController_findOneType",
@@ -1123,9 +1037,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       }
     },
     "/api/system/dict/type/list": {
@@ -1177,9 +1089,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       }
     },
     "/api/system/dict/type/optionselect": {
@@ -1192,9 +1102,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       }
     },
     "/api/system/dict/data": {
@@ -1217,9 +1125,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       },
       "put": {
         "operationId": "DictController_updateDictData",
@@ -1240,9 +1146,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       }
     },
     "/api/system/dict/data/{id}": {
@@ -1264,9 +1168,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       },
       "get": {
         "operationId": "DictController_findOneDictData",
@@ -1286,9 +1188,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       }
     },
     "/api/system/dict/data/list": {
@@ -1340,9 +1240,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       }
     },
     "/api/system/dict/data/type/{id}": {
@@ -1364,9 +1262,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       }
     },
     "/api/system/dict/type/export": {
@@ -1389,9 +1285,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       }
     },
     "/api/system/dict/data/export": {
@@ -1414,9 +1308,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "字典管理"
-        ]
+        "tags": ["字典管理"]
       }
     },
     "/api/system/menu": {
@@ -1439,9 +1331,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "菜单管理"
-        ]
+        "tags": ["菜单管理"]
       },
       "put": {
         "operationId": "MenuController_update",
@@ -1462,9 +1352,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "菜单管理"
-        ]
+        "tags": ["菜单管理"]
       }
     },
     "/api/system/menu/list": {
@@ -1494,9 +1382,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "菜单管理"
-        ]
+        "tags": ["菜单管理"]
       }
     },
     "/api/system/menu/treeselect": {
@@ -1509,9 +1395,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "菜单管理"
-        ]
+        "tags": ["菜单管理"]
       }
     },
     "/api/system/menu/roleMenuTreeselect/{menuId}": {
@@ -1533,9 +1417,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "菜单管理"
-        ]
+        "tags": ["菜单管理"]
       }
     },
     "/api/system/menu/{menuId}": {
@@ -1557,9 +1439,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "菜单管理"
-        ]
+        "tags": ["菜单管理"]
       },
       "delete": {
         "operationId": "MenuController_remove",
@@ -1579,9 +1459,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "菜单管理"
-        ]
+        "tags": ["菜单管理"]
       }
     },
     "/api/system/notice": {
@@ -1604,9 +1482,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "通知公告"
-        ]
+        "tags": ["通知公告"]
       },
       "put": {
         "operationId": "NoticeController_update",
@@ -1627,9 +1503,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "通知公告"
-        ]
+        "tags": ["通知公告"]
       }
     },
     "/api/system/notice/list": {
@@ -1691,9 +1565,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "通知公告"
-        ]
+        "tags": ["通知公告"]
       }
     },
     "/api/system/notice/{id}": {
@@ -1715,9 +1587,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "通知公告"
-        ]
+        "tags": ["通知公告"]
       },
       "delete": {
         "operationId": "NoticeController_remove",
@@ -1737,9 +1607,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "通知公告"
-        ]
+        "tags": ["通知公告"]
       }
     },
     "/api/system/post": {
@@ -1762,9 +1630,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "岗位管理"
-        ]
+        "tags": ["岗位管理"]
       },
       "put": {
         "operationId": "PostController_update",
@@ -1785,9 +1651,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "岗位管理"
-        ]
+        "tags": ["岗位管理"]
       }
     },
     "/api/system/post/list": {
@@ -1849,9 +1713,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "岗位管理"
-        ]
+        "tags": ["岗位管理"]
       }
     },
     "/api/system/post/{id}": {
@@ -1873,9 +1735,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "岗位管理"
-        ]
+        "tags": ["岗位管理"]
       }
     },
     "/api/system/post/{ids}": {
@@ -1897,9 +1757,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "岗位管理"
-        ]
+        "tags": ["岗位管理"]
       }
     },
     "/api/system/post/export": {
@@ -1922,9 +1780,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "岗位管理"
-        ]
+        "tags": ["岗位管理"]
       }
     },
     "/api/system/role": {
@@ -1947,9 +1803,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       },
       "put": {
         "operationId": "RoleController_update",
@@ -1970,9 +1824,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       }
     },
     "/api/system/role/list": {
@@ -2034,9 +1886,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       }
     },
     "/api/system/role/deptTree/{id}": {
@@ -2058,9 +1908,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       }
     },
     "/api/system/role/{id}": {
@@ -2082,9 +1930,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       },
       "delete": {
         "operationId": "RoleController_remove",
@@ -2103,9 +1949,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       }
     },
     "/api/system/role/dataScope": {
@@ -2128,9 +1972,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       }
     },
     "/api/system/role/changeStatus": {
@@ -2153,9 +1995,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       }
     },
     "/api/system/role/authUser/allocatedList": {
@@ -2241,9 +2081,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       }
     },
     "/api/system/role/authUser/unallocatedList": {
@@ -2329,9 +2167,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       }
     },
     "/api/system/role/authUser/cancel": {
@@ -2354,9 +2190,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       }
     },
     "/api/system/role/authUser/cancelAll": {
@@ -2379,9 +2213,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       }
     },
     "/api/system/role/authUser/selectAll": {
@@ -2404,9 +2236,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       }
     },
     "/api/system/role/export": {
@@ -2429,9 +2259,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "角色管理"
-        ]
+        "tags": ["角色管理"]
       }
     },
     "/api/tool/gen/list": {
@@ -2483,9 +2311,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "系统工具"
-        ]
+        "tags": ["系统工具"]
       }
     },
     "/api/tool/gen/db/list": {
@@ -2537,9 +2363,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "系统工具"
-        ]
+        "tags": ["系统工具"]
       }
     },
     "/api/tool/gen/importTable": {
@@ -2562,9 +2386,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "系统工具"
-        ]
+        "tags": ["系统工具"]
       }
     },
     "/api/tool/gen/synchDb/{tableName}": {
@@ -2586,9 +2408,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "系统工具"
-        ]
+        "tags": ["系统工具"]
       }
     },
     "/api/tool/gen/{id}": {
@@ -2610,9 +2430,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "系统工具"
-        ]
+        "tags": ["系统工具"]
       },
       "delete": {
         "operationId": "ToolController_remove",
@@ -2632,9 +2450,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "系统工具"
-        ]
+        "tags": ["系统工具"]
       }
     },
     "/api/tool/gen": {
@@ -2657,9 +2473,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "系统工具"
-        ]
+        "tags": ["系统工具"]
       }
     },
     "/api/tool/gen/batchGenCode/zip": {
@@ -2681,9 +2495,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "系统工具"
-        ]
+        "tags": ["系统工具"]
       }
     },
     "/api/tool/gen/preview/{id}": {
@@ -2705,9 +2517,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "系统工具"
-        ]
+        "tags": ["系统工具"]
       }
     },
     "/api/system/user/profile": {
@@ -2720,9 +2530,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -2748,9 +2556,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -2768,9 +2574,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -2798,9 +2602,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -2828,9 +2630,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -2846,9 +2646,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -2874,9 +2672,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -2981,9 +2777,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -3001,9 +2795,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -3030,9 +2822,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -3050,9 +2840,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -3079,9 +2867,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -3109,9 +2895,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -3139,9 +2923,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -3168,9 +2950,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -3198,9 +2978,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "用户管理"
-        ],
+        "tags": ["用户管理"],
         "security": [
           {
             "bearer": []
@@ -3218,9 +2996,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "定时任务管理"
-        ]
+        "tags": ["定时任务管理"]
       }
     },
     "/api/monitor/job/{jobId}": {
@@ -3242,9 +3018,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "定时任务管理"
-        ]
+        "tags": ["定时任务管理"]
       }
     },
     "/api/monitor/job": {
@@ -3267,9 +3041,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "定时任务管理"
-        ]
+        "tags": ["定时任务管理"]
       },
       "put": {
         "operationId": "JobController_update",
@@ -3280,9 +3052,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "定时任务管理"
-        ]
+        "tags": ["定时任务管理"]
       }
     },
     "/api/monitor/job/changeStatus": {
@@ -3295,9 +3065,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "定时任务管理"
-        ]
+        "tags": ["定时任务管理"]
       }
     },
     "/api/monitor/job/{jobIds}": {
@@ -3319,9 +3087,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "定时任务管理"
-        ]
+        "tags": ["定时任务管理"]
       }
     },
     "/api/monitor/job/run": {
@@ -3334,9 +3100,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "定时任务管理"
-        ]
+        "tags": ["定时任务管理"]
       }
     },
     "/api/monitor/job/export": {
@@ -3359,9 +3123,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "定时任务管理"
-        ]
+        "tags": ["定时任务管理"]
       }
     },
     "/api/monitor/jobLog/list": {
@@ -3440,9 +3202,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "定时任务日志管理"
-        ]
+        "tags": ["定时任务日志管理"]
       }
     },
     "/api/monitor/jobLog/clean": {
@@ -3455,9 +3215,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "定时任务日志管理"
-        ]
+        "tags": ["定时任务日志管理"]
       }
     },
     "/api/monitor/jobLog/export": {
@@ -3480,9 +3238,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "定时任务日志管理"
-        ]
+        "tags": ["定时任务日志管理"]
       }
     },
     "/api/monitor/server": {
@@ -3495,9 +3251,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "系统监控-服务监控"
-        ]
+        "tags": ["系统监控-服务监控"]
       }
     },
     "/api/monitor/cache": {
@@ -3510,9 +3264,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "缓存管理"
-        ]
+        "tags": ["缓存管理"]
       }
     },
     "/api/monitor/cache/getNames": {
@@ -3525,9 +3277,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "缓存管理"
-        ]
+        "tags": ["缓存管理"]
       }
     },
     "/api/monitor/cache/getKeys/{id}": {
@@ -3549,9 +3299,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "缓存管理"
-        ]
+        "tags": ["缓存管理"]
       }
     },
     "/api/monitor/cache/getValue/{cacheName}/{cacheKey}": {
@@ -3564,9 +3312,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "缓存管理"
-        ]
+        "tags": ["缓存管理"]
       }
     },
     "/api/monitor/cache/clearCacheName/{cacheName}": {
@@ -3588,9 +3334,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "缓存管理"
-        ]
+        "tags": ["缓存管理"]
       }
     },
     "/api/monitor/cache/clearCacheKey/{cacheKey}": {
@@ -3612,9 +3356,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "缓存管理"
-        ]
+        "tags": ["缓存管理"]
       }
     },
     "/api/monitor/cache/clearCacheAll": {
@@ -3627,9 +3369,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "缓存管理"
-        ]
+        "tags": ["缓存管理"]
       }
     },
     "/api/monitor/logininfor/list": {
@@ -3715,9 +3455,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "登录日志"
-        ]
+        "tags": ["登录日志"]
       }
     },
     "/api/monitor/logininfor/clean": {
@@ -3730,9 +3468,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "登录日志"
-        ]
+        "tags": ["登录日志"]
       }
     },
     "/api/monitor/logininfor/{id}": {
@@ -3754,9 +3490,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "登录日志"
-        ]
+        "tags": ["登录日志"]
       }
     },
     "/api/monitor/logininfor/export": {
@@ -3779,9 +3513,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "登录日志"
-        ]
+        "tags": ["登录日志"]
       }
     },
     "/api/monitor/online/list": {
@@ -3804,9 +3536,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "系统监控-在线用户"
-        ]
+        "tags": ["系统监控-在线用户"]
       }
     },
     "/api/monitor/online/{token}": {
@@ -3828,9 +3558,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "系统监控-在线用户"
-        ]
+        "tags": ["系统监控-在线用户"]
       }
     },
     "/api/monitor/operlog": {
@@ -3995,10 +3723,7 @@
             "description": "排序规则"
           }
         },
-        "required": [
-          "pageNum",
-          "pageSize"
-        ]
+        "required": ["pageNum", "pageSize"]
       },
       "CreateDocumentDto": {
         "type": "object",
@@ -4008,10 +3733,7 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "file",
-              "folder"
-            ]
+            "enum": ["file", "folder"]
           },
           "parentId": {
             "type": "number"
@@ -4026,9 +3748,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "title"
-        ]
+        "required": ["title"]
       },
       "PublishDocumentDto": {
         "type": "object",
@@ -4038,9 +3758,7 @@
             "description": "要发布的文档ID"
           }
         },
-        "required": [
-          "documentId"
-        ]
+        "required": ["documentId"]
       },
       "SaveDocumentContentDto": {
         "type": "object",
@@ -4054,9 +3772,7 @@
             "description": "文档JSON内容（BlockNote格式）"
           }
         },
-        "required": [
-          "documentId"
-        ]
+        "required": ["documentId"]
       },
       "RestoreDocumentDto": {
         "type": "object",
@@ -4066,9 +3782,7 @@
             "description": "要恢复的文档ID"
           }
         },
-        "required": [
-          "documentId"
-        ]
+        "required": ["documentId"]
       },
       "UpdateDocumentDto": {
         "type": "object",
@@ -4078,10 +3792,7 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "file",
-              "folder"
-            ]
+            "enum": ["file", "folder"]
           },
           "parentId": {
             "type": "number"
@@ -4099,10 +3810,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "title",
-          "documentId"
-        ]
+        "required": ["title", "documentId"]
       },
       "DeleteDocumentDto": {
         "type": "object",
@@ -4111,9 +3819,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "documentId"
-        ]
+        "required": ["documentId"]
       },
       "LoginDto": {
         "type": "object",
@@ -4134,11 +3840,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "userName",
-          "password",
-          "uuid"
-        ]
+        "required": ["userName", "password", "uuid"]
       },
       "RegisterDto": {
         "type": "object",
@@ -4159,11 +3861,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "userName",
-          "password",
-          "uuid"
-        ]
+        "required": ["userName", "password", "uuid"]
       },
       "FileUploadDto": {
         "type": "object",
@@ -4173,9 +3871,7 @@
             "format": "binary"
           }
         },
-        "required": [
-          "file"
-        ]
+        "required": ["file"]
       },
       "ChunkMergeFileDto": {
         "type": "object",
@@ -4187,10 +3883,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "uploadId",
-          "fileName"
-        ]
+        "required": ["uploadId", "fileName"]
       },
       "CreateConfigDto": {
         "type": "object",
@@ -4202,9 +3895,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "remark"
-        ]
+        "required": ["remark"]
       },
       "ListConfigDto": {
         "type": "object",
@@ -4236,10 +3927,7 @@
             "description": "排序规则"
           }
         },
-        "required": [
-          "pageNum",
-          "pageSize"
-        ]
+        "required": ["pageNum", "pageSize"]
       },
       "UpdateConfigDto": {
         "type": "object",
@@ -4251,9 +3939,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "remark"
-        ]
+        "required": ["remark"]
       },
       "CreateDeptDto": {
         "type": "object",
@@ -4280,11 +3966,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "parentId",
-          "deptName",
-          "orderNum"
-        ]
+        "required": ["parentId", "deptName", "orderNum"]
       },
       "UpdateDeptDto": {
         "type": "object",
@@ -4314,11 +3996,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "parentId",
-          "deptName",
-          "orderNum"
-        ]
+        "required": ["parentId", "deptName", "orderNum"]
       },
       "CreateDictTypeDto": {
         "type": "object",
@@ -4336,11 +4014,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "dictName",
-          "dictType",
-          "remark"
-        ]
+        "required": ["dictName", "dictType", "remark"]
       },
       "UpdateDictTypeDto": {
         "type": "object",
@@ -4358,11 +4032,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "dictName",
-          "dictType",
-          "remark"
-        ]
+        "required": ["dictName", "dictType", "remark"]
       },
       "CreateDictDataDto": {
         "type": "object",
@@ -4402,10 +4072,7 @@
             "description": "排序规则"
           }
         },
-        "required": [
-          "pageNum",
-          "pageSize"
-        ]
+        "required": ["pageNum", "pageSize"]
       },
       "CreateMenuDto": {
         "type": "object",
@@ -4450,11 +4117,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "menuName",
-          "parentId",
-          "isFrame"
-        ]
+        "required": ["menuName", "parentId", "isFrame"]
       },
       "UpdateMenuDto": {
         "type": "object",
@@ -4502,12 +4165,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "menuName",
-          "parentId",
-          "isFrame",
-          "menuId"
-        ]
+        "required": ["menuName", "parentId", "isFrame", "menuId"]
       },
       "CreateNoticeDto": {
         "type": "object",
@@ -4519,9 +4177,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "remark"
-        ]
+        "required": ["remark"]
       },
       "ListNoticeDto": {
         "type": "object",
@@ -4553,10 +4209,7 @@
             "description": "排序规则"
           }
         },
-        "required": [
-          "pageNum",
-          "pageSize"
-        ]
+        "required": ["pageNum", "pageSize"]
       },
       "UpdateNoticeDto": {
         "type": "object",
@@ -4568,9 +4221,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "remark"
-        ]
+        "required": ["remark"]
       },
       "CreatePostDto": {
         "type": "object",
@@ -4582,9 +4233,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "postSort"
-        ]
+        "required": ["postSort"]
       },
       "ListPostDto": {
         "type": "object",
@@ -4616,10 +4265,7 @@
             "description": "排序规则"
           }
         },
-        "required": [
-          "pageNum",
-          "pageSize"
-        ]
+        "required": ["pageNum", "pageSize"]
       },
       "UpdatePostDto": {
         "type": "object",
@@ -4634,10 +4280,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "postSort",
-          "postId"
-        ]
+        "required": ["postSort", "postId"]
       },
       "CreateRoleDto": {
         "type": "object",
@@ -4661,11 +4304,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "roleName",
-          "roleKey",
-          "roleSort"
-        ]
+        "required": ["roleName", "roleKey", "roleSort"]
       },
       "ListRoleDto": {
         "type": "object",
@@ -4697,10 +4336,7 @@
             "description": "排序规则"
           }
         },
-        "required": [
-          "pageNum",
-          "pageSize"
-        ]
+        "required": ["pageNum", "pageSize"]
       },
       "UpdateRoleDto": {
         "type": "object",
@@ -4727,12 +4363,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "roleName",
-          "roleKey",
-          "roleSort",
-          "roleId"
-        ]
+        "required": ["roleName", "roleKey", "roleSort", "roleId"]
       },
       "ChangeStatusDto": {
         "type": "object",
@@ -4744,10 +4375,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "userId",
-          "status"
-        ]
+        "required": ["userId", "status"]
       },
       "AllocatedListDto": {
         "type": "object",
@@ -4788,10 +4416,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "pageNum",
-          "pageSize"
-        ]
+        "required": ["pageNum", "pageSize"]
       },
       "AuthUserCancelDto": {
         "type": "object",
@@ -4803,10 +4428,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "roleId",
-          "userId"
-        ]
+        "required": ["roleId", "userId"]
       },
       "AuthUserCancelAllDto": {
         "type": "object",
@@ -4818,10 +4440,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "roleId",
-          "userIds"
-        ]
+        "required": ["roleId", "userIds"]
       },
       "AuthUserSelectAllDto": {
         "type": "object",
@@ -4833,10 +4452,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "roleId",
-          "userIds"
-        ]
+        "required": ["roleId", "userIds"]
       },
       "TableName": {
         "type": "object",
@@ -4845,9 +4461,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "tableNames"
-        ]
+        "required": ["tableNames"]
       },
       "GenTableUpdate": {
         "type": "object",
@@ -4856,9 +4470,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "tableId"
-        ]
+        "required": ["tableId"]
       },
       "UpdateProfileDto": {
         "type": "object",
@@ -4879,12 +4491,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "nickName",
-          "email",
-          "phonenumber",
-          "sex"
-        ]
+        "required": ["nickName", "email", "phonenumber", "sex"]
       },
       "UpdatePwdDto": {
         "type": "object",
@@ -4896,10 +4503,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "oldPassword",
-          "newPassword"
-        ]
+        "required": ["oldPassword", "newPassword"]
       },
       "CreateUserDto": {
         "type": "object",
@@ -4947,12 +4551,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "nickName",
-          "userName",
-          "password",
-          "postSort"
-        ]
+        "required": ["nickName", "userName", "password", "postSort"]
       },
       "UpdateUserDto": {
         "type": "object",
@@ -5003,9 +4602,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "userId"
-        ]
+        "required": ["userId"]
       },
       "ResetPwdDto": {
         "type": "object",
@@ -5017,10 +4614,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "userId",
-          "password"
-        ]
+        "required": ["userId", "password"]
       },
       "ListUserDto": {
         "type": "object",
@@ -5070,10 +4664,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "pageNum",
-          "pageSize"
-        ]
+        "required": ["pageNum", "pageSize"]
       },
       "CreateJobDto": {
         "type": "object",
@@ -5111,15 +4702,7 @@
             "description": "备注信息"
           }
         },
-        "required": [
-          "jobName",
-          "jobGroup",
-          "invokeTarget",
-          "cronExpression",
-          "misfirePolicy",
-          "concurrent",
-          "status"
-        ]
+        "required": ["jobName", "jobGroup", "invokeTarget", "cronExpression", "misfirePolicy", "concurrent", "status"]
       },
       "ListJobDto": {
         "type": "object",
@@ -5137,11 +4720,7 @@
             "description": "状态（0正常 1暂停）"
           }
         },
-        "required": [
-          "jobName",
-          "jobGroup",
-          "status"
-        ]
+        "required": ["jobName", "jobGroup", "status"]
       },
       "ListJobLogDto": {
         "type": "object",
@@ -5185,13 +4764,7 @@
             "description": "状态（0正常 1暂停）"
           }
         },
-        "required": [
-          "pageNum",
-          "pageSize",
-          "jobName",
-          "jobGroup",
-          "status"
-        ]
+        "required": ["pageNum", "pageSize", "jobName", "jobGroup", "status"]
       },
       "ListLoginlogDto": {
         "type": "object",
@@ -5232,10 +4805,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "pageNum",
-          "pageSize"
-        ]
+        "required": ["pageNum", "pageSize"]
       },
       "OnlineListDto": {
         "type": "object",

@@ -4,14 +4,14 @@ import dayjs from 'dayjs';
 import isLeapYear from 'dayjs/plugin/isLeapYear'; // Import plugin
 import timezone from 'dayjs/plugin/timezone'; // Import plugin
 import utc from 'dayjs/plugin/utc'; // Import plugin
-import 'dayjs/locale/zh-cn'; // Import locale
+import 'dayjs/locale/zh-cn';
+
+import { DataScopeEnum } from '../enum/index'; // Import locale
 dayjs.extend(utc);
 dayjs.extend(timezone);
 dayjs.extend(isLeapYear); // Use plugin
 dayjs.locale('zh-cn'); // Use locale
 dayjs.tz.setDefault('Asia/Beijing');
-
-import { DataScopeEnum } from '../enum/index';
 
 /**
  * Convert a flat array to tree structure
@@ -129,7 +129,7 @@ export function Paginate(data: { list: Array<any>; pageSize: number; pageNum: nu
       if (filterParam.userName && item.userName) {
         arr.push(Boolean(item.userName.includes(filterParam.userName)));
       }
-      return !Boolean(arr.includes(false));
+      return !arr.includes(false);
     });
   }
 

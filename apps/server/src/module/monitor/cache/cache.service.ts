@@ -57,7 +57,7 @@ export class CacheService {
   }
 
   async getKeys(id: string) {
-    const data = await this.redisService.keys(id + '*');
+    const data = await this.redisService.keys(`${id}*`);
     return ResultData.ok(data);
   }
 
@@ -67,7 +67,7 @@ export class CacheService {
   }
 
   async clearCacheName(id: string) {
-    const keys = await this.redisService.keys(id + '*');
+    const keys = await this.redisService.keys(`${id}*`);
     const data = await this.redisService.del(keys);
     return ResultData.ok(data);
   }
@@ -95,9 +95,9 @@ export class CacheService {
     const dbSize = await this.redisService.getDbSize();
     const commandStats = await this.redisService.commandStats();
     return ResultData.ok({
-      dbSize: dbSize,
-      info: info,
-      commandStats: commandStats,
+      dbSize,
+      info,
+      commandStats,
     });
   }
 }

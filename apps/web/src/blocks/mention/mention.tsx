@@ -1,26 +1,26 @@
-import { createReactInlineContentSpec } from "@blocknote/react";
-import { MentionContent } from "./mentionContent";
+import { createReactInlineContentSpec } from '@blocknote/react';
+import { MentionContent } from './mentionContent';
 
 export const Mention = createReactInlineContentSpec(
   {
-    type: "mention",
+    type: 'mention',
     propSchema: {
       id: {
-        default: "Unknown"
+        default: 'Unknown',
       },
       title: {
-        default: "Unknown"
+        default: 'Unknown',
       },
       icon: {
-        default: "🤖"
-      }
+        default: '🤖',
+      },
     },
-    content: "none"
+    content: 'none',
   },
   {
-    render: props => {
+    render: (props) => {
       const { id } = props.inlineContent.props;
       return <MentionContent pageId={id} />;
-    }
-  }
+    },
+  },
 );

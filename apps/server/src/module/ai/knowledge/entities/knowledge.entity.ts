@@ -32,5 +32,4 @@ export class KnowledgeBaseEntity {
 
   @UpdateDateColumn({ type: 'timestamptz', name: 'updated_at' })
   public updatedAt: Date;
-
 }

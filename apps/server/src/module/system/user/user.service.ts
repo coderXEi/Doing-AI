@@ -117,7 +117,7 @@ export class UserService {
 
       if (!dataScopeAll) {
         if (deptIds.length > 0) {
-          entity.where('user.deptId IN (:...deptIds)', { deptIds: deptIds });
+          entity.where('user.deptId IN (:...deptIds)', { deptIds });
         } else if (dataScopeSelf) {
           entity.where('user.userId = :userId', { userId: user.userId });
         }
@@ -126,7 +126,7 @@ export class UserService {
 
     if (query.deptId) {
       const deptIds = await this.deptService.findDeptIdsByDataScope(+query.deptId, DataScopeEnum.DATA_SCOPE_DEPT_AND_CHILD);
-      entity.andWhere('user.deptId IN (:...deptIds)', { deptIds: deptIds });
+      entity.andWhere('user.deptId IN (:...deptIds)', { deptIds });
     }
 
     if (query.userName) {
@@ -186,7 +186,7 @@ export class UserService {
     const data = await this.userRepo.findOne({
       where: {
         delFlag: '0',
-        userId: userId,
+        userId,
       },
     });
 
@@ -200,7 +200,7 @@ export class UserService {
 
     const postList = await this.sysUserWithPostEntityRep.find({
       where: {
-        userId: userId,
+        userId,
       },
     });
     const postIds = postList.map((item) => item.postId);
@@ -346,13 +346,13 @@ export class UserService {
         userId: data.userId,
       },
       {
-        loginDate: loginDate,
+        loginDate,
         loginIp: clientInfo.ipaddr,
       },
     );
 
     const uuid = GenerateUUID();
-    const token = this.createToken({ uuid: uuid, userId: userData.userId });
+    const token = this.createToken({ uuid, userId: userData.userId });
     const permissions = await this.getUserPermissions(userData.userId);
     const deptData = await this.sysDeptEntityRep.findOne({
       where: {
@@ -373,8 +373,8 @@ export class UserService {
       loginLocation: clientInfo.loginLocation,
       loginTime: loginDate,
       os: clientInfo.os,
-      permissions: permissions,
-      roles: roles,
+      permissions,
+      roles,
       token: uuid,
       user: userData,
       userId: userData.userId,
@@ -402,8 +402,8 @@ export class UserService {
     const roles = userData.roles.map((item) => item.roleKey);
 
     await this.updateRedisToken(uuid, {
-      permissions: permissions,
-      roles: roles,
+      permissions,
+      roles,
     });
   }
 
@@ -463,7 +463,7 @@ export class UserService {
   async getUserinfo(userId: number): Promise<{ dept: SysDeptEntity; roles: Array<SysRoleEntity>; posts: Array<SysPostEntity> } & UserEntity> {
     const entity = this.userRepo.createQueryBuilder('user');
     entity.where({
-      userId: userId,
+      userId,
       delFlag: DelFlagEnum.NORMAL,
     });
     // Join department details
@@ -480,7 +480,7 @@ export class UserService {
     const postIds = (
       await this.sysUserWithPostEntityRep.find({
         where: {
-          userId: userId,
+          userId,
         },
         select: ['postId'],
       })
@@ -523,6 +523,7 @@ export class UserService {
     if (checkUserNameUnique) {
       return ResultData.fail(500, `保存用户'${user.userName}'失败，注册账号已存在`); // "Failed to save user, username already exists"
     }
+    // eslint-disable-next-line no-self-assign
     user['userName'] = user.userName;
     user['nickName'] = user.userName;
     await this.userRepo.save({ ...user, loginDate, userType: SYS_USER_TYPE.CUSTOM });
@@ -610,7 +611,7 @@ export class UserService {
     const user = await this.userRepo.findOne({
       where: {
         delFlag: '0',
-        userId: userId,
+        userId,
       },
     });
 
@@ -731,7 +732,7 @@ export class UserService {
     const entity = this.userRepo.createQueryBuilder('user');
     entity.where('user.delFlag = :delFlag', { delFlag: '0' });
     entity.andWhere('user.status = :status', { status: '0' });
-    entity.andWhere('user.userId IN (:...userIds)', { userIds: userIds });
+    entity.andWhere('user.userId IN (:...userIds)', { userIds });
     if (query.userName) {
       entity.andWhere(`user.userName LIKE "%${query.userName}%"`);
     }
@@ -823,7 +824,7 @@ export class UserService {
     const entitys = userIds.map((userId) => {
       const sysDeptEntityEntity = new SysUserWithRoleEntity();
       return Object.assign(sysDeptEntityEntity, {
-        userId: userId,
+        userId,
         roleId: +data.roleId,
       });
     });
@@ -868,7 +869,7 @@ export class UserService {
     }
 
     const password = await bcrypt.hashSync(updatePwdDto.newPassword, bcrypt.genSaltSync(10));
-    await this.userRepo.update({ userId: user.user.userId }, { password: password });
+    await this.userRepo.update({ userId: user.user.userId }, { password });
     return ResultData.ok();
   }
 
