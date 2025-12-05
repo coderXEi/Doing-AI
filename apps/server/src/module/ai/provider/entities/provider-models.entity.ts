@@ -1,6 +1,7 @@
 import { Entity, Column, PrimaryColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
 
-@Entity('ai_models', { comment: 'AI 模型表' })
+/** AI 服务商下的模型表。 缓存 */
+@Entity('ai_provider-models', { comment: 'AI 模型表' })
 export class AiModelEntity {
   @PrimaryColumn({ type: 'varchar', length: 150, name: 'id', comment: '模型 ID' })
   public id: string;

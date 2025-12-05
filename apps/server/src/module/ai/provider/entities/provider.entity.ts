@@ -4,7 +4,7 @@ export enum PROVIDER_SOURCE {
   BUILTIN = 'builtin',
   CUSTOM = 'custom'
 }
-
+/** AI 服务商配置 */
 @Entity('ai_providers', { comment: 'AI providers table (per user)' })
 export class ProviderEntity {
   // Provider identifier per user (like 'openai' or custom id)
