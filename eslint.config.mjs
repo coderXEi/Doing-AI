@@ -41,6 +41,7 @@ export default antfu(
       '**/*.snap',
       '**/*.md',
       '**/*.yaml',
+      '**/*.yml',
       '**/*.json',
 
       // temporary directories
