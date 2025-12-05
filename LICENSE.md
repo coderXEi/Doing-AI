@@ -1,6 +1,6 @@
 # Doing‑AI Proprietary License
 
-Copyright (c) doing‑magic. All rights reserved.
+Copyright (c) 2025 doing‑hub @meet-student. All rights reserved.
 
 This software and associated documentation files (the "Software") are proprietary and confidential. By accessing or using the Software, you agree to the following terms:
 

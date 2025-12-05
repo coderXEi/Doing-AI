@@ -1,6 +1,8 @@
+
+
 # Doing‑AI
 
-记录、协作、生成与治理：多应用协同的现代全栈工作平台。
+A modern full-stack AI workspace for recording, collaboration, generation, and governance.
 
 ![Monorepo](https://img.shields.io/badge/Monorepo-pnpm%20workspace-blue)
 ![License](https://img.shields.io/badge/License-Proprietary-red)
@@ -9,6 +11,7 @@
 ![Vue](https://img.shields.io/badge/Vue-3.x-%2334C759)
 ![Next.js](https://img.shields.io/badge/Next.js-15/16-black)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-blue)
+![pgvector](https://img.shields.io/badge/pgvector-0.7-purple)
 ![Redis](https://img.shields.io/badge/Redis-7-red)
 ![Stars](https://img.shields.io/github/stars/doing-magic/donig-ai?style=social)
 ![Forks](https://img.shields.io/github/forks/doing-magic/donig-ai?style=social)
@@ -16,85 +19,112 @@
 ![PRs](https://img.shields.io/github/issues-pr/doing-magic/donig-ai)
 ![Last Commit](https://img.shields.io/github/last-commit/doing-magic/donig-ai)
 
-本仓库为 pnpm monorepo：聚合 NestJS 后端、Vue3 管理后台、Next.js Web 内容站与协作应用，并提供 PostgreSQL / Redis 脚本与 Docker 开发环境。
+This repository is a pnpm monorepo that aggregates a NestJS backend, a Vue3 admin panel, a Next.js web content site with collaborative editing, and provides PostgreSQL/Redis scripts along with a Docker-based development environment.
 
 ---
 
-## 目录速览
+## Directory Overview
 
-| 应用/目录 | 技术栈 | 端口(默认) | 说明 |
-|-----------|--------|-----------|------|
-| `apps/server` | NestJS 10 + TypeORM + PostgreSQL + Redis | 8080 | 核心后端服务（权限、用户、组织、文件、任务、监控等） |
-| `apps/admin` | Vue3 + Vite + Element-Plus | 8888 | 管理后台（基于若依思想的重构）通过代理访问后端 |
-| `apps/web` | Next.js 16 + TipTap 协作 | 3001(示例) | 协作式编辑、实时文档、AI 扩展实验空间 |
-| `apps/server/db` | SQL 脚本 | - | MySQL 初始化（兼容旧结构）与 PostgreSQL 初始化（精简）脚本 |
-| `.devcontainer/docker-compose.yml` | Docker | 5432 / 6379 | 本地 Postgres / Redis 快速环境 |
+| App / Directory | Stack | Port (default) | Description |
+|-----------------|-------|----------------|-------------|
+| `apps/server` | NestJS 10 + TypeORM + PostgreSQL + Redis | 8080 | Core backend service (auth, users, orgs, files, tasks, monitoring, AI modules, etc.) |
+| `apps/admin` | Vue3 + Vite + Element-Plus | 8888 | Admin panel (proxy to backend) |
+| `apps/web` | Next.js 16 + TipTap collaboration | 3001 (example) | Collaborative editor, real-time docs, AI extension playground |
+| `apps/server/db` | SQL scripts | - | PostgreSQL initialization and migration scripts |
+| `.devcontainer/docker-compose.yml` | Docker | 5432 / 6379 | Local Postgres / Redis development environment |
 
-> 当前后端配置默认使用 **PostgreSQL** 与 **Redis**（`dev.yml` / `test.yml`），早期 MySQL 脚本保留用于迁移参考。
-
----
-
-## 核心特性概述
-
-### 特性速览
-
-- 配置分离：按 `NODE_ENV` 加载 `dev.yml` / `test.yml`
-- 权限与身份：JWT、RBAC、路由白名单
-- 安全与治理：Helmet、限流、日志与审计
-- 数据与缓存：PostgreSQL + TypeORM、Redis 缓存
-- 开发体验：Docker 一键启服务、Monorepo 统一依赖
+> The backend uses **PostgreSQL** (with pgvector extension) and **Redis** by default (`dev.yml` / `test.yml`).
 
 ---
 
-## 环境要求
+## Core Features
 
-| 组件 | 推荐版本 | 说明 |
-|------|----------|------|
-| Node.js | >= 18 | 统一后端与 Next 最新特性支持 |
-| pnpm | >= 8 | Monorepo 高效包管理 |
-| PostgreSQL | >= 14 (脚本使用 17 镜像) | 主数据库 |
-| Redis | >= 6 | 缓存 / 会话 / 限流 |
-| Git | >= 2.0 | 版本管理 |
-| Docker (可选) | 最新 | 快速启动基础服务 |
+### Highlights
+
+- **AI Module**: Multi-provider management, model configuration, encrypted API Key storage, knowledge base RAG
+- **Knowledge Base**: File upload, document parsing, vector chunking, pgvector semantic search
+- **Config Separation**: Load `dev.yml` / `test.yml` based on `NODE_ENV`
+- **Auth & Identity**: JWT, RBAC, route whitelisting
+- **Security & Governance**: Helmet, rate limiting, logging & auditing
+- **Data & Cache**: PostgreSQL + TypeORM, Redis cache
+- **Developer Experience**: Docker one-click service startup, Monorepo unified dependencies
 
 ---
 
-## 安装与启动
+## AI Module Architecture
 
-### 1. 克隆与进入
-
-```bash
-git clone https://github.com/doing-magic/Doing-Pro.git
-cd Doing-Pro
+```text
+apps/server/src/module/ai/
+├── provider/                # AI Provider Management
+│   ├── entities/
+│   │   ├── provider.entity.ts      # Provider config (multi-user isolation)
+│   │   ├── provider-model.entity.ts # Model configuration
+│   │   └── api-key.entity.ts       # API Key management
+│   ├── provider.service.ts
+│   └── provider.controller.ts
+│
+└── knowledge/               # Knowledge Base & RAG
+    ├── entities/
+    │   ├── knowledge-file.entity.ts  # Knowledge base + file association
+    │   ├── document.entity.ts        # Parsed documents
+    │   ├── chunk.entity.ts           # Document chunks
+    │   ├── embedding.entity.ts       # Vector embeddings (pgvector)
+    │   └── rag-eval.entity.ts        # RAG evaluation & audit
+    ├── knowledge.service.ts
+    └── knowledge.controller.ts
 ```
 
-### 2. 安装依赖（根目录一次性）
+
+## Requirements
+
+| Component | Recommended Version | Notes |
+|-----------|---------------------|-------|
+| Node.js | >= 18 | Required for backend and Next.js compatibility |
+| pnpm | >= 8 | Monorepo package manager |
+| PostgreSQL | >= 14 (scripts use 17 image) | Main database |
+| pgvector | >= 0.5 | Vector search extension |
+| Redis | >= 6 | Cache / sessions / rate limiting |
+| Git | >= 2.0 | Version control |
+| Docker (optional) | Latest | Quick start dependencies |
+
+---
+
+## Installation & Startup
+
+### 1. Clone and enter
+
+```bash
+git clone https://github.com/doing-magic/donig-ai.git
+cd donig-ai
+```
+
+### 2. Install dependencies (root)
 
 ```bash
 pnpm install
 ```
 
-### 3. 启动基础服务（可选：Docker）
+### 3. Start base services (optional: Docker)
 
 ```bash
-# 使用 devcontainer 内的 docker-compose（Postgres + Redis）
+# Use docker-compose in devcontainer (Postgres + Redis)
 pnpm run docker:start
 ```
 
-对应文件：`.devcontainer/docker-compose.yml`
+Compose file: `.devcontainer/docker-compose.yml`
 
-### 4. 数据库初始化
+### 4. Database initialization
 
-PostgreSQL 默认在开发环境由 `synchronize: true` 自动建表。生产/测试环境建议关闭自动同步并使用迁移工具。
+PostgreSQL uses `synchronize: true` for auto table creation in development. For production/testing, disable auto-sync and use migration tools.
 
-### 5. 环境配置文件
+### 5. Configuration files
 
-后端配置路径：`apps/server/src/config/`
+Backend config path: `apps/server/src/config/`
 
-- `dev.yml` 本地开发（默认 127.0.0.1 Postgres + Redis）。
-- `test.yml` 指向云托管 Neon / Redis Cloud。
+- `dev.yml` for local development (default 127.0.0.1 Postgres + Redis)
+- `test.yml` for cloud-hosted Neon / Redis Cloud
 
-关键片段：
+Key example:
 
 ```yaml
 db:
@@ -110,17 +140,20 @@ redis:
   port: 6379
 jwt:
   secretkey: 'you_secretkey'
+# AI key encryption (for key_vaults field encryption)
+KEY_VAULT_SECRET: 'your-32-byte-secret-key-here'
 ```
 
-### 6. 前端环境变量示例 (`apps/admin`)
+### 6. Frontend env example (`apps/admin`)
 
-`.env.development`：
+`.env.development`:
 
 ```env
-VITE_APP_TITLE=Doing 管理后台
+VITE_APP_TITLE=Doing Admin
 VITE_APP_BASE_API=/dev-api
 ```
-代理在 `vite.config.js`：
+
+Proxy in `vite.config.js`:
 
 ```js
 proxy: {
@@ -128,35 +161,35 @@ proxy: {
 }
 ```
 
-### 7. 单应用启动
+### 7. Start individual apps
 
 ```bash
-# 后端
+# Backend
 pnpm run dev:server
-# Admin 前端
+# Admin frontend
 pnpm run dev:admin
-# Web 内容站
+# Web content site
 pnpm run dev:web
 ```
 
-### 8. 并行开发
+### 8. Parallel development
 
-根目录可按需自建并行脚本（如使用 `concurrently`）。
+You can create a concurrent dev script in the root for parallel startups (e.g., using `concurrently`).
 
 ---
 
-## Docker 开发环境
+## Docker Development Environment
 
-文件：`.devcontainer/docker-compose.yml`
+Compose file: `.devcontainer/docker-compose.yml`
 
 ```yaml
 services:
   doing-postgres:
     image: bitnami/postgresql:17.5.0
     environment:
-      - POSTGRESQL_USERNAME=postgres
-      - POSTGRESQL_PASSWORD=123456
-      - POSTGRESQL_DATABASE=doing
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=123456
+      - POSTGRES_DB=doing
     ports:
       - "5432:5432"
   doing-redis:
@@ -166,7 +199,7 @@ services:
       - "6379:6379"
 ```
 
-启动：
+Start:
 
 ```bash
 pnpm run docker:start
@@ -174,15 +207,15 @@ pnpm run docker:start
 
 ---
 
-## 许可证（闭源/商用）
+## License (Proprietary / Commercial)
 
-本项目为闭源（Proprietary）软件，保留所有权利：
+This project is proprietary software. All rights reserved.
 
-- 未经授权，禁止复制、分发、公开传播、转授权、商用使用及去除/修改版权声明；
-- 禁止对源代码进行反向工程、反编译或反汇编；
-- 仅允许在获得授权的范围内用于内部评估或开发测试；
-- 任何违反将可能依据适用法律（含但不限于著作权法、反不正当竞争法、刑法）追究法律责任。
+- Unauthorized copying, distribution, public transmission, sublicensing, commercial use, and removal/modification of copyright notices are prohibited.
+- Reverse engineering, decompilation, or disassembly of the source code is prohibited.
+- Use is only permitted within the scope of authorization for internal evaluation or development testing.
+- Violations may be subject to legal action under applicable laws (including but not limited to copyright law, unfair competition law, and criminal law).
 
-如需获取商用授权或合作，请通过仓库 Issues 与仓库所有者联系。
+For commercial licensing or collaboration, please open an issue to contact the repository owner.
 
-—— Copyright © doing‑magic. All rights reserved.
+— Copyright © doing‑hub. All rights reserved.
