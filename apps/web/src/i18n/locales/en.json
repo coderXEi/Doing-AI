@@ -271,7 +271,13 @@
     "createAccount": "Create an account",
     "signUpWithGoogle": "Sign up with Google",
     "haveAccount": "Already have an account?",
-    "logIn": "Log in"
+    "logIn": "Log in",
+    "nameRequired": "Name is required",
+    "emailInvalid": "Please enter a valid email address",
+    "passwordMinLength": "Password must be at least 8 characters",
+    "passwordLowercase": "Password must contain at least one lowercase letter",
+    "passwordUppercase": "Password must contain at least one uppercase letter",
+    "passwordNumber": "Password must contain at least one number"
   },
   "pricing": {
     "title": "Pricing",

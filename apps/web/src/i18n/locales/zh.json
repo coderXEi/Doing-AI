@@ -271,7 +271,14 @@
     "createAccount": "创建账户",
     "signUpWithGoogle": "使用 Google 注册",
     "haveAccount": "已有账户？",
-    "logIn": "登录"
+    "logIn": "登录",
+    "passwordValidation": "密码必须包含至少一个小写字母、一个大写字母和一个数字。",
+    "nameRequired": "姓名不能为空",
+    "emailInvalid": "请输入有效的邮箱地址",
+    "passwordMinLength": "密码必须至少包含8个字符",
+    "passwordLowercase": "密码必须包含至少一个小写字母",
+    "passwordUppercase": "密码必须包含至少一个大写字母",
+    "passwordNumber": "密码必须包含至少一个数字"
   },
   "pricing": {
     "title": "定价",
@@ -281,6 +288,9 @@
     "table": {
       "usage": "使用量",
       "features": "功能",
+      "planFree": "免费计划",
+      "planStartup": "启动计划",
+      "planEnterprise": "企业计划",
       "support": "支持",
       "members": "成员",
       "transactions": "交易",
