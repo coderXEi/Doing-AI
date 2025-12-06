@@ -1,15 +1,12 @@
 import type { ReactNode } from 'react';
-
 import { SidebarWrapper } from '@/components/dashboard/sidebar';
-
 import { cn } from '@/lib/utils';
 import { RootClientProvider } from '@/provider/query-client';
 import { UserProvider } from '@/provider/user-context';
-
-import * as srv from '@/services';
+import * as api from '@/services/user';
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const res = await srv.currentUser();
+  const res = await api.currentUser();
   return (
     <RootClientProvider>
       <UserProvider user={res.user}>

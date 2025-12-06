@@ -105,9 +105,7 @@ export interface RestorePagePayload {
  * Page list response payload.
  */
 export interface PageListRes {
-  data: {
-    pages: Page[];
-  };
+  data: any;
 }
 
 /**

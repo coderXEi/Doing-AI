@@ -47,21 +47,21 @@ import { Button } from '../ui/button';
 import { queryClient } from '@/provider/query-client';
 import { useUser } from '@/provider/user-context';
 
-import * as srv from '@/services';
+import * as srv from '@/services/document';
 
 export function Aside() {
   const user = useUser();
   const { data: pages, refetch } = useQuery({
     queryKey: ['pages'],
     queryFn: async () => {
-      return (await srv.fetchPageList()).data.pages;
+      return (await srv.fetchPageList()).data;
     },
   });
 
   const { data: trashPages, refetch: refetchTrash } = useQuery({
     queryKey: ['trashPages'],
     queryFn: async () => {
-      return (await srv.fetchTrashPages()).data.pages;
+      return (await srv.fetchTrashPages()).data;
     },
   });
 

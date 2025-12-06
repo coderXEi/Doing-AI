@@ -8,7 +8,7 @@ import * as Y from 'yjs';
 import '@blocknote/shadcn/style.css';
 import { toast } from 'sonner';
 
-import * as srv from '@/services';
+import * as api from '@/services/document';
 import { debounce } from '@/utils/debounce';
 import { queryClient } from '@/utils/query-client';
 
@@ -29,7 +29,7 @@ const Page = () => {
       if (!documentId) {
         return;
       }
-      return (await srv.fetchPageDetail(documentId)).data;
+      return (await api.fetchPageDetail(documentId)).data;
     },
     enabled: !!documentId,
   });
@@ -37,7 +37,7 @@ const Page = () => {
   // 发布文档 mutation
   const publishMutation = useMutation({
     mutationFn: async () => {
-      return await srv.publishPage(documentId);
+      return await api.publishPage(documentId);
     },
     onSuccess: (data) => {
       toast.success(`文档已发布，当前版本: v${data.data.version}`);
@@ -109,7 +109,7 @@ const Page = () => {
         return;
       }
       const title = (e.target as HTMLDivElement).textContent;
-      srv.updatePage({
+      api.updatePage({
         documentId: page?.documentId,
         title,
       });

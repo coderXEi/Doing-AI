@@ -17,7 +17,7 @@ import { useForm } from 'react-hook-form';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form';
 import { toast } from 'sonner';
-import * as srv from '@/services';
+import * as api from '@/services/user';
 
 const Login = () => {
   const t = useTranslations('login');
@@ -35,7 +35,7 @@ const Login = () => {
 
   const handleSubmit = async (values: any) => {
     try {
-      const res = await srv.login({
+      const res = await api.login({
         ...values,
       });
 

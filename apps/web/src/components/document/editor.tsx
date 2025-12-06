@@ -17,7 +17,7 @@ import type * as Y from 'yjs';
 
 import { Mention } from '@/blocks/mention';
 
-import * as srv from '@/services';
+import * as api from '@/services/document';
 import type { User } from '@/types/api';
 import { debounce } from '@/utils/debounce';
 
@@ -83,7 +83,7 @@ export function DocEditor(props: DocEditorProps) {
   useEffect(() => {
     saveContentRef.current = debounce(async (content: any) => {
       try {
-        await srv.saveDocumentContent(pageId, content);
+        await api.saveDocumentContent(pageId, content);
         console.log('Document content auto-saved');
       } catch (error) {
         console.error('Failed to auto-save document content:', error);
@@ -120,7 +120,7 @@ export function DocEditor(props: DocEditorProps) {
   ): Promise<DefaultReactSuggestionItem[]> => {
     const items: DefaultReactSuggestionItem[] = [];
     // Fetch remote pages
-    const res = await srv.fetchPageList();
+    const res = await api.fetchPageList();
     const pages = res.data.pages;
 
     for (const page of pages) {
