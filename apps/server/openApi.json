@@ -3942,6 +3942,31 @@
           }
         }
       }
+    },
+    "/api/ai/provider/invoke": {
+      "get": {
+        "operationId": "ProviderController_deepseek",
+        "summary": "AI-列表",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProviderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "文档管理"
+        ]
+      }
     }
   },
   "info": {
@@ -5261,6 +5286,100 @@
       "UpdateOperlogDto": {
         "type": "object",
         "properties": {}
+      },
+      "CreateProviderDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "服务商名称",
+            "example": "OpenAI Official"
+          },
+          "description": {
+            "type": "string",
+            "description": "服务商描述",
+            "example": "OpenAI 官方 API"
+          },
+          "iconUrl": {
+            "type": "string",
+            "description": "服务商图标URL"
+          },
+          "baseUrl": {
+            "type": "string",
+            "description": "API基础URL",
+            "example": "https://api.openai.com"
+          },
+          "apiKey": {
+            "type": "string",
+            "description": "API密钥",
+            "example": "sk-xxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "proxyUrl": {
+            "type": "string",
+            "description": "API代理地址（可选）",
+            "example": "https://proxy.example.com"
+          },
+          "config": {
+            "type": "object",
+            "description": "扩展配置信息（JSON）",
+            "example": {
+              "apiVersion": "2023-12-01-preview",
+              "deployment": "gpt-4",
+              "organization": "org-xxxxxx"
+            }
+          },
+          "supportedModels": {
+            "description": "支持的模型列表",
+            "example": [
+              "gpt-3.5-turbo",
+              "gpt-4",
+              "gpt-4-turbo"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "priority": {
+            "type": "number",
+            "description": "优先级（0-100，数字越大优先级越高）",
+            "example": 50,
+            "minimum": 0,
+            "maximum": 100
+          },
+          "maxRequestsPerMinute": {
+            "type": "number",
+            "description": "每分钟最大请求数",
+            "example": 60,
+            "minimum": 1
+          },
+          "maxTokensPerRequest": {
+            "type": "number",
+            "description": "每次请求最大token数",
+            "example": 4096,
+            "minimum": 1
+          },
+          "docUrl": {
+            "type": "string",
+            "description": "文档链接",
+            "example": "https://platform.openai.com/docs"
+          },
+          "signupUrl": {
+            "type": "string",
+            "description": "注册链接",
+            "example": "https://platform.openai.com/signup"
+          },
+          "createdBy": {
+            "type": "number",
+            "description": "创建人ID"
+          }
+        },
+        "required": [
+          "name",
+          "baseUrl",
+          "apiKey",
+          "createdBy"
+        ]
       }
     }
   }

@@ -46,6 +46,9 @@ ormlogs.log*
 # dotenv environment variable files
 .env
 .env.production
+.env.development
+/apps/server/.env.development
+/apps/server/.env.test
 prod.yml
 
 

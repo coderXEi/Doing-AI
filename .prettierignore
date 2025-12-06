@@ -5,6 +5,7 @@ build
 es
 lib
 logs
+.npmrc
 
 # dependencies
 node_modules

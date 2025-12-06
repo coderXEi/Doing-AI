@@ -1,4 +1,5 @@
 import { Module, Global } from '@nestjs/common';
+import { join } from 'node:path';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { APP_GUARD } from '@nestjs/core';
@@ -22,6 +23,7 @@ import configuration from './config/index';
       cache: true,
       load: [configuration],
       isGlobal: true,
+      envFilePath: [`.env.${process.env.NODE_ENV}`],
     }),
     // Database configuration
     TypeOrmModule.forRootAsync({
