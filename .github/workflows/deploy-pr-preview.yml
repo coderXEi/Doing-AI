@@ -1,6 +1,5 @@
-# -------- Deploy Pr Preview --------
-
-name: Deploy Pr Preview
+# -------- Deploy PR Preview --------
+name: Deploy PR Preview
 
 on:
   pull_request:
@@ -22,7 +21,7 @@ jobs:
         with:
           node-version: 22
 
-      # Install dependencies (root)
+      # Install dependencies
       - name: Install Dependencies
         working-directory: apps/web
         run: npm install --legacy-peer-deps
@@ -37,28 +36,26 @@ jobs:
         working-directory: apps/web
         run: npm install -g vercel
 
-      # Preview Deploy (PR only)
+      # Preview Deploy
       - name: Vercel Deploy (Preview)
-        if: github.event_name == 'pull_request'
-        working-directory: apps/web
-        continue-on-error: true
+        # 不需要 if，因为整个 workflow 只有 PR 会触发
         id: preview-web
+        continue-on-error: true
+        working-directory: apps/web
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-       run: |
-          URL=$(vercel deploy \
-            --token ${{ secrets.VERCEL_TOKEN }} \)
-
+        run: |
+          URL=$(vercel deploy --token $VERCEL_TOKEN)
           echo "url=$URL" >> $GITHUB_OUTPUT
           echo "Preview URL: $URL"
-      # 向 PR 评论区写入预览链接（自动更新）
 
+      # 向 PR 评论区写入预览链接（自动更新）
       - name: Comment Preview URL
+        if: steps.preview-web.outcome == 'success'
         uses: actions-cool/maintain-one-comment@v3
-        if: ${{ steps.preview-web.outcome == 'success' }}
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          number: ${{ steps.pr.outputs.id }}
+          number: ${{ github.event.pull_request.number }}
           body: |
             🚀 **Preview is ready!**
             👉 ${{ steps.preview-web.outputs.url }}
@@ -67,11 +64,11 @@ jobs:
 
       # 部署失败时写失败评论
       - name: Comment Failed Preview
+        if: steps.preview-web.outcome == 'failure'
         uses: actions-cool/maintain-one-comment@v3
-        if: ${{ steps.preview-web.outcome == 'failure' }}
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          number: ${{ steps.pr.outputs.id }}
+          number: ${{ github.event.pull_request.number }}
           body: |
             ❌ Preview deploy failed.
             <!-- AUTO_PREVIEW_HOOK -->
