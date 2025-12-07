@@ -1,16 +1,26 @@
-import { Entity, Column, PrimaryColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { Entity, Column, PrimaryColumn, PrimaryGeneratedColumn } from 'typeorm';
+import { BaseEntity } from 'src/common/entities/base';
 
 /** AI 服务商下的模型表。 缓存 */
-@Entity('ai_provider-models', { comment: 'AI 模型表' })
-export class AiModelEntity {
-  @PrimaryColumn({ type: 'varchar', length: 150, name: 'id', comment: '模型 ID' })
-  public id: string;
+@Entity('ai_provider-model', { comment: 'AI 模型表' })
+export class ProviderModelEntity extends BaseEntity {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @PrimaryColumn({
+    type: 'varchar',
+    length: 64,
+    name: 'model_id',
+    comment: 'modelId 唯一标识',
+    unique: true,
+  })
+  public modelId: string;
 
   @PrimaryColumn({ type: 'varchar', length: 64, name: 'provider_id', comment: '关联 provider id' })
   public providerId: string;
 
-  @PrimaryColumn({ type: 'text', name: 'user_id', comment: '用户 ID' })
-  public userId: string;
+  @PrimaryColumn({ type: 'int', name: 'user_id', comment: '用户 ID' })
+  public userId: number;
 
   @Column({ type: 'varchar', length: 200, name: 'display_name', nullable: true })
   public displayName: string | null;
@@ -23,15 +33,6 @@ export class AiModelEntity {
 
   @Column({ type: 'boolean', name: 'enabled', default: true })
   public enabled: boolean;
-
-  @Column({
-    type: 'varchar',
-    length: 20,
-    name: 'type',
-    nullable: true,
-    comment: 'chat/embedding/etc',
-  })
-  public type: string | null;
 
   @Column({ type: 'integer', name: 'sort', default: 0 })
   public sort: number;
@@ -59,10 +60,4 @@ export class AiModelEntity {
 
   @Column({ type: 'timestamptz', name: 'accessed_at', nullable: true })
   public accessedAt: Date | null;
-
-  @CreateDateColumn({ type: 'timestamptz', name: 'created_at' })
-  public createdAt: Date;
-
-  @UpdateDateColumn({ type: 'timestamptz', name: 'updated_at' })
-  public updatedAt: Date;
 }

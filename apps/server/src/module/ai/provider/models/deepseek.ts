@@ -1,4 +1,4 @@
-const DeepSeek: any = {
+export const DeepSeekProvider: any = {
   chatModels: [],
   checkModel: 'deepseek-chat',
   description:
@@ -11,10 +11,7 @@ const DeepSeek: any = {
     proxyUrl: {
       placeholder: 'https://api.deepseek.com',
     },
-    sdkType: 'openai',
     showModelFetcher: true,
   },
   url: 'https://deepseek.com',
 };
-
-export default DeepSeek;

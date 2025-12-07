@@ -27,13 +27,23 @@ export abstract class BaseEntity extends BaseStatusEntity {
   @Column({ type: 'varchar', name: 'create_by', length: 64, default: '', comment: '创建者' })
   public createBy: string;
 
-  @CreateDateColumn({ type: 'timestamp', name: 'create_time', default: null, comment: '创建时间' })
+  @CreateDateColumn({
+    type: 'timestamptz',
+    name: 'create_time',
+    default: null,
+    comment: '创建时间',
+  })
   public createTime: Date;
 
   @Column({ type: 'varchar', name: 'update_by', length: 64, default: '', comment: '更新者' })
   public updateBy: string;
 
-  @UpdateDateColumn({ type: 'timestamp', name: 'update_time', default: null, comment: '更新时间' })
+  @UpdateDateColumn({
+    type: 'timestamptz',
+    name: 'update_time',
+    default: null,
+    comment: '更新时间',
+  })
   public updateTime: Date;
 
   @Column({ type: 'varchar', name: 'remark', length: 500, default: null, comment: '备注' })

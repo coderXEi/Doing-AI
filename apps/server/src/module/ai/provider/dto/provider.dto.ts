@@ -232,3 +232,31 @@ export class ToggleProviderDto {
   @IsNumber()
   updatedBy?: number;
 }
+
+export class ProviderModelDto {
+  @ApiProperty({ description: '模型 ID', required: false })
+  @IsOptional()
+  @IsString()
+  id?: string;
+
+  @ApiProperty({ description: '显示名', required: false })
+  @IsOptional()
+  @IsString()
+  displayName?: string;
+
+  @ApiProperty({ description: '模型配置', required: false })
+  @IsOptional()
+  @IsObject()
+  config?: Record<string, any>;
+}
+
+export class SyncProviderModelsDto {
+  @ApiProperty({ description: '服务商 providerId' })
+  @IsOptional()
+  @IsString()
+  providerId: string;
+
+  // @ApiProperty({ description: '模型列表', type: 'array', required: true })
+  // @IsArray()
+  // models: ProviderModelDto[];
+}

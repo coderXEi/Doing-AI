@@ -3943,28 +3943,93 @@
         }
       }
     },
-    "/api/ai/provider/invoke": {
-      "get": {
-        "operationId": "ProviderController_deepseek",
-        "summary": "AI-列表",
+    "/api/ai/provider": {
+      "post": {
+        "operationId": "ProviderController_createProvider",
+        "summary": "创建模型服务商",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "文档管理"
+        ]
+      }
+    },
+    "/api/ai/provider/models/sync": {
+      "post": {
+        "operationId": "ProviderController_syncModels",
+        "summary": "同步模型列表",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateProviderDto"
+                "$ref": "#/components/schemas/SyncProviderModelsDto"
               }
             }
           }
         },
         "responses": {
-          "200": {
+          "201": {
             "description": ""
           }
         },
         "tags": [
           "文档管理"
+        ]
+      }
+    },
+    "/api/ai/runner": {
+      "post": {
+        "operationId": "RunnerController_runnerSimple",
+        "summary": "简单运行模型",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunModelDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Run"
+        ]
+      }
+    },
+    "/api/ai/runner/stream": {
+      "post": {
+        "operationId": "RunnerController_runnerSimpleStream",
+        "summary": "简单流运行模型",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunModelDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Run"
         ]
       }
     }
@@ -5287,98 +5352,46 @@
         "type": "object",
         "properties": {}
       },
-      "CreateProviderDto": {
+      "SyncProviderModelsDto": {
         "type": "object",
         "properties": {
-          "name": {
+          "providerId": {
             "type": "string",
-            "description": "服务商名称",
-            "example": "OpenAI Official"
-          },
-          "description": {
-            "type": "string",
-            "description": "服务商描述",
-            "example": "OpenAI 官方 API"
-          },
-          "iconUrl": {
-            "type": "string",
-            "description": "服务商图标URL"
-          },
-          "baseUrl": {
-            "type": "string",
-            "description": "API基础URL",
-            "example": "https://api.openai.com"
-          },
-          "apiKey": {
-            "type": "string",
-            "description": "API密钥",
-            "example": "sk-xxxxxxxxxxxxxxxxxxxxxx"
-          },
-          "proxyUrl": {
-            "type": "string",
-            "description": "API代理地址（可选）",
-            "example": "https://proxy.example.com"
-          },
-          "config": {
-            "type": "object",
-            "description": "扩展配置信息（JSON）",
-            "example": {
-              "apiVersion": "2023-12-01-preview",
-              "deployment": "gpt-4",
-              "organization": "org-xxxxxx"
-            }
-          },
-          "supportedModels": {
-            "description": "支持的模型列表",
-            "example": [
-              "gpt-3.5-turbo",
-              "gpt-4",
-              "gpt-4-turbo"
-            ],
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "priority": {
-            "type": "number",
-            "description": "优先级（0-100，数字越大优先级越高）",
-            "example": 50,
-            "minimum": 0,
-            "maximum": 100
-          },
-          "maxRequestsPerMinute": {
-            "type": "number",
-            "description": "每分钟最大请求数",
-            "example": 60,
-            "minimum": 1
-          },
-          "maxTokensPerRequest": {
-            "type": "number",
-            "description": "每次请求最大token数",
-            "example": 4096,
-            "minimum": 1
-          },
-          "docUrl": {
-            "type": "string",
-            "description": "文档链接",
-            "example": "https://platform.openai.com/docs"
-          },
-          "signupUrl": {
-            "type": "string",
-            "description": "注册链接",
-            "example": "https://platform.openai.com/signup"
-          },
-          "createdBy": {
-            "type": "number",
-            "description": "创建人ID"
+            "description": "服务商 providerId"
           }
         },
         "required": [
-          "name",
-          "baseUrl",
-          "apiKey",
-          "createdBy"
+          "providerId"
+        ]
+      },
+      "RunModelDto": {
+        "type": "object",
+        "properties": {
+          "providerId": {
+            "type": "string",
+            "description": "服务商 providerId"
+          },
+          "model": {
+            "type": "string",
+            "description": "模型 ID"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "用户输入的 prompt"
+          },
+          "temperature": {
+            "type": "number",
+            "description": "可选：temperature"
+          },
+          "max_tokens": {
+            "type": "number",
+            "description": "可选：max_tokens"
+          }
+        },
+        "required": [
+          "providerId",
+          "model",
+          "prompt"
         ]
       }
     }
