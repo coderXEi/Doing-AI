@@ -4032,6 +4032,30 @@
           "AI Run"
         ]
       }
+    },
+    "/api/ai/runner/sse": {
+      "post": {
+        "operationId": "RunnerController_runnerSimpleSse",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunModelDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Run"
+        ]
+      }
     }
   },
   "info": {
