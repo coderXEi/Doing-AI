@@ -77,26 +77,22 @@ export class RunnerController {
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('Connection', 'keep-alive');
     res.flushHeaders();
-    const stream = new Readable({ read() {} });
+
     const llm = new ChatDeepSeek({
       model,
       temperature: 0,
     });
 
-    (async () => {
-      try {
-        for await (const chunk of await llm.stream(prompt)) {
-          res.write(`data: ${JSON.stringify(chunk)}\n\n`);
-          // stream.push(`${JSON.stringify(chunk)}\n`);
-        }
-        res.write(`data: [DONE]\n\n`);
-      } catch (err) {
-        console.error('[LLM Stream Error]', err);
-        stream.push(`${JSON.stringify({ error: 'stream_error', detail: err.message })}\n`);
-      } finally {
-        stream.push(null); // ensure stream ends
+    try {
+      for await (const chunk of await llm.stream(prompt)) {
+        res.write(`data: ${JSON.stringify(chunk)}\n\n`);
       }
-    })();
-    return stream;
+      res.write(`data: [DONE]\n\n`);
+    } catch (err) {
+      console.error('[LLM Stream Error]', err);
+      res.write(`data: ${JSON.stringify({ error: 'stream_error', detail: err.message })}\n\n`);
+    } finally {
+      res.end(); // 自动断开 SSE 连接
+    }
   }
 }
