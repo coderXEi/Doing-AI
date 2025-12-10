@@ -39,10 +39,6 @@ const nextConfig: NextConfig = {
           }
         : false,
   },
-  typescript: {
-    // !! 在构建时忽略类型检查
-    ignoreBuildErrors: true,
-  },
 };
 const withMDX = createMDX({
   options: {
