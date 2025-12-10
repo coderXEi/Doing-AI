@@ -4,6 +4,8 @@ import { cn } from '@/lib/utils';
 import { RootClientProvider } from '@/provider/query-client';
 import { UserProvider } from '@/provider/user-context';
 import * as api from '@/services/user';
+import 'antd/dist/antd.css';
+import 'antd/dist/reset.css';
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const res = await api.currentUser();

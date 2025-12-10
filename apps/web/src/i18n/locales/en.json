@@ -259,7 +259,8 @@
     "signUpWithGoogle": "Sign up with Google",
     "noAccount": "Don't have an account?",
     "signUp": "Sign up",
-    "login": "Login"
+    "login": "Login",
+    "success": "Login success"
   },
   "signup": {
     "title": "Start your free trial",
