@@ -1,6 +1,4 @@
-// shadcn theme
 import '@blocknote/shadcn/style.css';
-// Language pack
 import { zh } from '@blocknote/core/locales';
 import type { BlockNoteEditor, PartialBlock } from '@blocknote/core';
 import { filterSuggestionItems } from '@blocknote/core/extensions';
@@ -30,7 +28,7 @@ import type { HocuspocusProvider } from '@hocuspocus/provider';
 import { addRelatedTopics, makeInformal } from './customAIMenuItems';
 import type * as Y from 'yjs';
 import { createCustomChatTransport } from './custom-chat-transport';
-import { en as aiEn } from '@blocknote/xl-ai/locales';
+import { zh as aiZh } from '@blocknote/xl-ai/locales';
 import '@blocknote/xl-ai/style.css';
 
 import { Mention } from '@/blocks/mention';
@@ -158,15 +156,14 @@ export function DocEditor(props: DocEditorProps) {
       schema,
       dictionary: {
         ...zh,
-        ai: aiEn, // add default translations for the AI extension
+        ai: aiZh,
       },
       extensions: [
         AIExtension({
           transport: createCustomChatTransport({
-            api: '/api/ai/runner/stream',
+            api: '/api/ai/runner/augment/rewrite',
             providerId: 'deepseek',
             model: 'deepseek-chat',
-            systemMessage: '你是一个专业的文档助手，帮助用户编写和优化文档内容。',
           }),
         }),
       ],
