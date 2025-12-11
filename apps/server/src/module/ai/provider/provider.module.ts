@@ -9,5 +9,6 @@ import { ProviderModelEntity } from './entities/provider-model.entity';
   imports: [TypeOrmModule.forFeature([ProviderEntity, ProviderModelEntity])],
   controllers: [ProviderController],
   providers: [ProviderService],
+  exports: [ProviderService], // 导出供其他模块使用
 })
 export class ProviderModule {}

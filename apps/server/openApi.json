@@ -3958,6 +3958,21 @@
         ]
       }
     },
+    "/api/ai/provider/glm": {
+      "post": {
+        "operationId": "ProviderController_createGLMProvider",
+        "summary": "创建 GLM 服务商",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "文档管理"
+        ]
+      }
+    },
     "/api/ai/provider/models/sync": {
       "post": {
         "operationId": "ProviderController_syncModels",

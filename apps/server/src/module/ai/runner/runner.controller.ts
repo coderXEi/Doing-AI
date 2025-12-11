@@ -4,7 +4,9 @@ import { Response } from 'express';
 import { NotRequireAuth } from 'src/module/system/user/user.decorator';
 import { RunModelDto } from './dto/index.dto';
 import { ChatDeepSeek } from '@langchain/deepseek';
+import { ChatZhipuAI } from '@langchain/community/chat_models/zhipuai';
 import { AxiosService } from 'src/module/common/axios/axios.service';
+import { ProviderService } from '../provider/provider.service';
 import { Readable } from 'node:stream';
 import { IsString, IsOptional, IsNumber } from 'class-validator';
 
@@ -13,20 +15,72 @@ import { IsString, IsOptional, IsNumber } from 'class-validator';
 @NotRequireAuth()
 @Controller('ai/runner')
 export class RunnerController {
-  constructor(private readonly axiosService: AxiosService) {}
+  constructor(
+    private readonly axiosService: AxiosService,
+    private readonly providerService: ProviderService,
+  ) {}
+
+  /**
+   * 根据 providerId 创建对应的 LLM 实例
+   */
+  private async createLLM(providerId: string, model: string, temperature?: number) {
+    let apiKey: string | undefined;
+    let provider: any = null;
+
+    // 尝试从数据库获取 provider 配置
+    try {
+      provider = await this.providerService.getProviderByProviderId(providerId);
+      if (provider) {
+        apiKey = provider.settings?.apiKey;
+      }
+    } catch (error) {
+      console.warn(`Failed to fetch provider ${providerId} from database:`, error);
+    }
+
+    // 根据 providerId 选择不同的 AI 服务
+    switch (providerId.toLowerCase()) {
+      case 'deepseek': {
+        const dsApiKey = apiKey || process.env.DEEPSEEK_API_KEY;
+        return new ChatDeepSeek({
+          apiKey: dsApiKey,
+          model,
+          temperature: temperature ?? 0,
+        });
+      }
+
+      case 'glm':
+      case 'zhipu':
+      case 'zhipuai': {
+        // GLM 使用默认 API Key（如果数据库中没有配置）
+        const glmApiKey = apiKey || process.env.ZHIPU_API_KEY;
+        return new ChatZhipuAI({
+          zhipuAIApiKey: glmApiKey,
+          model,
+          temperature: temperature ?? 0,
+        });
+      }
+
+      default:
+        throw new Error(`Unsupported provider: ${providerId}`);
+    }
+  }
 
   @ApiOperation({ summary: '简单运行模型' })
   @ApiBody({ type: RunModelDto, required: true })
   @Post()
-  async runnerSimple(@Body() body: RunModelDto) {
-    const { providerId, model, prompt } = body;
+  async runnerSimple(@Body() body: RunModelDto): Promise<any> {
+    const { providerId, model, prompt, temperature } = body;
     if (!providerId) return {};
     if (!model) return {};
-    const llm = new ChatDeepSeek({
-      model,
-      temperature: 0,
-    });
-    return await llm.invoke(prompt);
+
+    try {
+      const llm = await this.createLLM(providerId, model, temperature);
+      return await llm.invoke(prompt);
+    } catch (error: any) {
+      return {
+        error: error.message || 'Failed to run model',
+      };
+    }
   }
 
   @ApiOperation({ summary: '简单流运行模型' })
@@ -39,7 +93,7 @@ export class RunnerController {
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('Connection', 'keep-alive');
 
-    const { providerId, model, prompt } = body;
+    const { providerId, model, prompt, temperature } = body;
     if (!providerId) {
       res.status(400).end('providerId missing');
       return;
@@ -47,13 +101,9 @@ export class RunnerController {
 
     const stream = new Readable({ read() {} });
 
-    const llm = new ChatDeepSeek({
-      model,
-      temperature: 0,
-    });
-
     (async () => {
       try {
+        const llm = await this.createLLM(providerId, model, temperature);
         for await (const chunk of await llm.stream(prompt)) {
           stream.push(`${JSON.stringify(chunk)}\n`);
         }
@@ -70,7 +120,7 @@ export class RunnerController {
 
   @Post('/sse')
   async runnerSimpleSse(@Body() body: RunModelDto, @Res() res: Response) {
-    const { providerId, model, prompt } = body;
+    const { providerId, model, prompt, temperature } = body;
     if (!providerId) return;
     // SSE headers
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
@@ -78,12 +128,8 @@ export class RunnerController {
     res.setHeader('Connection', 'keep-alive');
     res.flushHeaders();
 
-    const llm = new ChatDeepSeek({
-      model,
-      temperature: 0,
-    });
-
     try {
+      const llm = await this.createLLM(providerId, model, temperature);
       for await (const chunk of await llm.stream(prompt)) {
         res.write(`data: ${JSON.stringify(chunk)}\n\n`);
       }

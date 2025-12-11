@@ -25,4 +25,10 @@ export class ProviderService {
     const saveModels = await this.modelRepo.save(models);
     return ResultData.ok(saveModels);
   }
+  /** 根据 providerId 获取 Provider */
+  async getProviderByProviderId(providerId: string): Promise<ProviderEntity | null> {
+    return await this.providerRepo.findOne({
+      where: { providerId },
+    });
+  }
 }
