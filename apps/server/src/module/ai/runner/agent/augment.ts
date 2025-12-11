@@ -18,7 +18,7 @@ export function injectDocumentStateMessages(messages: any[]): any[] {
               ? [
                   {
                     type: 'text' as const,
-                    text: `This is the latest state of the selection (ignore previous selections, you MUST issue operations against this latest version of the selection):`,
+                    text: `This is the latest state of the selection (ignore previous selections, you MUST issue operations against this latest version of the selection): ${JSON.stringify(documentState.selectedBlocks)}`,
                   },
                   {
                     type: 'text' as const,
@@ -27,7 +27,7 @@ export function injectDocumentStateMessages(messages: any[]): any[] {
                   {
                     type: 'text' as const,
                     text: `This is the latest state of the entire document (INCLUDING the selected text),
-you can use this to find the selected text to understand the context (but you MUST NOT issue operations against this document, you MUST issue operations against the selection):`,
+you can use this to find the selected text to understand the context (but you MUST NOT issue operations against this document, you MUST issue operations against the selection): ${JSON.stringify(documentState.blocks)}`,
                   },
                   {
                     type: 'text' as const,

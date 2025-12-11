@@ -161,7 +161,7 @@ export function DocEditor(props: DocEditorProps) {
       extensions: [
         AIExtension({
           transport: createCustomChatTransport({
-            api: '/api/ai/runner/augment/rewrite',
+            api: `${process.env.NEXT_PUBLIC_API_URL}/api/ai/runner/augment/rewrite`,
             providerId: 'deepseek',
             model: 'deepseek-chat',
           }),
