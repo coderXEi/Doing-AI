@@ -34,4 +34,12 @@ export class RunModelDto {
   @IsOptional()
   @IsNumber()
   max_tokens?: number;
+
+  @ApiProperty({ description: '消息上下文', required: false })
+  @IsOptional()
+  @IsArray()
+  messages?: [];
+
+  @IsOptional()
+  toolDefinitions?: any;
 }

@@ -17,6 +17,7 @@
   "dependencies": {
     "@ariakit/react": "^0.4.20",
     "@blocknote/core": "^0.44.2",
+    "@floating-ui/react": "^0.27.13",
     "@blocknote/react": "^0.44.2",
     "@blocknote/shadcn": "^0.44.2",
     "@blocknote/xl-ai": "0.44.2",
@@ -49,6 +50,7 @@
     "@styleglide/kit-view-provider": "^0.0.8",
     "@tanstack/react-query": "^5.84.2",
     "@tiptap/extensions": "^3.11.1",
+    "@tiptap/react":"3.13.0",
     "@types/mdx": "^2.0.13",
     "@upstash/ratelimit": "^2.0.7",
     "@upstash/redis": "^1.34.5",

@@ -1,5 +1,5 @@
-import { Controller, Get, Query, Post, Body, Res, Sse } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBody, ApiProperty } from '@nestjs/swagger';
+import { Controller, Post, Body, Res } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiBody } from '@nestjs/swagger';
 import { Response } from 'express';
 import { NotRequireAuth } from 'src/module/system/user/user.decorator';
 import { RunModelDto } from './dto/index.dto';
@@ -8,7 +8,8 @@ import { ChatZhipuAI } from '@langchain/community/chat_models/zhipuai';
 import { AxiosService } from 'src/module/common/axios/axios.service';
 import { ProviderService } from '../provider/provider.service';
 import { Readable } from 'node:stream';
-import { IsString, IsOptional, IsNumber } from 'class-validator';
+import createAugmentAgent from './agent/augment';
+import { createDeepSeek } from '@ai-sdk/deepseek';
 
 @ApiTags('AI Run')
 // No authentication required for AI provider module
@@ -116,6 +117,33 @@ export class RunnerController {
     })();
 
     stream.pipe(res);
+  }
+
+  @Post('/augment/rewrite')
+  async runnerSimpleWrite(@Body() body: RunModelDto, @Res() res: Response) {
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders();
+    const deepseek = createDeepSeek();
+    const { providerId, model: modelType, messages, toolDefinitions } = body;
+    if (!providerId) return;
+    const result = createAugmentAgent({
+      model: deepseek(modelType),
+      messages,
+      toolDefinitions,
+    });
+
+    const response = result.toUIMessageStreamResponse();
+    const reader = response.body.getReader();
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const text = new TextDecoder().decode(value);
+      res.write(text);
+    }
+    res.end();
   }
 
   @Post('/sse')

@@ -4048,6 +4048,30 @@
         ]
       }
     },
+    "/api/ai/runner/augment/rewrite": {
+      "post": {
+        "operationId": "RunnerController_runnerSimpleWrite",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunModelDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Run"
+        ]
+      }
+    },
     "/api/ai/runner/sse": {
       "post": {
         "operationId": "RunnerController_runnerSimpleSse",
@@ -5425,6 +5449,13 @@
           "max_tokens": {
             "type": "number",
             "description": "可选：max_tokens"
+          },
+          "messages": {
+            "description": "消息上下文",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
