@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Res } from '@nestjs/common';
+import { Controller, Post, Body, Res, Sse, MessageEvent } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBody } from '@nestjs/swagger';
 import { Response } from 'express';
 import { NotRequireAuth } from 'src/module/system/user/user.decorator';
@@ -10,9 +10,9 @@ import { ProviderService } from '../provider/provider.service';
 import { Readable } from 'node:stream';
 import createAugmentAgent from './agent/augment';
 import { createDeepSeek } from '@ai-sdk/deepseek';
+import { Stream } from 'src/common/decorators/stream.decorator';
 
 @ApiTags('AI Run')
-// No authentication required for AI provider module
 @NotRequireAuth()
 @Controller('ai/runner')
 export class RunnerController {
@@ -88,7 +88,6 @@ export class RunnerController {
   @ApiBody({ type: RunModelDto, required: true })
   @Post('/stream')
   async runnerSimpleStream(@Body() body: RunModelDto, @Res() res: Response) {
-    // 设置 Chunked 响应头
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Transfer-Encoding', 'chunked');
     res.setHeader('Cache-Control', 'no-cache');
@@ -120,11 +119,10 @@ export class RunnerController {
   }
 
   @Post('/augment/rewrite')
+  @Stream({
+    type: 'raw',
+  })
   async runnerSimpleWrite(@Body() body: RunModelDto, @Res() res: Response) {
-    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
-    res.setHeader('Cache-Control', 'no-cache');
-    res.setHeader('Connection', 'keep-alive');
-    res.flushHeaders();
     const deepseek = createDeepSeek();
     const { providerId, model: modelType, messages, toolDefinitions } = body;
     if (!providerId) return;
@@ -135,38 +133,16 @@ export class RunnerController {
     });
 
     const response = result.toUIMessageStreamResponse();
-    const reader = response.body.getReader();
-
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      const text = new TextDecoder().decode(value);
-      res.write(text);
-    }
-    res.end();
+    return response;
   }
 
   @Post('/sse')
-  async runnerSimpleSse(@Body() body: RunModelDto, @Res() res: Response) {
+  @Stream()
+  async runnerSimpleSse(@Body() body: RunModelDto): Promise<any> {
     const { providerId, model, prompt, temperature } = body;
     if (!providerId) return;
-    // SSE headers
-    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
-    res.setHeader('Cache-Control', 'no-cache');
-    res.setHeader('Connection', 'keep-alive');
-    res.flushHeaders();
-
-    try {
-      const llm = await this.createLLM(providerId, model, temperature);
-      for await (const chunk of await llm.stream(prompt)) {
-        res.write(`data: ${JSON.stringify(chunk)}\n\n`);
-      }
-      res.write(`data: [DONE]\n\n`);
-    } catch (err) {
-      console.error('[LLM Stream Error]', err);
-      res.write(`data: ${JSON.stringify({ error: 'stream_error', detail: err.message })}\n\n`);
-    } finally {
-      res.end(); // 自动断开 SSE 连接
-    }
+    const llm = await this.createLLM(providerId, model, temperature);
+    const stream = await llm.stream(prompt);
+    return stream;
   }
 }
