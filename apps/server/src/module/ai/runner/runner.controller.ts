@@ -8,8 +8,8 @@ import { ChatZhipuAI } from '@langchain/community/chat_models/zhipuai';
 import { AxiosService } from 'src/module/common/axios/axios.service';
 import { ProviderService } from '../provider/provider.service';
 import { Readable } from 'node:stream';
-import createAugmentAgent from './agent/augment';
-import { createDeepSeek } from '@ai-sdk/deepseek';
+import { augmentAgent } from '@do-kit/agents';
+import { providerAdapter } from '@do-kit/agents/augment';
 import { Stream } from 'src/common/decorators/stream.decorator';
 
 @ApiTags('AI Run')
@@ -123,10 +123,11 @@ export class RunnerController {
     type: 'raw',
   })
   async runnerSimpleWrite(@Body() body: RunModelDto, @Res() res: Response) {
-    const deepseek = createDeepSeek();
+    const model = providerAdapter('deepseek');
+    const deepseek = model();
     const { providerId, model: modelType, messages, toolDefinitions } = body;
     if (!providerId) return;
-    const result = createAugmentAgent({
+    const result = augmentAgent({
       model: deepseek(modelType),
       messages,
       toolDefinitions,
