@@ -1,0 +1,41 @@
+{
+  "contact": {
+    "title": "联系我们",
+    "subtitle": "有问题或对集成 Doing 感兴趣？我们的团队随时准备帮助您。",
+    "info": {
+      "corporateOffice": "主要办公室",
+      "address": "全球分布式运营，跨越多个时区",
+      "emailUs": "常规咨询",
+      "careers": "招聘",
+      "careersEmail": "careers@doing.ai",
+      "press": "媒体与新闻",
+      "pressEmail": "press@doing.ai",
+      "followUs": "关注我们"
+    },
+    "form": {
+      "inquiries": "咨询类型",
+      "fullName": "全名",
+      "fullNamePlaceholder": "您的全名",
+      "emailAddress": "邮箱地址",
+      "emailPlaceholder": "your.email@company.com",
+      "companyName": "公司名称",
+      "companyPlaceholder": "您的组织",
+      "employeeCount": "团队规模",
+      "employeeCountPlaceholder": "例如 11-50",
+      "employeeOptions": {
+        "1": "仅我一人",
+        "2-10": "2-10 人",
+        "11-50": "11-50 人",
+        "51-500": "50 人以上"
+      },
+      "message": "您的消息",
+      "messagePlaceholder": "告诉我们您的使用场景或问题",
+      "agreeTerms": "我同意隐私政策和服务条款",
+      "submit": "发送消息",
+      "submitting": "发送中...",
+      "thankYou": "感谢您",
+      "successMessage": "消息发送成功！我们将在 24 小时内回复您。",
+      "required": "*"
+    }
+  }
+}

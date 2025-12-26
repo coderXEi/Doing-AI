@@ -1,0 +1,189 @@
+{
+  "home": {
+    "hero": {
+      "headline": "Built for you the Super Individual",
+      "subtitle": "赋能您的团队利用开源、智能工作空间。多代理编排、知识库集成、一键MCP应用市场部署。",
+      "createAccount": "开始使用",
+      "bookCall": "下载应用",
+      "features": {
+        "tailoredWorkflows": {
+          "title": "多代理编排",
+          "description": "无缝协调多个AI代理，实现复杂任务自动化和智能工作流执行。"
+        },
+        "crossTeamProjects": {
+          "title": "知识库 & RAG",
+          "description": "智能文档管理，提供高级检索增强生成能力，实现情境化AI响应。"
+        },
+        "milestones": {
+          "title": "MCP应用市场",
+          "description": "一键集成模型上下文协议生态，轻松扩展AI能力。"
+        },
+        "progressInsights": {
+          "title": "工件与思考",
+          "description": "先进的推理引擎，可生成工件并提供透明的AI决策流程。"
+        }
+      }
+    },
+    "features": {
+      "tagline": "智能自动化与无缝协作的完美结合",
+      "title": "为AI驱动开发量身定制",
+      "description": "Doing 融合尖端AI技术与直观设计，帮助团队自动化工作流、利用智能代理、轻松扩展运营。",
+      "items": {
+        "purposeBuilt": "专为AI代理编排而设计",
+        "endToEnd": "端到端智能任务管理",
+        "buildMomentum": "借助AI加速团队生产力"
+      },
+      "cards": {
+        "one": {
+          "title": "多AI提供商支持",
+          "description": "无缝集成领先的AI提供商。支持OpenAI、Claude、自定义模型等。"
+        },
+        "two": {
+          "title": "智能内容与文档",
+          "description": "AI驱动的文档管理，自动生成和智能分类。"
+        },
+        "three": {
+          "title": "高级知识库与RAG",
+          "description": "企业级文件上传，智能检索增强生成，提供情境化响应。"
+        },
+        "four": {
+          "title": "MCP应用市场集成",
+          "description": "一键部署模型上下文协议工具。无需复杂设置，立即扩展能力。"
+        }
+      }
+    },
+    "resourceAllocation": {
+      "title": "完整的 AI 代理工作空间套件",
+      "reusableTemplates": {
+        "title": "智能代理模板",
+        "description": "预配置的代理模板适用于常见工作流。仅需几分钟即可自定义和部署。"
+      },
+      "simplifyStack": {
+        "title": "统一平台",
+        "description": "用一个综合的AI工作空间解决方案替代多个分散的工具。"
+      },
+      "graveyard": {
+        "title": "工件管理",
+        "description": "在一个位置组织和管理AI生成的工件、代码输出和项目交付物。"
+      },
+      "taskDiscussions": {
+        "title": "实时协作",
+        "description": "上下文讨论和决策制定。将所有沟通保持在工作流中。"
+      },
+      "notifications": {
+        "title": "智能通知",
+        "description": "智能通知系统学习您的偏好，让您及时了解重要信息。"
+      }
+    },
+    "cta": {
+      "title": "今天就开始免费使用，零障碍。",
+      "subtitle": "体验闪电般快速的部署与无与伦比的可靠性。我们先进的基础设施确保您的网站 24/7 在线运行，保证 99.9% 的正常运行时间。",
+      "bookCall": "预约电话",
+      "trustedBy": "受 27,000+ 开发者信赖"
+    },
+    "testimonials": {
+      "title": "全球团队信赖之选",
+      "description": "领先的组织正在使用 Doing 加速 AI 采用、自动化复杂工作流，以及更快地交付智能解决方案。",
+      "readStories": "阅读客户成功案例",
+      "quotes": [
+        "Doing 彻底改变了我们的 AI 开发流程。多代理编排使扩展变得轻而易举。",
+        "知识库集成消除了我们整个组织的信息孤岛。",
+        "一键 MCP 部署为我们节省了数周的集成工作时间。真正的游戏改变者。",
+        "推理透明性和工件管理给了我们对 AI 输出的完全控制。"
+      ],
+      "authors": [
+        {
+          "name": "陈莎拉",
+          "role": "AI工程负责人",
+          "company": "TechCorp"
+        },
+        {
+          "name": "罗德里格斯·迈克尔",
+          "role": "首席技术官",
+          "company": "InnovateLabs"
+        },
+        {
+          "name": "艾玛·威廉姆斯",
+          "role": "产品总监",
+          "company": "DataDrive AI"
+        },
+        {
+          "name": "朴詹姆斯",
+          "role": "创始人",
+          "company": "自主系统公司"
+        }
+      ]
+    },
+    "pricing": {
+      "title": "简洁、透明的定价",
+      "description": "选择适合您团队的计划。所有计划都包含核心AI代理功能。随时升级。",
+      "plans": {
+        "hobby": {
+          "name": "入门版",
+          "price": "免费",
+          "subText": "永久免费",
+          "features": "最多3个AI代理|5份知识库文档|基础MCP集成|社区支持|5个用户",
+          "buttonText": "免费开始"
+        },
+        "starter": {
+          "name": "专业版",
+          "price": "¥699",
+          "subText": "/月",
+          "featured": true,
+          "features": "无限AI代理|无限文档与RAG|高级MCP应用市场|优先支持|50个用户|自定义集成",
+          "buttonText": "开始试用",
+          "additionalFeatures": "入门版的全部功能|高级功能"
+        },
+        "pro": {
+          "name": "企业版",
+          "price": "定制",
+          "subText": "",
+          "features": "专用基础设施|自定义模型支持|本地部署|SLA保证|无限用户|审计日志与合规",
+          "buttonText": "联系销售",
+          "additionalFeatures": "专业版的全部功能|企业级安全"
+        }
+      },
+      "perUser": "每用户",
+      "perMonth": "月",
+      "perYear": "年",
+      "billedAnnually": "按年计费",
+      "getStarted": "开始使用"
+    },
+    "faq": {
+      "title": "常见问题解答",
+      "description": "查找常见问题的答案。如果您找不到所需内容，{link}。",
+      "getInTouch": "联系我们的支持团队",
+      "categories": {
+        "support": "入门指南",
+        "account": "账户与安全",
+        "other": "技术与集成"
+      },
+      "questions": [
+        {
+          "question": "我如何为我的组织部署 Doing？",
+          "answer": "Doing 支持多种托管选项的一键部署。您可以在自己的基础设施上部署、使用我们的云服务，或利用 Docker 容器获得最大灵活性。我们的文档指导您完成每个设置选项。"
+        },
+        {
+          "question": "Doing 支持哪些 AI 模型？",
+          "answer": "Doing 与领先的 AI 提供商无缝集成，包括 OpenAI、Anthropic Claude、Google Gemini，并支持自托管模型。您还可以通过我们的可扩展架构引入您自己的自定义模型。"
+        },
+        {
+          "question": "知识库和 RAG 系统如何工作？",
+          "answer": "上传多种格式的文档（PDF、Word、Markdown 等），我们的 RAG 系统将智能地索引和检索相关信息。AI 代理使用此上下文提供准确、有溯源的响应。"
+        },
+        {
+          "question": "我可以本地部署 Doing 吗？",
+          "answer": "可以。企业客户可以选择在自己的服务器上部署 Doing。完全控制、安全性和符合数据驻留要求的合规性。"
+        },
+        {
+          "question": "MCP 应用市场提供哪些集成？",
+          "answer": "MCP 应用市场提供 100+ 工具和服务的集成。一键安装可实现与数据库、API、通信平台和自定义服务的无缝连接。"
+        },
+        {
+          "question": "数据安全和隐私如何处理？",
+          "answer": "我们实施企业级安全：端到端加密、基于角色的访问控制、审计日志、SOC 2 合规性和 GDPR 遵守。您的数据永远不会被用于训练外部模型。"
+        }
+      ]
+    }
+  }
+}

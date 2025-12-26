@@ -1,0 +1,41 @@
+{
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "Have questions or interested in integrating Doing? Our team is here to help.",
+    "info": {
+      "corporateOffice": "Main Office",
+      "address": "Distributed globally, operating across multiple time zones",
+      "emailUs": "General Inquiries",
+      "careers": "Careers",
+      "careersEmail": "careers@doing.ai",
+      "press": "Media & Press",
+      "pressEmail": "press@doing.ai",
+      "followUs": "Connect With Us"
+    },
+    "form": {
+      "inquiries": "Inquiry Type",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Your full name",
+      "emailAddress": "Email Address",
+      "emailPlaceholder": "your.email@company.com",
+      "companyName": "Company Name",
+      "companyPlaceholder": "Your organization",
+      "employeeCount": "Team Size",
+      "employeeCountPlaceholder": "e.g. 11-50",
+      "employeeOptions": {
+        "1": "Just me",
+        "2-10": "2-10 people",
+        "11-50": "11-50 people",
+        "51-500": "50+ people"
+      },
+      "message": "Your Message",
+      "messagePlaceholder": "Tell us about your use case or question",
+      "agreeTerms": "I agree to the privacy policy and terms of service",
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "thankYou": "Thank You",
+      "successMessage": "Message sent successfully! We'll get back to you within 24 hours.",
+      "required": "*"
+    }
+  }
+}

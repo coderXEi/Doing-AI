@@ -1,0 +1,88 @@
+{
+  "common": {
+    "languageDetection": {
+      "title": "Language Suggestion",
+      "description": "We noticed your browser language differs from the current site language. You can switch languages anytime.",
+      "countdown": "Closing in {countdown} seconds",
+      "switchTo": "Switch to"
+    },
+    "navbar": {
+      "features": "Features",
+      "aboutUs": "About",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "login": "Login",
+      "github": "GitHub",
+      "modernTeams": "AI-Powered Workspace",
+      "modernTeamsDescription": "Doing empowers teams with intelligent AI orchestration and collaborative development",
+      "resourceAllocation": "Agent Suite",
+      "resourceAllocationDescription": "Multi-agent system with knowledge management and artifact generation"
+    },
+    "footer": {
+      "title": "Ready to Transform Your AI Workflow?",
+      "description": "Join thousands of teams using Doing to build, automate, and scale intelligent AI solutions.",
+      "getTemplate": "Start Free Trial",
+      "product": "Product",
+      "aboutUs": "About Us",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "xwitter": "X/Twitter",
+      "linkedin": "LinkedIn",
+      "privacyPolicy": "Privacy Policy",
+      "pagesLabel": "Pages",
+      "socialsLabel": "Connect",
+      "legalLabel": "Legal",
+      "registerLabel": "Register",
+      "pages": {
+        "home": "Home",
+        "features": "Features",
+        "pricing": "Pricing",
+        "contact": "Contact",
+        "blog": "Blog"
+      },
+      "copyright": "© Doing {year}. All rights reserved."
+    },
+    "ui": {
+      "loading": "Loading...",
+      "save": "Save",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "delete": "Delete",
+      "edit": "Edit",
+      "create": "Create",
+      "search": "Search",
+      "filter": "Filter",
+      "close": "Close",
+      "submit": "Submit",
+      "back": "Back",
+      "next": "Next",
+      "previous": "Previous",
+      "viewAll": "View All",
+      "noResults": "No results found",
+      "error": "An error occurred",
+      "success": "Success",
+      "warning": "Warning",
+      "info": "Information"
+    },
+    "navigation": {
+      "home": "Home",
+      "dashboard": "Dashboard",
+      "workspace": "Workspace",
+      "wiki": "Wiki",
+      "settings": "Settings",
+      "profile": "Profile",
+      "logout": "Logout",
+      "account": "Account"
+    },
+    "errors": {
+      "pageNotFound": "Page not found",
+      "unauthorized": "Unauthorized access",
+      "serverError": "Server error",
+      "networkError": "Network error",
+      "tryAgain": "Please try again",
+      "goHome": "Go to homepage"
+    }
+  }
+}

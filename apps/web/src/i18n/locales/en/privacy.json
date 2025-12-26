@@ -1,0 +1,17 @@
+{
+  "privacy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last Updated",
+    "introduction": "We value your privacy. This Privacy Policy explains how we collect, use, and protect your information.",
+    "sections": {
+      "dataCollection": "Data Collection",
+      "dataCollectionDescription": "We collect information you actively provide, such as when creating an account. We may also collect information about how you use our services.",
+      "dataUsage": "Data Usage",
+      "dataUsageDescription": "We use your data to provide, improve, and personalize our services, and to communicate with you.",
+      "dataSecurity": "Data Security",
+      "dataSecurityDescription": "We implement appropriate security measures to protect your personal information against unauthorized access, modification, or deletion.",
+      "userRights": "Your Rights",
+      "userRightsDescription": "You have the right to access, correct, or delete information we hold about you. Please contact us through our contact form."
+    }
+  }
+}

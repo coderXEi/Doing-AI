@@ -1,0 +1,32 @@
+{
+  "about": {
+    "hero": {
+      "title": "Democratizing Intelligent AI Workspace",
+      "subtitle": "Building the next generation of open-source AI infrastructure for teams worldwide.",
+      "description1": "Doing was created to solve a critical problem: teams lacked a unified, intelligent workspace for AI agent orchestration, knowledge management, and collaborative development. We believe AI's true power emerges when teams can seamlessly integrate multiple AI providers, manage knowledge effectively, and focus on what matters most.",
+      "description2": "Our mission is to democratize access to advanced AI capabilities. We're committed to open-source principles, transparent pricing, and giving teams complete control over their AI deployments. Whether you're building AI products, automating workflows, or leveraging intelligence to scale operations, Doing provides the infrastructure and tools you need.",
+      "stats": {
+        "raised": "Open Source",
+        "companies": "5000+",
+        "monthlyTransactions": "2M+",
+        "connectionsPerMinute": "50K+",
+        "raisedLabel": "Project",
+        "companiesLabel": "Teams Using Doing",
+        "monthlyTransactionsLabel": "AI Operations Monthly",
+        "connectionsPerMinuteLabel": "API Requests Processed"
+      }
+    },
+    "content": {
+      "teamTitle": "Our Team & Community",
+      "teamDescription1": "Doing was founded in 2023 by a team of AI, infrastructure, and open-source enthusiasts. Our mission: build infrastructure that makes advanced AI accessible to every team, regardless of size or technical background.",
+      "teamDescription2": "We're not venture-backed. We're self-sustained, community-driven, and laser-focused on delivering value. Our lean team means rapid iteration, responsive support, and decisions guided by community feedback rather than investor pressures.",
+      "teamDescription3": "Join our growing community of developers, researchers, and organizations building the future of AI-powered workspaces. We're always hiring talented engineers who want to shape the future of AI infrastructure.",
+      "viewOpenRoles": "View Career Opportunities",
+      "description1": "Doing was created to solve a critical problem: teams lacked a unified, intelligent workspace for AI agent orchestration, knowledge management, and collaborative development. We believe AI's true power emerges when teams can seamlessly integrate multiple AI providers, manage knowledge effectively, and focus on what matters most.",
+      "description2": "Our mission is to democratize access to advanced AI capabilities. We're committed to open-source principles, transparent pricing, and giving teams complete control over their AI deployments. Whether you're building AI products, automating workflows, or leveraging intelligence to scale operations, Doing provides the infrastructure and tools you need."
+    },
+    "investors": {
+      "title": "Backed by world-class investors"
+    }
+  }
+}

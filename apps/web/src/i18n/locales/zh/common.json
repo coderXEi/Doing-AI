@@ -1,0 +1,88 @@
+{
+  "common": {
+    "languageDetection": {
+      "title": "语言建议",
+      "description": "检测到你的浏览器语言和当前语言不一样，你随时都可切换语言。",
+      "countdown": "将在 {countdown} 秒后关闭",
+      "switchTo": "切换到"
+    },
+    "navbar": {
+      "features": "功能特性",
+      "aboutUs": "关于我们",
+      "pricing": "定价",
+      "faq": "常见问题",
+      "contact": "联系我们",
+      "login": "登录",
+      "github": "GitHub",
+      "modernTeams": "AI 驱动工作空间",
+      "modernTeamsDescription": "Doing 通过智能 AI 编排和协作开发赋能团队",
+      "resourceAllocation": "代理套件",
+      "resourceAllocationDescription": "具有知识管理和工件生成的多代理系统"
+    },
+    "footer": {
+      "title": "准备好改变您的 AI 工作流了吗？",
+      "description": "加入成千上万使用 Doing 来构建、自动化和扩展智能 AI 解决方案的团队。",
+      "getTemplate": "免费开始",
+      "product": "产品",
+      "aboutUs": "关于我们",
+      "pricing": "定价",
+      "faq": "常见问题",
+      "contact": "联系我们",
+      "xwitter": "X/Twitter",
+      "linkedin": "LinkedIn",
+      "privacyPolicy": "隐私政策",
+      "pagesLabel": "页面",
+      "socialsLabel": "联系方式",
+      "legalLabel": "法律",
+      "registerLabel": "注册",
+      "pages": {
+        "home": "首页",
+        "features": "功能",
+        "pricing": "定价",
+        "contact": "联系",
+        "blog": "博客"
+      },
+      "copyright": "© Doing {year}。保留所有权利。"
+    },
+    "ui": {
+      "loading": "加载中...",
+      "save": "保存",
+      "cancel": "取消",
+      "confirm": "确认",
+      "delete": "删除",
+      "edit": "编辑",
+      "create": "创建",
+      "search": "搜索",
+      "filter": "筛选",
+      "close": "关闭",
+      "submit": "提交",
+      "back": "返回",
+      "next": "下一步",
+      "previous": "上一步",
+      "viewAll": "查看全部",
+      "noResults": "未找到结果",
+      "error": "发生错误",
+      "success": "成功",
+      "warning": "警告",
+      "info": "提示信息"
+    },
+    "navigation": {
+      "home": "首页",
+      "dashboard": "仪表盘",
+      "workspace": "工作空间",
+      "wiki": "文档",
+      "settings": "设置",
+      "profile": "个人资料",
+      "logout": "退出登录",
+      "account": "账户"
+    },
+    "errors": {
+      "pageNotFound": "页面未找到",
+      "unauthorized": "未授权访问",
+      "serverError": "服务器错误",
+      "networkError": "网络错误",
+      "tryAgain": "请重试",
+      "goHome": "返回首页"
+    }
+  }
+}

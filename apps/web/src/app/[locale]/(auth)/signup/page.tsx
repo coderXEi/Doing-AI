@@ -11,7 +11,6 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-import { Background } from '@/components/background';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -128,133 +127,127 @@ const Signup = () => {
   }, []);
 
   return (
-    <Background>
-      <section className="py-28 lg:pt-44 lg:pb-32">
-        <div className="container">
-          <div className="flex flex-col gap-4">
-            <Card className="mx-auto w-full max-w-sm">
-              <CardHeader className="flex flex-col items-center space-y-0">
-                <Image
-                  src="/logo.png"
-                  alt="logo"
-                  width={60}
-                  height={60}
-                  className="mb-7 dark:invert"
-                />
-                <p className="mb-2 text-2xl font-bold">{t('title')}</p>
-                <p className="text-muted-foreground">{t('subtitle')}</p>
-              </CardHeader>
-              <CardContent>
-                <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4">
-                    {/* 姓名输入框 */}
+    <section className="py-28 lg:pt-44 lg:pb-32">
+      <div className="container">
+        <div className="flex flex-col gap-4">
+          <Card className="mx-auto w-full max-w-sm">
+            <CardHeader className="flex flex-col items-center space-y-0">
+              <Image
+                src="/logo.png"
+                alt="logo"
+                width={60}
+                height={60}
+                className="mb-7 dark:invert"
+              />
+              <p className="mb-2 text-2xl font-bold">{t('title')}</p>
+              <p className="text-muted-foreground">{t('subtitle')}</p>
+            </CardHeader>
+            <CardContent>
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4">
+                  {/* 姓名输入框 */}
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input {...field} placeholder={t('name')} className="w-full" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* 邮箱输入框和下拉建议 */}
+                  <div className="relative" ref={emailDropdownRef}>
                     <FormField
                       control={form.control}
-                      name="name"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormControl>
-                            <Input {...field} placeholder={t('name')} className="w-full" />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    {/* 邮箱输入框和下拉建议 */}
-                    <div className="relative" ref={emailDropdownRef}>
-                      <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Input
-                                {...field}
-                                ref={mergeRefs(field.ref, emailInputRef)}
-                                placeholder={t('email')}
-                                className="w-full"
-                                onFocus={() => handleEmailChange(field.value)}
-                                onChange={(e) => {
-                                  field.onChange(e);
-                                  handleEmailChange(e.target.value);
-                                }}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      {/* 邮箱后缀下拉建议 */}
-                      {showEmailSuggestions && emailSuggestions.length > 0 && (
-                        <div
-                          className="absolute z-10 mt-1 w-full rounded-md border border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900"
-                          style={{ maxHeight: '200px', overflowY: 'auto', scrollbarWidth: 'thin' }}
-                        >
-                          {emailSuggestions.map((email, index) => (
-                            <div
-                              key={index}
-                              className="cursor-pointer px-3 py-2 text-sm text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-gray-800"
-                              onClick={() => selectEmailSuggestion(email)}
-                            >
-                              {email}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* 密码输入框 */}
-                    <FormField
-                      control={form.control}
-                      name="password"
+                      name="email"
                       render={({ field }) => (
                         <FormItem>
                           <FormControl>
                             <Input
                               {...field}
-                              type="password"
-                              placeholder={t('password')}
+                              ref={mergeRefs(field.ref, emailInputRef)}
+                              placeholder={t('email')}
                               className="w-full"
+                              onFocus={() => handleEmailChange(field.value)}
+                              onChange={(e) => {
+                                field.onChange(e);
+                                handleEmailChange(e.target.value);
+                              }}
                             />
                           </FormControl>
-                          {/* <p className="text-muted-foreground mt-1 text-sm">{t('passwordHint')}</p> */}
                           <FormMessage />
                         </FormItem>
                       )}
                     />
 
-                    {/* 注册按钮 */}
-                    <Button
-                      type="submit"
-                      className="mt-2 w-full"
-                      disabled={!form.formState.isValid}
-                    >
-                      {t('createAccount')}
-                    </Button>
+                    {/* 邮箱后缀下拉建议 */}
+                    {showEmailSuggestions && emailSuggestions.length > 0 && (
+                      <div
+                        className="absolute z-10 mt-1 w-full rounded-md border border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900"
+                        style={{ maxHeight: '200px', overflowY: 'auto', scrollbarWidth: 'thin' }}
+                      >
+                        {emailSuggestions.map((email, index) => (
+                          <div
+                            key={index}
+                            className="cursor-pointer px-3 py-2 text-sm text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-gray-800"
+                            onClick={() => selectEmailSuggestion(email)}
+                          >
+                            {email}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
 
-                    {/* Google 注册按钮 */}
-                    <Button variant="outline" className="w-full">
-                      <FcGoogle className="mr-2 size-5" />
-                      {t('signUpWithGoogle')}
-                    </Button>
-                  </form>
-                </Form>
+                  {/* 密码输入框 */}
+                  <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input
+                            {...field}
+                            type="password"
+                            placeholder={t('password')}
+                            className="w-full"
+                          />
+                        </FormControl>
+                        {/* <p className="text-muted-foreground mt-1 text-sm">{t('passwordHint')}</p> */}
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-                {/* 登录链接 */}
-                <div className="text-muted-foreground mx-auto mt-8 flex justify-center gap-1 text-sm">
-                  <p>{t('haveAccount')}</p>
-                  <Link href="/login" className="text-primary font-medium">
-                    {t('logIn')}
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+                  {/* 注册按钮 */}
+                  <Button type="submit" className="mt-2 w-full" disabled={!form.formState.isValid}>
+                    {t('createAccount')}
+                  </Button>
+
+                  {/* Google 注册按钮 */}
+                  <Button variant="outline" className="w-full">
+                    <FcGoogle className="mr-2 size-5" />
+                    {t('signUpWithGoogle')}
+                  </Button>
+                </form>
+              </Form>
+
+              {/* 登录链接 */}
+              <div className="text-muted-foreground mx-auto mt-8 flex justify-center gap-1 text-sm">
+                <p>{t('haveAccount')}</p>
+                <Link href="/login" className="text-primary font-medium">
+                  {t('logIn')}
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
         </div>
-      </section>
-    </Background>
+      </div>
+    </section>
   );
 };
 

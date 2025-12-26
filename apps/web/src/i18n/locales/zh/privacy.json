@@ -1,0 +1,17 @@
+{
+  "privacy": {
+    "title": "隐私政策",
+    "lastUpdated": "最后更新时间",
+    "introduction": "我们重视您的隐私。本隐私政策解释了我们如何收集、使用和保护您的信息。",
+    "sections": {
+      "dataCollection": "数据收集",
+      "dataCollectionDescription": "我们收集您主动提供的信息，例如在创建账户时输入的信息。我们也可能收集有关您如何使用我们服务的信息。",
+      "dataUsage": "数据使用",
+      "dataUsageDescription": "我们使用您的数据来提供、改进和个性化我们的服务，以及与您沟通。",
+      "dataSecurity": "数据安全",
+      "dataSecurityDescription": "我们采取适当的安全措施来保护您的个人信息，防止未经授权的访问、修改或删除。",
+      "userRights": "您的权利",
+      "userRightsDescription": "您有权访问、更正或删除我们持有的关于您的信息。请通过我们的联系表单与我们联系。"
+    }
+  }
+}

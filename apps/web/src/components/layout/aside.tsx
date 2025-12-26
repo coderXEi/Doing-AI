@@ -2,27 +2,22 @@ import { useQuery } from '@tanstack/react-query';
 import {
   ArrowUpRight,
   FileStack,
-  MessageCircleQuestion,
   MoreHorizontal,
   Plus,
   Search,
-  Settings,
-  StarOff,
+  Star,
   Trash2,
   Waypoints,
-  Trash,
-  RotateCcw,
-  Upload,
 } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
 import { myConfetti } from '@/utils/myConfetti';
 import { randomEmoji } from '@/utils/randomEmoji';
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupAction,
   SidebarGroupLabel,
@@ -42,15 +37,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { Button } from '../ui/button';
 import { queryClient } from '@/provider/query-client';
-import { useUser } from '@/provider/user-context';
+import { useUser } from '@/provider/workspace';
 
 import * as srv from '@/services/document';
 
 export function Aside() {
   const user = useUser();
+  const t = useTranslations('workspace.wiki');
   const { data: pages, refetch } = useQuery({
     queryKey: ['pages'],
     queryFn: async () => {
@@ -76,7 +70,6 @@ export function Aside() {
   const handleCreate = async () => {
     const res = await srv.createPage({
       icon: randomEmoji(),
-      // "Untitled shared doc @ <user>"
       title: `未命名共享文档@${user?.userName ?? 'User'}`,
     });
     router.push(`/wiki/${res.data.documentId}`);
@@ -137,62 +130,92 @@ export function Aside() {
             <p className="font-semibold text-lg">Doing</p>
           </a>
         </div> */}
-        <SidebarMenu>
+        <SidebarMenu className="gap-2">
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
+            <SidebarMenuButton
+              asChild
+              className="group hover:bg-accent/80 hover:text-accent-foreground transition-all duration-200 rounded-md"
+            >
               <a>
-                <Search />
-                {/* Search */}
-                <span>搜索</span>
+                <Search className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" />
+                <span className="group-hover:font-medium transition-all">
+                  {t('searchPlaceholder') || '搜索'}
+                </span>
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
+            <SidebarMenuButton
+              asChild
+              className="group hover:bg-accent/80 hover:text-accent-foreground transition-all duration-200 rounded-md"
+            >
               <Link href="/wiki">
-                <FileStack />
-                {/* All Documents */}
-                <span>全部文档</span>
+                <FileStack className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" />
+                <span className="group-hover:font-medium transition-all">
+                  {t('allDocuments') || '全部文档'}
+                </span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
+            <SidebarMenuButton
+              asChild
+              className="group hover:bg-accent/80 hover:text-accent-foreground transition-all duration-200 rounded-md"
+            >
               <Link href="/wiki/graph">
-                <Waypoints />
-                {/* Document Graph */}
-                <span>文档图谱</span>
+                <Waypoints className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" />
+                <span className="group-hover:font-medium transition-all">
+                  {t('documentGraph') || '文档图谱'}
+                </span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel className="flex flex-row justify-between">
-            {/* All Pages */}
-            <span>所有文档</span>
-            <SidebarGroupAction onClick={handleCreate}>
-              <Plus />
+      <SidebarContent className="gap-4">
+        <SidebarGroup className="py-0">
+          <SidebarGroupLabel className="flex flex-row justify-between items-center px-2 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <span>{t('allPages') || '所有文档'}</span>
+            <SidebarGroupAction
+              onClick={handleCreate}
+              className="hover:bg-primary/10 hover:text-primary transition-colors rounded p-1"
+            >
+              <Plus className="w-4 h-4" />
             </SidebarGroupAction>
           </SidebarGroupLabel>
-          <SidebarMenu>
+          <SidebarMenu className="gap-1">
             {pages?.map((item: any) => (
               <Collapsible key={item.documentId}>
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
-                    className={cn(activeDocId === item.documentId && 'bg-zinc-100 font-bold')}
+                    className={cn(
+                      'group relative transition-all duration-200 rounded-md',
+                      'hover:bg-accent/80 hover:text-accent-foreground hover:shadow-sm',
+                      activeDocId === item.documentId &&
+                        'bg-primary/15 text-primary font-semibold shadow-sm border-l-2 border-primary pl-3',
+                    )}
                   >
-                    <Link href={`/wiki/${item.documentId}`} title={item.title}>
-                      <span className="text-lg">{item.icon}</span>
-                      <span className="text-xs">{item.title}</span>
+                    <Link
+                      href={`/wiki/${item.documentId}`}
+                      title={item.title}
+                      className="flex gap-2"
+                    >
+                      <span className="text-base flex-shrink-0 group-hover:scale-125 transition-transform duration-200">
+                        {item.icon}
+                      </span>
+                      <span className="text-sm truncate flex-1 group-hover:font-medium transition-all">
+                        {item.title}
+                      </span>
                     </Link>
                   </SidebarMenuButton>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <SidebarMenuAction showOnHover>
-                        <MoreHorizontal />
+                      <SidebarMenuAction
+                        showOnHover
+                        className="hover:bg-muted/80 hover:text-foreground group-hover:opacity-100 transition-all duration-200 rounded"
+                      >
+                        <MoreHorizontal className="w-4 h-4 hover:scale-110 transition-transform" />
                         <span className="sr-only">More</span>
                       </SidebarMenuAction>
                     </DropdownMenuTrigger>
@@ -201,26 +224,27 @@ export function Aside() {
                       side={isMobile ? 'bottom' : 'right'}
                       align={isMobile ? 'end' : 'start'}
                     >
-                      <DropdownMenuItem disabled>
-                        <StarOff className="text-muted-foreground" />
-                        {/* Unfavorite */}
-                        <span>取消收藏</span>
+                      <DropdownMenuItem disabled className="text-muted-foreground text-xs">
+                        <Star className="w-4 h-4" />
+                        <span>{t('addFavorite') || '添加收藏'}</span>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem asChild>
+                      <DropdownMenuItem
+                        asChild
+                        className="hover:bg-accent/80 hover:text-accent-foreground cursor-pointer transition-all duration-150"
+                      >
                         <Link href={`/wiki/${item.documentId}`} target="_blank">
-                          <ArrowUpRight className="text-muted-foreground" />
-                          {/* Open in New Tab */}
-                          <span>新标签打开</span>
+                          <ArrowUpRight className="w-4 h-4 hover:translate-x-0.5 hover:-translate-y-0.5 transition-transform" />
+                          <span>{t('openInNewTab') || '新标签打开'}</span>
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
-                        className="data-[highlighted]:bg-destructive data-[highlighted]:text-destructive-foreground"
+                        className="text-destructive hover:bg-destructive/20 hover:text-destructive cursor-pointer transition-all duration-150 rounded-sm"
                         onClick={() => handleDelete(item.documentId)}
                       >
-                        <Trash2 />
-                        <span>移至回收站</span>
+                        <Trash2 className="w-4 h-4" />
+                        <span>{t('moveToTrash') || '移至回收站'}</span>
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

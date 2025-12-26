@@ -2,13 +2,9 @@ import { Inter } from 'next/font/google';
 import localFont from 'next/font/local';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
-
 import type { Metadata } from 'next';
-
-import { Footer } from '@/components/blocks/footer';
-import { Navbar } from '@/components/blocks/navbar';
-import { StyleGlideProvider } from '@/components/styleglide-provider';
-import { ThemeProvider } from '@/components/theme-provider';
+import { ThemeProvider } from '@/provider/theme';
+import Providers from '@/provider/progress';
 import '@/styles/globals.css';
 
 const dmSans = localFont({
@@ -91,14 +87,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon/favicon.ico', sizes: '48x48' },
-      // { url: "/favicon/favicon.svg", type: "image/svg+xml" },
-      { url: '/favicon/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
-      // { url: "/favicon/favicon.svg", type: "image/svg+xml" },
-      { url: '/favicon/favicon.ico' },
+      { url: '/favicon/favicon.ico', sizes: '32x32' },
+      { url: '/favicon/favicon.png', sizes: '96x96', type: 'image/png' },
+      { url: '/favicon/favicon.svg', type: 'image/svg+xml' },
     ],
     apple: [{ url: '/favicon/apple-touch-icon.png', sizes: '180x180' }],
-    shortcut: [{ url: '/favicon/favicon.ico' }],
+    other: [{ rel: 'manifest', url: '/favicon/site.webmanifest' }],
   },
   openGraph: {
     title: 'Doing - Modern Next.js Template',
@@ -146,7 +140,9 @@ export default async function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <main className="">{children}</main>
+            <Providers>
+              <main className="">{children}</main>
+            </Providers>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

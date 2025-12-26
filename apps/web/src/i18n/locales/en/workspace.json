@@ -1,0 +1,53 @@
+{
+  "workspace": {
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "wiki": "Wiki",
+      "knowledge": "Knowledge",
+      "discover": "Discover",
+      "settings": "Settings"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "primaryButton": "Primary Button",
+      "defaultButton": "Default Button",
+      "dashedButton": "Dashed Button",
+      "textButton": "Text Button",
+      "linkButton": "Link Button",
+      "bottomLeft": "Bottom Left",
+      "bottom": "Bottom",
+      "bottomRight": "Bottom Right",
+      "topLeft": "Top Left",
+      "top": "Top",
+      "topRight": "Top Right"
+    },
+    "wiki": {
+      "welcome": "🎉 Welcome!",
+      "welcomeMessage": "Start creating your first document",
+      "searchPlaceholder": "Search",
+      "allDocuments": "All Documents",
+      "documentGraph": "Document Graph",
+      "allPages": "All Pages",
+      "addFavorite": "Add to Favorites",
+      "openInNewTab": "Open in New Tab",
+      "moveToTrash": "Move to Trash",
+      "publishButton": "Publish",
+      "publishing": "Publishing...",
+      "publishSuccess": "Document published, current version: v{version}",
+      "publishError": "Publish failed, please try again",
+      "version": "v{version}",
+      "untitled": "Untitled",
+      "newDocument": "New Document",
+      "editor": {
+        "placeholder": "Start typing...",
+        "title": "Title"
+      },
+      "collaboration": {
+        "connected": "Connected to collaboration server",
+        "disconnected": "Disconnected from collaboration server",
+        "authenticated": "Authentication successful",
+        "authenticationFailed": "Authentication failed"
+      }
+    }
+  }
+}

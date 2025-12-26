@@ -1,0 +1,189 @@
+{
+  "home": {
+    "hero": {
+      "headline": "Built for you the Super Individual",
+      "subtitle": "Empower your team with an open-source, intelligent workspace. Multi-agent orchestration, knowledge base integration, and one-click MCP marketplace deployment.",
+      "createAccount": "Get Started",
+      "bookCall": "Download App",
+      "features": {
+        "tailoredWorkflows": {
+          "title": "Multi-Agent Orchestration",
+          "description": "Seamlessly coordinate multiple AI agents for complex task automation and intelligent workflow execution."
+        },
+        "crossTeamProjects": {
+          "title": "Knowledge Base & RAG",
+          "description": "Intelligent document management with advanced retrieval-augmented generation for contextual AI responses."
+        },
+        "milestones": {
+          "title": "MCP Marketplace",
+          "description": "One-click integration with the Model Context Protocol ecosystem for extended AI capabilities."
+        },
+        "progressInsights": {
+          "title": "Artifacts & Thinking",
+          "description": "Advanced reasoning engine with artifact generation and transparent AI decision-making processes."
+        }
+      }
+    },
+    "features": {
+      "tagline": "INTELLIGENT AUTOMATION MEETS SEAMLESS COLLABORATION",
+      "title": "Purpose-Built for AI-Driven Development",
+      "description": "Doing combines cutting-edge AI technology with intuitive design, enabling teams to automate workflows, leverage intelligent agents, and scale operations effortlessly.",
+      "items": {
+        "purposeBuilt": "Designed for AI agent orchestration",
+        "endToEnd": "End-to-end intelligent task management",
+        "buildMomentum": "Accelerate team productivity with AI"
+      },
+      "cards": {
+        "one": {
+          "title": "Multi-AI Provider Support",
+          "description": "Integrate with leading AI providers seamlessly. Support for OpenAI, Claude, and custom models."
+        },
+        "two": {
+          "title": "Intelligent Content & Documentation",
+          "description": "AI-powered documentation management with automatic content generation and smart categorization."
+        },
+        "three": {
+          "title": "Advanced Knowledge Base & RAG",
+          "description": "Enterprise-grade file upload with intelligent retrieval-augmented generation for contextual responses."
+        },
+        "four": {
+          "title": "MCP Marketplace Integration",
+          "description": "One-click deployment of Model Context Protocol tools. Extend capabilities instantly without complex setup."
+        }
+      }
+    },
+    "resourceAllocation": {
+      "title": "Complete AI Agent Workspace Suite",
+      "reusableTemplates": {
+        "title": "Smart Agent Templates",
+        "description": "Pre-configured agent templates for common workflows. Customize and deploy in minutes, not days."
+      },
+      "simplifyStack": {
+        "title": "Unified Platform",
+        "description": "Replace multiple fragmented tools with one comprehensive AI workspace solution."
+      },
+      "graveyard": {
+        "title": "Artifacts Management",
+        "description": "Organize and manage AI-generated artifacts, code outputs, and project deliverables in one place."
+      },
+      "taskDiscussions": {
+        "title": "Real-Time Collaboration",
+        "description": "In-context discussions and decision-making. Keep all communication within your workflow."
+      },
+      "notifications": {
+        "title": "Intelligent Alerts",
+        "description": "Smart notification system that learns your preferences and keeps you informed of what matters."
+      }
+    },
+    "cta": {
+      "title": "Start Building Your AI-Powered Future Today",
+      "subtitle": "Experience lightning-fast deployment with unmatched reliability. Our advanced infrastructure ensures your workspace runs 24/7 with 99.9% uptime.",
+      "bookCall": "Schedule Demo",
+      "trustedBy": "Trusted by 27,000+ developers"
+    },
+    "testimonials": {
+      "title": "Trusted by Teams Worldwide",
+      "description": "Leading organizations use Doing to accelerate AI adoption, automate complex workflows, and deliver intelligent solutions faster.",
+      "readStories": "Read Customer Success Stories",
+      "quotes": [
+        "Doing transformed our AI development process. Multi-agent orchestration made scaling effortless.",
+        "The knowledge base integration eliminated information silos across our entire organization.",
+        "One-click MCP deployment saved us weeks of integration work. Game-changer.",
+        "The reasoning transparency and artifacts management give us complete control over AI outputs."
+      ],
+      "authors": [
+        {
+          "name": "Sarah Chen",
+          "role": "AI Engineering Lead",
+          "company": "TechCorp"
+        },
+        {
+          "name": "Michael Rodriguez",
+          "role": "CTO",
+          "company": "InnovateLabs"
+        },
+        {
+          "name": "Emma Williams",
+          "role": "Product Director",
+          "company": "DataDrive AI"
+        },
+        {
+          "name": "James Park",
+          "role": "Founder",
+          "company": "Autonomous Systems Co"
+        }
+      ]
+    },
+    "pricing": {
+      "title": "Simple, Transparent Pricing",
+      "description": "Choose the plan that scales with your team. All plans include core AI agent features. Upgrade anytime.",
+      "plans": {
+        "hobby": {
+          "name": "Starter",
+          "price": "Free",
+          "subText": "Forever",
+          "features": "Up to 3 AI agents|5 knowledge base documents|Basic MCP integrations|Community support|5 users",
+          "buttonText": "Start Free"
+        },
+        "starter": {
+          "name": "Professional",
+          "price": "$99",
+          "subText": "/month",
+          "featured": true,
+          "features": "Unlimited AI agents|Unlimited documents & RAG|Advanced MCP Marketplace|Priority support|50 users|Custom integrations",
+          "buttonText": "Start Trial",
+          "additionalFeatures": "Everything in Starter|Advanced features"
+        },
+        "pro": {
+          "name": "Enterprise",
+          "price": "Custom",
+          "subText": "",
+          "features": "Dedicated infrastructure|Custom model support|On-premise deployment|SLA guarantee|Unlimited users|Audit logs & compliance",
+          "buttonText": "Contact Sales",
+          "additionalFeatures": "All Professional features|Enterprise-grade security"
+        }
+      },
+      "perUser": "per user",
+      "perMonth": "month",
+      "perYear": "year",
+      "billedAnnually": "Billed annually",
+      "getStarted": "Get Started"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "description": "Find answers to common questions. If you can't find what you're looking for, {link}.",
+      "getInTouch": "contact our support team",
+      "categories": {
+        "support": "Getting Started",
+        "account": "Account & Security",
+        "other": "Technical & Integration"
+      },
+      "questions": [
+        {
+          "question": "How do I deploy Doing for my organization?",
+          "answer": "Doing supports one-click deployment with multiple hosting options. You can deploy on your own infrastructure, use our cloud service, or take advantage of Docker containers for maximum flexibility. Our documentation guides you through each setup option."
+        },
+        {
+          "question": "What AI models does Doing support?",
+          "answer": "Doing integrates with leading AI providers including OpenAI, Anthropic Claude, Google Gemini, and supports self-hosted models. You can also bring your own custom models through our extensible architecture."
+        },
+        {
+          "question": "How does the knowledge base and RAG system work?",
+          "answer": "Upload documents in multiple formats (PDF, Word, Markdown, etc.), and our RAG system intelligently indexes and retrieves relevant information. AI agents use this context to provide accurate, sourced responses."
+        },
+        {
+          "question": "Can I use Doing on-premises?",
+          "answer": "Yes. Enterprise customers can deploy Doing on their own servers with our self-hosted option. Full control, security, and compliance with data residency requirements."
+        },
+        {
+          "question": "What integrations are available through MCP?",
+          "answer": "The MCP Marketplace provides integrations with 100+ tools and services. One-click installation enables seamless connection to databases, APIs, communication platforms, and custom services."
+        },
+        {
+          "question": "How is data security and privacy handled?",
+          "answer": "We implement enterprise-grade security: end-to-end encryption, role-based access control, audit logging, SOC 2 compliance, and GDPR adherence. Your data is never used to train external models."
+        }
+      ]
+    }
+  }
+}

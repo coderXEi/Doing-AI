@@ -1,26 +1,17 @@
-import { Background } from '@/components/background';
-import { FAQ } from '@/components/blocks/faq';
-import { Features } from '@/components/blocks/features';
-import { Hero } from '@/components/blocks/hero';
-import { Logos } from '@/components/blocks/logos';
-import { Pricing } from '@/components/blocks/pricing';
-import { ResourceAllocation } from '@/components/blocks/resource-allocation';
-import { Testimonials } from '@/components/blocks/testimonials';
+import { CTA } from '@/components/home/cta';
+import { Features } from '@/components/home/features';
+import { Footer } from '@/components/home/footer';
+import { Hero } from '@/components/home/hero';
+import { Pricing } from '@/components/home/pricing';
+import Image from 'next/image';
 
 export default function Home() {
   return (
-    <>
-      <Background className="via-muted to-muted/80">
-        <Hero />
-        <Logos />
-        <Features />
-        <ResourceAllocation />
-      </Background>
-      <Testimonials />
-      <Background variant="bottom">
-        <Pricing />
-        <FAQ />
-      </Background>
-    </>
+    <main className="">
+      <Hero />
+      <Features />
+      <Pricing />
+      <CTA />
+    </main>
   );
 }

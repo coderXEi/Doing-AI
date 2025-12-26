@@ -1,0 +1,53 @@
+{
+  "workspace": {
+    "sidebar": {
+      "dashboard": "仪表盘",
+      "wiki": "文档",
+      "knowledge": "知识库",
+      "discover": "发现",
+      "settings": "设置"
+    },
+    "dashboard": {
+      "title": "仪表盘",
+      "primaryButton": "主要按钮",
+      "defaultButton": "默认按钮",
+      "dashedButton": "虚线按钮",
+      "textButton": "文本按钮",
+      "linkButton": "链接按钮",
+      "bottomLeft": "左下",
+      "bottom": "下方",
+      "bottomRight": "右下",
+      "topLeft": "左上",
+      "top": "上方",
+      "topRight": "右上"
+    },
+    "wiki": {
+      "welcome": "🎉 欢迎！",
+      "welcomeMessage": "开始创建您的第一个文档",
+      "searchPlaceholder": "搜索",
+      "allDocuments": "全部文档",
+      "documentGraph": "文档图谱",
+      "allPages": "所有文档",
+      "addFavorite": "添加收藏",
+      "openInNewTab": "新标签打开",
+      "moveToTrash": "移至回收站",
+      "publishButton": "发布",
+      "publishing": "发布中...",
+      "publishSuccess": "文档已发布，当前版本: v{version}",
+      "publishError": "发布失败，请重试",
+      "version": "v{version}",
+      "untitled": "无标题",
+      "newDocument": "新建文档",
+      "editor": {
+        "placeholder": "开始输入...",
+        "title": "标题"
+      },
+      "collaboration": {
+        "connected": "已连接到协作服务器",
+        "disconnected": "已断开与协作服务器的连接",
+        "authenticated": "身份验证成功",
+        "authenticationFailed": "身份验证失败"
+      }
+    }
+  }
+}
