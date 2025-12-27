@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
+import { usePathname } from 'next/navigation';
+import { useRouter } from '@bprogress/next/app';
 import { useUser } from '@/provider/workspace';
 import { createStyles } from 'antd-style';
 
@@ -12,7 +14,7 @@ import { LayoutDashboard, Settings, Book, Store, FolderPen, MessageSquare } from
 export const LogoIcon = () => {
   return (
     <Link
-      href="#"
+      href="/"
       className="font-normal flex space-x-2 items-center text-sm mb-2 text-black relative z-20"
     >
       <Image src="/logo.png" alt="logo" width={28} height={28} className="dark:invert" />
@@ -59,8 +61,11 @@ const useStyles = createStyles(() => {
 
 export const SidebarAnt = () => {
   const user = useUser();
+  const router = useRouter();
+  const pathname = usePathname();
   const t = useTranslations('workspace.sidebar');
   const { styles } = useStyles();
+
   const links: MenuItem[] = [
     {
       label: t('dashboard'),
@@ -73,13 +78,13 @@ export const SidebarAnt = () => {
       icon: <Book className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
     },
     {
-      label: t('wiki'),
+      label: 'Chat',
       key: '/chat',
       icon: <MessageSquare className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
     },
     {
       label: t('knowledge'),
-      key: '#',
+      key: '/knowledge',
       icon: <FolderPen className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
     },
     {
@@ -89,6 +94,31 @@ export const SidebarAnt = () => {
     },
   ];
 
+  // 处理菜单点击事件
+  const handleMenuClick = ({ key }: { key: string }) => {
+    if (key && key !== '#' && key !== pathname) {
+      router.push(key);
+    }
+  };
+
+  // 获取当前选中的菜单项
+  const getSelectedKeys = () => {
+    const currentPath = pathname;
+    // 检查是否有完全匹配的路径
+    const exactMatch = links.find((link) => link.key === currentPath);
+    if (exactMatch) {
+      return [currentPath];
+    }
+
+    // 检查是否有路径前缀匹配
+    const prefixMatch = links.find((link) => link.key !== '#' && currentPath.startsWith(link.key));
+    if (prefixMatch) {
+      return [prefixMatch.key];
+    }
+
+    return [];
+  };
+
   return (
     <div className="py-3 h-full border-r border-neutral-100 dark:border-neutral-700 flex flex-col justify-between">
       <div className="flex flex-col items-center">
@@ -96,12 +126,12 @@ export const SidebarAnt = () => {
           <LogoIcon />
         </div>
         <Menu
-          defaultSelectedKeys={['1']}
-          defaultOpenKeys={['sub1']}
+          selectedKeys={getSelectedKeys()}
           mode="inline"
           // theme="dark"
           inlineCollapsed={true}
           items={links}
+          onClick={handleMenuClick}
           styles={(info) => {
             if (info?.props?.inlineCollapsed) {
               return {
@@ -133,8 +163,7 @@ export const SidebarAnt = () => {
       </div>
       <div className="flex flex-col items-center">
         <Menu
-          defaultSelectedKeys={['1']}
-          defaultOpenKeys={['sub1']}
+          selectedKeys={pathname === '/setting' ? ['/setting'] : []}
           mode="inline"
           // theme="dark"
           inlineCollapsed={true}
@@ -145,6 +174,7 @@ export const SidebarAnt = () => {
               icon: <Settings className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
             },
           ]}
+          onClick={handleMenuClick}
           styles={(info) => {
             if (info?.props?.inlineCollapsed) {
               return {

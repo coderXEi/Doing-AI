@@ -10,7 +10,6 @@ import defaultTheme from '@/theme/default';
 interface User {
   id: string;
   userName: string;
-  // 其他字段
 }
 const UserContext = createContext<User | null>(null);
 

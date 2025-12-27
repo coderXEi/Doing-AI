@@ -13,7 +13,9 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 
 import { useForm } from 'react-hook-form';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
+import { useRouter } from '@bprogress/next';
+
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form';
 import { toast } from 'sonner';
 import * as api from '@/services/user';
@@ -43,8 +45,9 @@ const Login = () => {
         return;
       }
 
-      toast.success(t('success'));
-
+      toast.success(t('success'), {
+        position: 'top-center',
+      });
       localStorage.setItem('token', res.data.token);
 
       const redirectUrl = searchParams?.get('redirect') || '/wiki';

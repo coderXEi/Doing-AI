@@ -8,28 +8,34 @@ import {
   Star,
   Trash2,
   Waypoints,
+  Settings,
+  Brain,
+  BookOpen,
+  LayoutDashboard,
+  Calendar,
+  Clock,
+  FolderOpen,
+  Users,
+  Zap,
+  Gift,
+  FileText,
+  ChevronRight,
+  PanelLeft,
+  Link as LinkIcon,
+  Edit3,
 } from 'lucide-react';
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import { useRouter } from '@bprogress/next';
 import Link from 'next/link';
+import Image from 'next/image';
+
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
+import { useState, useEffect } from 'react';
+import { Menu, Input, Typography, Skeleton, Divider, Space } from 'antd';
 import { myConfetti } from '@/utils/myConfetti';
 import { randomEmoji } from '@/utils/randomEmoji';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupAction,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuAction,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  useSidebar,
-} from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
-import { Collapsible } from '../ui/collapsible';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -39,13 +45,22 @@ import {
 } from '../ui/dropdown-menu';
 import { queryClient } from '@/provider/query-client';
 import { useUser } from '@/provider/workspace';
+import { Button } from '@/components/ui/button';
 
 import * as srv from '@/services/document';
 
 export function Aside() {
   const user = useUser();
+
   const t = useTranslations('workspace.wiki');
-  const { data: pages, refetch } = useQuery({
+  const [searchValue, setSearchValue] = useState('');
+  const [filteredPages, setFilteredPages] = useState<any[]>([]);
+
+  const {
+    data: pages,
+    refetch,
+    isLoading,
+  } = useQuery({
     queryKey: ['pages'],
     queryFn: async () => {
       return (await srv.fetchPageList()).data;
@@ -62,11 +77,31 @@ export function Aside() {
   const router = useRouter();
   const pathname = usePathname();
   const activeDocId = pathname?.match(/\/wiki\/([^/]+)/)?.[1];
-  const { isMobile } = useSidebar();
 
-  /**
-   * Create a new wiki page, seed it with a random emoji, and redirect immediately.
-   */
+  // 同步文档数据到过滤状态
+  useEffect(() => {
+    if (pages && !searchValue) {
+      setFilteredPages(pages);
+    }
+  }, [pages]);
+
+  // 搜索功能
+  const handleSearch = (value: string) => {
+    setSearchValue(value);
+    if (!pages) return;
+
+    if (value.trim()) {
+      const filtered = pages.filter(
+        (page: any) =>
+          page.title.toLowerCase().includes(value.toLowerCase()) ||
+          page.content?.toLowerCase().includes(value.toLowerCase()),
+      );
+      setFilteredPages(filtered);
+    } else {
+      setFilteredPages(pages);
+    }
+  };
+
   const handleCreate = async () => {
     const res = await srv.createPage({
       icon: randomEmoji(),
@@ -121,233 +156,261 @@ export function Aside() {
     router.push(`/login?redirect=${window.location.pathname}`);
   };
 
+  // 主导航菜单项
+  const mainMenuItems: any = [
+    {
+      icon: <Search className="w-5 h-5" />,
+      label: 'Search',
+      path: '/dashboard',
+    },
+    // {
+    //   icon: <Calendar className="w-5 h-5" />,
+    //   label: 'Calendar',
+    //   path: '/calendar',
+    //   hasSubmenu: true,
+    // },
+    // {
+    //   icon: <Clock className="w-5 h-5" />,
+    //   label: 'Time Off',
+    //   path: '/time-off',
+    // },
+    // {
+    //   icon: <FolderOpen className="w-5 h-5" />,
+    //   label: 'Projects',
+    //   path: '/projects',
+    // },
+    // {
+    //   icon: <Users className="w-5 h-5" />,
+    //   label: 'Teams',
+    //   path: '/teams',
+    // },
+    // {
+    //   icon: <Zap className="w-5 h-5" />,
+    //   label: 'Integrations',
+    //   path: '/integrations',
+    // },
+    // {
+    //   icon: <Gift className="w-5 h-5" />,
+    //   label: 'Benefits',
+    //   path: '/benefits',
+    // },
+    // {
+    //   icon: <FileText className="w-5 h-5" />,
+    //   label: 'Documents',
+    //   path: '/wiki',
+    // },
+  ];
+
+  // 收藏项目
+  const favoriteItems = [
+    {
+      name: 'Loom Mobile App',
+      shortcut: '⌘1',
+      color: 'bg-purple-500',
+      // path: '/projects/loom-mobile',
+    },
+    {
+      name: 'Monday Redesign',
+      shortcut: '⌘2',
+      color: 'bg-red-500',
+      // path: '/projects/monday-redesign',
+    },
+    {
+      name: 'Udemy Courses',
+      shortcut: '⌘7',
+      color: 'bg-green-500',
+      // path: '/projects/udemy-courses',
+    },
+  ];
+
   return (
-    <Sidebar variant="inset">
-      <SidebarHeader>
-        {/* <div className="flex h-14 items-center px-4 lg:h-[60px] lg:px-2">
-          <a href="/" className="flex items-center gap-2 ">
-            <img className="w-8" src="/logo.png" />
-            <p className="font-semibold text-lg">Doing</p>
-          </a>
-        </div> */}
-        <SidebarMenu className="gap-2">
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              className="group hover:bg-accent/80 hover:text-accent-foreground transition-all duration-200 rounded-md"
+    <div className="w-64 h-screen bg-white border-r border-gray-200 flex flex-col">
+      {/* 主容器 - 卡片样式 */}
+      {/* 工作区头部 */}
+      <div className="p-3 pb-3">
+        <div className="flex items-center pb-4 border-b justify-between border-gray-200">
+          <div className="flex items-center gap-2">
+            <div className="relative w-10 h-10 flex items-center justify-center bg-transparent transition-all duration-200 ease-out hover:shadow-[0_0_0_2px_#222222] rounded-lg group">
+              <div className="absolute inset-0 w-1/4 h-full bg-white/50 transform -skew-x-12 -translate-x-full transition-transform duration-200 ease-out group-hover:translate-x-[400%] pointer-events-none" />
+              <Image
+                src="https://img.clerk.com/eyJ0eXBlIjoicHJveHkiLCJzcmMiOiJodHRwczovL2ltYWdlcy5jbGVyay5kZXYvb2F1dGhfZ2l0aHViL2ltZ18zMVJQeVNaTWNueUN3dnIxdkh2U3ZEczV5R0YifQ"
+                className="rounded-lg"
+                width={40}
+                height={40}
+                alt="Avatar"
+              />
+            </div>
+            <div>
+              <div className="text-lg font-semibold text-gray-900">{user.userName}</div>
+              <div className="text-sm text-gray-600">Workspace</div>
+            </div>
+          </div>
+          <Button size="sm" variant="ghost" className="w-10 h-10 p-0">
+            <PanelLeft className="text-gray-400 w-5! h-5!" />
+          </Button>
+        </div>
+      </div>
+
+      {/* MAIN 分组 */}
+      <div className="px-3 pb-2">
+        <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-3">MAIN</div>
+        <div className="space-y-1">
+          {mainMenuItems.map((item: any) => (
+            <div
+              key={item.path}
+              className={cn(
+                'flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors group',
+                pathname === item.path
+                  ? 'bg-blue-50 text-blue-600'
+                  : 'text-gray-700 hover:bg-gray-50',
+              )}
+              onClick={() => router.push(item.path)}
             >
-              <a>
-                <Search className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" />
-                <span className="group-hover:font-medium transition-all">
-                  {t('searchPlaceholder') || '搜索'}
+              <div className="flex items-center gap-3">
+                <span
+                  className={cn(
+                    'transition-colors',
+                    pathname === item.path ? 'text-blue-600' : 'text-gray-500',
+                  )}
+                >
+                  {item.icon}
                 </span>
-              </a>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              className="group hover:bg-accent/80 hover:text-accent-foreground transition-all duration-200 rounded-md"
+                <span className="text-sm font-medium">{item.label}</span>
+              </div>
+              {item.hasSubmenu && <ChevronRight className="w-4 h-4 text-gray-400" />}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* FAVS 分组 */}
+      <div className="px-3 flex-1 overflow-hidden">
+        <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-3">FAVS</div>
+        <div className="space-y-2">
+          {favoriteItems.map((item, index) => (
+            <div
+              key={index}
+              className="flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors hover:bg-gray-50 group"
+              // onClick={() => router.push(item.path)}
             >
-              <Link href="/wiki">
-                <FileStack className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" />
-                <span className="group-hover:font-medium transition-all">
-                  {t('allDocuments') || '全部文档'}
-                </span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              className="group hover:bg-accent/80 hover:text-accent-foreground transition-all duration-200 rounded-md"
-            >
-              <Link href="/wiki/graph">
-                <Waypoints className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" />
-                <span className="group-hover:font-medium transition-all">
-                  {t('documentGraph') || '文档图谱'}
-                </span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-      <SidebarContent className="gap-4">
-        <SidebarGroup className="py-0">
-          <SidebarGroupLabel className="flex flex-row justify-between items-center px-2 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            <span>{t('allPages') || '所有文档'}</span>
-            <SidebarGroupAction
+              <div className="flex items-center gap-3">
+                <div className={cn('w-2 h-2 rounded-full', item.color)} />
+                <span className="text-sm text-gray-700">{item.name}</span>
+              </div>
+              <div className="text-xs text-gray-400 font-mono">{item.shortcut}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6">
+          <div className="flex items-center justify-between mb-3">
+            <div className="text-xs font-medium text-gray-400 uppercase tracking-wider">
+              DOCUMENTS
+            </div>
+            <button
+              type="button"
               onClick={handleCreate}
-              className="hover:bg-primary/10 hover:text-primary transition-colors rounded p-1"
+              className="p-1 rounded hover:bg-gray-100 transition-colors"
+              title="新建文档"
             >
-              <Plus className="w-4 h-4" />
-            </SidebarGroupAction>
-          </SidebarGroupLabel>
-          <SidebarMenu className="gap-1">
-            {pages?.map((item: any) => (
-              <Collapsible key={item.documentId}>
-                <SidebarMenuItem>
-                  <SidebarMenuButton
-                    asChild
-                    className={cn(
-                      'group relative transition-all duration-200 rounded-md',
-                      'hover:bg-accent/80 hover:text-accent-foreground hover:shadow-sm',
-                      activeDocId === item.documentId &&
-                        'bg-primary/15 text-primary font-semibold shadow-sm border-l-2 border-primary pl-3',
-                    )}
+              <Plus className="w-4 h-4 text-gray-500" />
+            </button>
+          </div>
+          <div className="space-y-1 max-h-64 overflow-y-auto">
+            {isLoading ? (
+              <div className="space-y-2">
+                {[...Array.from({ length: 3 })].map((_, i) => (
+                  <div key={i} className="flex items-center gap-2 px-3 py-2">
+                    <Skeleton.Avatar size="small" shape="square" active />
+                    <Skeleton.Input size="small" active className="w-30" />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              pages.slice(0, 5).map((item: any) => (
+                <div
+                  key={item.documentId}
+                  className={cn(
+                    'group flex items-center justify-between px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer',
+                    activeDocId === item.documentId && 'bg-blue-50',
+                  )}
+                >
+                  <div
+                    className="flex items-center gap-3 flex-1 min-w-0"
+                    onClick={() => router.push(`/wiki/${item.documentId}`)}
                   >
-                    <Link
-                      href={`/wiki/${item.documentId}`}
-                      title={item.title}
-                      className="flex gap-2"
-                    >
-                      <span className="text-base flex-shrink-0 group-hover:scale-125 transition-transform duration-200">
-                        {item.icon}
-                      </span>
-                      <span className="text-sm truncate flex-1 group-hover:font-medium transition-all">
-                        {item.title}
-                      </span>
-                    </Link>
-                  </SidebarMenuButton>
+                    <span className="text-base shrink-0">{item.icon}</span>
+                    <span className="text-sm text-gray-700 truncate">{item.title}</span>
+                  </div>
+
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <SidebarMenuAction
-                        showOnHover
-                        className="hover:bg-muted/80 hover:text-foreground group-hover:opacity-100 transition-all duration-200 rounded"
-                      >
-                        <MoreHorizontal className="w-4 h-4 hover:scale-110 transition-transform" />
-                        <span className="sr-only">More</span>
-                      </SidebarMenuAction>
+                      <div className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-gray-200 transition-all">
+                        <MoreHorizontal className="w-4 h-4" />
+                      </div>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent
-                      className="w-56 rounded-lg"
-                      side={isMobile ? 'bottom' : 'right'}
-                      align={isMobile ? 'end' : 'start'}
-                    >
-                      <DropdownMenuItem disabled className="text-muted-foreground text-xs">
-                        <Star className="w-4 h-4" />
-                        <span>{t('addFavorite') || '添加收藏'}</span>
+                    <DropdownMenuContent className="w-56" align="end">
+                      <DropdownMenuItem>
+                        <Edit3 className="w-4 h-4 mr-2" />
+                        重命名
                       </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        asChild
-                        className="hover:bg-accent/80 hover:text-accent-foreground cursor-pointer transition-all duration-150"
-                      >
+                      <DropdownMenuItem>
+                        <LinkIcon className="w-4 h-4 mr-2" />
+                        复制链接
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
                         <Link href={`/wiki/${item.documentId}`} target="_blank">
-                          <ArrowUpRight className="w-4 h-4 hover:translate-x-0.5 hover:-translate-y-0.5 transition-transform" />
-                          <span>{t('openInNewTab') || '新标签打开'}</span>
+                          <ArrowUpRight className="w-4 h-4 mr-2" />
+                          在新标签页打开
                         </Link>
                       </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        <FolderOpen className="w-4 h-4 mr-2" />
+                        移出目录
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem disabled>
+                        <Star className="w-4 h-4 mr-2" />
+                        {t('addFavorite') || '添加收藏'}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        <FileStack className="w-4 h-4 mr-2" />
+                        复制
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        <Waypoints className="w-4 h-4 mr-2" />
+                        移动
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        <ArrowUpRight className="w-4 h-4 mr-2" />
+                        导出
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        <Star className="w-4 h-4 mr-2" />
+                        置顶文档
+                      </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
-                        className="text-destructive hover:bg-destructive/20 hover:text-destructive cursor-pointer transition-all duration-150 rounded-sm"
-                        onClick={() => handleDelete(item.documentId)}
+                        className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDelete(item.documentId);
+                        }}
                       >
-                        <Trash2 className="w-4 h-4" />
-                        <span>{t('moveToTrash') || '移至回收站'}</span>
+                        <Trash2 className="w-4 h-4 mr-2" />
+                        删除
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
-                </SidebarMenuItem>
-              </Collapsible>
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
-
-        {/* 回收站 */}
-        {/* {trashPages && trashPages.length > 0 && (
-          <SidebarGroup>
-            <SidebarGroupLabel className="flex flex-row justify-between">
-              <span className="flex items-center gap-1">
-                <Trash className="w-4 h-4" />
-                回收站
-              </span>
-            </SidebarGroupLabel>
-            <SidebarMenu>
-              {trashPages?.map((item: any) => (
-                <Collapsible key={item.documentId}>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton asChild className="opacity-60">
-                      <span title={item.title}>
-                        <span className="text-lg">{item.icon}</span>
-                        <span className="text-xs line-through">{item.title}</span>
-                      </span>
-                    </SidebarMenuButton>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <SidebarMenuAction showOnHover>
-                          <MoreHorizontal />
-                          <span className="sr-only">More</span>
-                        </SidebarMenuAction>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent
-                        className="w-56 rounded-lg"
-                        side={isMobile ? "bottom" : "right"}
-                        align={isMobile ? "end" : "start"}
-                      >
-                        <DropdownMenuItem onClick={() => handleRestore(item.documentId)}>
-                          <RotateCcw className="text-muted-foreground" />
-                          <span>恢复文档</span>
-                        </DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem
-                          className="data-[highlighted]:bg-destructive data-[highlighted]:text-destructive-foreground"
-                          onClick={() => handlePermanentDelete(item.documentId)}
-                        >
-                          <Trash2 />
-                          <span>永久删除</span>
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </SidebarMenuItem>
-                </Collapsible>
-              ))}
-            </SidebarMenu>
-          </SidebarGroup>
-        )} */}
-      </SidebarContent>
-      {/* <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="w-full h-fit flex justify-start gap-3 rounded-lg px-2 py-1 text-muted-foreground transition-all hover:text-primary"
-              onClick={handleConfetti}
-            >
-              {currentUser && (
-                <>
-                  <Avatar>
-                    <AvatarImage src={`https://robohash.org/${currentUser.username}?set=set4&size=100x100`} />
-                    <AvatarFallback>{currentUser.username}</AvatarFallback>
-                  </Avatar>
-                  <p className="text-left">
-                    <span className="text-lg">{currentUser.username}！</span>
-                    庆祝一下 🎉
-                  </p>
-                </>
-              )}
-            </Button>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton>
-              <Settings />
-              设置
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton>
-              <MessageCircleQuestion />
-              关于
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <Button variant="outline" size="sm" className="w-full mt-1" onClick={handleLogout}>
-              退出登录
-            </Button>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter> */}
-    </Sidebar>
+                  <div className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-gray-200 transition-all">
+                    <Plus className="w-4 h-4" />
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

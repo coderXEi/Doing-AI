@@ -5,6 +5,7 @@ import { getMessages } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { ThemeProvider } from '@/provider/theme';
 import Providers from '@/provider/progress';
+import { Toaster } from '@/components/ui/sonner';
 import '@/styles/globals.css';
 
 const dmSans = localFont({
@@ -142,6 +143,7 @@ export default async function RootLayout({
           >
             <Providers>
               <main className="">{children}</main>
+              <Toaster />
             </Providers>
           </ThemeProvider>
         </NextIntlClientProvider>

@@ -1,6 +1,5 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import '@blocknote/shadcn/style.css';
 
 import { SidebarInset } from '@/components/ui/sidebar';
 

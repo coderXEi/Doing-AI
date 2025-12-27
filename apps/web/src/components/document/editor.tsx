@@ -1,4 +1,3 @@
-import '@blocknote/shadcn/style.css';
 import { zh } from '@blocknote/core/locales';
 import type { BlockNoteEditor, PartialBlock } from '@blocknote/core';
 import { filterSuggestionItems } from '@blocknote/core/extensions';
@@ -11,8 +10,6 @@ import {
   FormattingToolbarController,
   getFormattingToolbarItems,
 } from '@blocknote/react';
-import type { DefaultReactSuggestionItem } from '@blocknote/react';
-
 import {
   AIExtension,
   AIMenuController,
@@ -23,22 +20,21 @@ import {
 } from '@blocknote/xl-ai';
 
 import { useQueryClient } from '@tanstack/react-query';
-import { useMemo, useEffect, useCallback, useRef } from 'react';
+import { useMemo, useEffect, useRef } from 'react';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
-import { addRelatedTopics, makeInformal } from './customAIMenuItems';
 import type * as Y from 'yjs';
 import { createCustomChatTransport } from './custom-chat-transport';
 import { zh as aiZh } from '@blocknote/xl-ai/locales';
-import '@blocknote/xl-ai/style.css';
-
 import { Mention } from '@/blocks/mention';
-
+import { BlockNoteView } from '@blocknote/mantine';
 import * as api from '@/services/document';
 import type { User } from '@/types/api';
 import { debounce } from '@/utils/debounce';
-
 import { cursorRender } from './cursor-render';
-import { BlockNoteView } from '@blocknote/shadcn';
+import '@blocknote/core/fonts/inter.css';
+import '@blocknote/mantine/style.css';
+import '@blocknote/xl-ai/style.css';
+import './index.css';
 
 interface DocEditorProps {
   pageId: string;
@@ -76,14 +72,13 @@ function SuggestionMenuWithAI(props: { editor: BlockNoteEditor<any, any, any> })
   );
 }
 
-function FormattingToolbarWithAI() {
+function FormattingToolbarWithAI({ editor }: { editor: BlockNoteEditor<any, any, any> }) {
   return (
     <FormattingToolbarController
       formattingToolbar={() => (
         <FormattingToolbar>
-          {...getFormattingToolbarItems()}
-          {/* Add the AI button */}
-          <AIToolbarButton />
+          {getFormattingToolbarItems()}
+          <AIToolbarButton key={`ai-button-${editor._tiptapEditor.view.state.selection.from}`} />
         </FormattingToolbar>
       )}
     />
@@ -106,25 +101,25 @@ function CustomAIMenu() {
         if (aiResponseStatus === 'user-input') {
           // Returns different items based on whether the AI Menu was
           // opened via the Formatting Toolbar or the Slash Menu.
-          if (editor.getSelection()) {
-            return [
-              // Gets the default AI Menu items
-              ...getDefaultAIMenuItems(editor, aiResponseStatus),
-              // Adds our custom item to make the text more casual.
-              // Only appears when the AI Menu is opened via the
-              // Formatting Toolbar.
-              makeInformal(editor),
-            ];
-          } else {
-            return [
-              // Gets the default AI Menu items
-              ...getDefaultAIMenuItems(editor, aiResponseStatus),
-              // Adds our custom item to find related topics. Only
-              // appears when the AI Menu is opened via the Slash
-              // Menu.
-              addRelatedTopics(editor),
-            ];
-          }
+          // if (editor.getSelection()) {
+          //   return [
+          //     // Gets the default AI Menu items
+          //     ...getDefaultAIMenuItems(editor, aiResponseStatus),
+          //     // Adds our custom item to make the text more casual.
+          //     // Only appears when the AI Menu is opened via the
+          //     // Formatting Toolbar.
+          //     makeInformal(editor),
+          //   ];
+          // } else {
+          //   return [
+          //     // Gets the default AI Menu items
+          //     ...getDefaultAIMenuItems(editor, aiResponseStatus),
+          //     // Adds our custom item to find related topics. Only
+          //     // appears when the AI Menu is opened via the Slash
+          //     // Menu.
+          //     addRelatedTopics(editor),
+          //   ];
+          // }
         }
         // for other states, return the default items
         return getDefaultAIMenuItems(editor, aiResponseStatus);
@@ -168,6 +163,8 @@ export function DocEditor(props: DocEditorProps) {
         }),
       ],
       collaboration: {
+        // eslint-disable-next-line ts/ban-ts-comment
+        // @ts-ignore
         provider,
         fragment: doc.getXmlFragment(`document-collaborate-${pageId}`),
         user: {
@@ -176,8 +173,15 @@ export function DocEditor(props: DocEditorProps) {
         },
         renderCursor: cursorRender,
       },
+      // 添加这个配置来改善响应性
+      domAttributes: {
+        editor: {
+          class: 'focus:outline-none',
+          spellcheck: 'false',
+        },
+      },
     },
-    [pageId, provider, doc, currentUser],
+    [pageId, provider, doc, currentUser, randomColor],
   );
 
   // 自动保存文档内容 - 带防抖（1秒）
@@ -218,52 +222,11 @@ export function DocEditor(props: DocEditorProps) {
     };
   }, [editor]);
 
-  const getMentionMenuItems = async (
-    e: typeof editor,
-    pageId?: string,
-  ): Promise<DefaultReactSuggestionItem[]> => {
-    const items: DefaultReactSuggestionItem[] = [];
-    // Fetch remote pages
-    const res = await api.fetchPageList();
-    const pages = res.data.pages;
-
-    for (const page of pages) {
-      if (String(page.pageId) !== pageId) {
-        items.push({
-          icon: <span>{page.emoji}</span>,
-          title: page.title,
-          onItemClick: () => {
-            e.insertInlineContent([
-              {
-                type: 'mention',
-                props: {
-                  id: String(page.pageId),
-                  title: page.title,
-                  icon: page.emoji,
-                },
-              },
-              ' ',
-            ]);
-          },
-        });
-      }
-    }
-
-    return items;
-  };
-
   return (
     <BlockNoteView editor={editor} theme="light" formattingToolbar={false} slashMenu={false}>
+      <FormattingToolbarWithAI editor={editor} />
       <AIMenuController aiMenu={CustomAIMenu} />
       <SuggestionMenuWithAI editor={editor} />
-      <FormattingToolbarWithAI />
-      {/* <SuggestionMenuController
-        triggerCharacter="@"
-        getItems={async (query) => {
-          const items = await getMentionMenuItems(editor, pageId);
-          return filterSuggestionItems(items, query);
-        }}
-      /> */}
     </BlockNoteView>
   );
 }

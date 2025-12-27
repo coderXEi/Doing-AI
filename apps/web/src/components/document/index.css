@@ -1,0 +1,7 @@
+.bn-side-menu .mantine-UnstyledButton-root:not(.mantine-Menu-item) svg {
+  width: 20px;
+  height: 20px;
+}
+.bn-suggestion-menu-item {
+  margin-bottom: 4px;
+}
