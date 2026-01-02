@@ -14,11 +14,11 @@ export class ProviderEntity extends BaseEntity {
   @PrimaryColumn({
     type: 'varchar',
     length: 64,
-    name: 'provider_id',
+    name: 'provider',
     comment: 'Provider 唯一标识',
     unique: true,
   })
-  public providerId: string;
+  public provider: string;
 
   // user scope: each user can have their own provider config
   @Column({ type: 'int', name: 'user_id', comment: '用户 ID' })

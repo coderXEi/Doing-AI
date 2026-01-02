@@ -12,11 +12,26 @@ import {
   Min,
 } from 'class-validator';
 // import { PROVIDER_TYPE } from '../entities/provider.entity';
+import { PROVIDER_SOURCE } from '../entities/provider.entity';
 
 export class CreateProviderDto {
   @ApiProperty({ description: '服务商名称', example: 'OpenAI Official' })
   @IsString()
   name: string;
+
+  @ApiProperty({
+    description: 'Provider 唯一标识（可选，不传则由 name 生成）',
+    required: false,
+    example: 'openai',
+  })
+  @IsOptional()
+  @IsString()
+  provider?: string;
+
+  @ApiProperty({ description: '用户 ID（admin 场景下可指定）', required: false, example: 1 })
+  @IsOptional()
+  @IsNumber()
+  userId?: number;
 
   // @ApiProperty({
   //   description: '服务商类型',
@@ -31,114 +46,50 @@ export class CreateProviderDto {
   @IsString()
   description?: string;
 
-  @ApiProperty({ description: '服务商图标URL', required: false })
+  @ApiProperty({ description: 'logo 链接', required: false })
   @IsOptional()
-  @IsUrl()
-  iconUrl?: string;
-
-  @ApiProperty({
-    description: 'API基础URL',
-    example: 'https://api.openai.com',
-    type: 'string',
-  })
-  @IsUrl()
-  baseUrl: string;
-
-  @ApiProperty({
-    description: 'API密钥',
-    example: 'sk-xxxxxxxxxxxxxxxxxxxxxx',
-  })
   @IsString()
-  apiKey: string;
+  logo?: string;
 
-  @ApiProperty({
-    description: 'API代理地址（可选）',
-    required: false,
-    example: 'https://proxy.example.com',
-  })
+  @ApiProperty({ description: '排序字段', required: false, example: 0 })
   @IsOptional()
-  @IsUrl()
-  proxyUrl?: string;
+  @IsNumber()
+  sort?: number;
 
-  @ApiProperty({
-    description: '扩展配置信息（JSON）',
-    required: false,
-    example: {
-      apiVersion: '2023-12-01-preview',
-      deployment: 'gpt-4',
-      organization: 'org-xxxxxx',
-    },
-  })
+  @ApiProperty({ description: '是否启用', required: false, example: true })
+  @IsOptional()
+  @IsBoolean()
+  enabled?: boolean;
+
+  @ApiProperty({ description: '是否允许前端获取密钥', required: false, example: false })
+  @IsOptional()
+  @IsBoolean()
+  fetchOnClient?: boolean;
+
+  @ApiProperty({ description: '检查模型用字段', required: false })
+  @IsOptional()
+  @IsString()
+  checkModel?: string;
+
+  @ApiProperty({ description: 'Provider 核心必要相关设置', required: false, example: {} })
+  @IsOptional()
+  @IsObject()
+  settings?: Record<string, any>;
+
+  @ApiProperty({ description: 'Provider 偏好属性配置', required: false, example: {} })
   @IsOptional()
   @IsObject()
   config?: Record<string, any>;
 
   @ApiProperty({
-    description: '支持的模型列表',
+    description: '来源',
     required: false,
-    example: ['gpt-3.5-turbo', 'gpt-4', 'gpt-4-turbo'],
+    enum: PROVIDER_SOURCE,
+    example: PROVIDER_SOURCE.CUSTOM,
   })
   @IsOptional()
-  @IsArray()
-  @IsString({ each: true })
-  supportedModels?: string[];
-
-  @ApiProperty({
-    description: '优先级（0-100，数字越大优先级越高）',
-    required: false,
-    example: 50,
-    minimum: 0,
-    maximum: 100,
-  })
-  @IsOptional()
-  @IsNumber()
-  @Min(0)
-  @Max(100)
-  priority?: number;
-
-  @ApiProperty({
-    description: '每分钟最大请求数',
-    required: false,
-    example: 60,
-    minimum: 1,
-  })
-  @IsOptional()
-  @IsNumber()
-  @Min(1)
-  maxRequestsPerMinute?: number;
-
-  @ApiProperty({
-    description: '每次请求最大token数',
-    required: false,
-    example: 4096,
-    minimum: 1,
-  })
-  @IsOptional()
-  @IsNumber()
-  @Min(1)
-  maxTokensPerRequest?: number;
-
-  @ApiProperty({
-    description: '文档链接',
-    required: false,
-    example: 'https://platform.openai.com/docs',
-  })
-  @IsOptional()
-  @IsUrl()
-  docUrl?: string;
-
-  @ApiProperty({
-    description: '注册链接',
-    required: false,
-    example: 'https://platform.openai.com/signup',
-  })
-  @IsOptional()
-  @IsUrl()
-  signupUrl?: string;
-
-  @ApiProperty({ description: '创建人ID' })
-  @IsNumber()
-  createdBy: number;
+  @IsEnum(PROVIDER_SOURCE)
+  source?: PROVIDER_SOURCE;
 }
 
 export class UpdateProviderDto {
@@ -156,70 +107,50 @@ export class UpdateProviderDto {
   @IsString()
   description?: string;
 
-  @ApiProperty({ description: '服务商图标URL', required: false })
+  @ApiProperty({ description: '用户 ID（admin 场景下可指定）', required: false })
   @IsOptional()
-  @IsUrl()
-  iconUrl?: string;
+  @IsNumber()
+  userId?: number;
 
-  @ApiProperty({ description: 'API基础URL', required: false })
-  @IsOptional()
-  @IsUrl()
-  baseUrl?: string;
-
-  @ApiProperty({ description: 'API密钥', required: false })
+  @ApiProperty({ description: 'logo 链接', required: false })
   @IsOptional()
   @IsString()
-  apiKey?: string;
+  logo?: string;
 
-  @ApiProperty({ description: 'API代理地址', required: false })
+  @ApiProperty({ description: '排序字段', required: false })
   @IsOptional()
-  @IsUrl()
-  proxyUrl?: string;
+  @IsNumber()
+  sort?: number;
 
-  @ApiProperty({ description: '扩展配置信息', required: false })
+  @ApiProperty({ description: '是否启用', required: false })
+  @IsOptional()
+  @IsBoolean()
+  enabled?: boolean;
+
+  @ApiProperty({ description: '是否允许前端获取密钥', required: false })
+  @IsOptional()
+  @IsBoolean()
+  fetchOnClient?: boolean;
+
+  @ApiProperty({ description: '检查模型用字段', required: false })
+  @IsOptional()
+  @IsString()
+  checkModel?: string;
+
+  @ApiProperty({ description: 'Provider 核心必要相关设置', required: false })
+  @IsOptional()
+  @IsObject()
+  settings?: Record<string, any>;
+
+  @ApiProperty({ description: 'Provider 偏好属性配置', required: false })
   @IsOptional()
   @IsObject()
   config?: Record<string, any>;
 
-  @ApiProperty({ description: '支持的模型列表', required: false })
+  @ApiProperty({ description: '来源', required: false, enum: PROVIDER_SOURCE })
   @IsOptional()
-  @IsArray()
-  @IsString({ each: true })
-  supportedModels?: string[];
-
-  @ApiProperty({ description: '优先级', required: false, minimum: 0, maximum: 100 })
-  @IsOptional()
-  @IsNumber()
-  @Min(0)
-  @Max(100)
-  priority?: number;
-
-  @ApiProperty({ description: '每分钟最大请求数', required: false })
-  @IsOptional()
-  @IsNumber()
-  @Min(1)
-  maxRequestsPerMinute?: number;
-
-  @ApiProperty({ description: '每次请求最大token数', required: false })
-  @IsOptional()
-  @IsNumber()
-  @Min(1)
-  maxTokensPerRequest?: number;
-
-  @ApiProperty({ description: '文档链接', required: false })
-  @IsOptional()
-  @IsUrl()
-  docUrl?: string;
-
-  @ApiProperty({ description: '注册链接', required: false })
-  @IsOptional()
-  @IsUrl()
-  signupUrl?: string;
-
-  @ApiProperty({ description: '更新人ID', required: false })
-  @IsOptional()
-  @IsNumber()
-  updatedBy?: number;
+  @IsEnum(PROVIDER_SOURCE)
+  source?: PROVIDER_SOURCE;
 }
 
 export class ToggleProviderDto {
@@ -227,10 +158,10 @@ export class ToggleProviderDto {
   @IsBoolean()
   isEnabled: boolean;
 
-  @ApiProperty({ description: '更新人ID', required: false })
+  @ApiProperty({ description: '用户 ID（admin 场景下可指定）', required: false })
   @IsOptional()
   @IsNumber()
-  updatedBy?: number;
+  userId?: number;
 }
 
 export class ProviderModelDto {
@@ -255,6 +186,11 @@ export class SyncProviderModelsDto {
   @IsOptional()
   @IsString()
   providerId: string;
+
+  @ApiProperty({ description: '用户 ID（admin 场景下可指定）', required: false })
+  @IsOptional()
+  @IsNumber()
+  userId?: number;
 
   // @ApiProperty({ description: '模型列表', type: 'array', required: true })
   // @IsArray()

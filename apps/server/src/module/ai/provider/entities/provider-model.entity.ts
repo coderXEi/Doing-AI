@@ -16,7 +16,12 @@ export class ProviderModelEntity extends BaseEntity {
   })
   public modelId: string;
 
-  @PrimaryColumn({ type: 'varchar', length: 64, name: 'provider_id', comment: '关联 provider id' })
+  @PrimaryColumn({
+    type: 'varchar',
+    length: 64,
+    name: 'provider_id',
+    comment: '关联 provider 的唯一 id',
+  })
   public providerId: string;
 
   @PrimaryColumn({ type: 'int', name: 'user_id', comment: '用户 ID' })

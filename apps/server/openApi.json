@@ -3944,40 +3944,210 @@
       }
     },
     "/api/ai/provider": {
+      "get": {
+        "operationId": "ProviderController_listProviders",
+        "summary": "列出服务商（支持分页）",
+        "parameters": [
+          {
+            "name": "name",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enabled",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Provider"
+        ]
+      },
       "post": {
         "operationId": "ProviderController_createProvider",
-        "summary": "创建模型服务商",
+        "summary": "创建服务商",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProviderDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
           }
         },
         "tags": [
-          "文档管理"
+          "AI Provider"
         ]
       }
     },
-    "/api/ai/provider/glm": {
-      "post": {
-        "operationId": "ProviderController_createGLMProvider",
-        "summary": "创建 GLM 服务商",
-        "parameters": [],
+    "/api/ai/provider/{provider}": {
+      "get": {
+        "operationId": "ProviderController_getProvider",
+        "summary": "获取服务商详情（使用 provider 字段）",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
-          "201": {
+          "200": {
             "description": ""
           }
         },
         "tags": [
-          "文档管理"
+          "AI Provider"
+        ]
+      },
+      "put": {
+        "operationId": "ProviderController_updateProvider",
+        "summary": "更新服务商",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProviderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Provider"
+        ]
+      },
+      "delete": {
+        "operationId": "ProviderController_deleteProvider",
+        "summary": "删除服务商（软删除）",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Provider"
         ]
       }
     },
-    "/api/ai/provider/models/sync": {
+    "/api/ai/provider/{provider}/toggle": {
+      "patch": {
+        "operationId": "ProviderController_toggleProvider",
+        "summary": "开启/关闭服务商",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ToggleProviderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Provider"
+        ]
+      }
+    },
+    "/api/ai/provider/{provider}/models/sync": {
       "post": {
         "operationId": "ProviderController_syncModels",
-        "summary": "同步模型列表",
-        "parameters": [],
+        "summary": "同步指定服务商的模型列表",
+        "parameters": [
+          {
+            "name": "provider",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -3994,7 +4164,7 @@
           }
         },
         "tags": [
-          "文档管理"
+          "AI Provider"
         ]
       }
     },
@@ -5415,12 +5585,155 @@
         "type": "object",
         "properties": {}
       },
+      "CreateProviderDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "服务商名称",
+            "example": "OpenAI Official"
+          },
+          "provider": {
+            "type": "string",
+            "description": "Provider 唯一标识（可选，不传则由 name 生成）",
+            "example": "openai"
+          },
+          "userId": {
+            "type": "number",
+            "description": "用户 ID（admin 场景下可指定）",
+            "example": 1
+          },
+          "description": {
+            "type": "string",
+            "description": "服务商描述",
+            "example": "OpenAI 官方 API"
+          },
+          "logo": {
+            "type": "string",
+            "description": "logo 链接"
+          },
+          "sort": {
+            "type": "number",
+            "description": "排序字段",
+            "example": 0
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "是否启用",
+            "example": true
+          },
+          "fetchOnClient": {
+            "type": "boolean",
+            "description": "是否允许前端获取密钥",
+            "example": false
+          },
+          "checkModel": {
+            "type": "string",
+            "description": "检查模型用字段"
+          },
+          "settings": {
+            "type": "object",
+            "description": "Provider 核心必要相关设置",
+            "example": {}
+          },
+          "config": {
+            "type": "object",
+            "description": "Provider 偏好属性配置",
+            "example": {}
+          },
+          "source": {
+            "type": "string",
+            "description": "来源",
+            "enum": [
+              "builtin",
+              "custom"
+            ],
+            "example": "custom"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UpdateProviderDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "服务商名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "服务商描述"
+          },
+          "userId": {
+            "type": "number",
+            "description": "用户 ID（admin 场景下可指定）"
+          },
+          "logo": {
+            "type": "string",
+            "description": "logo 链接"
+          },
+          "sort": {
+            "type": "number",
+            "description": "排序字段"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "是否启用"
+          },
+          "fetchOnClient": {
+            "type": "boolean",
+            "description": "是否允许前端获取密钥"
+          },
+          "checkModel": {
+            "type": "string",
+            "description": "检查模型用字段"
+          },
+          "settings": {
+            "type": "object",
+            "description": "Provider 核心必要相关设置"
+          },
+          "config": {
+            "type": "object",
+            "description": "Provider 偏好属性配置"
+          },
+          "source": {
+            "type": "string",
+            "description": "来源",
+            "enum": [
+              "builtin",
+              "custom"
+            ]
+          }
+        }
+      },
+      "ToggleProviderDto": {
+        "type": "object",
+        "properties": {
+          "isEnabled": {
+            "type": "boolean",
+            "description": "是否启用"
+          },
+          "userId": {
+            "type": "number",
+            "description": "用户 ID（admin 场景下可指定）"
+          }
+        },
+        "required": [
+          "isEnabled"
+        ]
+      },
       "SyncProviderModelsDto": {
         "type": "object",
         "properties": {
           "providerId": {
             "type": "string",
             "description": "服务商 providerId"
+          },
+          "userId": {
+            "type": "number",
+            "description": "用户 ID（admin 场景下可指定）"
           }
         },
         "required": [
