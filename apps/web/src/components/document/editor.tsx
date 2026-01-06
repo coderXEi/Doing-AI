@@ -26,13 +26,13 @@ import type * as Y from 'yjs';
 import { createCustomChatTransport } from './custom-chat-transport';
 import { zh as aiZh } from '@blocknote/xl-ai/locales';
 import { Mention } from '@/blocks/mention';
-import { BlockNoteView } from '@blocknote/mantine';
+import { BlockNoteView } from '@blocknote/shadcn';
 import * as api from '@/services/document';
 import type { User } from '@/types/api';
 import { debounce } from '@/utils/debounce';
 import { cursorRender } from './cursor-render';
 import '@blocknote/core/fonts/inter.css';
-import '@blocknote/mantine/style.css';
+import '@blocknote/shadcn/style.css';
 import '@blocknote/xl-ai/style.css';
 import './index.css';
 
@@ -165,7 +165,7 @@ export function DocEditor(props: DocEditorProps) {
       collaboration: {
         // eslint-disable-next-line ts/ban-ts-comment
         // @ts-ignore
-        provider,
+        // provider,
         fragment: doc.getXmlFragment(`document-collaborate-${pageId}`),
         user: {
           name: 'admin',
