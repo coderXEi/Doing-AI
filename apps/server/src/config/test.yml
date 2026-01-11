@@ -26,14 +26,6 @@ cos:
   domain: ''
   location: ''
 
-# y-postgresql config
-yjs:
-  # tableName can be changed to a different table if you want to separate yjs persistence;
-  # recommended to use underscores instead of hyphens to avoid quoting issues: doing_y_writings
-  tableName: doing-y-writings
-  # Whether to fail application startup if y-postgresql initialization fails. Default: true
-  failFast: true
-
 db:
   postgres:
     host: ep-hidden-salad-aei7w92u-pooler.c-2.us-east-2.aws.neon.tech

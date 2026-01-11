@@ -2,13 +2,13 @@ import { Entity, Column, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn
 import { BaseEntity } from 'src/common/entities/base';
 
 export enum PROVIDER_SOURCE {
-  BUILTIN = 'builtin', // 内置
+  BUILTIN = 'builtin',
   CUSTOM = 'custom',
 }
-/** AI 服务商配置 */
-@Entity('ai_provider', { comment: 'AI providers table (per user)' })
+
+@Entity('ai_provider', { comment: 'AI服务商表 | AI Providers Table' })
 export class ProviderEntity extends BaseEntity {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn({ comment: '主键ID | Primary Key ID' })
   id: number;
 
   @PrimaryColumn({
@@ -20,34 +20,33 @@ export class ProviderEntity extends BaseEntity {
   })
   public provider: string;
 
-  // user scope: each user can have their own provider config
-  @Column({ type: 'int', name: 'user_id', comment: '用户 ID' })
+  @Column({ type: 'int', name: 'user_id', comment: '用户ID | User ID' })
   public userId: number;
 
-  @Column({ type: 'text', name: 'name', comment: 'Provider 名称' })
+  @Column({ type: 'text', name: 'name', comment: '提供商名称 | Provider Name' })
   public name: string;
 
-  @Column({ type: 'integer', name: 'sort', default: 0, comment: '排序字段' })
+  @Column({ type: 'integer', name: 'sort', default: 0, comment: '排序 | Sort Order' })
   public sort: number;
 
-  @Column({ type: 'boolean', name: 'enabled', default: true, comment: '是否启用' })
+  @Column({ type: 'boolean', name: 'enabled', default: true, comment: '是否启用 | Enabled' })
   public enabled: boolean;
 
   @Column({
     type: 'boolean',
     name: 'fetch_on_client',
     default: false,
-    comment: '是否允许前端获取密钥',
+    comment: '客户端获取密钥 | Fetch On Client',
   })
   public fetchOnClient: boolean;
 
-  @Column({ type: 'text', name: 'check_model', nullable: true, comment: '检查模型用字段' })
+  @Column({ type: 'text', name: 'check_model', nullable: true, comment: '检查模型 | Check Model' })
   public checkModel: string | null;
 
-  @Column({ type: 'text', name: 'logo', nullable: true, comment: 'logo 链接' })
+  @Column({ type: 'text', name: 'logo', nullable: true, comment: 'Logo链接 | Logo URL' })
   public logo: string | null;
 
-  @Column({ type: 'text', name: 'description', nullable: true, comment: '描述' })
+  @Column({ type: 'text', name: 'description', nullable: true, comment: '描述 | Description' })
   public description: string | null;
 
   @Column({
@@ -55,7 +54,7 @@ export class ProviderEntity extends BaseEntity {
     length: 20,
     name: 'source',
     default: PROVIDER_SOURCE.CUSTOM,
-    comment: '来源 (builtin/custom)',
+    comment: '来源 | Source',
   })
   public source: PROVIDER_SOURCE;
 
@@ -63,7 +62,7 @@ export class ProviderEntity extends BaseEntity {
     type: 'jsonb',
     name: 'core_settings',
     nullable: true,
-    comment: 'Provider 核心必要相关设置',
+    comment: '核心设置 | Core Settings',
   })
   public settings: Record<string, any> | null;
 
@@ -71,10 +70,7 @@ export class ProviderEntity extends BaseEntity {
     type: 'jsonb',
     name: 'prefs_config',
     nullable: true,
-    comment: 'Provider 偏好属性配置',
+    comment: '偏好配置 | Preference Config',
   })
   public config: Record<string, any> | null;
-
-  @Column({ type: 'timestamptz', name: 'accessed_at', nullable: true, comment: '最近访问时间' })
-  public accessedAt: Date | null;
 }

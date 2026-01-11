@@ -1,9 +1,8 @@
-import { Column, CreateDateColumn, Entity, UpdateDateColumn } from 'typeorm';
+import { Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
 
 import { ApiProperty } from '@nestjs/swagger';
 
 // Base entity for soft delete flag
-@Entity()
 export abstract class DeleteStatusEntity {
   // 0 = exists, 1 = deleted
   @ApiProperty({ type: String, description: '删除标志' })
@@ -12,7 +11,6 @@ export abstract class DeleteStatusEntity {
 }
 
 // Status entity
-@Entity()
 export abstract class BaseStatusEntity extends DeleteStatusEntity {
   // 0 = active, 1 = disabled
   @ApiProperty({ type: String, description: '状态' })
@@ -21,8 +19,20 @@ export abstract class BaseStatusEntity extends DeleteStatusEntity {
 }
 
 // Base entity with common audit fields
-@Entity()
 export abstract class BaseEntity extends BaseStatusEntity {
+  @ApiProperty({ type: String, description: '访问者' })
+  @Column({ type: 'varchar', name: 'access_by', length: 64, default: '', comment: '访问者' })
+  public accessBy: Date | null;
+
+  @ApiProperty({ type: String, description: '访问时间' })
+  @CreateDateColumn({
+    type: 'timestamptz',
+    name: 'access_time',
+    default: null,
+    comment: '访问时间 | Access Time',
+  })
+  public accessTime: Date | null;
+
   @ApiProperty({ type: String, description: '创建者' })
   @Column({ type: 'varchar', name: 'create_by', length: 64, default: '', comment: '创建者' })
   public createBy: string;

@@ -4,10 +4,8 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
-  OneToMany,
-  ManyToOne,
-  JoinColumn,
 } from 'typeorm';
+import { BaseEntity } from 'src/common/entities/base';
 
 export enum KnowledgeBaseFileStatus {
   PENDING = 'pending',
@@ -16,15 +14,15 @@ export enum KnowledgeBaseFileStatus {
   ERROR = 'error',
 }
 
-@Entity('ai_knowledge_file', { comment: '知识库下的文件列表' })
-export class KnowledgeBaseFileEntity {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id' })
+@Entity('ai_knowledge_file', { comment: 'AI知识库文件表 | AI Knowledge Base Files Table' })
+export class KnowledgeBaseFileEntity extends BaseEntity {
+  @PrimaryGeneratedColumn({ type: 'int', name: 'id', comment: '主键ID | Primary Key ID' })
   public id: number;
 
-  @Column({ type: 'text', name: 'knowledge_base_id', comment: '所属知识库 ID' })
+  @Column({ type: 'text', name: 'knowledge_base_id', comment: '知识库ID | Knowledge Base ID' })
   public knowledgeBaseId: string;
 
-  @Column({ type: 'text', name: 'file_id', comment: '关联文件 ID' })
+  @Column({ type: 'text', name: 'file_id', comment: '文件ID | File ID' })
   public fileId: string;
 
   @Column({
@@ -32,16 +30,10 @@ export class KnowledgeBaseFileEntity {
     length: 50,
     name: 'status',
     default: KnowledgeBaseFileStatus.PENDING,
-    comment: '导入/处理状态 (pending/processing/done/error)',
+    comment: '状态 | Status',
   })
   public status: KnowledgeBaseFileStatus;
 
-  @Column({ type: 'jsonb', name: 'metadata', nullable: true, comment: '元数据' })
+  @Column({ type: 'jsonb', name: 'metadata', nullable: true, comment: '元数据 | Metadata' })
   public metadata: Record<string, any> | null;
-
-  @CreateDateColumn({ type: 'timestamptz', name: 'created_at' })
-  public createdAt: Date;
-
-  @UpdateDateColumn({ type: 'timestamptz', name: 'updated_at' })
-  public updatedAt: Date;
 }

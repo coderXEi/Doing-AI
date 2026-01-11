@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
-import { SidebarAnt } from '@/components/dashboard/sidebar';
+import { Aside } from './_layout/aside';
 import { cn } from '@/lib/utils';
 import { RootClientProvider } from '@/provider/query-client';
 import { WorkspaceProvider } from '@/provider/workspace';
 import * as api from '@/services/user';
-import 'antd/dist/antd.css';
 // import 'antd/dist/reset.css';
+import 'antd/dist/antd.css';
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const res: any = await api.currentUser();
@@ -19,7 +19,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             'w-screen',
           )}
         >
-          <SidebarAnt />
+          <Aside />
           {children}
         </div>
       </WorkspaceProvider>

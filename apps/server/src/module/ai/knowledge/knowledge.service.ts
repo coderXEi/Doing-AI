@@ -1,185 +1,257 @@
-// import { Injectable } from '@nestjs/common';
-// import { InjectRepository, InjectDataSource } from '@nestjs/typeorm';
-// import { Repository, DataSource } from 'typeorm';
-// import { KnowledgeCollectionEntity, DocumentChunkEntity } from './entities';
-// import {
-//   CreateCollectionDto,
-//   UpdateCollectionDto,
-//   CreateChunkDto,
-//   BatchCreateChunksDto,
-//   VectorSearchDto,
-// } from './dto';
+import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { InjectRepository, InjectDataSource } from '@nestjs/typeorm';
+import { Repository, DataSource } from 'typeorm';
+import { ResultData } from 'src/common/utils/result';
+import { KnowledgeBaseEntity } from './entities/knowledge.entity';
+import { KnowledgeBaseFileEntity, KnowledgeBaseFileStatus } from './entities/knowledge-file.entity';
+import { DocumentEntity } from './entities/knowledge-content.entity';
+import { ChunkEntity } from './entities/content-chunk.entity';
+import { EmbeddingEntity } from './entities/embedding.entity';
+import { v4 as uuidv4 } from 'uuid';
 
-// @Injectable()
-// export class KnowledgeService {
-//   constructor(
-//     @InjectRepository(KnowledgeCollectionEntity)
-//     private readonly collectionRepo: Repository<KnowledgeCollectionEntity>,
-//     @InjectRepository(DocumentChunkEntity)
-//     private readonly chunkRepo: Repository<DocumentChunkEntity>,
-//     @InjectDataSource()
-//     private readonly dataSource: DataSource,
-//   ) {}
+@Injectable()
+export class KnowledgeService {
+  constructor(
+    @InjectRepository(KnowledgeBaseEntity)
+    private readonly knowledgeRepo: Repository<KnowledgeBaseEntity>,
+    @InjectRepository(KnowledgeBaseFileEntity)
+    private readonly fileRepo: Repository<KnowledgeBaseFileEntity>,
+    @InjectRepository(DocumentEntity)
+    private readonly documentRepo: Repository<DocumentEntity>,
+    @InjectRepository(ChunkEntity)
+    private readonly chunkRepo: Repository<ChunkEntity>,
+    @InjectRepository(EmbeddingEntity)
+    private readonly embeddingRepo: Repository<EmbeddingEntity>,
+    @InjectDataSource()
+    private readonly dataSource: DataSource,
+  ) {}
 
-//   // ============== Collection Operations ==============
+  /**
+   * @description Resolve user ID
+   * @descCN 解析用户ID
+   * @param user - User object
+   * @returns User ID string
+   */
+  private resolveUserId(user: any): string {
+    const uid = user?.user?.userId || user?.userId || user;
+    if (!uid) throw new BadRequestException('Missing userId');
+    return String(uid);
+  }
 
-//   async createCollection(userId: string, dto: CreateCollectionDto): Promise<KnowledgeCollectionEntity> {
-//     const collection = this.collectionRepo.create({
-//       ...dto,
-//       userId,
-//       embeddingDimensions: dto.embeddingDimensions ?? 1536,
-//     });
-//     return this.collectionRepo.save(collection);
-//   }
+  /**
+   * @description Create knowledge base
+   * @descCN 创建知识库
+   * @param dto - Knowledge base creation data
+   * @param user - User object
+   * @returns Created knowledge base
+   */
+  async createKnowledgeBase(dto: any, user: any) {
+    const userId = this.resolveUserId(user);
+    const entity = this.knowledgeRepo.create({
+      id: uuidv4(),
+      userId,
+      name: dto.name,
+      description: dto.description,
+      visibility: dto.visibility ?? 'private',
+    });
+    const saved = await this.knowledgeRepo.save(entity);
+    return ResultData.ok(saved);
+  }
 
-//   async findCollectionsByUser(userId: string): Promise<KnowledgeCollectionEntity[]> {
-//     return this.collectionRepo.find({
-//       where: { userId },
-//       order: { createdAt: 'DESC' },
-//     });
-//   }
+  /**
+   * @description Get knowledge bases list
+   * @descCN 获取知识库列表
+   * @param query - Query parameters
+   * @param user - User object
+   * @returns Paginated knowledge bases list
+   */
+  async getKnowledgeBases(query: any, user: any) {
+    const userId = this.resolveUserId(user);
+    const safePage = Math.max(1, Number(query.page) || 1);
+    const safePageSize = Math.min(100, Math.max(1, Number(query.pageSize) || 20));
 
-//   async findCollectionById(id: number, userId: string): Promise<KnowledgeCollectionEntity | null> {
-//     return this.collectionRepo.findOne({
-//       where: { id, userId },
-//     });
-//   }
+    const qb = this.knowledgeRepo
+      .createQueryBuilder('k')
+      .where('k.user_id = :userId', { userId })
+      .orderBy('k.create_time', 'DESC')
+      .skip((safePage - 1) * safePageSize)
+      .take(safePageSize);
 
-//   async updateCollection(id: number, userId: string, dto: UpdateCollectionDto): Promise<KnowledgeCollectionEntity | null> {
-//     const collection = await this.findCollectionById(id, userId);
-//     if (!collection) return null;
-//     Object.assign(collection, dto);
-//     return this.collectionRepo.save(collection);
-//   }
+    const [items, total] = await qb.getManyAndCount();
+    return ResultData.ok({ items, total, page: safePage, pageSize: safePageSize });
+  }
 
-//   async deleteCollection(id: number, userId: string): Promise<boolean> {
-//     const result = await this.collectionRepo.delete({ id, userId });
-//     return result.affected > 0;
-//   }
+  /**
+   * @description Get single knowledge base
+   * @descCN 获取单个知识库
+   * @param id - Knowledge base ID
+   * @param user - User object
+   * @returns Knowledge base data
+   */
+  async getKnowledgeBase(id: string, user: any) {
+    const userId = this.resolveUserId(user);
+    const found = await this.knowledgeRepo.findOne({ where: { id, userId } });
+    if (!found) throw new NotFoundException('Knowledge base not found');
+    return ResultData.ok(found);
+  }
 
-//   // ============== Chunk Operations ==============
+  /**
+   * @description Update knowledge base
+   * @descCN 更新知识库
+   * @param id - Knowledge base ID
+   * @param dto - Update data
+   * @param user - User object
+   * @returns Updated knowledge base
+   */
+  async updateKnowledgeBase(id: string, dto: any, user: any) {
+    const userId = this.resolveUserId(user);
+    const found = await this.knowledgeRepo.findOne({ where: { id, userId } });
+    if (!found) throw new NotFoundException('Knowledge base not found');
 
-//   async createChunk(dto: CreateChunkDto): Promise<DocumentChunkEntity> {
-//     // 使用原生 SQL 插入向量
-//     const result = await this.dataSource.query(
-//       `INSERT INTO document_chunks
-//        (collection_id, document_id, chunk_index, content, embedding, metadata, source_type, source_name)
-//        VALUES ($1, $2, $3, $4, $5::vector, $6, $7, $8)
-//        RETURNING *`,
-//       [
-//         dto.collectionId,
-//         dto.documentId ?? null,
-//         dto.chunkIndex,
-//         dto.content,
-//         dto.embedding,
-//         dto.metadata ? JSON.stringify(dto.metadata) : null,
-//         dto.sourceType ?? null,
-//         dto.sourceName ?? null,
-//       ],
-//     );
-//     return result[0];
-//   }
+    await this.knowledgeRepo.update({ id, userId }, dto);
+    const updated = await this.knowledgeRepo.findOne({ where: { id, userId } });
+    return ResultData.ok(updated);
+  }
 
-//   async batchCreateChunks(dto: BatchCreateChunksDto): Promise<number> {
-//     const { collectionId, chunks } = dto;
-//     if (!chunks.length) return 0;
+  /**
+   * @description Delete knowledge base
+   * @descCN 删除知识库
+   * @param id - Knowledge base ID
+   * @param user - User object
+   * @returns Success status
+   */
+  async deleteKnowledgeBase(id: string, user: any) {
+    const userId = this.resolveUserId(user);
+    const found = await this.knowledgeRepo.findOne({ where: { id, userId } });
+    if (!found) throw new NotFoundException('Knowledge base not found');
 
-//     // 批量插入
-//     const values: any[] = [];
-//     const placeholders: string[] = [];
-//     let paramIndex = 1;
+    await this.knowledgeRepo.delete({ id, userId });
+    return ResultData.ok({ success: true });
+  }
 
-//     for (const chunk of chunks) {
-//       placeholders.push(
-//         `($${paramIndex++}, $${paramIndex++}, $${paramIndex++}, $${paramIndex++}, $${paramIndex++}::vector, $${paramIndex++}, $${paramIndex++}, $${paramIndex++})`,
-//       );
-//       values.push(
-//         collectionId,
-//         chunk.documentId ?? null,
-//         chunk.chunkIndex,
-//         chunk.content,
-//         chunk.embedding,
-//         chunk.metadata ? JSON.stringify(chunk.metadata) : null,
-//         chunk.sourceType ?? null,
-//         chunk.sourceName ?? null,
-//       );
-//     }
+  /**
+   * @description Create knowledge file
+   * @descCN 创建知识库文件
+   * @param dto - File creation data
+   * @param user - User object
+   * @returns Created file
+   */
+  async createKnowledgeFile(dto: any, user: any) {
+    const entity = this.fileRepo.create({
+      knowledgeBaseId: dto.knowledgeBaseId,
+      fileId: dto.fileId,
+      status: KnowledgeBaseFileStatus.PENDING,
+      metadata: dto.metadata,
+    });
+    const saved = await this.fileRepo.save(entity);
+    return ResultData.ok(saved);
+  }
 
-//     const sql = `
-//       INSERT INTO document_chunks
-//       (collection_id, document_id, chunk_index, content, embedding, metadata, source_type, source_name)
-//       VALUES ${placeholders.join(', ')}
-//     `;
+  /**
+   * @description Get knowledge files
+   * @descCN 获取知识库文件列表
+   * @param knowledgeBaseId - Knowledge base ID
+   * @returns Files list
+   */
+  async getKnowledgeFiles(knowledgeBaseId: string) {
+    const files = await this.fileRepo.find({
+      where: { knowledgeBaseId },
+      order: { createTime: 'DESC' },
+    });
+    return ResultData.ok(files);
+  }
 
-//     const result = await this.dataSource.query(sql, values);
-//     return chunks.length;
-//   }
+  /**
+   * @description Create document
+   * @descCN 创建文档
+   * @param dto - Document creation data
+   * @returns Created document
+   */
+  async createDocument(dto: any) {
+    const entity = this.documentRepo.create({
+      fileId: dto.fileId,
+      title: dto.title,
+      content: dto.content,
+      metadata: dto.metadata,
+    });
+    const saved = await this.documentRepo.save(entity);
+    return ResultData.ok(saved);
+  }
 
-//   async findChunksByCollection(collectionId: number): Promise<DocumentChunkEntity[]> {
-//     return this.chunkRepo.find({
-//       where: { collectionId },
-//       order: { chunkIndex: 'ASC' },
-//     });
-//   }
+  /**
+   * @description Get documents
+   * @descCN 获取文档列表
+   * @param fileId - File ID
+   * @returns Documents list
+   */
+  async getDocuments(fileId: string) {
+    const documents = await this.documentRepo.find({
+      where: { fileId },
+      order: { createTime: 'DESC' },
+    });
+    return ResultData.ok(documents);
+  }
 
-//   async deleteChunksByCollection(collectionId: number): Promise<number> {
-//     const result = await this.chunkRepo.delete({ collectionId });
-//     return result.affected ?? 0;
-//   }
+  /**
+   * @description Create chunk
+   * @descCN 创建内容切片
+   * @param dto - Chunk creation data
+   * @returns Created chunk
+   */
+  async createChunk(dto: any) {
+    const entity = this.chunkRepo.create({
+      documentId: dto.documentId,
+      chunkIndex: dto.chunkIndex,
+      text: dto.text,
+      tokenCount: dto.tokenCount,
+      metadata: dto.metadata,
+    });
+    const saved = await this.chunkRepo.save(entity);
+    return ResultData.ok(saved);
+  }
 
-//   // ============== Vector Search ==============
+  /**
+   * @description Get chunks
+   * @descCN 获取切片列表
+   * @param documentId - Document ID
+   * @returns Chunks list
+   */
+  async getChunks(documentId: number) {
+    const chunks = await this.chunkRepo.find({
+      where: { documentId },
+      order: { chunkIndex: 'ASC' },
+    });
+    return ResultData.ok(chunks);
+  }
 
-//   async vectorSearch(dto: VectorSearchDto): Promise<Array<{ chunk: DocumentChunkEntity; distance: number }>> {
-//     const { collectionId, embedding, topK = 10, threshold } = dto;
+  /**
+   * @description Create embedding
+   * @descCN 创建向量嵌入
+   * @param dto - Embedding creation data
+   * @returns Created embedding
+   */
+  async createEmbedding(dto: any) {
+    const entity = this.embeddingRepo.create({
+      chunkId: dto.chunkId,
+      model: dto.model,
+      provider: dto.provider,
+      embeddingVector: dto.embeddingVector,
+    });
+    const saved = await this.embeddingRepo.save(entity);
+    return ResultData.ok(saved);
+  }
 
-//     let sql = `
-//       SELECT
-//         id, collection_id, document_id, chunk_index, content,
-//         metadata, source_type, source_name, created_at,
-//         embedding <=> $1::vector AS distance
-//       FROM document_chunks
-//       WHERE collection_id = $2
-//     `;
-//     const params: any[] = [embedding, collectionId];
-
-//     if (threshold !== undefined) {
-//       sql += ` AND embedding <=> $1::vector < $3`;
-//       params.push(threshold);
-//     }
-
-//     sql += ` ORDER BY distance LIMIT $${params.length + 1}`;
-//     params.push(topK);
-
-//     const results = await this.dataSource.query(sql, params);
-
-//     return results.map((row: any) => ({
-//       chunk: {
-//         id: row.id,
-//         collectionId: row.collection_id,
-//         documentId: row.document_id,
-//         chunkIndex: row.chunk_index,
-//         content: row.content,
-//         metadata: row.metadata,
-//         sourceType: row.source_type,
-//         sourceName: row.source_name,
-//         createdAt: row.created_at,
-//       } as DocumentChunkEntity,
-//       distance: row.distance,
-//     }));
-//   }
-
-//   // 获取集合统计信息
-//   async getCollectionStats(collectionId: number): Promise<{ totalChunks: number; totalDocuments: number }> {
-//     const result = await this.dataSource.query(
-//       `SELECT
-//         COUNT(*) as total_chunks,
-//         COUNT(DISTINCT document_id) as total_documents
-//        FROM document_chunks WHERE collection_id = $1`,
-//       [collectionId],
-//     );
-//     return {
-//       totalChunks: parseInt(result[0]?.total_chunks ?? '0', 10),
-//       totalDocuments: parseInt(result[0]?.total_documents ?? '0', 10),
-//     };
-//   }
-// }
+  /**
+   * @description Get embeddings
+   * @descCN 获取向量嵌入列表
+   * @param chunkId - Chunk ID
+   * @returns Embeddings list
+   */
+  async getEmbeddings(chunkId: number) {
+    const embeddings = await this.embeddingRepo.find({
+      where: { chunkId },
+      order: { createTime: 'DESC' },
+    });
+    return ResultData.ok(embeddings);
+  }
+}

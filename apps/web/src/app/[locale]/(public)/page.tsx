@@ -1,9 +1,7 @@
-import { CTA } from '@/components/home/cta';
-import { Features } from '@/components/home/features';
-import { Footer } from '@/components/home/footer';
-import { Hero } from '@/components/home/hero';
-import { Pricing } from '@/components/home/pricing';
-import Image from 'next/image';
+import { CTA } from './_components/cta';
+import { Features } from './_components/features';
+import { Hero } from './_components/hero';
+import { Pricing } from './_components/pricing';
 
 export default function Home() {
   return (

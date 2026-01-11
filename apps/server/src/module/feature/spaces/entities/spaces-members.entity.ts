@@ -14,15 +14,15 @@ enum SPACE_ROLE {
   GUEST,
 }
 
-@Entity('feat_space_member', { comment: '空间成员表' })
+@Entity('feat_space_member', { comment: '功能空间成员表 | Feature Space Member Table' })
 export class SpaceMemberEntity {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', comment: '主键ID' })
+  @PrimaryGeneratedColumn({ type: 'int', name: 'id', comment: '主键ID | Primary Key ID' })
   public id: number;
 
-  @Column({ type: 'int', name: 'space_id', comment: '空间ID' })
+  @Column({ type: 'int', name: 'space_id', comment: '空间ID | Space ID' })
   public spaceId: number;
 
-  @Column({ type: 'int', name: 'user_id', comment: '用户ID' })
+  @Column({ type: 'int', name: 'user_id', comment: '用户ID | User ID' })
   public userId: number;
 
   @Column({
@@ -30,7 +30,7 @@ export class SpaceMemberEntity {
     enum: SPACE_ROLE,
     default: SPACE_ROLE.VIEWER,
     name: 'role',
-    comment: '成员角色',
+    comment: '成员角色 | Member Role',
     enumName: 'space_role_enum',
   })
   public role: SPACE_ROLE;

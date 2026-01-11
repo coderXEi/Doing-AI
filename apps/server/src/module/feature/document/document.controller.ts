@@ -8,10 +8,14 @@ import {
   Delete,
   UseGuards,
   Query,
-  Patch,
+  HttpException,
+  HttpStatus,
+  NotFoundException,
+  BadRequestException,
+  ForbiddenException,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBody, ApiBearerAuth } from '@nestjs/swagger';
-import { DocumentService } from './document.service';
+import { DocumentService, DocumentPermission } from './document.service';
 import {
   CreateDocumentDto,
   ListDocumentDto,
@@ -28,99 +32,308 @@ import { User, UserDto } from 'src/module/system/user/user.decorator';
 import { AuthGuard } from '@nestjs/passport';
 import { RequirePermission } from 'src/common/decorators/require-premission.decorator';
 import { v4 as uuidv4 } from 'uuid';
-// entities imported here earlier are not explicitly used in controller
 
-@ApiTags('文档管理')
+@ApiTags('Document Management')
 @ApiBearerAuth()
 @UseGuards(AuthGuard('jwt'))
 @Controller('feature/document')
 export class DocumentController {
   constructor(private readonly documentService: DocumentService) {}
 
-  @ApiOperation({ summary: '文档 Graph' })
+  /**
+   * @description Get document graph
+   * @descCN 获取文档图谱
+   * @returns Document graph data
+   */
+  @ApiOperation({ summary: 'Get document graph' })
   @Get('graph')
   async graph() {
-    return this.documentService.graph();
+    try {
+      return await this.documentService.graph();
+    } catch (error) {
+      throw new HttpException('Failed to get document graph', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
-  @ApiOperation({ summary: '文档-列表' })
+  /**
+   * @description Get document list
+   * @descCN 获取文档列表
+   * @param query - Query parameters
+   * @returns Paginated documents list
+   */
+  @ApiOperation({ summary: 'Get document list' })
   @ApiBody({ type: ListDocumentDto, required: true })
   @Get('/list')
   @RequirePermission('ability:notice:list')
-  findAll(@Query() query: ListDocumentDto) {
-    return this.documentService.findAll(query);
+  async findAll(@Query() query: ListDocumentDto) {
+    try {
+      return await this.documentService.findAll(query);
+    } catch (error) {
+      throw new HttpException('Failed to get document list', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
-  @ApiOperation({ summary: '获取已删除文档列表' })
+  /**
+   * @description Get deleted documents list
+   * @descCN 获取已删除文档列表
+   * @param user - User object
+   * @returns Deleted documents list
+   */
+  @ApiOperation({ summary: 'Get deleted documents list' })
   @Get('/trash')
   async findDeleted(@User() user: UserDto) {
-    const userId = user?.user?.userId || user?.userId || user;
-    return this.documentService.findDeletedDocuments(+userId);
+    try {
+      const userId = user?.user?.userId || user?.userId || user;
+      return await this.documentService.findDeletedDocuments(+userId);
+    } catch (error) {
+      throw new HttpException('Failed to get deleted documents', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
-  @ApiOperation({ summary: '查找某用户的所有文档' })
+  /**
+   * @description Find all documents by owner
+   * @descCN 查找某用户的所有文档
+   * @param user - User object
+   * @returns Documents list
+   */
+  @ApiOperation({ summary: 'Find documents by owner' })
   @Get()
   async findByOwner(@User() user: UserDto) {
-    const userId = user?.user?.userId || user?.userId || user;
-    return this.documentService.findAllByOwner(+userId);
+    try {
+      const userId = user?.user?.userId || user?.userId || user;
+      return await this.documentService.findAllByOwner(+userId);
+    } catch (error) {
+      throw new HttpException('Failed to get documents by owner', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
-  @ApiOperation({ summary: '创建文档' })
+  /**
+   * @description Create document
+   * @descCN 创建文档
+   * @param data - Document creation data
+   * @param user - User object
+   * @returns Created document
+   */
+  @ApiOperation({ summary: 'Create document' })
   @ApiBody({ type: CreateDocumentDto })
   @Post()
   async create(@Body() data: CreateDocumentDto, @User() user: UserDto) {
-    const ownerId = user?.user?.userId || user?.userId || user;
-    const documentId = uuidv4();
-    const payload: any = { ...data, ownerId, documentId };
-    return this.documentService.createDocument(payload);
+    try {
+      const ownerId = user?.user?.userId || user?.userId || user;
+      const documentId = uuidv4();
+      const payload: any = { ...data, ownerId, documentId };
+      return await this.documentService.createDocument(payload);
+    } catch (error) {
+      if (error instanceof BadRequestException) {
+        throw error;
+      }
+      throw new HttpException('Failed to create document', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
-  @ApiOperation({ summary: '发布文档（版本 +1）' })
+  /**
+   * @description Publish document (version +1)
+   * @descCN 发布文档（版本 +1）
+   * @param body - Publish request data
+   * @returns Publish result
+   */
+  @ApiOperation({ summary: 'Publish document' })
   @ApiBody({ type: PublishDocumentDto })
   @Post('/publish')
   async publish(@Body() body: PublishDocumentDto) {
-    return this.documentService.publishDocument(body.documentId);
+    try {
+      return await this.documentService.publishDocument(body.documentId);
+    } catch (error) {
+      if (error instanceof NotFoundException) {
+        throw error;
+      }
+      throw new HttpException('Failed to publish document', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
-  @ApiOperation({ summary: '保存文档内容（自动保存）' })
+  /**
+   * @description Save document content (auto-save)
+   * @descCN 保存文档内容（自动保存）
+   * @param body - Save content request data
+   * @returns Save result
+   */
+  @ApiOperation({ summary: 'Save document content' })
   @ApiBody({ type: SaveDocumentContentDto })
   @Post('/content')
   async saveContent(@Body() body: SaveDocumentContentDto) {
-    console.log('🚀 ~ log body ~:', body);
-    return this.documentService.saveDocumentContent(body.documentId, body.jsonContent);
+    try {
+      console.log('🚀 ~ log body ~:', body);
+      return await this.documentService.saveDocumentContent(body.documentId, body.jsonContent);
+    } catch (error) {
+      if (error instanceof NotFoundException) {
+        throw error;
+      }
+      throw new HttpException('Failed to save document content', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
-  @ApiOperation({ summary: '恢复已删除的文档' })
+  /**
+   * @description Restore deleted document
+   * @descCN 恢复已删除的文档
+   * @param body - Restore request data
+   * @returns Restore result
+   */
+  @ApiOperation({ summary: 'Restore deleted document' })
   @ApiBody({ type: RestoreDocumentDto })
-  @Patch('/restore')
+  @Put('/restore')
   async restore(@Body() body: RestoreDocumentDto) {
-    return this.documentService.restoreDocument(body.documentId);
+    try {
+      return await this.documentService.restoreDocument(body.documentId);
+    } catch (error) {
+      if (error instanceof NotFoundException) {
+        throw error;
+      }
+      throw new HttpException('Failed to restore document', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
-  @ApiOperation({ summary: '根据ID查找文档' })
-  @Get(':documentId')
-  async findOne(@Param('documentId') documentId: string) {
-    return this.documentService.findDocumentById(documentId);
-  }
-
-  @ApiOperation({ summary: '更新文档' })
+  /**
+   * @description Update document
+   * @descCN 更新文档
+   * @param body - Update data (including documentId)
+   * @returns Updated document
+   */
+  @ApiOperation({ summary: 'Update document' })
   @ApiBody({ type: UpdateDocumentDto })
   @Put()
-  async update(@Body() updateDto: UpdateDocumentDto) {
-    return this.documentService.updateDocument(updateDto.documentId, updateDto as any);
+  async updateDocument(@Body() body: UpdateDocumentDto) {
+    try {
+      return await this.documentService.updateDocument(body.documentId, body);
+    } catch (error) {
+      if (error instanceof NotFoundException) {
+        throw error;
+      }
+      throw new HttpException('Failed to update document', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
-  @ApiOperation({ summary: '软删除文档' })
-  @ApiBody({ type: DeleteDocumentDto })
-  @Delete()
-  async remove(@Body() body: DeleteDocumentDto) {
-    return this.documentService.deleteDocument(body.documentId);
+  /**
+   * @description Find document by ID
+   * @descCN 根据ID查找文档
+   * @param documentId - Document ID
+   * @param user - Current user
+   * @returns Document data
+   */
+  @ApiOperation({ summary: 'Find document by ID' })
+  @Get(':documentId')
+  async findOne(@Param('documentId') documentId: string, @User() user: UserDto) {
+    try {
+      // const userId = user?.user?.userId || user?.userId;
+
+      // // 验证用户对文档的查看权限
+      // await this.documentService.validateDocumentPermission(
+      //   documentId,
+      //   userId,
+      //   DocumentPermission.VIEW,
+      // );
+
+      return await this.documentService.findDocumentById(documentId);
+    } catch (error) {
+      if (error instanceof NotFoundException || error instanceof ForbiddenException) {
+        throw error;
+      }
+      throw new HttpException('Failed to find document', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
   }
 
-  @ApiOperation({ summary: '永久删除文档' })
-  @ApiBody({ type: DeleteDocumentDto })
-  @Delete('/permanent')
-  async permanentRemove(@Body() body: DeleteDocumentDto) {
-    return this.documentService.permanentDeleteDocument(body.documentId);
+  /**
+   * @description Update document
+   * @descCN 更新文档
+   * @param documentId - Document ID
+   * @param body - Update data
+   * @param user - Current user
+   * @returns Updated document
+   */
+  @ApiOperation({ summary: 'Update document' })
+  @ApiBody({ type: UpdateDocumentDto })
+  @Put(':documentId')
+  async update(
+    @Param('documentId') documentId: string,
+    @Body() body: UpdateDocumentDto,
+    @User() user: UserDto,
+  ) {
+    try {
+      // const userId = user?.user?.userId || user?.userId;
+
+      // // 验证用户对文档的编辑权限
+      // await this.documentService.validateDocumentPermission(
+      //   documentId,
+      //   userId,
+      //   DocumentPermission.EDIT,
+      // );
+
+      return await this.documentService.updateDocument(documentId, body);
+    } catch (error) {
+      if (error instanceof NotFoundException || error instanceof ForbiddenException) {
+        throw error;
+      }
+      throw new HttpException('Failed to update document', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+  }
+
+  /**
+   * @description Delete document
+   * @descCN 删除文档
+   * @param documentId - Document ID
+   * @param user - Current user
+   * @returns Delete result
+   */
+  @ApiOperation({ summary: 'Delete document' })
+  @Delete(':documentId')
+  async remove(@Param('documentId') documentId: string, @User() user: UserDto) {
+    try {
+      const userId = user?.user?.userId || user?.userId;
+
+      // 验证用户对文档的管理权限（删除需要管理权限）
+      await this.documentService.validateDocumentPermission(
+        documentId,
+        userId,
+        DocumentPermission.MANAGE,
+      );
+
+      return await this.documentService.deleteDocument(documentId);
+    } catch (error) {
+      if (error instanceof NotFoundException || error instanceof ForbiddenException) {
+        throw error;
+      }
+      throw new HttpException('Failed to delete document', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+  }
+
+  /**
+   * @description Permanent delete document
+   * @descCN 永久删除文档
+   * @param documentId - Document ID
+   * @param user - Current user
+   * @returns Delete result
+   */
+  @ApiOperation({ summary: 'Permanent delete document' })
+  @Delete(':documentId/permanent')
+  async permanentDelete(@Param('documentId') documentId: string, @User() user: UserDto) {
+    try {
+      const userId = user?.user?.userId || user?.userId;
+
+      // 验证用户对文档的管理权限（永久删除需要管理权限）
+      await this.documentService.validateDocumentPermission(
+        documentId,
+        userId,
+        DocumentPermission.MANAGE,
+      );
+
+      return await this.documentService.permanentDeleteDocument(documentId);
+    } catch (error) {
+      if (error instanceof NotFoundException || error instanceof ForbiddenException) {
+        throw error;
+      }
+      throw new HttpException(
+        'Failed to permanently delete document',
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
+    }
   }
 }

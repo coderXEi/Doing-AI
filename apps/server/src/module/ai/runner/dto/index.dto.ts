@@ -1,16 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsString,
-  IsEnum,
-  IsOptional,
-  IsUrl,
-  IsNumber,
-  IsBoolean,
-  IsArray,
-  IsObject,
-  Max,
-  Min,
-} from 'class-validator';
+import { IsString, IsOptional, IsNumber, IsArray } from 'class-validator';
 
 export class RunModelDto {
   @ApiProperty({ description: '服务商 providerId' })
@@ -42,4 +31,33 @@ export class RunModelDto {
 
   @IsOptional()
   toolDefinitions?: any;
+}
+
+/**
+ * Chat request DTO - for SSE chat endpoint
+ * Server will manage message creation automatically
+ */
+export class ChatRequestDto {
+  @ApiProperty({ description: 'Session ID' })
+  @IsString()
+  sessionId: string;
+
+  @ApiProperty({ description: 'User input content' })
+  @IsString()
+  content: string;
+
+  @ApiProperty({ description: 'Provider ID', required: false, default: 'deepseek' })
+  @IsOptional()
+  @IsString()
+  providerId?: string;
+
+  @ApiProperty({ description: 'Model name', required: false, default: 'deepseek-chat' })
+  @IsOptional()
+  @IsString()
+  model?: string;
+
+  @ApiProperty({ description: 'Temperature', required: false })
+  @IsOptional()
+  @IsNumber()
+  temperature?: number;
 }

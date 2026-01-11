@@ -9,7 +9,11 @@ import defaultTheme from '@/theme/default';
 
 interface User {
   id: string;
+  userId: number;
   userName: string;
+  nickName: string;
+  email: string;
+  avatar: string;
 }
 const UserContext = createContext<User | null>(null);
 
@@ -20,7 +24,7 @@ export function WorkspaceProvider({ user, children }: { user: User; children: Re
         <StyleProvider hashPriority="high" transformers={[legacyLogicalPropertiesTransformer]}>
           <ConfigProvider
             theme={{
-              zeroRuntime: true,
+              // zeroRuntime: true,
               ...defaultTheme,
             }}
           >

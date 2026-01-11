@@ -1,19 +1,12 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  CreateDateColumn,
-  ManyToOne,
-  JoinColumn,
-} from 'typeorm';
-import { ChunkEntity } from './content-chunk.entity';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn } from 'typeorm';
+import { BaseEntity } from 'src/common/entities/base';
 
-@Entity('ai_embeddings', { comment: '向量嵌入表' })
-export class EmbeddingEntity {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id' })
+@Entity('ai_embedding', { comment: 'AI向量嵌入表 | AI Embeddings Table' })
+export class EmbeddingEntity extends BaseEntity {
+  @PrimaryGeneratedColumn({ type: 'int', name: 'id', comment: '主键ID | Primary Key ID' })
   public id: number;
 
-  @Column({ type: 'int', name: 'chunk_id', comment: '关联切片 ID' })
+  @Column({ type: 'int', name: 'chunk_id', comment: '切片ID | Chunk ID' })
   public chunkId: number;
 
   @Column({
@@ -21,7 +14,7 @@ export class EmbeddingEntity {
     length: 128,
     name: 'model',
     nullable: true,
-    comment: '用于生成 embedding 的模型标识',
+    comment: '模型 | Model',
   })
   public model: string | null;
 
@@ -30,24 +23,16 @@ export class EmbeddingEntity {
     length: 64,
     name: 'provider',
     nullable: true,
-    comment: '生成者 (openai/anthropic/local)',
+    comment: '提供商 | Provider',
   })
   public provider: string | null;
 
-  // pgvector 的 vector 类型在 TypeORM 中以 text 存储，SQL 层使用 ::vector 转换
-  @Column({ type: 'text', name: 'embedding_vector', comment: '向量数据（SQL 层为 vector(1536)）' })
+  @Column({ type: 'text', name: 'embedding_vector', comment: '向量数据 | Embedding Vector' })
   public embeddingVector: string;
 
-  @Column({ type: 'int', name: 'dim', default: 1536, comment: '向量维度' })
+  @Column({ type: 'int', name: 'dim', default: 1536, comment: '向量维度 | Vector Dimension' })
   public dim: number;
 
-  @Column({ type: 'jsonb', name: 'metadata', nullable: true, comment: '元数据' })
+  @Column({ type: 'jsonb', name: 'metadata', nullable: true, comment: '元数据 | Metadata' })
   public metadata: Record<string, any> | null;
-
-  @CreateDateColumn({ type: 'timestamptz', name: 'created_at' })
-  public createdAt: Date;
-
-  @ManyToOne(() => ChunkEntity, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'chunk_id' })
-  public chunk: ChunkEntity;
 }

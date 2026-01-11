@@ -1,8 +1,5 @@
-// import { Footer } from '@/components/blocks/footer';
-import { Footer } from '@/components/home/footer';
-import { Navbar } from '@/components/home/navbar';
-
-// import { Navbar } from '@/components/blocks/navbar';
+import { Footer } from './_layout/footer';
+import { Navbar } from './_layout/navbar';
 import { StyleGlideProvider } from '@/provider/styleglide';
 
 export default async function RootLayout({

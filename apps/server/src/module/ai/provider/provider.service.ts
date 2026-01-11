@@ -105,7 +105,12 @@ export class ProviderService {
     }
   }
 
-  /** 分页查询 */
+  /**
+   * @description Find providers with pagination
+   * @descCN 分页查询
+   * @param param0 - Pagination and filter options ({ page, pageSize, name, enabled, userId })
+   * @returns Paginated providers
+   */
   async findAll({ page = 1, pageSize = 20, name, enabled, userId }: any) {
     const uid = this.resolveUserId(userId);
     const qb = this.baseProviderQb(uid);
@@ -128,14 +133,26 @@ export class ProviderService {
     return ResultData.ok({ items, total, page: safePage, pageSize: safePageSize });
   }
 
-  /** 根据 provider 字段获取 Provider */
+  /**
+   * @description Find provider by provider identifier
+   * @descCN 根据 provider 字段获取 Provider
+   * @param provider - Provider identifier
+   * @param userId - User id (optional)
+   * @returns Provider data
+   */
   async findOneByProvider(provider: string, userId?: number) {
     const uid = this.resolveUserId(userId);
     const found = await this.mustFindProvider(provider, uid);
     return ResultData.ok(found);
   }
 
-  /** 根据 id 获取 Provider */
+  /**
+   * @description Find provider by numeric id
+   * @descCN 根据 id 获取 Provider
+   * @param id - Provider numeric id
+   * @param userId - User id (optional)
+   * @returns Provider data
+   */
   async findOneById(id: number, userId?: number) {
     const uid = this.resolveUserId(userId);
     const found = await this.providerRepo.findOne({
@@ -145,7 +162,13 @@ export class ProviderService {
     return ResultData.ok(found);
   }
 
-  /** 更新 provider */
+  /**
+   * @description Update provider
+   * @descCN 更新 provider
+   * @param provider - Provider identifier
+   * @param payload - Partial provider fields to update
+   * @returns Updated provider
+   */
   async updateProvider(provider: string, payload: Partial<ProviderEntity>) {
     const uid = this.defaultUserId;
     const found = await this.mustFindProvider(provider, uid);
@@ -161,7 +184,13 @@ export class ProviderService {
     return ResultData.ok(updated);
   }
 
-  /** 软删除 provider */
+  /**
+   * @description Soft delete provider
+   * @descCN 软删除 provider
+   * @param provider - Provider identifier
+   * @param userId - User id (optional)
+   * @returns Success status
+   */
   async deleteProvider(provider: string, userId?: number) {
     const uid = this.resolveUserId(userId);
     const found = await this.mustFindProvider(provider, uid);
@@ -174,7 +203,14 @@ export class ProviderService {
     return ResultData.ok({ success: true });
   }
 
-  /** 切换启用状态 */
+  /**
+   * @description Toggle provider enabled status
+   * @descCN 切换启用状态
+   * @param provider - Provider identifier
+   * @param isEnabled - Whether provider is enabled
+   * @param updatedBy - User id who updates (optional)
+   * @returns Updated provider
+   */
   async toggleProvider(provider: string, isEnabled: boolean, updatedBy?: number) {
     const uid = this.defaultUserId;
     const found = await this.mustFindProvider(provider, uid);
@@ -188,13 +224,24 @@ export class ProviderService {
     return ResultData.ok(updated);
   }
 
-  /** 批量创建模型 */
+  /**
+   * @description Bulk create provider models
+   * @descCN 批量创建模型
+   * @param models - Array of models to create
+   * @returns Created models
+   */
   async createModels(models) {
     const saveModels = await this.modelRepo.save(models);
     return ResultData.ok(saveModels);
   }
 
-  /** 根据 provider 配置里的 modelList.fetchUrl 同步模型 */
+  /**
+   * @description Sync models for a provider using its configured fetch URL
+   * @descCN 根据 provider 配置里的 modelList.fetchUrl 同步模型
+   * @param providerId - Provider identifier
+   * @param userId - User id (optional)
+   * @returns Import result with imported count
+   */
   async syncModels(providerId: string, userId?: number) {
     const cfg = ProviderModels[providerId];
     if (!cfg) throw new BadRequestException('Provider models configuration not found');
@@ -261,7 +308,12 @@ export class ProviderService {
     }
   }
 
-  /** 兼容旧接口：根据 providerId 获取 Provider */
+  /**
+   * @description Get provider by providerId for compatibility
+   * @descCN 兼容旧接口：根据 providerId 获取 Provider
+   * @param providerId - Provider identifier
+   * @returns Provider entity or null
+   */
   async getProviderByProviderId(providerId: string) {
     const found = await this.providerRepo.findOne({
       where: { provider: providerId, delFlag: '0' as any },

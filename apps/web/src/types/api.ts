@@ -22,8 +22,11 @@ export interface LoginRes {
 export interface CurrentUserRes {
   user: {
     id: string;
+    userId: number;
     userName: string;
+    nickName: string;
     email: string;
+    avatar: string;
   };
 }
 
@@ -42,7 +45,7 @@ export interface ApplicationData {
     date: string;
     resting: number;
   }[];
-  createdAt: Date;
+  createTime: Date;
 }
 /**
  * Application list response payload.
@@ -69,7 +72,7 @@ export interface Page {
   title: string;
   version: number;
   delFlag: string;
-  createdAt: string;
+  createTime: string;
 }
 /**
  * Payload for creating a page.

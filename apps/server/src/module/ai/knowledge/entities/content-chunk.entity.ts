@@ -1,37 +1,28 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  CreateDateColumn,
-  ManyToOne,
-  JoinColumn,
-} from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn } from 'typeorm';
+import { BaseEntity } from 'src/common/entities/base';
 
-@Entity('ai_content_chunks', { comment: '文档切片表' })
-export class ChunkEntity {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id' })
+@Entity('ai_content_chunk', { comment: 'AI内容切片表 | AI Content Chunks Table' })
+export class ChunkEntity extends BaseEntity {
+  @PrimaryGeneratedColumn({ type: 'int', name: 'id', comment: '主键ID | Primary Key ID' })
   public id: number;
 
-  @Column({ type: 'int', name: 'document_id', nullable: true, comment: '所属文档 ID' })
+  @Column({ type: 'int', name: 'document_id', nullable: true, comment: '文档ID | Document ID' })
   public documentId: number | null;
 
-  @Column({ type: 'int', name: 'chunk_index', comment: '切片在文档中的顺序' })
+  @Column({ type: 'int', name: 'chunk_index', comment: '切片索引 | Chunk Index' })
   public chunkIndex: number;
 
-  @Column({ type: 'text', name: 'text', comment: '切片文本内容' })
+  @Column({ type: 'text', name: 'text', comment: '切片内容 | Chunk Content' })
   public text: string;
 
-  @Column({ type: 'int', name: 'token_count', default: 0, comment: '估算的 token 数' })
+  @Column({ type: 'int', name: 'token_count', default: 0, comment: 'Token数量 | Token Count' })
   public tokenCount: number;
 
   @Column({
     type: 'jsonb',
     name: 'metadata',
     nullable: true,
-    comment: '切片级元数据 (source_pos, page 等)',
+    comment: '元数据 | Metadata',
   })
   public metadata: Record<string, any> | null;
-
-  @CreateDateColumn({ type: 'timestamptz', name: 'created_at' })
-  public createdAt: Date;
 }

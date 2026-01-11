@@ -14,8 +14,8 @@ import * as api from '@/services/document';
 import { debounce } from '@/utils/debounce';
 import { queryClient } from '@/utils/query-client';
 
-import { AvatarList } from '@/components/document/avatar-list';
-import { DocEditor } from '@/components/document/editor';
+import { AvatarList } from '../_components/avatar-list';
+import { DocEditor } from '../_components/editor';
 import { SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
@@ -63,14 +63,17 @@ const Page = () => {
   const [doc, setDoc] = useState<Y.Doc | null>(null);
 
   const [isProviderConnected, setIsProviderConnected] = useState(false);
+  const [remoteUsers, setRemoteUsers] = useState<
+    Map<number, { name: string; color: string; avatar?: string }>
+  >(new Map());
 
   useEffect(() => {
     if (!documentId) return;
 
     // 获取用户认证 token
     const getUserToken = (): string => {
-      const token = localStorage.getItem('auth-token');
-      return token || 'valid-test-token';
+      const token = localStorage.getItem('token');
+      return token || '';
     };
 
     const newDoc = new Y.Doc();
@@ -94,6 +97,27 @@ const Page = () => {
         console.error('Authentication failed:', error);
         setIsProviderConnected(false);
       },
+      onAwarenessChange: ({ states }) => {
+        // 过滤掉当前用户，只保留远程用户
+        const users = new Map<number, { name: string; color: string; avatar?: string }>();
+        console.log('🚀 ~ log states ~:', states);
+
+        for (const current of states) {
+          const { clientId, user, cursor } = current;
+          // eslint-disable-next-line ts/ban-ts-comment
+          /** @ts-ignore */
+          if (clientId === newProvider.awareness.clientID) {
+            continue;
+          }
+          if (user) {
+            users.set(clientId, user);
+          }
+        }
+        console.log('🚀 ~ log remote users ~:', Array.from(users.entries()));
+        setTimeout(() => {
+          setRemoteUsers(users);
+        }, 0);
+      },
     });
 
     setDoc(newDoc);
@@ -106,56 +130,32 @@ const Page = () => {
     };
   }, [documentId]);
 
-  const [remoteUsers, setRemoteUsers] = useState<Map<number, { name: string; color: string }>>();
-
   // 标题自动保存 - 800ms 防抖
   const handleTitleInput = useMemo(() => {
-    return debounce((e: React.FormEvent<HTMLDivElement>) => {
+    return debounce(async (e: React.FormEvent<HTMLDivElement>) => {
       if (!page) {
         return;
       }
-      const title = (e.target as HTMLDivElement).textContent;
-      api.updatePage({
-        documentId: page?.documentId,
-        title,
-      });
-      queryClient.invalidateQueries({ queryKey: ['pages'] });
-    }, 800);
-  }, [page]);
+      const title = (e.target as HTMLDivElement).textContent || '';
 
-  useEffect(() => {
-    if (!provider) return;
-
-    const changeHandler = () => {
-      if (!provider.awareness) return;
-      const states = provider.awareness.getStates();
-      const users = new Map<number, { name: string; color: string }>();
-      const cursors = new Map<
-        number,
-        { x: number; y: number; windowSize: { width: number; height: number } }
-      >();
-      for (const [key, value] of states) {
-        if (key === provider.awareness.clientID) {
-          continue;
-        }
-        users.set(key, value.user);
-        cursors.set(key, value.cursor);
+      // 如果标题为空，不进行保存
+      if (!title.trim()) {
+        return;
       }
-      // Update state asynchronously to avoid calling setState synchronously during render phase
-      // eslint-disable-next-line react-web-api/no-leaked-timeout
-      setTimeout(() => {
-        setRemoteUsers(users);
-      }, 0);
-    };
-    if (!provider.awareness) return;
 
-    provider.awareness.on('change', changeHandler);
-
-    return () => {
-      if (!provider.awareness) return;
-      provider.awareness.off('change', changeHandler);
-    };
-  }, [provider]);
+      try {
+        await api.updatePage({
+          documentId: page.documentId,
+          title: title.trim(),
+        });
+        toast.success(t('titleSaveSuccess'));
+        queryClient.invalidateQueries({ queryKey: ['pages'] });
+      } catch (error) {
+        console.error('Failed to update title:', error);
+        toast.error(t('titleSaveError') || '标题保存失败');
+      }
+    }, 800);
+  }, [page, t]);
 
   const loading = isPageLoading || !page || !doc || !provider || !isProviderConnected;
 
@@ -242,7 +242,13 @@ const Page = () => {
                   dangerouslySetInnerHTML={{ __html: page?.title ?? '' }}
                 />
               </h1>
-              <DocEditor key={page?.id} pageId={page.documentId} doc={doc!} provider={provider!} />
+              <DocEditor
+                key={page?.id}
+                pageId={page.documentId}
+                doc={doc!}
+                provider={provider!}
+                remoteUsers={remoteUsers}
+              />
             </>
           )}
         </div>

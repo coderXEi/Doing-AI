@@ -1,40 +1,28 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  CreateDateColumn,
-  ManyToOne,
-  JoinColumn,
-  OneToMany,
-} from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn } from 'typeorm';
+import { BaseEntity } from 'src/common/entities/base';
 
-@Entity('ai_knowledge_content', { comment: '知识库-内容' })
-export class DocumentEntity {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id' })
+@Entity('ai_knowledge_content', { comment: 'AI知识库内容表 | AI Knowledge Base Content Table' })
+export class DocumentEntity extends BaseEntity {
+  @PrimaryGeneratedColumn({ type: 'int', name: 'id', comment: '主键ID | Primary Key ID' })
   public id: number;
 
-  /** 文件系统 */
-  @Column({ type: 'text', name: 'file_id', nullable: true, comment: '来源文件 ID' })
+  @Column({ type: 'text', name: 'file_id', nullable: true, comment: '文件ID | File ID' })
   public fileId: string | null;
 
-  @Column({ type: 'text', name: 'title', nullable: true, comment: '文档标题' })
+  @Column({ type: 'text', name: 'title', nullable: true, comment: '文档标题 | Document Title' })
   public title: string | null;
 
-  @Column({ type: 'text', name: 'content', nullable: true, comment: '文档全文或聚合后的文本' })
+  @Column({ type: 'text', name: 'content', nullable: true, comment: '文档内容 | Document Content' })
   public content: string | null;
 
   @Column({
     type: 'jsonb',
     name: 'metadata',
     nullable: true,
-    comment: '结构化元数据 (page, author, lang 等)',
+    comment: '元数据 | Metadata',
   })
   public metadata: Record<string, any> | null;
 
-  /** 关联协同文档同步过来的 ID  */
-  @Column({ type: 'varchar', name: 'document_id', comment: '所属文档ID' })
+  @Column({ type: 'varchar', name: 'document_id', comment: '文档ID | Document ID' })
   public documentId: string;
-
-  @CreateDateColumn({ type: 'timestamptz', name: 'created_at' })
-  public createdAt: Date;
 }

@@ -1,6 +1,6 @@
 import type { CurrentUserRes, LoginPayload } from '@/types/api';
 import { request } from '@/utils/request';
-import { serverRequest } from '@/utils/serverRequest';
+import { serverRequest } from '@/utils/server-request';
 
 /**
  * Authenticate the user and receive the issued access token.

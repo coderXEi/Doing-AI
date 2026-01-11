@@ -12,5 +12,6 @@ import { DocumentCollaborateEntity } from './entities/document-collaborate.entit
   ],
   controllers: [DocumentController],
   providers: [DocumentService],
+  exports: [DocumentService],
 })
-export class Document {}
+export class DocumentModule {}

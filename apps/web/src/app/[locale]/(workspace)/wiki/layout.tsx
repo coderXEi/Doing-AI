@@ -1,7 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { SidebarProvider } from '@/components/ui/sidebar';
-import { Aside } from '@/components/layout/aside';
+import { Aside } from './_layout/aside';
 
 export default function WikiLayout({ children }: { children: React.ReactNode }) {
   useEffect(() => {

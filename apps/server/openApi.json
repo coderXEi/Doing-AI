@@ -4,7 +4,7 @@
     "/api/feature/document/graph": {
       "get": {
         "operationId": "DocumentController_graph",
-        "summary": "文档 Graph",
+        "summary": "Get document graph",
         "parameters": [],
         "responses": {
           "200": {
@@ -12,7 +12,7 @@
           }
         },
         "tags": [
-          "文档管理"
+          "Document Management"
         ],
         "security": [
           {
@@ -24,7 +24,7 @@
     "/api/feature/document/list": {
       "get": {
         "operationId": "DocumentController_findAll",
-        "summary": "文档-列表",
+        "summary": "Get document list",
         "parameters": [
           {
             "name": "pageNum",
@@ -81,7 +81,7 @@
           }
         },
         "tags": [
-          "文档管理"
+          "Document Management"
         ],
         "security": [
           {
@@ -93,7 +93,7 @@
     "/api/feature/document/trash": {
       "get": {
         "operationId": "DocumentController_findDeleted",
-        "summary": "获取已删除文档列表",
+        "summary": "Get deleted documents list",
         "parameters": [],
         "responses": {
           "200": {
@@ -101,7 +101,7 @@
           }
         },
         "tags": [
-          "文档管理"
+          "Document Management"
         ],
         "security": [
           {
@@ -113,7 +113,7 @@
     "/api/feature/document": {
       "get": {
         "operationId": "DocumentController_findByOwner",
-        "summary": "查找某用户的所有文档",
+        "summary": "Find documents by owner",
         "parameters": [],
         "responses": {
           "200": {
@@ -121,7 +121,7 @@
           }
         },
         "tags": [
-          "文档管理"
+          "Document Management"
         ],
         "security": [
           {
@@ -131,7 +131,7 @@
       },
       "post": {
         "operationId": "DocumentController_create",
-        "summary": "创建文档",
+        "summary": "Create document",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -149,7 +149,7 @@
           }
         },
         "tags": [
-          "文档管理"
+          "Document Management"
         ],
         "security": [
           {
@@ -158,8 +158,8 @@
         ]
       },
       "put": {
-        "operationId": "DocumentController_update",
-        "summary": "更新文档",
+        "operationId": "DocumentController_updateDocument",
+        "summary": "Update document",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -177,35 +177,7 @@
           }
         },
         "tags": [
-          "文档管理"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "delete": {
-        "operationId": "DocumentController_remove",
-        "summary": "软删除文档",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DeleteDocumentDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "文档管理"
+          "Document Management"
         ],
         "security": [
           {
@@ -217,7 +189,7 @@
     "/api/feature/document/publish": {
       "post": {
         "operationId": "DocumentController_publish",
-        "summary": "发布文档（版本 +1）",
+        "summary": "Publish document",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -235,7 +207,7 @@
           }
         },
         "tags": [
-          "文档管理"
+          "Document Management"
         ],
         "security": [
           {
@@ -247,7 +219,7 @@
     "/api/feature/document/content": {
       "post": {
         "operationId": "DocumentController_saveContent",
-        "summary": "保存文档内容（自动保存）",
+        "summary": "Save document content",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -265,7 +237,7 @@
           }
         },
         "tags": [
-          "文档管理"
+          "Document Management"
         ],
         "security": [
           {
@@ -275,9 +247,9 @@
       }
     },
     "/api/feature/document/restore": {
-      "patch": {
+      "put": {
         "operationId": "DocumentController_restore",
-        "summary": "恢复已删除的文档",
+        "summary": "Restore deleted document",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -295,7 +267,7 @@
           }
         },
         "tags": [
-          "文档管理"
+          "Document Management"
         ],
         "security": [
           {
@@ -307,7 +279,7 @@
     "/api/feature/document/{documentId}": {
       "get": {
         "operationId": "DocumentController_findOne",
-        "summary": "根据ID查找文档",
+        "summary": "Find document by ID",
         "parameters": [
           {
             "name": "documentId",
@@ -324,26 +296,33 @@
           }
         },
         "tags": [
-          "文档管理"
+          "Document Management"
         ],
         "security": [
           {
             "bearer": []
           }
         ]
-      }
-    },
-    "/api/feature/document/permanent": {
-      "delete": {
-        "operationId": "DocumentController_permanentRemove",
-        "summary": "永久删除文档",
-        "parameters": [],
+      },
+      "put": {
+        "operationId": "DocumentController_update",
+        "summary": "Update document",
+        "parameters": [
+          {
+            "name": "documentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DeleteDocumentDto"
+                "$ref": "#/components/schemas/UpdateDocumentDto"
               }
             }
           }
@@ -354,7 +333,63 @@
           }
         },
         "tags": [
-          "文档管理"
+          "Document Management"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "DocumentController_remove",
+        "summary": "Delete document",
+        "parameters": [
+          {
+            "name": "documentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Document Management"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/feature/document/{documentId}/permanent": {
+      "delete": {
+        "operationId": "DocumentController_permanentDelete",
+        "summary": "Permanent delete document",
+        "parameters": [
+          {
+            "name": "documentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Document Management"
         ],
         "security": [
           {
@@ -4168,10 +4203,1189 @@
         ]
       }
     },
+    "/api/ai/knowledge": {
+      "post": {
+        "operationId": "KnowledgeController_createKnowledgeBase",
+        "summary": "Create knowledge base",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      },
+      "get": {
+        "operationId": "KnowledgeController_getKnowledgeBases",
+        "summary": "Get knowledge bases list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      }
+    },
+    "/api/ai/knowledge/{id}": {
+      "get": {
+        "operationId": "KnowledgeController_getKnowledgeBase",
+        "summary": "Get knowledge base",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      },
+      "put": {
+        "operationId": "KnowledgeController_updateKnowledgeBase",
+        "summary": "Update knowledge base",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      },
+      "delete": {
+        "operationId": "KnowledgeController_deleteKnowledgeBase",
+        "summary": "Delete knowledge base",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      }
+    },
+    "/api/ai/knowledge/files": {
+      "post": {
+        "operationId": "KnowledgeController_createKnowledgeFile",
+        "summary": "Create knowledge file",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      }
+    },
+    "/api/ai/knowledge/files/{knowledgeBaseId}": {
+      "get": {
+        "operationId": "KnowledgeController_getKnowledgeFiles",
+        "summary": "Get knowledge files",
+        "parameters": [
+          {
+            "name": "knowledgeBaseId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      }
+    },
+    "/api/ai/knowledge/documents": {
+      "post": {
+        "operationId": "KnowledgeController_createDocument",
+        "summary": "Create document",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      }
+    },
+    "/api/ai/knowledge/documents/{fileId}": {
+      "get": {
+        "operationId": "KnowledgeController_getDocuments",
+        "summary": "Get documents",
+        "parameters": [
+          {
+            "name": "fileId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      }
+    },
+    "/api/ai/knowledge/chunks": {
+      "post": {
+        "operationId": "KnowledgeController_createChunk",
+        "summary": "Create chunk",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      }
+    },
+    "/api/ai/knowledge/chunks/{documentId}": {
+      "get": {
+        "operationId": "KnowledgeController_getChunks",
+        "summary": "Get chunks",
+        "parameters": [
+          {
+            "name": "documentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      }
+    },
+    "/api/ai/knowledge/embeddings": {
+      "post": {
+        "operationId": "KnowledgeController_createEmbedding",
+        "summary": "Create embedding",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      }
+    },
+    "/api/ai/knowledge/embeddings/{chunkId}": {
+      "get": {
+        "operationId": "KnowledgeController_getEmbeddings",
+        "summary": "Get embeddings",
+        "parameters": [
+          {
+            "name": "chunkId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Knowledge"
+        ]
+      }
+    },
+    "/api/ai/session": {
+      "post": {
+        "operationId": "SessionController_createSession",
+        "summary": "Create session",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSessionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Session"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "SessionController_listSessions",
+        "summary": "List sessions",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "groupId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "clientId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pinned",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Session"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/session/{id}": {
+      "get": {
+        "operationId": "SessionController_getSession",
+        "summary": "Get session by id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Session"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "SessionController_updateSession",
+        "summary": "Update session",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSessionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Session"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "SessionController_deleteSession",
+        "summary": "Delete session",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Session"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/message": {
+      "post": {
+        "operationId": "MessageController_create",
+        "summary": "创建消息 | Create message",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMessageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "MessageController_list",
+        "summary": "获取消息列表 | List messages",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "页码 | Page Number",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "每页数量 | Page Size",
+            "schema": {
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sessionId",
+            "required": false,
+            "in": "query",
+            "description": "会话ID | Session ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "topicId",
+            "required": false,
+            "in": "query",
+            "description": "主题ID | Topic ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "threadId",
+            "required": false,
+            "in": "query",
+            "description": "线程ID | Thread ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "groupId",
+            "required": false,
+            "in": "query",
+            "description": "聊天ID | Chat Group ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "messageGroupId",
+            "required": false,
+            "in": "query",
+            "description": "消息组ID | Message Group ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/message/{id}": {
+      "get": {
+        "operationId": "MessageController_get",
+        "summary": "获取消息详情 | Get message",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "MessageController_remove",
+        "summary": "删除消息 | Delete message",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/message/session/{sessionId}": {
+      "get": {
+        "operationId": "MessageController_getBySession",
+        "summary": "按会话获取消息 | List messages by session",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/message/{id}/favorite": {
+      "put": {
+        "operationId": "MessageController_toggleFavorite",
+        "summary": "切换消息收藏状态 | Toggle message favorite",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ToggleMessageFavoriteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Message"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/chat": {
+      "post": {
+        "operationId": "ChatController_create",
+        "summary": "Create chat",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateChatDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Chat"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "ChatController_list",
+        "summary": "List chat",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Chat"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/chat/default/chat": {
+      "get": {
+        "operationId": "ChatController_getDefaultChat",
+        "summary": "Get default chat ",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Chat"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/chat/default/init": {
+      "post": {
+        "operationId": "ChatController_initializeDefaultChat",
+        "summary": "Initialize default chat",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Chat"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/chat/{id}": {
+      "get": {
+        "operationId": "ChatController_getChat",
+        "summary": "Get chat ",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Chat"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "ChatController_deleteChat",
+        "summary": "Delete chat ",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Chat"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "ChatController_updateChat",
+        "summary": "Update chat ",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateChatDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Chat"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/extension": {
+      "post": {
+        "operationId": "ExtensionController_create",
+        "summary": "Create extension",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateExtensionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Extension"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "ExtensionController_list",
+        "summary": "List extensions",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Page size",
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "Filter by extension type",
+            "schema": {
+              "enum": [
+                "plugin",
+                "mcp",
+                "agent"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "Search by title",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tags",
+            "required": false,
+            "in": "query",
+            "description": "Filter by tags",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Extension"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/extension/type/{type}": {
+      "get": {
+        "operationId": "ExtensionController_getByType",
+        "summary": "Get extensions by type",
+        "parameters": [
+          {
+            "name": "type",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Extension"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/extension/{id}": {
+      "get": {
+        "operationId": "ExtensionController_get",
+        "summary": "Get extension",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Extension"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "ExtensionController_update",
+        "summary": "Update extension",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateExtensionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Extension"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "ExtensionController_remove",
+        "summary": "Delete extension",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Extension"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/extension/{id}/toggle": {
+      "put": {
+        "operationId": "ExtensionController_toggleStatus",
+        "summary": "Toggle extension status",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Extension"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/api/ai/runner": {
       "post": {
         "operationId": "RunnerController_runnerSimple",
-        "summary": "简单运行模型",
+        "summary": "Run model simply",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -4189,14 +5403,14 @@
           }
         },
         "tags": [
-          "AI Run"
+          "AI Runner"
         ]
       }
     },
     "/api/ai/runner/stream": {
       "post": {
         "operationId": "RunnerController_runnerSimpleStream",
-        "summary": "简单流运行模型",
+        "summary": "Run model with streaming",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -4214,7 +5428,7 @@
           }
         },
         "tags": [
-          "AI Run"
+          "AI Runner"
         ]
       }
     },
@@ -4238,7 +5452,7 @@
           }
         },
         "tags": [
-          "AI Run"
+          "AI Runner"
         ]
       }
     },
@@ -4262,7 +5476,37 @@
           }
         },
         "tags": [
-          "AI Run"
+          "AI Runner"
+        ]
+      }
+    },
+    "/api/ai/runner/chat": {
+      "post": {
+        "operationId": "RunnerController_chat",
+        "summary": "Chat with AI (SSE, server manages messages)",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Runner"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
         ]
       }
     }
@@ -4424,17 +5668,6 @@
         },
         "required": [
           "title",
-          "documentId"
-        ]
-      },
-      "DeleteDocumentDto": {
-        "type": "object",
-        "properties": {
-          "documentId": {
-            "type": "string"
-          }
-        },
-        "required": [
           "documentId"
         ]
       },
@@ -5740,6 +6973,407 @@
           "providerId"
         ]
       },
+      "CreateSessionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "group"
+            ],
+            "default": "agent"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "pinned": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "UpdateSessionDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "group"
+            ]
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "pinned": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CreateMessageDto": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "description": "角色 | Role",
+            "example": "user"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容 | Content"
+          },
+          "reasoning": {
+            "type": "object",
+            "description": "推理过程 | Reasoning"
+          },
+          "search": {
+            "type": "object",
+            "description": "搜索信息 | Search Info"
+          },
+          "model": {
+            "type": "string",
+            "description": "模型 | Model"
+          },
+          "provider": {
+            "type": "string",
+            "description": "提供商 | Provider"
+          },
+          "favorite": {
+            "type": "boolean",
+            "description": "收藏 | Favorite",
+            "default": false
+          },
+          "error": {
+            "type": "object",
+            "description": "错误信息 | Error Info"
+          },
+          "tools": {
+            "type": "object",
+            "description": "工具调用 | Tools"
+          },
+          "traceId": {
+            "type": "string",
+            "description": "追踪ID | Trace ID"
+          },
+          "observationId": {
+            "type": "string",
+            "description": "观察ID | Observation ID"
+          },
+          "clientId": {
+            "type": "string",
+            "description": "客户端ID | Client ID"
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "会话ID | Session ID"
+          },
+          "topicId": {
+            "type": "string",
+            "description": "主题ID | Topic ID"
+          },
+          "threadId": {
+            "type": "string",
+            "description": "线程ID | Thread ID"
+          },
+          "parentId": {
+            "type": "string",
+            "description": "父消息ID | Parent Message ID"
+          },
+          "quotaId": {
+            "type": "string",
+            "description": "配额消息ID | Quota Message ID"
+          },
+          "agentId": {
+            "type": "string",
+            "description": "代理ID | Agent ID"
+          },
+          "groupId": {
+            "type": "string",
+            "description": "聊天ID | Chat Group ID"
+          },
+          "targetId": {
+            "type": "string",
+            "description": "目标ID | Target ID"
+          },
+          "messageGroupId": {
+            "type": "string",
+            "description": "消息组ID | Message Group ID"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "元数据 | Metadata"
+          }
+        },
+        "required": [
+          "role"
+        ]
+      },
+      "ToggleMessageFavoriteDto": {
+        "type": "object",
+        "properties": {
+          "favorite": {
+            "type": "boolean",
+            "description": "收藏状态 | Favorite Status"
+          }
+        },
+        "required": [
+          "favorite"
+        ]
+      },
+      "CreateChatDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "config": {
+            "type": "object"
+          },
+          "clientId": {
+            "type": "string"
+          }
+        }
+      },
+      "UpdateChatDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "config": {
+            "type": "object"
+          },
+          "clientId": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateExtensionDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Extension title"
+          },
+          "description": {
+            "type": "string",
+            "description": "Extension description"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "plugin",
+              "mcp",
+              "agent"
+            ],
+            "description": "Extension type: plugin/mcp/agent"
+          },
+          "tags": {
+            "description": "Extension tags",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "avatar": {
+            "type": "string",
+            "description": "Extension avatar URL"
+          },
+          "backgroundColor": {
+            "type": "string",
+            "description": "Background color for UI"
+          },
+          "plugins": {
+            "description": "Plugin list for plugin type",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "clientId": {
+            "type": "string",
+            "description": "Client ID for external integration"
+          },
+          "chatConfig": {
+            "type": "object",
+            "description": "Chat configuration for agent type"
+          },
+          "fewShots": {
+            "type": "object",
+            "description": "Few shot examples for agent type"
+          },
+          "model": {
+            "type": "string",
+            "description": "Model name for agent type"
+          },
+          "params": {
+            "type": "object",
+            "description": "Model parameters for agent type"
+          },
+          "provider": {
+            "type": "string",
+            "description": "Provider name for agent type"
+          },
+          "systemRole": {
+            "type": "string",
+            "description": "System role/prompt for agent type"
+          },
+          "tts": {
+            "type": "object",
+            "description": "TTS configuration for agent type"
+          },
+          "virtual": {
+            "type": "boolean",
+            "description": "Virtual extension flag"
+          },
+          "openingMessage": {
+            "type": "string",
+            "description": "Opening message for agent type"
+          },
+          "openingQuestions": {
+            "description": "Opening questions for agent type",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "type"
+        ]
+      },
+      "UpdateExtensionDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Extension title"
+          },
+          "description": {
+            "type": "string",
+            "description": "Extension description"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "plugin",
+              "mcp",
+              "agent"
+            ],
+            "description": "Extension type: plugin/mcp/agent"
+          },
+          "tags": {
+            "description": "Extension tags",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "avatar": {
+            "type": "string",
+            "description": "Extension avatar URL"
+          },
+          "backgroundColor": {
+            "type": "string",
+            "description": "Background color for UI"
+          },
+          "plugins": {
+            "description": "Plugin list for plugin type",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "clientId": {
+            "type": "string",
+            "description": "Client ID for external integration"
+          },
+          "chatConfig": {
+            "type": "object",
+            "description": "Chat configuration for agent type"
+          },
+          "fewShots": {
+            "type": "object",
+            "description": "Few shot examples for agent type"
+          },
+          "model": {
+            "type": "string",
+            "description": "Model name for agent type"
+          },
+          "params": {
+            "type": "object",
+            "description": "Model parameters for agent type"
+          },
+          "provider": {
+            "type": "string",
+            "description": "Provider name for agent type"
+          },
+          "systemRole": {
+            "type": "string",
+            "description": "System role/prompt for agent type"
+          },
+          "tts": {
+            "type": "object",
+            "description": "TTS configuration for agent type"
+          },
+          "virtual": {
+            "type": "boolean",
+            "description": "Virtual extension flag"
+          },
+          "openingMessage": {
+            "type": "string",
+            "description": "Opening message for agent type"
+          },
+          "openingQuestions": {
+            "description": "Opening questions for agent type",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "RunModelDto": {
         "type": "object",
         "properties": {
@@ -5775,6 +7409,37 @@
           "providerId",
           "model",
           "prompt"
+        ]
+      },
+      "ChatRequestDto": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "Session ID"
+          },
+          "content": {
+            "type": "string",
+            "description": "User input content"
+          },
+          "providerId": {
+            "type": "string",
+            "description": "Provider ID",
+            "default": "deepseek"
+          },
+          "model": {
+            "type": "string",
+            "description": "Model name",
+            "default": "deepseek-chat"
+          },
+          "temperature": {
+            "type": "number",
+            "description": "Temperature"
+          }
+        },
+        "required": [
+          "sessionId",
+          "content"
         ]
       }
     }

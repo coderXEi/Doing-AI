@@ -1,11 +1,15 @@
 'use client';
 
+import React, { useState } from 'react';
+
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 import { FcGoogle } from 'react-icons/fc';
 
 import { Link } from '@/i18n/routing';
+import { Spin } from 'antd';
+import { LoadingOutlined } from '@ant-design/icons';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -22,6 +26,7 @@ import * as api from '@/services/user';
 
 const Login = () => {
   const t = useTranslations('login');
+  const [loading, setLoading] = useState(false);
 
   const form = useForm<any>({
     defaultValues: {
@@ -35,12 +40,15 @@ const Login = () => {
   const searchParams = useSearchParams();
 
   const handleSubmit = async (values: any) => {
+    if (loading) return;
+    setLoading(true);
     try {
       const res = await api.login({
         ...values,
       });
 
       if (!res.data) {
+        setLoading(false);
         // toast.error(t("tryAgain"));
         return;
       }
@@ -49,10 +57,11 @@ const Login = () => {
         position: 'top-center',
       });
       localStorage.setItem('token', res.data.token);
-
+      setLoading(false);
       const redirectUrl = searchParams?.get('redirect') || '/wiki';
       router.push(redirectUrl);
     } catch (err) {
+      setLoading(false);
       // toast.error(t("error"));
     }
   };
@@ -116,6 +125,19 @@ const Login = () => {
                       </a>
                     </div>
                     <Button type="submit" className="mt-2 w-full">
+                      {loading && (
+                        <Spin
+                          spinning={loading}
+                          size="small"
+                          indicator={<LoadingOutlined spin />}
+                          styles={{
+                            indicator: {
+                              color: '#fff',
+                              marginRight: 8,
+                            },
+                          }}
+                        />
+                      )}
                       {t('login')}
                     </Button>
                   </form>

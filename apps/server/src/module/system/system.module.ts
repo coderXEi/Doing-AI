@@ -9,7 +9,6 @@ import { PostModule } from './post/post.module';
 import { RoleModule } from './role/role.module';
 import { ToolModule } from './tool/tool.module';
 import { UserModule } from './user/user.module';
-import { Document } from '../feature/document/document.module';
 
 @Global()
 @Module({
@@ -24,7 +23,6 @@ import { Document } from '../feature/document/document.module';
     RoleModule,
     ToolModule,
     UserModule,
-    Document,
   ],
 })
 export class SystemModule {}

@@ -1,8 +1,8 @@
 import { Module, Global } from '@nestjs/common';
-import { Document } from './document/document.module';
+import { DocumentModule } from './document/document.module';
 
 @Global()
 @Module({
-  imports: [Document],
+  imports: [DocumentModule],
 })
 export class FeatureModule {}
