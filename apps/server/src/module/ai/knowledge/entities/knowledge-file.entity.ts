@@ -25,14 +25,14 @@ export class KnowledgeBaseFileEntity extends BaseEntity {
   @Column({ type: 'text', name: 'file_id', comment: '文件ID | File ID' })
   public fileId: string;
 
-  @Column({
-    type: 'varchar',
-    length: 50,
-    name: 'status',
-    default: KnowledgeBaseFileStatus.PENDING,
-    comment: '状态 | Status',
-  })
-  public status: KnowledgeBaseFileStatus;
+  // @Column({
+  //   type: 'varchar',
+  //   length: 50,
+  //   name: 'status',
+  //   default: KnowledgeBaseFileStatus.PENDING,
+  //   comment: '状态 | Status',
+  // })
+  // public status: KnowledgeBaseFileStatus;
 
   @Column({ type: 'jsonb', name: 'metadata', nullable: true, comment: '元数据 | Metadata' })
   public metadata: Record<string, any> | null;
