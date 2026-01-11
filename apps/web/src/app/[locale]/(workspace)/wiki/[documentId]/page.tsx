@@ -98,14 +98,11 @@ const Page = () => {
         setIsProviderConnected(false);
       },
       onAwarenessChange: ({ states }) => {
+        if (!newProvider.awareness) return;
         // 过滤掉当前用户，只保留远程用户
         const users = new Map<number, { name: string; color: string; avatar?: string }>();
-        console.log('🚀 ~ log states ~:', states);
-
         for (const current of states) {
           const { clientId, user, cursor } = current;
-          // eslint-disable-next-line ts/ban-ts-comment
-          /** @ts-ignore */
           if (clientId === newProvider.awareness.clientID) {
             continue;
           }
@@ -113,10 +110,10 @@ const Page = () => {
             users.set(clientId, user);
           }
         }
-        console.log('🚀 ~ log remote users ~:', Array.from(users.entries()));
+        /** 这里 不写 延迟会导致 加样式实效要点两次, 不知道为啥 */
         setTimeout(() => {
           setRemoteUsers(users);
-        }, 0);
+        }, 500);
       },
     });
 
