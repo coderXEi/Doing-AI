@@ -53,9 +53,9 @@ async function bootstrap() {
   );
 
   const swaggerOptions = new DocumentBuilder()
-    .setTitle('Nest-Admin')
-    .setDescription('Nest-Admin 接口文档')
-    .setVersion('2.0.0')
+    .setTitle('Doing-Server')
+    .setDescription('Doing-Server 接口文档')
+    .setVersion('1.0.0')
     .addBearerAuth(
       {
         type: 'http',
@@ -75,7 +75,7 @@ async function bootstrap() {
     swaggerOptions: {
       persistAuthorization: true,
     },
-    customSiteTitle: 'Nest-Admin API Docs',
+    customSiteTitle: 'Doing-Server API Docs',
   });
 
   // Attach middleware to resolve the client's real IP

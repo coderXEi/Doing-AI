@@ -4,7 +4,6 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { ResultData } from 'src/common/utils/result';
 import { DocumentEntity } from './entities/document.entity';
 import { DocumentBlockEntity } from './entities/document-block.entity';
-import { yjsXmlMentionCollect } from 'src/utils/yjsXmlMentionCollect';
 import { ListDocumentDto } from './dto/index';
 
 /**
@@ -408,20 +407,20 @@ export class DocumentService {
   }
 
   /** 获取文档图谱（含 mention 链接） */
-  async graph() {
-    const docs = await this.documentRepo.find({ where: { delFlag: '0' } });
-    const result = [];
+  // async graph() {
+  //   const docs = await this.documentRepo.find({ where: { delFlag: '0' } });
+  //   const result = [];
 
-    for (const d of docs) {
-      const block = await this.blockRepo.findOne({
-        where: { documentId: d.documentId },
-        order: { version: 'DESC' },
-      });
+  //   for (const d of docs) {
+  //     const block = await this.blockRepo.findOne({
+  //       where: { documentId: d.documentId },
+  //       order: { version: 'DESC' },
+  //     });
 
-      const links = block?.jsonContent ? yjsXmlMentionCollect(block.jsonContent) : [];
-      result.push({ ...d, links });
-    }
+  //     const links = block?.jsonContent ? yjsXmlMentionCollect(block.jsonContent) : [];
+  //     result.push({ ...d, links });
+  //   }
 
-    return ResultData.ok(result);
-  }
+  //   return ResultData.ok(result);
+  // }
 }
