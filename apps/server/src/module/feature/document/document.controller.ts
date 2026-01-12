@@ -48,11 +48,11 @@ export class DocumentController {
   @ApiOperation({ summary: 'Get document graph' })
   @Get('graph')
   async graph() {
-    try {
-      return await this.documentService.graph();
-    } catch (error) {
-      throw new HttpException('Failed to get document graph', HttpStatus.INTERNAL_SERVER_ERROR);
-    }
+    // try {
+    //   return await this.documentService.graph();
+    // } catch (error) {
+    //   throw new HttpException('Failed to get document graph', HttpStatus.INTERNAL_SERVER_ERROR);
+    // }
   }
 
   /**
