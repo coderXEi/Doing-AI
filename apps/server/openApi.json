@@ -3243,6 +3243,17 @@
         ]
       }
     },
+    "/api/health": {
+      "get": {
+        "operationId": "HealthController_health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
     "/api/monitor/job/list": {
       "get": {
         "operationId": "JobController_list",
@@ -5382,56 +5393,6 @@
         ]
       }
     },
-    "/api/ai/runner": {
-      "post": {
-        "operationId": "RunnerController_runnerSimple",
-        "summary": "Run model simply",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RunModelDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "AI Runner"
-        ]
-      }
-    },
-    "/api/ai/runner/stream": {
-      "post": {
-        "operationId": "RunnerController_runnerSimpleStream",
-        "summary": "Run model with streaming",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RunModelDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "AI Runner"
-        ]
-      }
-    },
     "/api/ai/runner/augment/rewrite": {
       "post": {
         "operationId": "RunnerController_runnerSimpleWrite",
@@ -5453,30 +5414,11 @@
         },
         "tags": [
           "AI Runner"
-        ]
-      }
-    },
-    "/api/ai/runner/sse": {
-      "post": {
-        "operationId": "RunnerController_runnerSimpleSse",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RunModelDto"
-              }
-            }
+        ],
+        "security": [
+          {
+            "bearer": []
           }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "AI Runner"
         ]
       }
     },
@@ -5512,9 +5454,9 @@
     }
   },
   "info": {
-    "title": "Nest-Admin",
-    "description": "Nest-Admin 接口文档",
-    "version": "2.0.0",
+    "title": "Doing-Server",
+    "description": "Doing-Server 接口文档",
+    "version": "1.0.0",
     "contact": {}
   },
   "tags": [],
@@ -7377,9 +7319,9 @@
       "RunModelDto": {
         "type": "object",
         "properties": {
-          "providerId": {
+          "provider": {
             "type": "string",
-            "description": "服务商 providerId"
+            "description": "服务商 provider"
           },
           "model": {
             "type": "string",
@@ -7406,7 +7348,7 @@
           }
         },
         "required": [
-          "providerId",
+          "provider",
           "model",
           "prompt"
         ]
@@ -7422,7 +7364,7 @@
             "type": "string",
             "description": "User input content"
           },
-          "providerId": {
+          "provider": {
             "type": "string",
             "description": "Provider ID",
             "default": "deepseek"

@@ -3,9 +3,9 @@ import { DefaultChatTransport } from 'ai';
 export interface CustomChatTransportOptions {
   /** API 端点 */
   api?: string;
-  /** 服务商 ID */
-  providerId?: string;
-  /** 模型 ID */
+  /** 服务商 */
+  provider?: string;
+  /** 模型  */
   model?: string;
   /** 系统提示词 */
   systemMessage?: string;
@@ -24,7 +24,7 @@ export interface CustomChatTransportOptions {
 export function createCustomChatTransport(options: CustomChatTransportOptions = {}) {
   const {
     api = '/api/ai/runner/sse',
-    providerId,
+    provider,
     model,
     systemMessage,
     temperature,
@@ -37,7 +37,7 @@ export function createCustomChatTransport(options: CustomChatTransportOptions = 
     headers,
     // 通过 body 传递自定义参数
     body: {
-      providerId,
+      provider,
       model,
       systemMessage,
       temperature,

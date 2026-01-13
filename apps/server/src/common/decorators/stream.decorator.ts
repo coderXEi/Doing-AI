@@ -49,7 +49,7 @@ export class StreamInterceptor implements NestInterceptor {
     response.writeHead(200, {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
-      'x-vercel-ai-ui-message-stream': 'v1',
+      'x-doing-ai-ui-message-stream': 'v1',
       Connection: 'keep-alive',
     });
 

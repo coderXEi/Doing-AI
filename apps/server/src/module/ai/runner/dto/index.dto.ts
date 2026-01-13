@@ -2,9 +2,9 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsString, IsOptional, IsNumber, IsArray } from 'class-validator';
 
 export class RunModelDto {
-  @ApiProperty({ description: '服务商 providerId' })
+  @ApiProperty({ description: '服务商 provider' })
   @IsString()
-  providerId: string;
+  provider: string;
 
   @ApiProperty({ description: '模型 ID' })
   @IsString()
@@ -49,7 +49,7 @@ export class ChatRequestDto {
   @ApiProperty({ description: 'Provider ID', required: false, default: 'deepseek' })
   @IsOptional()
   @IsString()
-  providerId?: string;
+  provider?: string;
 
   @ApiProperty({ description: 'Model name', required: false, default: 'deepseek-chat' })
   @IsOptional()

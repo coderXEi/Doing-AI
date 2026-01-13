@@ -44,11 +44,10 @@ ormlogs.log*
 !.vscode/extensions.json
 
 # dotenv environment variable files
-.env
-.env.production
-.env.development
-/apps/server/.env.development
-/apps/server/.env.test
+.env*
+!.env.example
+/apps/**/.env*
+!/apps/**/.env.example
 prod.yml
 
 
