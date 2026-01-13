@@ -1,4 +1,4 @@
-name: Test Lint CI
+name: Global Test Lint CI
 
 on:
   push:
@@ -7,7 +7,6 @@ on:
   pull_request:
     branches:
       - main
-
 
 jobs:
   lint:

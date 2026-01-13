@@ -3,7 +3,16 @@
   "rootDir": ".",
   "testEnvironment": "node",
   "testRegex": ".e2e-spec.ts$",
+  "testTimeout": 30000,
+  "forceExit": true,
+  "detectOpenHandles": false,
   "transform": {
     "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "moduleNameMapper": {
+    "^src/(.*)$": "<rootDir>/../src/$1",
+    "^./vue/(.+)\\.js\\.js$": "<rootDir>/../src/module/system/tool/template/vue/$1.js.ts",
+    "^./vue/(.+)\\.vue\\.js$": "<rootDir>/../src/module/system/tool/template/vue/$1.vue.ts",
+    "^./nestjs/(.+)\\.js$": "<rootDir>/../src/module/system/tool/template/nestjs/$1.ts"
   }
 }

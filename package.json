@@ -12,6 +12,7 @@
     "test:server": "pnpm run -C apps/server start:test",
     "test:admin": "pnpm run -C apps/admin start:test",
     "test:web": "pnpm run -C apps/web start:test",
+    "e2e:server": "pnpm run -C apps/server test:e2e",
     "build": "pnpm install --filter server && pnpm --filter server build:test",
     "docker:start": "docker compose -p doing -f .devcontainer/docker-compose.yml up -d",
     "lint:script": "eslint . --cache",

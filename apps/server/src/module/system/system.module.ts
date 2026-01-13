@@ -9,6 +9,7 @@ import { PostModule } from './post/post.module';
 import { RoleModule } from './role/role.module';
 import { ToolModule } from './tool/tool.module';
 import { UserModule } from './user/user.module';
+import { HealthModule } from './health/health.module';
 
 @Global()
 @Module({
@@ -23,6 +24,7 @@ import { UserModule } from './user/user.module';
     RoleModule,
     ToolModule,
     UserModule,
+    HealthModule, // System Health
   ],
 })
 export class SystemModule {}
