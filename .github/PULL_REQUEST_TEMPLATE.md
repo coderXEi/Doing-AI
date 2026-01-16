@@ -4,13 +4,16 @@
 
 - [ ] ✨ feat
 - [ ] 🐛 fix
-- [ ] ♻️ refactor
+- [ ] 📝 docs
 - [ ] 💄 style
-- [ ] 👷 build
+- [ ] ♻️ refactor
 - [ ] ⚡️ perf
 - [ ] ✅ test
-- [ ] 📝 docs
+- [ ] 👷 build
+- [ ] 🤖 ci
 - [ ] 🔨 chore
+- [ ] ⏮️ revert
+- [ ] 📘 types
 
 #### 🔗 Related Issue
 
