@@ -1,6 +1,6 @@
 # -------- Build Only Admin to env test --------
 
-name: Deploy Next Admin to env test path apps/admin
+name: 🚀 Deploy Admin to test env
 
 on:
   push:

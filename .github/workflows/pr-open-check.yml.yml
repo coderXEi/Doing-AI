@@ -1,4 +1,4 @@
-name: PR Check CI
+name: 👁 PR Open Check
 
 on:
   pull_request_target:
@@ -44,7 +44,7 @@ jobs:
             // Check PR title
             const titleValid = validTypes.some(type => title.startsWith(type));
             if (!titleValid) {
-              errors.push(`❌ PR title must start with one of the following:\n${validTypes.map(t => `  - ${t}`).join('\n')}`);
+              errors.push('❌ PR title must start with one of the following:');
             }
 
             // Check changelog (English and Chinese)
@@ -53,11 +53,8 @@ jobs:
             const hasChineseChangelog = /\|\s*🇨🇳\s*Chinese\s*\|[^|]+[^\s|][^|]*\|/.test(body) ||
                                        /🇨🇳\s*Chinese\s*\|[^|]*[^\s|][^|]*/.test(body);
 
-            if (!hasEnglishChangelog) {
-              errors.push('❌ Please fill in the English changelog in "🇺🇸 English" field');
-            }
-            if (!hasChineseChangelog) {
-              errors.push('❌ Please fill in the Chinese changelog in "🇨🇳 Chinese" field');
+            if (!hasEnglishChangelog || !hasChineseChangelog) {
+              errors.push('❌ Please fill in the English / Chinese changelog in "🇺🇸 English" / "🇨🇳 Chinese" field');
             }
 
             // If there are errors, comment on the PR (only on first check)
@@ -65,12 +62,17 @@ jobs:
               const eventAction = context.payload.action;
               // Only comment on 'opened' action to avoid duplicate comments
               if (eventAction === 'opened') {
-                const comment = `## ⚠️ PR Check Failed\n\n${errors.join('\n')}\n\n---\n\n**Chinese:**\n\n## ⚠️ PR 检查失败\n\n${errors.map(e => {
+                const typeTable = '| ✨ feat | 🐛 fix | 📝 docs |\n| --- | --- | --- |\n| 💄 style | ♻️ refactor | ⚡️ perf |\n| ✅ test | 👷 build | 🤖 ci |\n| 🔨 chore | ⏮️ revert | 📘 types |';
+
+                const errorMessages = errors.map(e => e.replace(/❌\s*/, '')).join('\n');
+                const errorMessagesCN = errors.map(e => {
                   return e
+                    .replace('❌ ', '')
                     .replace('PR title must start with one of the following:', 'PR 标题必须以以下内容之一开头：')
-                    .replace('Please fill in the English changelog', '请在 "🇺🇸 English" 字段中填写变更日志')
-                    .replace('Please fill in the Chinese changelog', '请在 "🇨🇳 Chinese" 字段中填写变更日志');
-                }).join('\n')}`;
+                    .replace('❌ Please fill in the English / Chinese changelog in "🇺🇸 English" / "🇨🇳 Chinese" field', '请在 "🇺🇸 English" / "🇨🇳 Chinese" 字段中填写变更日志')
+                }).join('\n');
+
+                const comment = `## ⚠️ PR Check Failed\n\n${errorMessages}\n\n${typeTable}\n\n---\n\n## ⚠️ PR 检查失败\n\n${errorMessagesCN}\n\n${typeTable}`;
 
                 await github.rest.issues.createComment({
                   owner,

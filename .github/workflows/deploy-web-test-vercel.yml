@@ -1,6 +1,6 @@
 # -------- Build Only Web to env test --------
 
-name: Deploy Next Web to env test path apps/web
+name: 🚀 Deploy Web to test env
 
 on:
   push:

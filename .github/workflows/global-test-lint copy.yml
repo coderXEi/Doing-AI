@@ -1,4 +1,4 @@
-name: Global Test Lint CI
+name: ✅ Global Test Lint
 
 on:
   push:

@@ -1,5 +1,5 @@
 # -------- Deploy PR Preview --------
-name: Deploy PR Preview
+name: 🚀 Deploy PR Preview Web
 
 on:
   pull_request:
@@ -65,11 +65,17 @@ jobs:
       # 部署失败时写失败评论
       - name: Comment Failed Preview
         if: steps.preview-web.outcome == 'failure'
-        uses: actions-cool/maintain-one-comment@v3
+        uses: actions/github-script@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          number: ${{ github.event.pull_request.number }}
-          body: |
-            ❌ Preview deploy failed.
-            <!-- AUTO_PREVIEW_HOOK -->
-          body-include: <!-- AUTO_PREVIEW_HOOK -->
+          script: |
+            const { owner, repo } = context.repo;
+            const prNumber = context.issue.number;
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: prNumber,
+              body: '❌ Preview deploy failed.'
+            });
+
+            core.setFailed('Preview deployment failed');
