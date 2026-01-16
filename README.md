@@ -1,8 +1,8 @@
 
 
-# Doing‑AI
+# Doing-AI
 
-A modern full-stack AI workspace for recording, collaboration, generation, and governance.
+🧠 **Record · Collaborate · Generate · Govern** —— A modern full-stack AI workspace for multi-app synergy
 
 ![Monorepo](https://img.shields.io/badge/Monorepo-pnpm%20workspace-blue)
 ![License](https://img.shields.io/badge/License-Proprietary-red)
@@ -19,35 +19,34 @@ A modern full-stack AI workspace for recording, collaboration, generation, and g
 ![PRs](https://img.shields.io/github/issues-pr/doing-magic/donig-ai)
 ![Last Commit](https://img.shields.io/github/last-commit/doing-magic/donig-ai)
 
-This repository is a pnpm monorepo that aggregates a NestJS backend, a Vue3 admin panel, a Next.js web content site with collaborative editing, and provides PostgreSQL/Redis scripts along with a Docker-based development environment.
+This project is a **pnpm monorepo** that integrates NestJS backend service, Vue3 admin panel, Next.js collaborative editing platform, and provides complete database, cache, and containerized development environment.
 
 ---
 
-## Directory Overview
+## 📦 Project Structure
 
-| App / Directory | Stack | Port (default) | Description |
-|-----------------|-------|----------------|-------------|
-| `apps/server` | NestJS 10 + TypeORM + PostgreSQL + Redis | 8080 | Core backend service (auth, users, orgs, files, tasks, monitoring, AI modules, etc.) |
-| `apps/admin` | Vue3 + Vite + Element-Plus | 8888 | Admin panel (proxy to backend) |
-| `apps/web` | Next.js 16 + TipTap collaboration | 3001 (example) | Collaborative editor, real-time docs, AI extension playground |
-| `apps/server/db` | SQL scripts | - | PostgreSQL initialization and migration scripts |
-| `.devcontainer/docker-compose.yml` | Docker | 5432 / 6379 | Local Postgres / Redis development environment |
+| App / Directory | Stack | Port | Description |
+|-----------|--------|------|------|
+| `apps/server` | NestJS 10 + TypeORM + PostgreSQL + Redis | 8080 | Core backend (authentication, users, organizations, files, tasks, monitoring, AI modules) |
+| `apps/admin` | Vue3 + Vite + Element-Plus | 8888 | Admin panel |
+| `apps/web` | Next.js 16 + TipTap | 3001 | Collaborative editing, real-time documents, AI extensions |
+| `apps/desktop` | Electron + Vue3 | Desktop app | Cross-platform desktop client |
+| `packages/*` | Shared libraries | - | Shared hooks, UI component libraries across apps |
+| `.devcontainer` | Docker Compose | 5432/6379 | PostgreSQL + Redis development environment |
 
-> The backend uses **PostgreSQL** (with pgvector extension) and **Redis** by default (`dev.yml` / `test.yml`).
+**💾 Storage Architecture**: PostgreSQL (with pgvector vector search support) + Redis caching and session management
 
 ---
 
-## Core Features
+## ✨ Core Features
 
-### Highlights
-
-- **AI Module**: Multi-provider management, model configuration, encrypted API Key storage, knowledge base RAG
-- **Knowledge Base**: File upload, document parsing, vector chunking, pgvector semantic search
-- **Config Separation**: Load `dev.yml` / `test.yml` based on `NODE_ENV`
-- **Auth & Identity**: JWT, RBAC, route whitelisting
-- **Security & Governance**: Helmet, rate limiting, logging & auditing
-- **Data & Cache**: PostgreSQL + TypeORM, Redis cache
-- **Developer Experience**: Docker one-click service startup, Monorepo unified dependencies
+- 🧠 **AI Module** — Multi-provider integration, model configuration, encrypted key management, knowledge base RAG retrieval
+- 📚 **Knowledge Base System** — File upload, document parsing, vector chunking, semantic search (pgvector)
+- 🔐 **Authentication** — JWT + RBAC, multi-tenant isolation, route permission control
+- 🛡️ **Security & Governance** — Helmet, request rate limiting, operation audit logs
+- ⚡ **Efficient Caching** — Redis distributed cache, session management, real-time notifications
+- 🏗️ **Modern Architecture** — Environment separation (dev/test/prod), type safety, Monorepo dependency management
+- 🐳 **Containerized Development** — Docker Compose one-click startup, complete development environment
 
 ---
 
@@ -75,147 +74,180 @@ apps/server/src/module/ai/
 ```
 
 
-## Requirements
+## 📋 System Requirements
 
-| Component | Recommended Version | Notes |
-|-----------|---------------------|-------|
-| Node.js | >= 18 | Required for backend and Next.js compatibility |
-| pnpm | >= 8 | Monorepo package manager |
-| PostgreSQL | >= 14 (scripts use 17 image) | Main database |
-| pgvector | >= 0.5 | Vector search extension |
-| Redis | >= 6 | Cache / sessions / rate limiting |
-| Git | >= 2.0 | Version control |
-| Docker (optional) | Latest | Quick start dependencies |
+| Component | Version | Notes |
+|------|------|------|
+| **Node.js** | >= 18.0.0 | Unified backend and Next.js support |
+| **pnpm** | >= 8.0 | Monorepo package manager |
+| **PostgreSQL** | >= 14 | Main database (Docker 17 version) |
+| **pgvector** | >= 0.5 | PostgreSQL vector extension |
+| **Redis** | >= 6.0 | Cache and session storage |
+| **Docker** | Latest | Containerized development environment (optional) |
+| **Git** | >= 2.0 | Version control |
 
 ---
 
-## Installation & Startup
+## 🚀 Quick Start
 
-### 1. Clone and enter
+### 1. Environment Setup
 
 ```bash
+# Clone the project
 git clone https://github.com/doing-magic/donig-ai.git
 cd donig-ai
-```
 
-### 2. Install dependencies (root)
-
-```bash
+# Install dependencies (one-time)
 pnpm install
 ```
 
-### 3. Start base services (optional: Docker)
+### 2. Start Database and Cache (Docker)
 
 ```bash
-# Use docker-compose in devcontainer (Postgres + Redis)
+# Quick start PostgreSQL + Redis
 pnpm run docker:start
 ```
 
-Compose file: `.devcontainer/docker-compose.yml`
+> Or manually start: `docker-compose -f .devcontainer/docker-compose.yml up -d`
 
-### 4. Database initialization
+### 3. Configure Environment Variables
 
-PostgreSQL uses `synchronize: true` for auto table creation in development. For production/testing, disable auto-sync and use migration tools.
-
-### 5. Configuration files
-
-Backend config path: `apps/server/src/config/`
-
-- `dev.yml` for local development (default 127.0.0.1 Postgres + Redis)
-- `test.yml` for cloud-hosted Neon / Redis Cloud
-
-Key example:
+**Backend Configuration** (`apps/server/src/config/dev.yml`):
 
 ```yaml
 db:
   postgres:
     host: '127.0.0.1'
+    port: 5432
     username: 'postgres'
     password: '123456'
     database: 'doing'
-    port: 5432
+
 redis:
   host: 'localhost'
-  password: '123456'
   port: 6379
+  password: '123456'
+
 jwt:
-  secretkey: 'you_secretkey'
-# AI key encryption (for key_vaults field encryption)
+  secretkey: 'your-secret-key-min-32-chars'
+  expiresIn: 24h
+
+# AI key encryption (required)
 KEY_VAULT_SECRET: 'your-32-byte-secret-key-here'
 ```
 
-### 6. Frontend env example (`apps/admin`)
-
-`.env.development`:
+**Frontend Configuration** (`apps/admin/.env.development`):
 
 ```env
 VITE_APP_TITLE=Doing Admin
 VITE_APP_BASE_API=/dev-api
+VITE_API_BASE_URL=http://localhost:8080
 ```
 
-Proxy in `vite.config.js`:
+### 4. Start Applications
 
-```js
-proxy: {
-  [VITE_APP_BASE_API]: { target: 'http://localhost:8080', changeOrigin: true, rewrite: p => p.replace(new RegExp('^' + VITE_APP_BASE_API), '') }
-}
-```
-
-### 7. Start individual apps
-
+**Option A: Start Separately**
 ```bash
-# Backend
+# Terminal 1: Backend
 pnpm run dev:server
-# Admin frontend
+
+# Terminal 2: Admin Panel
 pnpm run dev:admin
-# Web content site
+
+# Terminal 3: Web Collaboration
 pnpm run dev:web
 ```
 
-### 8. Parallel development
+**Option B: Start in Parallel**
+```bash
+# Create parallel script in root or use concurrently
+pnpm run dev
+```
 
-You can create a concurrent dev script in the root for parallel startups (e.g., using `concurrently`).
+### 5. Access Applications
+
+| Application | Address | Notes |
+|------|------|------|
+| Backend API | http://localhost:8080 | NestJS service |
+| Admin Panel | http://localhost:8888 | Vue3 admin |
+| Web Collaboration | http://localhost:3001 | Next.js app |
+
+### 6. Database Initialization
+
+PostgreSQL automatically creates tables in development environment (`synchronize: true`), no manual migration needed.
+
+> **Production Environment**: Disable auto-sync and use migration tools to manage schema
 
 ---
 
-## Docker Development Environment
+## 🐳 Docker Development Environment
 
-Compose file: `.devcontainer/docker-compose.yml`
+**Configuration File**: `.devcontainer/docker-compose.yml`
 
-```yaml
-services:
-  doing-postgres:
-    image: bitnami/postgresql:17.5.0
-    environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=123456
-      - POSTGRES_DB=doing
-    ports:
-      - "5432:5432"
-  doing-redis:
-    image: redis:7.2.8
-    command: ["redis-server", "--requirepass", "123456", "--appendonly", "yes"]
-    ports:
-      - "6379:6379"
-```
+Pre-configured services:
+- PostgreSQL 17 (pgvector enabled)
+- Redis 7 (persistence + password protected)
 
-Start:
+**Quick Start**:
 
 ```bash
+# Start
 pnpm run docker:start
+
+# View logs
+pnpm run docker:logs
+
+# Stop
+pnpm run docker:stop
+```
+
+**Verify Connection**:
+```bash
+# PostgreSQL
+psql -h localhost -U postgres -d doing
+
+# Redis
+redis-cli -h localhost -p 6379
 ```
 
 ---
 
-## License (Proprietary / Commercial)
+## 📝 FAQ
 
-This project is proprietary software. All rights reserved.
+### Q: How to connect to a remote database?
+A: Modify `db.postgres.host` in `apps/server/src/config/dev.yml` to the remote address.
 
-- Unauthorized copying, distribution, public transmission, sublicensing, commercial use, and removal/modification of copyright notices are prohibited.
-- Reverse engineering, decompilation, or disassembly of the source code is prohibited.
-- Use is only permitted within the scope of authorization for internal evaluation or development testing.
-- Violations may be subject to legal action under applicable laws (including but not limited to copyright law, unfair competition law, and criminal law).
+### Q: How to change Redis password?
+A: Update both `.devcontainer/docker-compose.yml` and `apps/server/src/config/dev.yml`.
 
-For commercial licensing or collaboration, please open an issue to contact the repository owner.
+### Q: Port already in use?
+A: Modify the port configuration in `apps/*/vite.config.ts` or `apps/server/src/main.ts`.
 
-— Copyright © doing‑hub. All rights reserved.
+### Q: How to debug the backend?
+A: Use VS Code's NestJS debug configuration or `npm run dev:server -- --debug`.
+
+---
+
+## 📚 Related Documentation
+
+- [Chinese Documentation](./README.zh.md)
+- [API Documentation](./openApi.json)
+- [Development Guide](./DEVELOPMENT.md) (if available)
+
+---
+
+## 📄 License
+
+This project is **proprietary (Proprietary)** software, all rights reserved:
+
+✋ **Prohibited Actions**:
+- Unauthorized copying, distribution, public transmission, or commercial use
+- Reverse engineering, decompilation, or disassembly
+- Removal or modification of copyright notices
+
+✅ **Permitted Scope**:
+- Internal development and testing after authorization
+
+**Commercial License or Collaboration** → Submit an issue to contact the repository owner
+
+© 2024-2025 doing-hub. All rights reserved.

@@ -79,7 +79,6 @@ const ChatAside = () => {
 
         {isLoadingChats ? (
           <div className="flex-1 px-4 space-y-4 overflow-hidden">
-            {/* Default Chat Skeleton */}
             <div className="flex items-center gap-3 p-2">
               <Skeleton className="w-11 h-11 rounded-2xl shrink-0" />
               <div className="flex-1 space-y-2">
@@ -88,13 +87,11 @@ const ChatAside = () => {
               </div>
             </div>
 
-            {/* Custom Chats Title Skeleton */}
             <div className="flex justify-between px-2 mt-6">
               <Skeleton className="h-3 w-16 rounded" />
               <Skeleton className="h-3 w-3 rounded" />
             </div>
 
-            {/* Custom Chats List Skeleton */}
             <div className="space-y-3 mt-2">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="flex items-center gap-3 p-2">

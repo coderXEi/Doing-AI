@@ -3,7 +3,7 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 
 export default antfu(
   {
-    // 全局忽略配置 (替代 .eslintignore)
+    // .eslintignore
     ignores: [
       // dependencies
       '**/apps/admin/**',
@@ -60,7 +60,7 @@ export default antfu(
     react: true,
     stylistic: false, // 格式化交给 Prettier 处理
     rules: {
-      // 通用规则
+      // base
       'no-console': 'off',
       'no-debugger': 'off',
       'no-alert': 'off',

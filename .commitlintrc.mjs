@@ -1,5 +1,5 @@
 export default {
-  extends: ['@commitlint/config-conventional'], // 继承自 commitlint 的标准配置
+  extends: ['@commitlint/config-conventional'],
   rules: {
     'header-max-length': [2, 'always', 150],
     'type-enum': [
