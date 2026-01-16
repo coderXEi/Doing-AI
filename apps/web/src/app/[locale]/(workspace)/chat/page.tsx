@@ -2,7 +2,15 @@
 
 import React, { useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { LayoutGrid, Share2, Sidebar as SidebarIcon, Menu, Hash } from 'lucide-react';
+import {
+  LayoutGrid,
+  Share2,
+  Menu,
+  Hash,
+  PanelLeftOpen,
+  PanelRightOpen,
+  PanelRightClose,
+} from 'lucide-react';
 import Image from 'next/image';
 import { useChatStore } from '@/stores/chatStore';
 import MessageList from './_components/conversation/message-list';
@@ -16,6 +24,8 @@ const App: React.FC = () => {
 
   // Use zustand store
   const {
+    chatAsideCollapsed,
+    sessionAsideCollapsed,
     activeChatGroup,
     activeSession,
     sessions,
@@ -24,6 +34,8 @@ const App: React.FC = () => {
     streamingContent,
     isLoadingMessages,
     isSendingMessage,
+    toggleChatAsideCollapsed,
+    toggleSessionAsideCollapsed,
     loadChatGroups,
     initializeDefaultChat,
     setActiveChatGroup,
@@ -149,6 +161,15 @@ const App: React.FC = () => {
       {/* Header */}
       <header className="h-16 flex items-center justify-between px-3 border-b border-gray-50/50 backdrop-blur-md bg-white/80 sticky top-0 z-10">
         <div className="flex items-center gap-4 min-w-0">
+          {chatAsideCollapsed && (
+            <button
+              type="button"
+              className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
+              onClick={toggleChatAsideCollapsed}
+            >
+              <PanelLeftOpen className="size-5" strokeWidth={1.75} />
+            </button>
+          )}
           <div className="w-11 h-11 flex items-center justify-center text-2xl shadow-2xl">
             <Image
               src={'/images/chat.png'}
@@ -178,15 +199,35 @@ const App: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-1">
-          {[LayoutGrid, Share2, SidebarIcon, Menu].map((Icon, i) => (
-            <button
-              key={i}
-              type="button"
-              className="p-2.5 hover:bg-gray-100 rounded-xl text-gray-500 transition-all active:scale-90"
-            >
-              <Icon className="w-5 h-5" strokeWidth={1.75} />
-            </button>
-          ))}
+          <button
+            type="button"
+            className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
+          >
+            <LayoutGrid className="w-5 h-5" strokeWidth={1.75} />
+          </button>
+          <button
+            type="button"
+            className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
+          >
+            <Share2 className="w-5 h-5" strokeWidth={1.75} />
+          </button>
+          <button
+            type="button"
+            className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
+            onClick={toggleSessionAsideCollapsed}
+          >
+            {sessionAsideCollapsed ? (
+              <PanelRightOpen className="w-5 h-5" strokeWidth={1.75} />
+            ) : (
+              <PanelRightClose className="w-5 h-5" strokeWidth={1.75} />
+            )}
+          </button>
+          <button
+            type="button"
+            className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
+          >
+            <Menu className="w-5 h-5" strokeWidth={1.75} />
+          </button>
         </div>
       </header>
 

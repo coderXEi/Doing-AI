@@ -3,6 +3,7 @@
 import React, { memo, useEffect, useRef, useCallback } from 'react';
 import { MessageSquare } from 'lucide-react';
 import { MessageBubble } from './message-bubble';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface Message {
   id: string;
@@ -16,6 +17,41 @@ interface MessageListProps {
   isSendingMessage: boolean;
   isLoadingMessages: boolean;
 }
+
+const MessageListSkeleton = () => {
+  return (
+    <div className="space-y-8 py-4">
+      {/* User message skeleton */}
+      <div className="flex items-start gap-4 justify-end">
+        <div className="flex flex-col items-end gap-2 max-w-[80%]">
+          <Skeleton className="h-10 w-48 rounded-[12px]" />
+        </div>
+        <Skeleton className="w-10 h-10 rounded-full shrink-0" />
+      </div>
+
+      {/* Assistant message skeleton */}
+      <div className="flex flex-col gap-4 w-full">
+        <div className="flex items-center gap-4">
+          <Skeleton className="w-11 h-11 rounded-2xl shrink-0" />
+          <Skeleton className="h-4 w-24 rounded" />
+        </div>
+        <div className="pl-4 pr-14 space-y-2">
+          <Skeleton className="h-4 w-full rounded" />
+          <Skeleton className="h-4 w-[90%] rounded" />
+          <Skeleton className="h-4 w-[95%] rounded" />
+        </div>
+      </div>
+
+      {/* User message skeleton 2 */}
+      <div className="flex items-start gap-4 justify-end">
+        <div className="flex flex-col items-end gap-2 max-w-[80%]">
+          <Skeleton className="h-10 w-32 rounded-[12px]" />
+        </div>
+        <Skeleton className="w-10 h-10 rounded-full shrink-0" />
+      </div>
+    </div>
+  );
+};
 
 const MessageList = memo<MessageListProps>(
   ({ messages, streamingContent, isSendingMessage, isLoadingMessages }) => {
@@ -81,27 +117,27 @@ const MessageList = memo<MessageListProps>(
 
     return (
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-3 py-10 space-y-8">
-        {isLoadingMessages && (
-          <div className="flex justify-center py-8">
-            <div className="text-gray-400 text-sm">加载消息中...</div>
-          </div>
-        )}
+        {isLoadingMessages ? (
+          <MessageListSkeleton />
+        ) : (
+          <>
+            {messages.length === 0 && (
+              <div className="flex flex-col items-center justify-center py-20 text-gray-400">
+                <MessageSquare className="w-12 h-12 mb-4 opacity-50" />
+                <p className="text-sm">开始新的对话吧</p>
+                <p className="text-xs mt-1">发送第一条消息将自动创建会话</p>
+              </div>
+            )}
 
-        {!isLoadingMessages && messages.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-20 text-gray-400">
-            <MessageSquare className="w-12 h-12 mb-4 opacity-50" />
-            <p className="text-sm">开始新的对话吧</p>
-            <p className="text-xs mt-1">发送第一条消息将自动创建会话</p>
-          </div>
+            {messages.map((message) => (
+              <MessageBubble
+                key={message.id}
+                role={message.role as 'user' | 'assistant'}
+                content={message.content || ''}
+              />
+            ))}
+          </>
         )}
-
-        {messages.map((message) => (
-          <MessageBubble
-            key={message.id}
-            role={message.role as 'user' | 'assistant'}
-            content={message.content || ''}
-          />
-        ))}
 
         {/* Streaming response */}
         {isSendingMessage && (

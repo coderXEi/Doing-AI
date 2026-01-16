@@ -17,6 +17,10 @@ interface ChatState {
   messages: Message[];
   streamingContent: string; // Current streaming AI response
 
+  // UI State
+  chatAsideCollapsed: boolean;
+  sessionAsideCollapsed: boolean;
+
   // Loading states
   isLoadingChats: boolean;
   isLoadingSessions: boolean;
@@ -52,6 +56,10 @@ interface ChatState {
   loadMessages: (sessionId: string) => Promise<void>;
   sendMessage: (content: string) => Promise<void>;
   clearMessages: () => void;
+
+  // Actions - UI
+  toggleChatAsideCollapsed: () => void;
+  toggleSessionAsideCollapsed: () => void;
 }
 
 export const useChatStore = create<ChatState>((set, get) => ({
@@ -62,6 +70,8 @@ export const useChatStore = create<ChatState>((set, get) => ({
   activeSession: null,
   messages: [],
   streamingContent: '',
+  chatAsideCollapsed: false,
+  sessionAsideCollapsed: false,
   isLoadingChats: false,
   isLoadingSessions: false,
   isLoadingMessages: false,
@@ -325,5 +335,13 @@ export const useChatStore = create<ChatState>((set, get) => ({
 
   setOnChatGroupChange: (callback) => {
     set({ onChatGroupChange: callback });
+  },
+
+  toggleChatAsideCollapsed: () => {
+    set((state) => ({ chatAsideCollapsed: !state.chatAsideCollapsed }));
+  },
+
+  toggleSessionAsideCollapsed: () => {
+    set((state) => ({ sessionAsideCollapsed: !state.sessionAsideCollapsed }));
   },
 }));
