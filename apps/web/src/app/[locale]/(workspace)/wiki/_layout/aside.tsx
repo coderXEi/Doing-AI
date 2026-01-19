@@ -33,7 +33,7 @@ import Image from 'next/image';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
 import { useState, useEffect } from 'react';
-import { Menu, Input, Typography, Skeleton, Divider, Space } from 'antd';
+import { Menu, Input, Typography, Skeleton, Divider, Space, Modal } from 'antd';
 import { myConfetti } from '@/utils/myConfetti';
 import { randomEmoji } from '@/utils/randomEmoji';
 import { cn } from '@/lib/utils';
@@ -117,13 +117,22 @@ export function Aside() {
    * @param documentId Identifier provided by the page list entry.
    */
   const handleDelete = async (documentId: string) => {
-    await srv.removePage(documentId);
-    toast.success('文档已移至回收站');
-    refetch();
-    refetchTrash();
-    if (activeDocId === documentId) {
-      router.push('/wiki');
-    }
+    Modal.confirm({
+      title: '确认删除',
+      content: '确定要将此文档移至回收站吗？',
+      okText: '确定',
+      cancelText: '取消',
+      okButtonProps: { danger: true },
+      onOk: async () => {
+        await srv.removePage(documentId);
+        toast.success('文档已移至回收站');
+        refetch();
+        refetchTrash();
+        if (activeDocId === documentId) {
+          router.push('/wiki');
+        }
+      },
+    });
   };
 
   /**

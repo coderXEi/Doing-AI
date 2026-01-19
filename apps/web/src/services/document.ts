@@ -22,7 +22,7 @@ export const fetchPageDetail = async (pageId: string) => {
  * @param documentId Identifier provided by the client.
  */
 export const removePage = async (documentId: string) => {
-  return await request.delete(`/feature/document`, { data: { documentId } });
+  return await request.delete(`/feature/document/${documentId}`);
 };
 
 /**
@@ -30,7 +30,7 @@ export const removePage = async (documentId: string) => {
  * @param documentId Identifier provided by the client.
  */
 export const permanentRemovePage = async (documentId: string) => {
-  return await request.delete(`/feature/document/permanent`, { data: { documentId } });
+  return await request.delete(`/feature/document/${documentId}/permanent`);
 };
 
 /**
@@ -38,7 +38,7 @@ export const permanentRemovePage = async (documentId: string) => {
  * @param documentId Identifier of the deleted page.
  */
 export const restorePage = async (documentId: string): Promise<any> => {
-  return await request.patch(`/feature/document/restore`, { documentId });
+  return await request.put('/feature/document/restore', { documentId });
 };
 
 /**

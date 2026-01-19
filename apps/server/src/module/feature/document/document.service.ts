@@ -214,7 +214,7 @@ export class DocumentService {
    * @returns Documents list
    */
   async findAllByOwner(ownerId: number) {
-    const docs = await this.documentRepo.find({ where: { ownerId } });
+    const docs = await this.documentRepo.find({ where: { ownerId, delFlag: '0' } });
     return ResultData.ok(docs);
   }
 
