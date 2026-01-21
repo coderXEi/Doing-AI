@@ -74,7 +74,7 @@ export class UserService {
     const postEntity = this.sysUserWithPostEntityRep.createQueryBuilder('postEntity');
     const postValues = createUserDto.postIds.map((id) => {
       return {
-        userId: res.userId,
+        userId: res.id,
         postId: id,
       };
     });
@@ -83,7 +83,7 @@ export class UserService {
     const roleEntity = this.sysUserWithRoleEntityRep.createQueryBuilder('roleEntity');
     const roleValues = createUserDto.roleIds.map((id) => {
       return {
-        userId: res.userId,
+        userId: res.id,
         roleId: id,
       };
     });
@@ -134,7 +134,7 @@ export class UserService {
         if (deptIds.length > 0) {
           entity.where('user.deptId IN (:...deptIds)', { deptIds });
         } else if (dataScopeSelf) {
-          entity.where('user.userId = :userId', { userId: user.userId });
+          entity.where('user.id = :userId', { userId: user.id });
         }
       }
     }
@@ -207,7 +207,7 @@ export class UserService {
     const data = await this.userRepo.findOne({
       where: {
         delFlag: '0',
-        userId,
+        id: userId,
       },
     });
 
@@ -322,7 +322,7 @@ export class UserService {
     delete (updateUserDto as any).postIds;
 
     // Update user record
-    const data = await this.userRepo.update({ userId: updateUserDto.userId }, updateUserDto);
+    const data = await this.userRepo.update({ id: updateUserDto.userId }, updateUserDto);
 
     return ResultData.ok(data);
   }
@@ -341,15 +341,15 @@ export class UserService {
       where: {
         userName: user.userName,
       },
-      select: ['userId', 'password'],
+      select: ['id', 'password'],
     });
-    this.clearCacheByUserId(data.userId);
+    this.clearCacheByUserId(data.id);
 
     if (!(data && bcrypt.compareSync(user.password, data.password))) {
       return ResultData.fail(500, `帐号或密码错误`); // "Invalid account or password"
     }
 
-    const userData = await this.getUserinfo(data.userId);
+    const userData = await this.getUserinfo(data.id);
 
     if (userData.delFlag === DelFlagEnum.DELETE) {
       return ResultData.fail(500, `您已被禁用，如需正常使用请联系管理员`); // "Your account is disabled, please contact admin"
@@ -364,7 +364,7 @@ export class UserService {
     const loginDate = new Date();
     await this.userRepo.update(
       {
-        userId: data.userId,
+        id: data.id,
       },
       {
         loginDate,
@@ -373,8 +373,8 @@ export class UserService {
     );
 
     const uuid = GenerateUUID();
-    const token = this.createToken({ uuid, userId: userData.userId });
-    const permissions = await this.getUserPermissions(userData.userId);
+    const token = this.createToken({ uuid, userId: userData.id });
+    const permissions = await this.getUserPermissions(userData.id);
     const deptData = await this.sysDeptEntityRep.findOne({
       where: {
         deptId: userData.deptId,
@@ -398,7 +398,7 @@ export class UserService {
       roles,
       token: uuid,
       user: userData,
-      userId: userData.userId,
+      userId: userData.id,
       userName: userData.userName,
       deptId: userData.deptId,
     };
@@ -492,7 +492,7 @@ export class UserService {
   > {
     const entity = this.userRepo.createQueryBuilder('user');
     entity.where({
-      userId,
+      id: userId,
       delFlag: DelFlagEnum.NORMAL,
     });
     // Join department details
@@ -600,7 +600,7 @@ export class UserService {
     }
     await this.userRepo.update(
       {
-        userId: body.userId,
+        id: body.userId,
       },
       {
         password: body.password,
@@ -617,7 +617,7 @@ export class UserService {
   async remove(ids: number[]) {
     // Skip deletion of system role users
     const data = await this.userRepo.update(
-      { userId: In(ids), userType: Not(SYS_USER_TYPE.SYS) },
+      { id: In(ids), userType: Not(SYS_USER_TYPE.SYS) },
       {
         delFlag: '1',
       },
@@ -640,7 +640,7 @@ export class UserService {
     const user = await this.userRepo.findOne({
       where: {
         delFlag: '0',
-        userId,
+        id: userId,
       },
     });
 
@@ -713,7 +713,7 @@ export class UserService {
   async changeStatus(changeStatusDto: ChangeStatusDto) {
     const userData = await this.userRepo.findOne({
       where: {
-        userId: changeStatusDto.userId,
+        id: changeStatusDto.userId,
       },
       select: ['userType'],
     });
@@ -722,7 +722,7 @@ export class UserService {
     }
 
     const res = await this.userRepo.update(
-      { userId: changeStatusDto.userId },
+      { id: changeStatusDto.userId },
       {
         status: changeStatusDto.status,
       },
@@ -761,7 +761,7 @@ export class UserService {
     const entity = this.userRepo.createQueryBuilder('user');
     entity.where('user.delFlag = :delFlag', { delFlag: '0' });
     entity.andWhere('user.status = :status', { status: '0' });
-    entity.andWhere('user.userId IN (:...userIds)', { userIds });
+    entity.andWhere('user.id IN (:...userIds)', { userIds });
     if (query.userName) {
       entity.andWhere(`user.userName LIKE "%${query.userName}%"`);
     }
@@ -797,7 +797,7 @@ export class UserService {
     entity.where('user.delFlag = :delFlag', { delFlag: '0' });
     entity.andWhere('user.status = :status', { status: '0' });
     entity.andWhere({
-      userId: Not(In(userIds)),
+      id: Not(In(userIds)),
     });
     if (query.userName) {
       entity.andWhere(`user.userName LIKE "%${query.userName}%"`);
@@ -876,7 +876,7 @@ export class UserService {
    * @returns
    */
   async updateProfile(user: UserType, updateProfileDto: UpdateProfileDto) {
-    await this.userRepo.update({ userId: user.user.userId }, updateProfileDto);
+    await this.userRepo.update({ id: user.user.id }, updateProfileDto);
     const userData = await this.redisService.get(`${CacheEnum.LOGIN_TOKEN_KEY}${user.token}`);
     userData.user = Object.assign(userData.user, updateProfileDto);
     await this.redisService.set(`${CacheEnum.LOGIN_TOKEN_KEY}${user.token}`, userData);
@@ -898,7 +898,7 @@ export class UserService {
     }
 
     const password = await bcrypt.hashSync(updatePwdDto.newPassword, bcrypt.genSaltSync(10));
-    await this.userRepo.update({ userId: user.user.userId }, { password });
+    await this.userRepo.update({ id: user.user.id }, { password });
     return ResultData.ok();
   }
 

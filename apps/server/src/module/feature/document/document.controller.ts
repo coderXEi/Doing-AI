@@ -83,7 +83,7 @@ export class DocumentController {
   @Get('/trash')
   async findDeleted(@User() user: UserDto) {
     try {
-      const userId = user?.user?.userId || user?.userId || user;
+      const userId = user?.user?.id || user?.userId || user;
       return await this.documentService.findDeletedDocuments(+userId);
     } catch (error) {
       throw new HttpException('Failed to get deleted documents', HttpStatus.INTERNAL_SERVER_ERROR);
@@ -100,7 +100,7 @@ export class DocumentController {
   @Get()
   async findByOwner(@User() user: UserDto) {
     try {
-      const userId = user?.user?.userId || user?.userId || user;
+      const userId = user?.user?.id || user?.userId || user;
       return await this.documentService.findAllByOwner(+userId);
     } catch (error) {
       throw new HttpException('Failed to get documents by owner', HttpStatus.INTERNAL_SERVER_ERROR);
@@ -119,7 +119,7 @@ export class DocumentController {
   @Post()
   async create(@Body() data: CreateDocumentDto, @User() user: UserDto) {
     try {
-      const ownerId = user?.user?.userId || user?.userId || user;
+      const ownerId = user?.user?.id || user?.userId || user;
       const documentId = uuidv4();
       const payload: any = { ...data, ownerId, documentId };
       return await this.documentService.createDocument(payload);
@@ -287,7 +287,7 @@ export class DocumentController {
   @Delete(':documentId')
   async remove(@Param('documentId') documentId: string, @User() user: UserDto) {
     try {
-      const userId = user?.user?.userId || user?.userId;
+      const userId = user?.user?.id || user?.userId;
 
       // 验证用户对文档的管理权限（删除需要管理权限）
       await this.documentService.validateDocumentPermission(
@@ -316,7 +316,7 @@ export class DocumentController {
   @Delete(':documentId/permanent')
   async permanentDelete(@Param('documentId') documentId: string, @User() user: UserDto) {
     try {
-      const userId = user?.user?.userId || user?.userId;
+      const userId = user?.user?.id || user?.userId;
 
       // 验证用户对文档的管理权限（永久删除需要管理权限）
       await this.documentService.validateDocumentPermission(

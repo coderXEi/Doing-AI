@@ -6,7 +6,7 @@ import { BaseEntity } from 'src/common/entities/base';
 })
 export class UserEntity extends BaseEntity {
   @PrimaryGeneratedColumn({ type: 'int', name: 'user_id', comment: '用户ID' })
-  public userId: number;
+  public id!: number;
 
   @Column({ type: 'int', name: 'dept_id', default: null, comment: '部门ID' })
   public deptId: number;

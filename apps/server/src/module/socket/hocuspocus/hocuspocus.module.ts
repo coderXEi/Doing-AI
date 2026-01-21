@@ -79,8 +79,8 @@ function extractDocumentId(documentName: string): string | null {
 
                 // 2. 从数据库获取用户信息
                 const user = await userRepo.findOne({
-                  where: { userId: payload.userId },
-                  select: ['userId', 'userName', 'nickName', 'email', 'avatar'],
+                  where: { id: payload.userId },
+                  select: ['id', 'userName', 'nickName', 'email', 'avatar'],
                 });
 
                 if (!user) {
@@ -111,7 +111,7 @@ function extractDocumentId(documentName: string): string | null {
                 // 将用户信息存储到上下文中，用于后续处理
                 return {
                   user: {
-                    id: user.userId,
+                    id: user.id,
                     name: user.nickName || user.userName,
                     email: user.email,
                     avatar: user.avatar,
