@@ -16,14 +16,14 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- Name: plpgsql; Type: EXTENSION; Schema: -; Owner: 
+-- Name: plpgsql; Type: EXTENSION; Schema: -; Owner:
 --
 
 CREATE EXTENSION IF NOT EXISTS plpgsql WITH SCHEMA pg_catalog;
 
 
 --
--- Name: EXTENSION plpgsql; Type: COMMENT; Schema: -; Owner: 
+-- Name: EXTENSION plpgsql; Type: COMMENT; Schema: -; Owner:
 --
 
 -- COMMENT ON EXTENSION plpgsql IS 'PL/pgSQL procedural language';
@@ -517,16 +517,16 @@ INSERT INTO public.sys_config (config_id, config_name, config_key, config_value,
 --
 
 -- Converted COPY block for table public.sys_dept
-INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('100', '0', '0', 'nest-admin科技', '0', 'nest-admin', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
-INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('101', '100', '0,100', '深圳总公司', '1', 'nest-admin', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
-INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('102', '100', '0,100', '长沙分公司', '2', 'nest-admin', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
-INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('103', '101', '0,100,101', '研发部门', '1', 'nest-admin', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
-INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('104', '101', '0,100,101', '市场部门', '2', 'nest-admin', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
-INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('105', '101', '0,100,101', '测试部门', '3', 'nest-admin', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
-INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('106', '101', '0,100,101', '财务部门', '4', 'nest-admin', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
-INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('107', '101', '0,100,101', '运维部门', '5', 'nest-admin', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
-INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('108', '102', '0,100,102', '市场部门', '1', 'nest-admin', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
-INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('109', '102', '0,100,102', '财务部门', '2', 'nest-admin', '15888888888', 'ry@qq.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
+INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('100', '0', '0', 'Doing', '0', 'Doing-Hub', '15888888888', 'admin@doing.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
+INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('101', '100', '0,100', '深圳总公司', '1', 'Doing-Hub', '15888888888', 'admin@doing.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
+INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('102', '100', '0,100', '长沙分公司', '2', 'Doing-Hub', '15888888888', 'admin@doing.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
+INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('103', '101', '0,100,101', '研发部门', '1', 'Doing-Hub', '15888888888', 'admin@doing.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
+INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('104', '101', '0,100,101', '市场部门', '2', 'Doing-Hub', '15888888888', 'admin@doing.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
+INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('105', '101', '0,100,101', '测试部门', '3', 'Doing-Hub', '15888888888', 'admin@doing.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
+INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('106', '101', '0,100,101', '财务部门', '4', 'Doing-Hub', '15888888888', 'admin@doing.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
+INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('107', '101', '0,100,101', '运维部门', '5', 'Doing-Hub', '15888888888', 'admin@doing.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
+INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('108', '102', '0,100,102', '市场部门', '1', 'Doing-Hub', '15888888888', 'admin@doing.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
+INSERT INTO public.sys_dept (dept_id, parent_id, ancestors, dept_name, order_num, leader, phone, email, status, del_flag, create_by, create_time, update_by, update_time, remark) VALUES ('109', '102', '0,100,102', '财务部门', '2', 'Doing-Hub', '15888888888', 'admin@doing.com', '0', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '');
 
 
 
@@ -709,8 +709,8 @@ INSERT INTO public.sys_menu (menu_id, menu_name, parent_id, order_num, path, com
 --
 
 -- Converted COPY block for table public.sys_notice
-INSERT INTO public.sys_notice (notice_id, notice_title, notice_type, notice_content, status, create_by, create_time, update_by, update_time, del_flag, remark) VALUES ('1', '温馨提醒：2018-07-01 nest-admin新版本发布啦', '2', '新版本内容', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '0', '');
-INSERT INTO public.sys_notice (notice_id, notice_title, notice_type, notice_content, status, create_by, create_time, update_by, update_time, del_flag, remark) VALUES ('2', '维护通知：2018-07-01 nest-admin系统凌晨维护', '1', '维护内容', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '0', '');
+INSERT INTO public.sys_notice (notice_id, notice_title, notice_type, notice_content, status, create_by, create_time, update_by, update_time, del_flag, remark) VALUES ('1', '温馨提醒：2018-07-01 Doing新版本发布啦', '2', '新版本内容', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '0', '');
+INSERT INTO public.sys_notice (notice_id, notice_title, notice_type, notice_content, status, create_by, create_time, update_by, update_time, del_flag, remark) VALUES ('2', '维护通知：2018-07-01 Doing系统凌晨维护', '1', '维护内容', '0', 'admin', '2025-02-28 16:52:10', '', NUll, '0', '');
 
 
 
@@ -861,8 +861,8 @@ INSERT INTO public.sys_role_menu (role_id, menu_id) VALUES ('2', '1060');
 --
 
 -- Converted COPY block for table public.sys_user
-INSERT INTO public.sys_user (user_id, dept_id, user_name, nick_name, user_type, email, phonenumber, sex, password, status, del_flag, login_ip, create_by, create_time, update_by, update_time, remark, avatar, login_date) VALUES ('1', '103', 'admin', 'nest-admin', '0', 'ry@163.com', '15888888888', '1', '$2b$10$d4Z9Iq.v9J4pjX55I9mzRuPHsOMKLupOqxlb/UfbD9oYsYxd5ezeS', '0', '0', '127.0.0.1', 'admin', '2025-02-28 16:52:10', '', NULL, '管理员', '', NULL);
-INSERT INTO public.sys_user (user_id, dept_id, user_name, nick_name, user_type, email, phonenumber, sex, password, status, del_flag, login_ip, create_by, create_time, update_by, update_time, remark, avatar, login_date) VALUES ('2', '105', 'ry', 'nest-admin', '0', 'ry@qq.com', '15666666666', '1', '$2b$10$d4Z9Iq.v9J4pjX55I9mzRuPHsOMKLupOqxlb/UfbD9oYsYxd5ezeS', '0', '0', '127.0.0.1', 'admin', '2025-02-28 16:52:10', '', NULL, '测试员', '', NULL);
+INSERT INTO public.sys_user (user_id, dept_id, user_name, nick_name, user_type, email, phonenumber, sex, password, status, del_flag, login_ip, create_by, create_time, update_by, update_time, remark, avatar, login_date) VALUES ('1', '103', 'admin', 'Doing', '0', 'ry@163.com', '15888888888', '1', '$2b$10$d4Z9Iq.v9J4pjX55I9mzRuPHsOMKLupOqxlb/UfbD9oYsYxd5ezeS', '0', '0', '127.0.0.1', 'admin', '2025-02-28 16:52:10', '', NULL, '管理员', '', NULL);
+INSERT INTO public.sys_user (user_id, dept_id, user_name, nick_name, user_type, email, phonenumber, sex, password, status, del_flag, login_ip, create_by, create_time, update_by, update_time, remark, avatar, login_date) VALUES ('2', '105', 'meet', '遇见', '0', 'admin@doing.com', '15666666666', '1', '$2b$10$d4Z9Iq.v9J4pjX55I9mzRuPHsOMKLupOqxlb/UfbD9oYsYxd5ezeS', '0', '0', '127.0.0.1', 'admin', '2025-02-28 16:52:10', '', NULL, '测试员', '', NULL);
 
 
 

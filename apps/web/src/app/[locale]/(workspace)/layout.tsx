@@ -9,6 +9,8 @@ import 'antd/dist/antd.css';
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const res: any = await api.currentUser();
+  console.log('🚀 ~ log res ~:', res);
+
   return (
     <RootClientProvider>
       <WorkspaceProvider user={res.data.user}>

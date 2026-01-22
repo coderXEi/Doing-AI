@@ -13,7 +13,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { AuthGuard } from '@nestjs/passport';
+import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { User, UserDto } from 'src/module/system/user/user.decorator';
 import { CreateExtensionDto, UpdateExtensionDto, ExtensionQueryDto } from './dto/extension.dto';
 import { ExtensionService } from './extension.service';
@@ -21,7 +21,6 @@ import { ExtensionType } from './entities/extension.entity';
 
 @ApiTags('AI Extension')
 @ApiBearerAuth()
-@UseGuards(AuthGuard('jwt'))
 @Controller('ai/extension')
 export class ExtensionController {
   constructor(private readonly extensionService: ExtensionService) {}

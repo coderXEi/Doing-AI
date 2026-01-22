@@ -11,6 +11,8 @@
   },
   "moduleNameMapper": {
     "^src/(.*)$": "<rootDir>/../src/$1",
+    "^better-auth$": "<rootDir>/__mocks__/better-auth.ts",
+    "^better-auth/(.*)$": "<rootDir>/__mocks__/better-auth/$1.ts",
     "^./vue/(.+)\\.js\\.js$": "<rootDir>/../src/module/system/tool/template/vue/$1.js.ts",
     "^./vue/(.+)\\.vue\\.js$": "<rootDir>/../src/module/system/tool/template/vue/$1.vue.ts",
     "^./nestjs/(.+)\\.js$": "<rootDir>/../src/module/system/tool/template/nestjs/$1.ts"

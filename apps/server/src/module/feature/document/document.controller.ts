@@ -29,13 +29,12 @@ import {
   SaveDocumentContentDto,
 } from './dto';
 import { User, UserDto } from 'src/module/system/user/user.decorator';
-import { AuthGuard } from '@nestjs/passport';
+import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { RequirePermission } from 'src/common/decorators/require-premission.decorator';
 import { v4 as uuidv4 } from 'uuid';
 
 @ApiTags('Document Management')
 @ApiBearerAuth()
-@UseGuards(AuthGuard('jwt'))
 @Controller('feature/document')
 export class DocumentController {
   constructor(private readonly documentService: DocumentService) {}

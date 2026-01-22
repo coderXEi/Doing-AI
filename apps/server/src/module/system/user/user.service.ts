@@ -413,6 +413,63 @@ export class UserService {
     );
   }
 
+  async getFullInfo(userId: number) {
+    /** 优先去缓存获取 */
+
+    const uuid = GenerateUUID();
+    const oldMetaData = await this.redisService.get(`${CacheEnum.LOGIN_TOKEN_KEY}${uuid}`);
+
+    if (oldMetaData) {
+      return oldMetaData;
+    }
+    const userData = await this.getUserinfo(userId);
+    /** TODO. throw */
+    if (userData.delFlag === DelFlagEnum.DELETE) {
+      return ResultData.fail(500, `您已被禁用，如需正常使用请联系管理员`);
+    }
+    if (userData.status === StatusEnum.STOP) {
+      return ResultData.fail(500, `您已被停用，如需正常使用请联系管理员`);
+    }
+    /**
+     * Update user login info
+     */
+    const loginDate = new Date();
+    await this.userRepo.update(
+      {
+        id: userId,
+      },
+      {
+        loginDate,
+      },
+    );
+
+    const permissions = await this.getUserPermissions(userData.id);
+    const deptData = await this.sysDeptEntityRep.findOne({
+      where: {
+        deptId: userData.deptId,
+      },
+      select: ['deptName'],
+    });
+
+    /**
+     * Set company/department name
+     */
+    userData['deptName'] = deptData.deptName || '';
+    const roles = userData.roles.map((item) => item.roleKey);
+
+    const userInfo = {
+      loginTime: loginDate,
+      permissions,
+      roles,
+      user: userData,
+      userId: userData.id,
+      userName: userData.userName,
+      deptId: userData.deptId,
+    };
+    await this.updateRedisToken(uuid, userInfo);
+    return userInfo;
+  }
+
   /**
    * Refresh user roles and permissions stored in Redis
    */
@@ -555,7 +612,7 @@ export class UserService {
     // eslint-disable-next-line no-self-assign
     user['userName'] = user.userName;
     user['nickName'] = user.userName;
-    await this.userRepo.save({ ...user, loginDate, userType: SYS_USER_TYPE.CUSTOM });
+    await this.userRepo.save({ ...user, loginDate, userType: SYS_USER_TYPE.CLIENT });
     return ResultData.ok();
   }
 

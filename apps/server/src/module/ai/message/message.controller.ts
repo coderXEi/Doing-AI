@@ -14,14 +14,13 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { AuthGuard } from '@nestjs/passport';
+import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { User, UserDto } from 'src/module/system/user/user.decorator';
 import { CreateMessageDto, ListMessagesDto, ToggleMessageFavoriteDto } from './dto';
 import { MessageService } from './message.service';
 
 @ApiTags('AI Message')
 @ApiBearerAuth()
-@UseGuards(AuthGuard('jwt'))
 @Controller('ai/message')
 export class MessageController {
   constructor(private readonly messageService: MessageService) {}

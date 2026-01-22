@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, HttpCode } from '@nestjs/common';
+import { Controller, Get, Post, Body, HttpCode, BadRequestException } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBody } from '@nestjs/swagger';
 import { MainService } from './main.service';
 import { RegisterDto, LoginDto } from './dto/index';
@@ -125,4 +125,44 @@ export class MainController {
     const userId = user.user.id.toString();
     return this.mainService.getRouters(+userId);
   }
+
+  // @ApiOperation({
+  //   summary: '社交登录授权地址',
+  // })
+  // @Post('sign-in/social')
+  // @NotRequireAuth()
+  // @ApiBody({
+  //   schema: {
+  //     type: 'object',
+  //     properties: {
+  //       provider: { type: 'string', example: 'google' },
+  //       redirect: { type: 'string', example: '/auth-callback' },
+  //       callbackUrl: { type: 'string', example: 'http://localhost:3000/auth/callback/google' },
+  //       scopes: {
+  //         type: 'array',
+  //         items: { type: 'string', example: 'email' },
+  //       },
+  //       loginHint: { type: 'string', example: 'user@example.com' },
+  //     },
+  //     required: ['provider'],
+  //   },
+  // })
+  // async socialLogin(
+  //   @Body('provider') provider: string,
+  //   @Body('redirect') redirect?: string,
+  //   @Body('callbackUrl') callbackUrl?: string,
+  //   @Body('scopes') scopes?: string[],
+  //   @Body('loginHint') loginHint?: string,
+  // ) {
+  //   if (!provider) {
+  //     throw new BadRequestException('提供商不能为空');
+  //   }
+  //   const result = await this.authService.createOAuthAuthorizationUrl(provider, {
+  //     redirect,
+  //     callbackUrl,
+  //     scopes,
+  //     loginHint,
+  //   });
+  //   return ResultData.ok(result, '操作成功');
+  // }
 }

@@ -37,7 +37,7 @@ db:
     logger: false
     logging: true
     dropSchema: false
-    synchronize: true
+    synchronize: false
 
 # redis 配置
 redis:

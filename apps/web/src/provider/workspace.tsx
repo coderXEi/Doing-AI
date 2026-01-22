@@ -7,6 +7,14 @@ import { ConfigProvider } from 'antd';
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 import defaultTheme from '@/theme/default';
 
+import { createAuthClient } from 'better-auth/client';
+
+export const authClient = createAuthClient({
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000/api/auth',
+});
+
+export const { signIn, signOut, signUp, useSession } = authClient;
+
 interface User {
   id: string;
   userId: number;
@@ -18,6 +26,8 @@ interface User {
 const UserContext = createContext<User | null>(null);
 
 export function WorkspaceProvider({ user, children }: { user: User; children: ReactNode }) {
+  console.log('🚀 ~ log  ~:user', user);
+
   return (
     <UserContext.Provider value={user}>
       <AntdRegistry>

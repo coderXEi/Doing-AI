@@ -22,7 +22,13 @@ request.interceptors.request.use((config) => {
 
 request.interceptors.response.use(
   (response) => {
-    return response.data;
+    if (response.data.code === 200) {
+      return response.data;
+    }
+    if (response.data.code === 403) {
+      window.location.href = '/login';
+      return Promise.reject(response.data);
+    }
   },
   (error) => {
     // Force re-authentication when the token expires to maintain a clean session state.

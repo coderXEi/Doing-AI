@@ -1,7 +1,7 @@
 import { Controller, Post, Body, Res, HttpException, HttpStatus, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBody, ApiBearerAuth } from '@nestjs/swagger';
-import { AuthGuard } from '@nestjs/passport';
 import { Response } from 'express';
+import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { NotRequireAuth, User, UserDto } from 'src/module/system/user/user.decorator';
 import { RunModelDto, ChatRequestDto } from './dto/index.dto';
 import { ChatDeepSeek } from '@langchain/deepseek';
@@ -17,7 +17,6 @@ import { createAgentGraph } from '@do-kit/strategy';
 @ApiTags('AI Runner')
 @Controller('ai/runner')
 @ApiBearerAuth()
-@UseGuards(AuthGuard('jwt'))
 export class RunnerController {
   constructor(
     private readonly axiosService: AxiosService,

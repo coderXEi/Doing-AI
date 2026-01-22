@@ -1,6 +1,6 @@
 'use server';
 import axios from 'axios';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 
 export async function getToken() {
   const cookieStore = await cookies();
@@ -10,10 +10,18 @@ export async function getToken() {
 
 export async function serverRequest() {
   const token = await getToken();
+  const h: any = await headers();
+  const axiosHeaders: Record<string, string> = {};
+  h.forEach((value: any, key: string) => {
+    axiosHeaders[key] = value;
+  });
+  if (token) {
+    axiosHeaders.Authorization = `Bearer ${token}`;
+  }
   const instance = axios.create({
     baseURL: `${process.env.NEXT_PUBLIC_API_URL}${process.env.NEXT_PUBLIC_API_URL_PREFIX}`,
     timeout: 5000,
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    headers: axiosHeaders,
   });
 
   return instance;

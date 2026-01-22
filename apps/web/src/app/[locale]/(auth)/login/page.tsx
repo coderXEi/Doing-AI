@@ -23,6 +23,7 @@ import { useRouter } from '@bprogress/next';
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form';
 import { toast } from 'sonner';
 import * as api from '@/services/user';
+import { authClient } from '@/provider/workspace';
 
 const Login = () => {
   const t = useTranslations('login');
@@ -64,6 +65,34 @@ const Login = () => {
       setLoading(false);
       // toast.error(t("error"));
     }
+  };
+
+  const loginGoogle = async () => {
+    await authClient.signIn.social({
+      /**
+       * The social provider ID
+       * @example "github", "google", "apple"
+       */
+      provider: 'google',
+      /**
+       * A URL to redirect after the user authenticates with the provider
+       * @default "/"
+       */
+      callbackURL: '/dashboard',
+      /**
+       * A URL to redirect if an error occurs during the sign in process
+       */
+      errorCallbackURL: '/error',
+      /**
+       * A URL to redirect if the user is newly registered
+       */
+      // newUserCallbackURL: '/welcome',
+      // /**
+      //  * disable the automatic redirect to the provider.
+      //  * @default false
+      //  */
+      // disableRedirect: true,
+    });
   };
 
   return (
@@ -145,7 +174,7 @@ const Login = () => {
                 {/* <Button type="submit" className="mt-2 w-full">
                     {t("createAccount")}
                   </Button> */}
-                <Button variant="secondary" className="w-full">
+                <Button variant="secondary" className="w-full" onClick={loginGoogle}>
                   <FcGoogle className="mr-2 size-5" />
                   {t('signUpWithGoogle')}
                 </Button>
