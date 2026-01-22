@@ -14,7 +14,6 @@ request.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) {
     document.cookie = `token=${token}; path=/; max-age=604800`; // 7 days
-
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;

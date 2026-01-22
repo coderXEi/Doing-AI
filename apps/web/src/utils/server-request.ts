@@ -13,7 +13,9 @@ export async function serverRequest() {
   const h: any = await headers();
   const axiosHeaders: Record<string, string> = {};
   h.forEach((value: any, key: string) => {
-    axiosHeaders[key] = value;
+    if (!key.includes('host')) {
+      axiosHeaders[key] = value;
+    }
   });
   if (token) {
     axiosHeaders.Authorization = `Bearer ${token}`;
