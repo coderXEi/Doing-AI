@@ -10,7 +10,7 @@ import defaultTheme from '@/theme/default';
 import { createAuthClient } from 'better-auth/client';
 
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000/api/auth',
+  baseURL: `${process.env.NEXT_PUBLIC_API_URL_PREFIX}/auth`,
 });
 
 export const { signIn, signOut, signUp, useSession } = authClient;
