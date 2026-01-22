@@ -21,7 +21,7 @@ export async function serverRequest() {
     axiosHeaders.Authorization = `Bearer ${token}`;
   }
   const instance = axios.create({
-    baseURL: `${process.env.NEXT_PUBLIC_API_URL}${process.env.NEXT_PUBLIC_API_URL_PREFIX}`,
+    baseURL: `${process.env.NEXT_PUBLIC_PROXY_API_URL}${process.env.NEXT_PUBLIC_API_URL_PREFIX}`,
     timeout: 5000,
     headers: axiosHeaders,
   });

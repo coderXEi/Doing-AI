@@ -1,14 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 import { FcGoogle } from 'react-icons/fc';
+import { FaGithub } from 'react-icons/fa';
 
 import { Link } from '@/i18n/routing';
-import { Spin } from 'antd';
+import { Spin, Divider } from 'antd';
 import { LoadingOutlined } from '@ant-design/icons';
 
 import { Button } from '@/components/ui/button';
@@ -25,9 +26,10 @@ import { toast } from 'sonner';
 import * as api from '@/services/user';
 import { authClient } from '@/provider/workspace';
 
-const Login = () => {
-  const t = useTranslations('login');
-  const [loading, setLoading] = useState(false);
+const SignIn = () => {
+  const t = useTranslations('signin');
+  const [signinLoading, setSigninLoading] = useState(false);
+  const [socialProvider, setSocialProvider] = useState<'google' | 'github' | null>(null);
 
   const form = useForm<any>({
     defaultValues: {
@@ -40,63 +42,49 @@ const Login = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const handleSubmit = async (values: any) => {
-    if (loading) return;
-    setLoading(true);
+  const onSignIn = async (values: any) => {
+    if (signinLoading) return;
+    setSigninLoading(true);
     try {
       const res = await api.login({
         ...values,
       });
-
       if (!res.data) {
-        setLoading(false);
+        setSigninLoading(false);
         // toast.error(t("tryAgain"));
         return;
       }
-
       toast.success(t('success'), {
         position: 'top-center',
       });
       localStorage.setItem('token', res.data.token);
-      setLoading(false);
+      setSigninLoading(false);
       const redirectUrl = searchParams?.get('redirect') || '/wiki';
       router.push(redirectUrl);
     } catch (err) {
-      setLoading(false);
+      setSigninLoading(false);
       // toast.error(t("error"));
     }
   };
 
-  const loginGoogle = async () => {
-    await authClient.signIn.social({
-      /**
-       * The social provider ID
-       * @example "github", "google", "apple"
-       */
-      provider: 'google',
-      /**
-       * A URL to redirect after the user authenticates with the provider
-       * @default "/"
-       */
-      callbackURL: '/dashboard',
-      /**
-       * A URL to redirect if an error occurs during the sign in process
-       */
-      errorCallbackURL: '/error',
-      /**
-       * A URL to redirect if the user is newly registered
-       */
-      // newUserCallbackURL: '/welcome',
-      // /**
-      //  * disable the automatic redirect to the provider.
-      //  * @default false
-      //  */
-      // disableRedirect: true,
-    });
+  const onSignInSocial = async (provider: 'google' | 'github') => {
+    if (socialProvider) return;
+    setSocialProvider(provider);
+    try {
+      await authClient.signIn.social({
+        provider,
+        callbackURL: '/wiki',
+        errorCallbackURL: '/error',
+      });
+    } finally {
+      setSocialProvider(null);
+    }
   };
 
+  const isBlocking = signinLoading || socialProvider !== null;
+
   return (
-    <section className="py-28 lg:pt-44 lg:pb-32">
+    <section className="w-full flex-1 flex items-center justify-center h-screen overflow-hidden">
       <div className="container">
         <div className="flex flex-col gap-4">
           <Card className="mx-auto w-full max-w-sm">
@@ -112,9 +100,9 @@ const Login = () => {
               <p className="text-muted-foreground">{t('subtitle')}</p>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-4">
+              <div className="grid">
                 <Form {...form}>
-                  <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+                  <form onSubmit={form.handleSubmit(onSignIn)} className="space-y-4">
                     <FormField
                       control={form.control}
                       rules={{ required: t('username') }}
@@ -153,10 +141,10 @@ const Login = () => {
                         {t('forgotPassword')}
                       </a>
                     </div>
-                    <Button type="submit" className="mt-2 w-full">
-                      {loading && (
+                    <Button type="submit" className="mt-2 w-full" disabled={isBlocking}>
+                      {signinLoading && (
                         <Spin
-                          spinning={loading}
+                          spinning={signinLoading}
                           size="small"
                           indicator={<LoadingOutlined spin />}
                           styles={{
@@ -167,17 +155,57 @@ const Login = () => {
                           }}
                         />
                       )}
-                      {t('login')}
+                      {t('signIn')}
                     </Button>
                   </form>
                 </Form>
-                {/* <Button type="submit" className="mt-2 w-full">
-                    {t("createAccount")}
-                  </Button> */}
-                <Button variant="secondary" className="w-full" onClick={loginGoogle}>
-                  <FcGoogle className="mr-2 size-5" />
-                  {t('signUpWithGoogle')}
-                </Button>
+                <Divider plain>Or</Divider>
+                <div className="grid gap-3">
+                  <Button
+                    variant="secondary"
+                    className="w-full"
+                    onClick={() => onSignInSocial('google')}
+                    disabled={isBlocking}
+                  >
+                    {socialProvider === 'google' ? (
+                      <Spin
+                        spinning={socialProvider === 'google'}
+                        size="small"
+                        indicator={<LoadingOutlined spin />}
+                        styles={{
+                          indicator: {
+                            marginRight: 8,
+                          },
+                        }}
+                      />
+                    ) : (
+                      <FcGoogle className="mr-2 size-5" />
+                    )}
+                    {t('signUpWithGoogle')}
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    className="w-full"
+                    onClick={() => onSignInSocial('github')}
+                    disabled={isBlocking}
+                  >
+                    {socialProvider === 'github' ? (
+                      <Spin
+                        spinning={socialProvider === 'github'}
+                        size="small"
+                        indicator={<LoadingOutlined spin />}
+                        styles={{
+                          indicator: {
+                            marginRight: 8,
+                          },
+                        }}
+                      />
+                    ) : (
+                      <FaGithub className="mr-2 size-5" />
+                    )}
+                    {t('signUpWithGithub')}
+                  </Button>
+                </div>
               </div>
               <div className="text-muted-foreground mx-auto mt-8 flex justify-center gap-1 text-sm">
                 <p>{t('noAccount')}</p>
@@ -193,4 +221,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default SignIn;

@@ -116,7 +116,7 @@ export function Hero() {
         className="mb-10 mt-8 flex w-full flex-col items-center justify-center gap-4 px-8 sm:flex-row md:mb-20 z-10"
       >
         <Button className="hidden md:block w-40 text-center">
-          <Link href="/login">{t('createAccount')}</Link>
+          <Link href="/signin">{t('createAccount')}</Link>
         </Button>
 
         <Button

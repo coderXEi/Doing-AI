@@ -163,7 +163,7 @@ export function Aside() {
     toast.success('退出登录！');
     localStorage.removeItem('token');
     queryClient.clear();
-    router.push(`/login?redirect=${window.location.pathname}`);
+    router.push(`/signin?redirect=${window.location.pathname}`);
   };
 
   // 主导航菜单项

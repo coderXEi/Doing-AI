@@ -171,7 +171,7 @@ const DesktopNav = ({ navItems, visible }: NavbarProps) => {
               ease: 'easeOut',
             }}
           >
-            <Link href="/login">
+            <Link href="/signin">
               <Button className="hidden md:block cursor-pointer">Get Stared</Button>
             </Link>
           </motion.div>
@@ -266,7 +266,7 @@ const MobileNav = ({ navItems, visible }: NavbarProps) => {
                 </Link>
               ))}
               <Button className="block md:hidden w-full">
-                <Link href="/login" onClick={() => setOpen(false)}>
+                <Link href="/signin" onClick={() => setOpen(false)}>
                   Login
                 </Link>
               </Button>

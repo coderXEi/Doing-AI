@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useState, useRef, useEffect } from 'react';
 
 import { FcGoogle } from 'react-icons/fc';
+import { FaGithub } from 'react-icons/fa';
 
 import { Link } from '@/i18n/routing';
 import { useForm } from 'react-hook-form';
@@ -127,7 +128,7 @@ const Signup = () => {
   }, []);
 
   return (
-    <section className="py-28 lg:pt-44 lg:pb-32">
+    <section className="w-full flex-1 flex items-center justify-center h-screen overflow-hidden">
       <div className="container">
         <div className="flex flex-col gap-4">
           <Card className="mx-auto w-full max-w-sm">
@@ -145,8 +146,7 @@ const Signup = () => {
             <CardContent>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4">
-                  {/* 姓名输入框 */}
-                  <FormField
+                  {/* <FormField
                     control={form.control}
                     name="name"
                     render={({ field }) => (
@@ -157,9 +157,7 @@ const Signup = () => {
                         <FormMessage />
                       </FormItem>
                     )}
-                  />
-
-                  {/* 邮箱输入框和下拉建议 */}
+                  /> */}
                   <div className="relative" ref={emailDropdownRef}>
                     <FormField
                       control={form.control}
@@ -183,8 +181,6 @@ const Signup = () => {
                         </FormItem>
                       )}
                     />
-
-                    {/* 邮箱后缀下拉建议 */}
                     {showEmailSuggestions && emailSuggestions.length > 0 && (
                       <div
                         className="absolute z-10 mt-1 w-full rounded-md border border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900"
@@ -203,7 +199,6 @@ const Signup = () => {
                     )}
                   </div>
 
-                  {/* 密码输入框 */}
                   <FormField
                     control={form.control}
                     name="password"
@@ -217,21 +212,22 @@ const Signup = () => {
                             className="w-full"
                           />
                         </FormControl>
-                        {/* <p className="text-muted-foreground mt-1 text-sm">{t('passwordHint')}</p> */}
                         <FormMessage />
                       </FormItem>
                     )}
                   />
 
-                  {/* 注册按钮 */}
                   <Button type="submit" className="mt-2 w-full" disabled={!form.formState.isValid}>
                     {t('createAccount')}
                   </Button>
 
-                  {/* Google 注册按钮 */}
                   <Button variant="outline" className="w-full">
                     <FcGoogle className="mr-2 size-5" />
                     {t('signUpWithGoogle')}
+                  </Button>
+                  <Button variant="outline" className="w-full">
+                    <FaGithub className="mr-2 size-5" />
+                    {t('signUpWithGithub')}
                   </Button>
                 </form>
               </Form>
@@ -239,7 +235,7 @@ const Signup = () => {
               {/* 登录链接 */}
               <div className="text-muted-foreground mx-auto mt-8 flex justify-center gap-1 text-sm">
                 <p>{t('haveAccount')}</p>
-                <Link href="/login" className="text-primary font-medium">
+                <Link href="/signin" className="text-primary font-medium">
                   {t('logIn')}
                 </Link>
               </div>

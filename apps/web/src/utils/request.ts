@@ -25,14 +25,14 @@ request.interceptors.response.use(
       return response.data;
     }
     if (response.data.code === 403) {
-      window.location.href = '/login';
+      window.location.href = '/signin';
       return Promise.reject(response.data);
     }
   },
   (error) => {
     // Force re-authentication when the token expires to maintain a clean session state.
     if (error.response.status === 401) {
-      window.location.href = '/login'; // Redirect to login page
+      window.location.href = '/signin'; // Redirect to sign-in page
     }
     return Promise.reject(error);
   },
