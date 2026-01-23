@@ -66,9 +66,6 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
       return true;
     }
 
-    // 优先使用 Session 认证
-    console.log('🚀 ~ log session?.user ~:', session?.user);
-
     if (session?.user?.id) {
       request.session = session;
       const fullInfo: any = await this.userService.getFullInfo(+session?.user.id);

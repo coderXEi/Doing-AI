@@ -1,9 +1,12 @@
+import 'dotenv/config';
+
 import { betterAuth } from 'better-auth';
 import type { BetterAuthOptions } from 'better-auth';
 
 import { typeormAdapter } from '@jazim/typeorm-better-auth';
 import { createAuthMiddleware } from 'better-auth/api';
 import { dataSource } from 'src/database/data-source';
+import { UserEntity } from '../user/entities/sys-user.entity';
 
 const DEFAULT_ENTITIES = {
   user: 'UserEntity',
@@ -11,6 +14,8 @@ const DEFAULT_ENTITIES = {
   session: 'SessionEntity',
   verification: 'VerificationEntity',
 } as const;
+
+const userRepo = dataSource.getRepository(UserEntity);
 
 const authOptions: BetterAuthOptions = {
   baseURL: process.env.BETTER_AUTH_URL,
@@ -26,14 +31,20 @@ const authOptions: BetterAuthOptions = {
       create: {
         before: async (user) => {
           const { id, ...rest } = user;
-          const { createdAt, updatedAt, name, image } = rest;
+          const { createdAt, updatedAt, name, userName, image } = rest;
+          const account = {
+            ...rest,
+            name,
+            userName,
+            nickName: name,
+            avatar: image,
+            updatedTime: updatedAt,
+            createTime: createdAt,
+          };
+          await userRepo.save(account as unknown as UserEntity);
           return {
             data: {
-              ...rest,
-              nickName: name,
-              avatar: image,
-              updatedTime: updatedAt,
-              createTime: createdAt,
+              ...account,
             },
           };
         },
@@ -102,6 +113,10 @@ const authOptions: BetterAuthOptions = {
     github: {
       clientId: process.env.GITHUB_CLIENT_ID,
       clientSecret: process.env.GITHUB_CLIENT_SECRET,
+      mapProfileToUser: (profile: any) => ({
+        ...profile,
+        userName: profile.login,
+      }),
       // 可选：请求特定的 scopes
       // scopes: ['user:email', 'read:user'],
     },
