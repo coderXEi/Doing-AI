@@ -10,11 +10,13 @@ import {
   PanelLeftClose,
 } from 'lucide-react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { useChatStore } from '@/stores/chatStore';
 import { Skeleton } from '@/components/ui/skeleton';
 import { motion } from 'framer-motion';
 
 const ChatAside = () => {
+  const t = useTranslations('workspace.chat');
   const {
     chatAsideCollapsed,
     chatGroups,
@@ -30,7 +32,8 @@ const ChatAside = () => {
   const customChats = chatGroups.filter((g) => !g.config?.isDefault);
 
   const handleCreateNewChat = async () => {
-    const newChat = await createChatGroup('自定义助手', '自定义助手');
+    const customAssistantName = t('sidebar.customAssistant');
+    const newChat = await createChatGroup(customAssistantName, customAssistantName);
     if (newChat) {
       setActiveChatGroup(newChat);
     }
@@ -52,7 +55,7 @@ const ChatAside = () => {
     >
       <div className="w-70 h-full flex flex-col">
         <div className="p-4 flex items-center justify-between">
-          <h1 className="text-lg font-bold text-gray-800">Super Agent</h1>
+          <h1 className="text-lg font-bold text-gray-800">{t('sidebar.title')}</h1>
           <button
             onClick={toggleChatAsideCollapsed}
             type="button"
@@ -68,7 +71,7 @@ const ChatAside = () => {
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
             <input
               type="text"
-              placeholder="搜索助手..."
+              placeholder={t('sidebar.searchPlaceholder')}
               className="w-full bg-[#eef0f2] border-none rounded-[8px] py-2.5 pl-10 pr-12 text-sm focus:ring-2 focus:ring-blue-500/20 placeholder-gray-400 outline-none transition-all"
             />
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 bg-white/80 backdrop-blur px-1.5 py-0.5 rounded border border-gray-200 flex items-center gap-0.5 font-medium shadow-sm">
@@ -123,10 +126,10 @@ const ChatAside = () => {
                   </div>
                   <div className="flex-1 overflow-hidden">
                     <div className="text-sm font-semibold truncate">
-                      {defaultChat.title || '随便聊聊'}
+                      {defaultChat.title || t('sidebar.defaultChatTitle')}
                     </div>
                     <div className="text-[11px] text-gray-400 truncate">
-                      {defaultChat.description || '开启一段新的对话'}
+                      {defaultChat.description || t('sidebar.defaultChatDescription')}
                     </div>
                   </div>
                 </div>
@@ -139,7 +142,7 @@ const ChatAside = () => {
               <div>
                 <div className="flex items-center justify-between px-3 py-1 text-[11px] font-bold text-gray-400 uppercase tracking-widest cursor-pointer group hover:text-gray-600 transition-colors">
                   <span className="flex items-center gap-1.5">
-                    我的助手 <ChevronDown className="w-3 h-3" />
+                    {t('sidebar.myAssistants')} <ChevronDown className="w-3 h-3" />
                   </span>
 
                   <Plus
@@ -164,7 +167,7 @@ const ChatAside = () => {
                       <div className="flex-1 overflow-hidden">
                         <div className="flex justify-between items-baseline">
                           <span className="text-sm font-semibold truncate text-gray-700">
-                            {chat.title || '未命名'}
+                            {chat.title || t('sidebar.untitled')}
                           </span>
                           <button
                             type="button"
@@ -178,7 +181,7 @@ const ChatAside = () => {
                           </button>
                         </div>
                         <div className="text-[11px] text-gray-400 truncate mt-0.5">
-                          {chat.description || '自定义助手'}
+                          {chat.description || t('sidebar.customAssistant')}
                         </div>
                       </div>
                     </div>
@@ -196,16 +199,16 @@ const ChatAside = () => {
             <ArrowUpCircle className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <h4 className="text-xs font-bold text-gray-800">升级专业版</h4>
+            <h4 className="text-xs font-bold text-gray-800">{t('sidebar.upgradeTitle')}</h4>
             <p className="text-[10px] text-gray-500 leading-relaxed px-2">
-              解锁更强大的模型能力与无限历史记录存储。
+              {t('sidebar.upgradeDescription')}
             </p>
           </div>
           <button
             type="button"
             className="w-full bg-[#1a1d21] text-white text-[11px] py-2.5 rounded-xl font-bold hover:bg-black transition-all transform hover:-translate-y-0.5 shadow-lg shadow-black/10 active:scale-95"
           >
-            查看方案
+            {t('sidebar.upgradeCta')}
           </button>
         </div>
       </div>

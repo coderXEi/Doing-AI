@@ -30,48 +30,48 @@ export function Footer() {
 
   const socials = [
     {
-      title: 'Facebook',
+      title: t('socials.facebook'),
       href: '#',
     },
     {
-      title: 'Instagram',
+      title: t('socials.instagram'),
       href: '#',
     },
     {
-      title: 'Twitter',
+      title: t('socials.twitter'),
       href: '#',
     },
     {
-      title: 'LinkedIn',
+      title: t('socials.linkedin'),
       href: '#',
     },
   ];
   const legals = [
     {
-      title: 'Privacy Policy',
+      title: t('legals.privacyPolicy'),
       href: '#',
     },
     {
-      title: 'Terms of Service',
+      title: t('legals.termsOfService'),
       href: '#',
     },
     {
-      title: 'Cookie Policy',
+      title: t('legals.cookiePolicy'),
       href: '#',
     },
   ];
 
   const signups = [
     {
-      title: 'Sign Up',
+      title: t('signups.signUp'),
       href: '#',
     },
     {
-      title: 'Login',
+      title: t('signups.login'),
       href: '#',
     },
     {
-      title: 'Book a demo',
+      title: t('signups.bookDemo'),
       href: '#',
     },
   ];

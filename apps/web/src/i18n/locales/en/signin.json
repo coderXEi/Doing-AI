@@ -13,6 +13,7 @@
     "noAccount": "Don't have an account?",
     "signUp": "Sign up",
     "signIn": "Sign in",
-    "success": "Sign in success"
+    "success": "Sign in success",
+    "or": "Or"
   }
 }

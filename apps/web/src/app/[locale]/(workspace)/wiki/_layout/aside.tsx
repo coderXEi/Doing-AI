@@ -104,9 +104,10 @@ export function Aside() {
   };
 
   const handleCreate = async () => {
+    const fallbackUserName = user?.userName ?? t('fallbackUser');
     const res = await srv.createPage({
       icon: randomEmoji(),
-      title: `未命名共享文档@${user?.userName ?? 'User'}`,
+      title: t('untitledSharedDocument', { userName: fallbackUserName }),
     });
     router.push(`/wiki/${res.data.documentId}`);
     refetch();
@@ -118,14 +119,14 @@ export function Aside() {
    */
   const handleDelete = async (documentId: string) => {
     Modal.confirm({
-      title: '确认删除',
-      content: '确定要将此文档移至回收站吗？',
-      okText: '确定',
-      cancelText: '取消',
+      title: t('confirmDeleteTitle'),
+      content: t('confirmDeleteContent'),
+      okText: t('confirmDeleteOk'),
+      cancelText: t('confirmDeleteCancel'),
       okButtonProps: { danger: true },
       onOk: async () => {
         await srv.removePage(documentId);
-        toast.success('文档已移至回收站');
+        toast.success(t('toastMovedToTrash'));
         refetch();
         refetchTrash();
         if (activeDocId === documentId) {
@@ -141,7 +142,7 @@ export function Aside() {
    */
   const handleRestore = async (documentId: string) => {
     await srv.restorePage(documentId);
-    toast.success('文档已恢复');
+    toast.success(t('toastRestored'));
     refetch();
     refetchTrash();
   };
@@ -152,7 +153,7 @@ export function Aside() {
    */
   const handlePermanentDelete = async (documentId: string) => {
     await srv.permanentRemovePage(documentId);
-    toast.success('文档已永久删除');
+    toast.success(t('toastPermanentDeleted'));
     refetchTrash();
   };
 
@@ -160,7 +161,7 @@ export function Aside() {
     myConfetti.schoolPride();
   };
   const handleLogout = () => {
-    toast.success('退出登录！');
+    toast.success(t('toastLogout'));
     localStorage.removeItem('token');
     queryClient.clear();
     router.push(`/signin?redirect=${window.location.pathname}`);
@@ -170,7 +171,7 @@ export function Aside() {
   const mainMenuItems: any = [
     {
       icon: <Search className="w-5 h-5" />,
-      label: 'Search',
+      label: t('mainMenu.search'),
       path: '/dashboard',
     },
     // {
@@ -214,19 +215,19 @@ export function Aside() {
   // 收藏项目
   const favoriteItems = [
     {
-      name: 'Loom Mobile App',
+      name: t('favorites.loomMobileApp'),
       shortcut: '⌘1',
       color: 'bg-purple-500',
       // path: '/projects/loom-mobile',
     },
     {
-      name: 'Monday Redesign',
+      name: t('favorites.mondayRedesign'),
       shortcut: '⌘2',
       color: 'bg-red-500',
       // path: '/projects/monday-redesign',
     },
     {
-      name: 'Udemy Courses',
+      name: t('favorites.udemyCourses'),
       shortcut: '⌘7',
       color: 'bg-green-500',
       // path: '/projects/udemy-courses',
@@ -255,7 +256,7 @@ export function Aside() {
             </div>
             <div>
               <div className="text-lg font-semibold text-gray-900">{user.nickName}</div>
-              <div className="text-sm text-gray-600">Workspace</div>
+              <div className="text-sm text-gray-600">{t('profileWorkspace')}</div>
             </div>
           </div>
           <Button size="sm" variant="ghost" className="w-10 h-10 p-0">
@@ -266,7 +267,9 @@ export function Aside() {
 
       {/* MAIN 分组 */}
       <div className="px-3 pb-2">
-        <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-3">MAIN</div>
+        <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-3">
+          {t('sections.main')}
+        </div>
         <div className="space-y-1">
           {mainMenuItems.map((item: any) => (
             <div
@@ -298,7 +301,9 @@ export function Aside() {
 
       {/* FAVS 分组 */}
       <div className="px-3 flex-1 overflow-hidden">
-        <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-3">FAVS</div>
+        <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-3">
+          {t('sections.favorites')}
+        </div>
         <div className="space-y-2">
           {favoriteItems.map((item, index) => (
             <div
@@ -318,13 +323,13 @@ export function Aside() {
         <div className="mt-6">
           <div className="flex items-center justify-between mb-3">
             <div className="text-xs font-medium text-gray-400 uppercase tracking-wider">
-              DOCUMENTS
+              {t('sections.documents')}
             </div>
             <button
               type="button"
               onClick={handleCreate}
               className="p-1 rounded hover:bg-gray-100 transition-colors"
-              title="新建文档"
+              title={t('newDocument')}
             >
               <Plus className="w-4 h-4 text-gray-500" />
             </button>
@@ -365,42 +370,42 @@ export function Aside() {
                     <DropdownMenuContent className="w-56" align="end">
                       <DropdownMenuItem>
                         <Edit3 className="w-4 h-4 mr-2" />
-                        重命名
+                        {t('documentActions.rename')}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <LinkIcon className="w-4 h-4 mr-2" />
-                        复制链接
+                        {t('documentActions.copyLink')}
                       </DropdownMenuItem>
                       <DropdownMenuItem asChild>
                         <Link href={`/wiki/${item.documentId}`} target="_blank">
                           <ArrowUpRight className="w-4 h-4 mr-2" />
-                          在新标签页打开
+                          {t('documentActions.openInNewTab')}
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <FolderOpen className="w-4 h-4 mr-2" />
-                        移出目录
+                        {t('documentActions.removeFromFolder')}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem disabled>
                         <Star className="w-4 h-4 mr-2" />
-                        {t('addFavorite') || '添加收藏'}
+                        {t('addFavorite')}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <FileStack className="w-4 h-4 mr-2" />
-                        复制
+                        {t('documentActions.copy')}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <Waypoints className="w-4 h-4 mr-2" />
-                        移动
+                        {t('documentActions.move')}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <ArrowUpRight className="w-4 h-4 mr-2" />
-                        导出
+                        {t('documentActions.export')}
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <Star className="w-4 h-4 mr-2" />
-                        置顶文档
+                        {t('documentActions.pin')}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
@@ -411,7 +416,7 @@ export function Aside() {
                         }}
                       >
                         <Trash2 className="w-4 h-4 mr-2" />
-                        删除
+                        {t('documentActions.delete')}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

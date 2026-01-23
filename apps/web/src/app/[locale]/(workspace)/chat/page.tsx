@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import {
   LayoutGrid,
   Share2,
@@ -21,6 +22,7 @@ const App: React.FC = () => {
   const [inputText, setInputText] = useState('');
   const searchParams = useSearchParams();
   const router = useRouter();
+  const t = useTranslations('workspace.chat');
 
   // Use zustand store
   const {
@@ -182,7 +184,7 @@ const App: React.FC = () => {
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span className="font-bold text-sm truncate">
-                {activeChatGroup?.title || '随便聊聊'}
+                {activeChatGroup?.title || t('titleFallback')}
               </span>
               <div className="flex items-center gap-1.5">
                 <span className="text-[10px] bg-gray-50 text-gray-500 px-2 py-0.5 rounded-lg border border-gray-200 flex items-center gap-1.5 font-medium">

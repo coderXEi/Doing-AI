@@ -140,7 +140,7 @@ export function DocEditor(props: DocEditorProps) {
   const t = useTranslations('workspace.wiki');
 
   // 获取真实用户名 - 优先使用 nickName，其次是 userName
-  const userName = user?.nickName || user?.userName || user?.email || 'Anonymous';
+  const userName = user?.nickName || user?.userName || user?.email || t('anonymous');
   const userAvatar = user?.avatar || '';
 
   const randomColor = useMemo(() => {

@@ -4,6 +4,7 @@ import React, { memo, useEffect, useRef, useCallback } from 'react';
 import { MessageSquare } from 'lucide-react';
 import { MessageBubble } from './message-bubble';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useTranslations } from 'next-intl';
 
 interface Message {
   id: string;
@@ -55,6 +56,7 @@ const MessageListSkeleton = () => {
 
 const MessageList = memo<MessageListProps>(
   ({ messages, streamingContent, isSendingMessage, isLoadingMessages }) => {
+    const t = useTranslations('workspace.chat');
     const scrollRef = useRef<HTMLDivElement>(null);
     const bottomRef = useRef<HTMLDivElement>(null);
     const isUserScrollingRef = useRef(false);
@@ -124,8 +126,8 @@ const MessageList = memo<MessageListProps>(
             {messages.length === 0 && (
               <div className="flex flex-col items-center justify-center py-20 text-gray-400">
                 <MessageSquare className="w-12 h-12 mb-4 opacity-50" />
-                <p className="text-sm">开始新的对话吧</p>
-                <p className="text-xs mt-1">发送第一条消息将自动创建会话</p>
+                <p className="text-sm">{t('emptyTitle')}</p>
+                <p className="text-xs mt-1">{t('emptySubtitle')}</p>
               </div>
             )}
 

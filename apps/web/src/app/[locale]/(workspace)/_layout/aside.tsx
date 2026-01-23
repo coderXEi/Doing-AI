@@ -147,7 +147,7 @@ export const Aside = () => {
       icon: <Book className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
     },
     {
-      label: 'Chat',
+      label: t('chat'),
       key: '/chat',
       icon: <MessageSquare className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
     },
@@ -223,7 +223,7 @@ export const Aside = () => {
           onClick={onSignOut}
           block
         >
-          退出登录
+          {t('logout')}
         </Button>
       </div>
     </>

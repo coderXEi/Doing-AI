@@ -1,9 +1,11 @@
 import { Search, MessageSquare, Trash2, Star, MoreHorizontal, Plus } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useChatStore } from '@/stores/chatStore';
 import { Skeleton } from '@/components/ui/skeleton';
 import { motion } from 'framer-motion';
 
 const SessionAside = () => {
+  const t = useTranslations('workspace.chat');
   // Use zustand store
   const {
     sessions,
@@ -16,7 +18,7 @@ const SessionAside = () => {
   } = useChatStore();
 
   const handleDeleteSession = async (sessionId: string) => {
-    if (confirm('确定要删除这个会话吗？')) {
+    if (confirm(t('session.confirmDelete'))) {
       await deleteSession(sessionId);
     }
   };
@@ -35,14 +37,14 @@ const SessionAside = () => {
       <div className="w-65 h-full flex flex-col">
         <div className="p-5 flex items-center justify-between">
           <h2 className="font-bold text-xs uppercase tracking-[0.15em] text-gray-400">
-            对话 {sessions.length}
+            {t('session.title', { count: sessions.length })}
           </h2>
           <div className="flex items-center gap-3 text-gray-400">
             <button
               type="button"
               onClick={handleNewSession}
               className="hover:text-gray-900 cursor-pointer transition-colors"
-              title="新建对话"
+              title={t('session.newSession')}
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -67,7 +69,7 @@ const SessionAside = () => {
               {sessions.length === 0 && (
                 <div className="flex flex-col items-center py-8 text-gray-400">
                   <MessageSquare className="w-8 h-8 mb-2 opacity-50" />
-                  <p className="text-xs">发送消息自动创建会话</p>
+                  <p className="text-xs">{t('session.emptyHint')}</p>
                 </div>
               )}
 
@@ -84,7 +86,7 @@ const SessionAside = () => {
                       color: '#000',
                     }}
                   >
-                    {session.title || '新会话'}
+                    {session.title || t('session.untitledSession')}
                   </span>
                   <button
                     type="button"

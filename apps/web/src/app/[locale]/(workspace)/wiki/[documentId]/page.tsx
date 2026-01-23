@@ -149,7 +149,7 @@ const Page = () => {
         queryClient.invalidateQueries({ queryKey: ['pages'] });
       } catch (error) {
         console.error('Failed to update title:', error);
-        toast.error(t('titleSaveError') || '标题保存失败');
+        toast.error(t('titleSaveError'));
       }
     }, 800);
   }, [page, t]);
@@ -201,7 +201,7 @@ const Page = () => {
           <div className="flex flex-row items-center gap-3 shrink-0">
             {remoteUsers && <AvatarList remoteUsers={remoteUsers} />}
             <Button size="sm" variant="secondary" onClick={handlePublish}>
-              Share
+              {t('shareButton')}
             </Button>
             <Button size="sm" onClick={handlePublish}>
               {publishMutation.isPending ? (
@@ -210,7 +210,7 @@ const Page = () => {
                   {t('publishing')}
                 </>
               ) : (
-                <>Publish</>
+                <>{t('publishButton')}</>
               )}
             </Button>
             <div className="flex items-center ">

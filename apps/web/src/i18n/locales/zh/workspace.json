@@ -3,9 +3,11 @@
     "sidebar": {
       "dashboard": "仪表盘",
       "wiki": "文档",
+      "chat": "聊天",
       "knowledge": "知识库",
       "discover": "发现",
-      "settings": "设置"
+      "settings": "设置",
+      "logout": "退出登录"
     },
     "dashboard": {
       "title": "仪表盘",
@@ -21,7 +23,74 @@
       "top": "上方",
       "topRight": "右上"
     },
+    "chat": {
+      "titleFallback": "随便聊聊",
+      "loadingMessages": "加载消息中...",
+      "emptyTitle": "开始新的对话吧",
+      "emptySubtitle": "发送第一条消息将自动创建会话",
+      "inputPlaceholder": "输入聊天内容，按 ⌘ ↵ 发送...",
+      "usage": "使用 {count}",
+      "assistantName": "Do",
+      "sidebar": {
+        "title": "Super Agent",
+        "searchPlaceholder": "搜索助手...",
+        "defaultChatTitle": "随便聊聊",
+        "defaultChatDescription": "开启一段新的对话",
+        "myAssistants": "我的助手",
+        "untitled": "未命名",
+        "customAssistant": "自定义助手",
+        "upgradeTitle": "升级专业版",
+        "upgradeDescription": "解锁更强大的模型能力与无限历史记录存储。",
+        "upgradeCta": "查看方案"
+      },
+      "session": {
+        "confirmDelete": "确定要删除这个会话吗？",
+        "title": "对话 {count}",
+        "newSession": "新建对话",
+        "emptyHint": "发送消息自动创建会话",
+        "untitledSession": "新会话"
+      }
+    },
     "wiki": {
+      "titleSaveSuccess": "保存成功",
+      "titleSaveError": "标题保存失败",
+      "anonymous": "匿名",
+      "fallbackUser": "用户",
+      "untitledSharedDocument": "未命名共享文档@{userName}",
+      "confirmDeleteTitle": "确认删除",
+      "confirmDeleteContent": "确定要将此文档移至回收站吗？",
+      "confirmDeleteOk": "确定",
+      "confirmDeleteCancel": "取消",
+      "toastMovedToTrash": "文档已移至回收站",
+      "toastRestored": "文档已恢复",
+      "toastPermanentDeleted": "文档已永久删除",
+      "toastLogout": "退出登录！",
+      "profileWorkspace": "工作区",
+      "mainMenu": {
+        "search": "搜索"
+      },
+      "sections": {
+        "main": "主菜单",
+        "favorites": "收藏",
+        "documents": "文档"
+      },
+      "favorites": {
+        "loomMobileApp": "Loom Mobile App",
+        "mondayRedesign": "Monday Redesign",
+        "udemyCourses": "Udemy Courses"
+      },
+      "documentActions": {
+        "rename": "重命名",
+        "copyLink": "复制链接",
+        "openInNewTab": "在新标签页打开",
+        "removeFromFolder": "移出目录",
+        "copy": "复制",
+        "move": "移动",
+        "export": "导出",
+        "pin": "置顶文档",
+        "delete": "删除"
+      },
+      "shareButton": "分享",
       "welcome": "🎉 欢迎！",
       "welcomeMessage": "开始创建您的第一个文档",
       "searchPlaceholder": "搜索",

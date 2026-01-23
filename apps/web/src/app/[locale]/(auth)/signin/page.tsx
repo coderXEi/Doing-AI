@@ -169,7 +169,7 @@ const SignIn = () => {
                     </Button>
                   </form>
                 </Form>
-                <Divider plain>Or</Divider>
+                <Divider plain>{t('or')}</Divider>
                 <div className="grid gap-3">
                   <Button
                     variant="secondary"

@@ -7,6 +7,7 @@ import React, { forwardRef, memo, useCallback, useState, useEffect, useRef } fro
 import type { VirtuosoHandle } from 'react-virtuoso';
 import { Virtuoso } from 'react-virtuoso';
 import { MessageSquare } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { MessageBubble } from './message-bubble';
 import { useVirtualizer } from '@tanstack/react-virtual';
 
@@ -59,6 +60,7 @@ MessageItem.displayName = 'MessageItem';
 
 const MessageList = memo<MessageListProps>(
   ({ messages, streamingContent, isSendingMessage, isLoadingMessages }) => {
+    const t = useTranslations('workspace.chat');
     const parentRef = React.useRef(null);
 
     const rowVirtualizer = useVirtualizer({
@@ -165,7 +167,7 @@ const MessageList = memo<MessageListProps>(
     if (isLoadingMessages) {
       return (
         <div className="flex-1 flex justify-center items-center">
-          <div className="text-gray-400 text-sm">加载消息中...</div>
+          <div className="text-gray-400 text-sm">{t('loadingMessages')}</div>
         </div>
       );
     }
@@ -174,8 +176,8 @@ const MessageList = memo<MessageListProps>(
       return (
         <div className="flex-1 flex flex-col items-center justify-center text-gray-400">
           <MessageSquare className="w-12 h-12 mb-4 opacity-50" />
-          <p className="text-sm">开始新的对话吧</p>
-          <p className="text-xs mt-1">发送第一条消息将自动创建会话</p>
+          <p className="text-sm">{t('emptyTitle')}</p>
+          <p className="text-xs mt-1">{t('emptySubtitle')}</p>
         </div>
       );
     }

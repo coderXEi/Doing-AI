@@ -1,6 +1,7 @@
 'use client';
 
 import React, { memo } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   Plus,
   ChevronDown,
@@ -24,6 +25,8 @@ interface OperationProps {
 
 const Operation = memo<OperationProps>(
   ({ onSend, isSending = false, hasContent = false, disabled = false }) => {
+    const t = useTranslations('workspace.chat');
+
     return (
       <div className="flex items-center justify-between mb-2 mr-2">
         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
@@ -81,7 +84,7 @@ const Operation = memo<OperationProps>(
 
           <div className="ml-3 flex items-center gap-2 bg-white border border-gray-200 px-3 py-1.5 rounded-2xl shadow-sm text-[12px] text-gray-600 font-bold whitespace-nowrap">
             <span className="text-base leading-none">😜</span>
-            <span>使用 922</span>
+            <span>{t('usage', { count: 922 })}</span>
           </div>
         </div>
 

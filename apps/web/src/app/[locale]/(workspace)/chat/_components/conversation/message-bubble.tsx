@@ -5,6 +5,7 @@ import { Bubble, CodeHighlighter, Mermaid } from '@ant-design/x';
 import { XMarkdown } from '@ant-design/x-markdown';
 import type { ComponentProps, XMarkdownProps } from '@ant-design/x-markdown';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import '@ant-design/x-markdown/themes/light.css';
 
 interface MessageBubbleProps {
@@ -64,51 +65,56 @@ const AssistantBubble: React.FC<{
   content: string;
   isStreaming?: boolean;
   avatar?: React.ReactNode;
-}> = ({ content, isStreaming, avatar }) => (
-  <div className="flex flex-col gap-4 w-full">
-    <div className="flex items-center gap-4">
-      {avatar || (
-        <div className="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-2xl">
-          <Image
-            src={'/images/chat.png'}
-            className="shrink-0 rounded-full"
-            width={35}
-            height={35}
-            alt="Avatar"
+}> = ({ content, isStreaming, avatar }) => {
+  const t = useTranslations('workspace.chat');
+
+  return (
+    <div className="flex flex-col gap-4 w-full">
+      <div className="flex items-center gap-4">
+        {avatar || (
+          <div className="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-2xl">
+            <Image
+              src={'/images/chat.png'}
+              className="shrink-0 rounded-full"
+              width={35}
+              height={35}
+              alt="Avatar"
+            />
+          </div>
+        )}
+        <span className="text-[13px] font-bold text-gray-400 tracking-wide">
+          {t('assistantName')}{' '}
+          {isStreaming && <span className="text-blue-500 animate-pulse">●</span>}
+        </span>
+      </div>
+      <div className="pl-4 pr-14 text-[15px] text-gray-700 leading-relaxed prose prose-sm max-w-none">
+        {content ? (
+          <XMarkdown
+            className="x-markdown-light"
+            content={content}
+            streaming={{
+              enableAnimation: isStreaming,
+            }}
+            components={{ code: Code }}
+            paragraphTag="div"
           />
-        </div>
-      )}
-      <span className="text-[13px] font-bold text-gray-400 tracking-wide">
-        Do {isStreaming && <span className="text-blue-500 animate-pulse">●</span>}
-      </span>
+        ) : // <XMarkdown
+        //   className="x-markdown-light"
+        //   content={content}
+        //   components={{ code: Code }}
+        //   paragraphTag="div"
+        // />
+        // <XMarkdown
+        //   className="x-markdown-light"
+        //   content={content}
+        //   components={{ code: Code }}
+        //   paragraphTag="div"
+        // />
+        null}
+      </div>
     </div>
-    <div className="pl-4 pr-14 text-[15px] text-gray-700 leading-relaxed prose prose-sm max-w-none">
-      {content ? (
-        <XMarkdown
-          className="x-markdown-light"
-          content={content}
-          streaming={{
-            enableAnimation: isStreaming,
-          }}
-          components={{ code: Code }}
-          paragraphTag="div"
-        />
-      ) : // <XMarkdown
-      //   className="x-markdown-light"
-      //   content={content}
-      //   components={{ code: Code }}
-      //   paragraphTag="div"
-      // />
-      // <XMarkdown
-      //   className="x-markdown-light"
-      //   content={content}
-      //   components={{ code: Code }}
-      //   paragraphTag="div"
-      // />
-      null}
-    </div>
-  </div>
-);
+  );
+};
 
 /** Main message bubble component */
 export const MessageBubble: React.FC<MessageBubbleProps> = ({

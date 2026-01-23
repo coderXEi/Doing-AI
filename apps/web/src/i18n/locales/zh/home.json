@@ -50,6 +50,14 @@
           "title": "MCP应用市场集成",
           "description": "一键部署模型上下文协议工具。无需复杂设置，立即扩展能力。"
         }
+      },
+      "terminal": {
+        "commands": {
+          "add": "git add .",
+          "commit": "git commit -m \"update\"",
+          "push": "git push"
+        },
+        "status": "你的站点已上线 ✨"
       }
     },
     "resourceAllocation": {
@@ -79,7 +87,33 @@
       "title": "今天就开始免费使用，零障碍。",
       "subtitle": "体验闪电般快速的部署与无与伦比的可靠性。我们先进的基础设施确保您的网站 24/7 在线运行，保证 99.9% 的正常运行时间。",
       "bookCall": "预约电话",
-      "trustedBy": "受 27,000+ 开发者信赖"
+      "trustedBy": "受 27,000+ 开发者信赖",
+      "people": {
+        "johnDoe": {
+          "name": "John Doe",
+          "designation": "软件工程师"
+        },
+        "robertJohnson": {
+          "name": "Robert Johnson",
+          "designation": "产品经理"
+        },
+        "janeSmith": {
+          "name": "Jane Smith",
+          "designation": "数据科学家"
+        },
+        "emilyDavis": {
+          "name": "Emily Davis",
+          "designation": "UX 设计师"
+        },
+        "tylerDurden": {
+          "name": "Tyler Durden",
+          "designation": "肥皂开发者"
+        },
+        "dora": {
+          "name": "Dora",
+          "designation": "探险家"
+        }
+      }
     },
     "testimonials": {
       "title": "全球团队信赖之选",

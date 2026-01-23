@@ -2,10 +2,12 @@
 
 import { MoonIcon, SunIcon } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { useTranslations } from 'next-intl';
 import { useState, useEffect } from 'react';
 
 export function ModeToggle() {
   const { theme, setTheme } = useTheme();
+  const t = useTranslations('common.modeToggle');
   const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>('light');
 
   useEffect(() => {
@@ -50,7 +52,7 @@ export function ModeToggle() {
         size={16}
         className="absolute rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100"
       />
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">{t('toggle')}</span>
     </button>
   );
 }
