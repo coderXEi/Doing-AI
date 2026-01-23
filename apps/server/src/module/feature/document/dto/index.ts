@@ -50,26 +50,26 @@ export class CreateDocumentDto {
  * UpdateDocumentDto
  *
  * 更新文档 DTO。
- * 继承自 `CreateDocumentDto`，并新增 `documentId` 字段用于标识要更新的文档。
+ * 继承自 `CreateDocumentDto`，并新增 `id` 字段用于标识要更新的文档。
  */
 export class UpdateDocumentDto extends CreateDocumentDto {
   @ApiProperty({ required: true })
   @IsString()
   // Document ID to update (required)
-  documentId: string;
+  id: string;
 }
 
 /**
  * DeleteDocumentDto
  *
  * 删除文档 DTO。
- * 通过 `documentId` 删除指定文档。
+ * 通过 `id` 删除指定文档。
  */
 export class DeleteDocumentDto {
   @ApiProperty({ required: true })
   @IsString()
   // Document ID to delete (required)
-  documentId: string;
+  id: string;
 }
 
 /**
@@ -81,7 +81,7 @@ export class DeleteDocumentDto {
 export class PublishDocumentDto {
   @ApiProperty({ required: true, description: '要发布的文档ID' })
   @IsString()
-  documentId: string;
+  id: string;
 }
 
 /**
@@ -92,7 +92,7 @@ export class PublishDocumentDto {
 export class RestoreDocumentDto {
   @ApiProperty({ required: true, description: '要恢复的文档ID' })
   @IsString()
-  documentId: string;
+  id: string;
 }
 
 /**
@@ -105,7 +105,7 @@ export class CreateDocumentBlockDto {
   @ApiProperty({ required: true })
   @IsString()
   // Document ID (required)
-  documentId: string;
+  id: string;
 
   @ApiProperty({ required: true, description: 'base64 of value or raw string' })
   @IsString()
@@ -167,7 +167,7 @@ export class ListDocumentDto extends PagingDto {}
 export class SaveDocumentContentDto {
   @ApiProperty({ required: true, description: '文档ID' })
   @IsString()
-  documentId: string;
+  id: string;
 
   @ApiProperty({ required: false, description: '文档JSON内容（BlockNote格式）', type: 'object' })
   @IsOptional()

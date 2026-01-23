@@ -32,7 +32,7 @@ export class SpacesService {
    * @param id - Space ID
    * @returns Space data
    */
-  async findSpaceById(id: number) {
+  async findSpaceById(id: string) {
     const space = await this.spaceRepo.findOne({ where: { id } });
     if (!space) throw new NotFoundException('Space not found');
     return ResultData.ok(space);
@@ -56,7 +56,7 @@ export class SpacesService {
    * @param data - Space update data
    * @returns Updated space
    */
-  async updateSpace(id: number, data: Partial<SpaceEntity>) {
+  async updateSpace(id: string, data: Partial<SpaceEntity>) {
     const result = await this.spaceRepo.update({ id }, data);
     return ResultData.ok(result);
   }
@@ -67,7 +67,7 @@ export class SpacesService {
    * @param id - Space ID
    * @returns Delete result
    */
-  async deleteSpace(id: number) {
+  async deleteSpace(id: string) {
     const result = await this.spaceRepo.delete({ id });
     if (result.affected === 0) throw new NotFoundException('Space not found');
     return ResultData.ok(result);

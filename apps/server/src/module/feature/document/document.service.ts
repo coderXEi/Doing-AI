@@ -43,20 +43,20 @@ export class DocumentService {
   /**
    * @description 检查用户是否有文档的指定权限
    * @descCN 验证用户对文档的访问权限
-   * @param documentId - 文档ID
+   * @param id - 文档ID
    * @param userId - 用户ID
    * @param permission - 需要的权限类型
    * @returns 权限检查结果
    */
   async _checkDocumentPermission(
-    documentId: string,
+    id: string,
     userId: number,
     permission: DocumentPermission = DocumentPermission.VIEW,
   ): Promise<PermissionCheckResult> {
     // 1. 查找文档
     const document = await this.documentRepo.findOne({
-      where: { documentId },
-      select: ['documentId', 'ownerId', 'title', 'delFlag'],
+      where: { id },
+      select: ['id', 'ownerId', 'title', 'delFlag'],
     });
 
     // 文档不存在
@@ -105,7 +105,7 @@ export class DocumentService {
   /**
    * @description 验证用户文档权限，无权限时抛出异常
    * @descCN 验证并在无权限时抛出 ForbiddenException
-   * @param documentId - 文档ID
+   * @param id - 文档ID
    * @param userId - 用户ID
    * @param permission - 需要的权限类型
    * @throws NotFoundException - 文档不存在
@@ -113,11 +113,11 @@ export class DocumentService {
    * @returns 文档实体
    */
   async validateDocumentPermission(
-    documentId: string,
+    id: string,
     userId: number,
     permission: DocumentPermission = DocumentPermission.VIEW,
   ): Promise<DocumentEntity> {
-    const result = await this._checkDocumentPermission(documentId, userId, permission);
+    const result = await this._checkDocumentPermission(id, userId, permission);
 
     if (!result.document) {
       throw new NotFoundException('Document not found');
@@ -147,7 +147,7 @@ export class DocumentService {
 
       // 2. 创建空的 block 记录
       const emptyBlock = queryRunner.manager.create(DocumentBlockEntity, {
-        documentId: savedDoc.documentId,
+        documentId: savedDoc.id,
         jsonContent: [],
         valueSize: 0,
         characterCount: 0,
@@ -175,11 +175,11 @@ export class DocumentService {
   /**
    * @description Find document by ID
    * @descCN 根据ID查找文档
-   * @param documentId - Document ID
+   * @param id - Document ID
    * @returns Document data
    */
-  async findDocumentById(documentId: string) {
-    const doc = await this.documentRepo.findOne({ where: { documentId } });
+  async findDocumentById(id: string) {
+    const doc = await this.documentRepo.findOne({ where: { id } });
     if (!doc) throw new NotFoundException('Document not found');
     return ResultData.ok(doc);
   }
@@ -221,31 +221,32 @@ export class DocumentService {
   /**
    * @description Update document metadata
    * @descCN 更新文档元数据
-   * @param documentId - Document ID
+   * @param id - Document ID
    * @param data - Update data
    * @returns Updated document
    */
-  async updateDocument(documentId: string, data: Partial<DocumentEntity>) {
-    const result = await this.documentRepo.update({ documentId }, data);
+  async updateDocument(id: string, data: Partial<DocumentEntity>) {
+    const { id: _id, ...update } = data;
+    const result = await this.documentRepo.update({ id }, update);
     if (result.affected === 0) throw new NotFoundException('Document not found');
-    const updated = await this.documentRepo.findOne({ where: { documentId } });
+    const updated = await this.documentRepo.findOne({ where: { id } });
     return ResultData.ok(updated);
   }
 
   /**
    * @description Soft delete document
    * @descCN 软删除文档（设置 delFlag = '1'）
-   * @param documentId - Document ID
+   * @param id - Document ID
    * @returns Delete result
    */
-  async deleteDocument(documentId: string) {
-    const doc = await this.documentRepo.findOne({ where: { documentId } });
+  async deleteDocument(id: string) {
+    const doc = await this.documentRepo.findOne({ where: { id } });
     if (!doc) {
       throw new NotFoundException('Document not found');
     }
 
     // 软删除：设置 delFlag = '1'
-    const result = await this.documentRepo.update({ documentId }, { delFlag: '1' });
+    const result = await this.documentRepo.update({ id }, { delFlag: '1' });
 
     return ResultData.ok(result);
   }
@@ -253,18 +254,18 @@ export class DocumentService {
   /**
    * @description Restore deleted document
    * @descCN 恢复已删除的文档
-   * @param documentId - Document ID
+   * @param id - Document ID
    * @returns Restore result
    */
-  async restoreDocument(documentId: string) {
+  async restoreDocument(id: string) {
     const doc = await this.documentRepo.findOne({
-      where: { documentId, delFlag: '1' },
+      where: { id, delFlag: '1' },
     });
     if (!doc) {
       throw new NotFoundException('Deleted document not found');
     }
 
-    const result = await this.documentRepo.update({ documentId }, { delFlag: '0' });
+    const result = await this.documentRepo.update({ id }, { delFlag: '0' });
 
     return ResultData.ok(result);
   }
@@ -272,19 +273,19 @@ export class DocumentService {
   /**
    * @description Permanent delete document
    * @descCN 永久删除文档（物理删除，包括所有关联数据）
-   * @param documentId - Document ID
+   * @param id - Document ID
    * @returns Delete result
    */
-  async permanentDeleteDocument(documentId: string) {
-    const doc = await this.documentRepo.findOne({ where: { documentId } });
+  async permanentDeleteDocument(id: string) {
+    const doc = await this.documentRepo.findOne({ where: { id } });
     if (!doc) {
       throw new NotFoundException('Document not found');
     }
 
     // 删除 block 数据
-    await this.blockRepo.delete({ documentId });
+    await this.blockRepo.delete({ documentId: id });
     // 删除文档本身
-    const result = await this.documentRepo.delete({ documentId });
+    const result = await this.documentRepo.delete({ id });
 
     return ResultData.ok(result);
   }
@@ -292,12 +293,12 @@ export class DocumentService {
   /**
    * @description Publish document - increment version
    * @descCN 发布文档 - 版本号 +1
-   * @param documentId - Document ID
+   * @param id - Document ID
    * @returns Publish result
    */
-  async publishDocument(documentId: string) {
+  async publishDocument(id: string) {
     const doc = await this.documentRepo.findOne({
-      where: { documentId, delFlag: '0' },
+      where: { id, delFlag: '0' },
     });
     if (!doc) {
       throw new NotFoundException('document not found');
@@ -305,18 +306,18 @@ export class DocumentService {
 
     // 获取当前 block 内容
     const block = await this.blockRepo.findOne({
-      where: { documentId },
+      where: { documentId: id },
       order: { version: 'DESC' },
     });
 
     // 更新文档版本
     const newVersion = doc.version + 1;
-    await this.documentRepo.update({ documentId }, { version: newVersion });
+    await this.documentRepo.update({ id }, { version: newVersion });
 
     // 创建新版本的 block 快照
     if (block) {
       const publishedBlock = this.blockRepo.create({
-        documentId,
+        documentId: id,
         jsonContent: block.jsonContent,
         valueSize: block.valueSize,
         characterCount: block.characterCount,
@@ -327,7 +328,7 @@ export class DocumentService {
     }
 
     return ResultData.ok({
-      documentId,
+      id,
       version: newVersion,
       publishedAt: new Date(),
     });
@@ -349,13 +350,13 @@ export class DocumentService {
   /**
    * @description Save document content in JSON format
    * @descCN 保存文档内容（JSON 格式）
-   * @param documentId - Document ID
+   * @param id - Document ID
    * @param jsonContent - JSON content
    * @returns Save result
    */
-  async saveDocumentContent(documentId: string, jsonContent: any) {
+  async saveDocumentContent(id: string, jsonContent: any) {
     const doc = await this.documentRepo.findOne({
-      where: { documentId, delFlag: '0' },
+      where: { id, delFlag: '0' },
     });
     if (!doc) {
       throw new NotFoundException('Document not found');
@@ -370,7 +371,7 @@ export class DocumentService {
 
     // 查找现有 block 记录（创建文档时已初始化）
     const block = await this.blockRepo.findOne({
-      where: { documentId },
+      where: { documentId: id },
       order: { version: 'DESC' },
     });
 
@@ -389,7 +390,7 @@ export class DocumentService {
     );
 
     return ResultData.ok({
-      documentId,
+      id,
       blockId: block.id,
       characterCount,
       wordCount,
@@ -398,9 +399,9 @@ export class DocumentService {
   }
 
   /** 获取文档的 JSON 内容（由 Hocuspocus 双写存储） */
-  async getDocumentContent(documentId: string) {
+  async getDocumentContent(id: string) {
     const block = await this.blockRepo.findOne({
-      where: { documentId },
+      where: { documentId: id },
       order: { version: 'DESC' },
     });
     return ResultData.ok(block?.jsonContent || null);

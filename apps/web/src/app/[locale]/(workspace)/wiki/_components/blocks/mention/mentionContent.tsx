@@ -13,12 +13,12 @@ export function MentionContent(props: MentionContentProps) {
   const pages = queryClient.getQueryData<Page[]>(['pages']);
 
   const page = useMemo(() => {
-    return pages?.find((page) => page.pageId === +pageId);
+    return pages?.find((page) => page.id === pageId);
   }, [pages, pageId]);
 
   return (
     <Link
-      to={`/doc/${pageId}`}
+      to={`/wiki/${pageId}`}
       className={`
         inline-flex items-center px-3 py-[4px] mx-1
         rounded-full text-sm font-medium
@@ -31,7 +31,7 @@ export function MentionContent(props: MentionContentProps) {
         text-gray-800
       `}
     >
-      <span className="mr-1 text-lg">{page?.emoji}</span>
+      <span className="mr-1 text-lg">{page?.icon}</span>
       <span className="truncate max-w-[150px]">{page?.title}</span>
     </Link>
   );

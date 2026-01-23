@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 
 export enum DocumentType {
   FILE = 'file',
@@ -7,13 +7,7 @@ export enum DocumentType {
 }
 
 @Entity('feat_document', { comment: '功能文档表 | Feature Document Table' })
-export class DocumentEntity extends BaseEntity {
-  @PrimaryGeneratedColumn({ comment: '主键ID | Primary Key ID' })
-  id: number;
-
-  @Column({ type: 'varchar', name: 'document_id', comment: '文档ID | Document ID', unique: true })
-  public documentId: string;
-
+export class DocumentEntity extends BasePrimaryUidEntity {
   @Column({ type: 'varchar', length: 255, name: 'title', comment: '文档标题 | Document Title' })
   public title: string;
 

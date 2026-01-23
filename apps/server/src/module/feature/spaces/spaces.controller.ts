@@ -71,7 +71,7 @@ export class SpacesController {
   @Put(':id')
   async update(@Param('id') id: string, @Body() data: Partial<SpaceEntity>) {
     try {
-      return await this.spacesService.updateSpace(+id, data);
+      return await this.spacesService.updateSpace(id, data);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
@@ -90,7 +90,7 @@ export class SpacesController {
   @Delete(':id')
   async remove(@Param('id') id: string) {
     try {
-      return await this.spacesService.deleteSpace(+id);
+      return await this.spacesService.deleteSpace(id);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
@@ -109,7 +109,7 @@ export class SpacesController {
   @Get(':id')
   async findOne(@Param('id') id: string) {
     try {
-      return await this.spacesService.findSpaceById(+id);
+      return await this.spacesService.findSpaceById(id);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;

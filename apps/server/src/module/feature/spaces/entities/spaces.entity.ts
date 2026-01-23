@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 
 enum SPACE_TYPE {
   WORKSPACE,
@@ -8,10 +8,7 @@ enum SPACE_TYPE {
 }
 
 @Entity('feat_space', { comment: '功能空间表 | Feature Space Table' })
-export class SpaceEntity extends BaseEntity {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', comment: '空间ID | Space ID' })
-  public id: number;
-
+export class SpaceEntity extends BasePrimaryUidEntity {
   @Column({ type: 'varchar', length: 255, name: 'name', comment: '空间名称 | Space Name' })
   public name: string;
 

@@ -1,5 +1,4 @@
 import type { CreatePagePayload, PageGraphRes, PageListRes, UpdatePagePayload } from '@/types/api';
-import { PublishPagePayload, RestorePagePayload } from '@/types/api';
 import { request } from '@/utils/request';
 
 /**
@@ -19,26 +18,26 @@ export const fetchPageDetail = async (pageId: string) => {
 
 /**
  * Soft delete a page using its identifier.
- * @param documentId Identifier provided by the client.
+ * @param id Identifier provided by the client.
  */
-export const removePage = async (documentId: string) => {
-  return await request.delete(`/feature/document/${documentId}`);
+export const removePage = async (id: string) => {
+  return await request.delete(`/feature/document/${id}`);
 };
 
 /**
  * Permanently delete a page and all its associated data.
- * @param documentId Identifier provided by the client.
+ * @param id Identifier provided by the client.
  */
-export const permanentRemovePage = async (documentId: string) => {
-  return await request.delete(`/feature/document/${documentId}/permanent`);
+export const permanentRemovePage = async (id: string) => {
+  return await request.delete(`/feature/document/${id}/permanent`);
 };
 
 /**
  * Restore a soft-deleted page.
- * @param documentId Identifier of the deleted page.
+ * @param id Identifier of the deleted page.
  */
-export const restorePage = async (documentId: string): Promise<any> => {
-  return await request.put('/feature/document/restore', { documentId });
+export const restorePage = async (id: string): Promise<any> => {
+  return await request.put('/feature/document/restore', { id });
 };
 
 /**
@@ -65,19 +64,19 @@ export const updatePage = async (data: UpdatePagePayload) => {
 
 /**
  * Publish a page, incrementing its version number.
- * @param documentId Identifier of the page to publish.
+ * @param id Identifier of the page to publish.
  */
-export const publishPage = async (documentId: string): Promise<any> => {
-  return await request.post('/feature/document/publish', { documentId });
+export const publishPage = async (id: string): Promise<any> => {
+  return await request.post('/feature/document/publish', { id });
 };
 
 /**
  * Save document content (auto-save).
- * @param documentId Identifier of the document.
+ * @param id Identifier of the document.
  * @param jsonContent BlockNote JSON content.
  */
-export const saveDocumentContent = async (documentId: string, jsonContent: any): Promise<any> => {
-  return await request.post('/feature/document/content', { documentId, jsonContent });
+export const saveDocumentContent = async (id: string, jsonContent: any): Promise<any> => {
+  return await request.post('/feature/document/content', { id, jsonContent });
 };
 
 /**

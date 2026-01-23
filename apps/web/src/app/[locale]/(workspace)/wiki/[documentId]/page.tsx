@@ -142,7 +142,7 @@ const Page = () => {
 
       try {
         await api.updatePage({
-          documentId: page.documentId,
+          id: page.id,
           title: title.trim(),
         });
         toast.success(t('titleSaveSuccess'));
@@ -241,7 +241,7 @@ const Page = () => {
               </h1>
               <DocEditor
                 key={page?.id}
-                pageId={page.documentId}
+                pageId={page.id}
                 doc={doc!}
                 provider={provider!}
                 remoteUsers={remoteUsers}

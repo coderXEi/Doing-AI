@@ -109,7 +109,7 @@ export function Aside() {
       icon: randomEmoji(),
       title: t('untitledSharedDocument', { userName: fallbackUserName }),
     });
-    router.push(`/wiki/${res.data.documentId}`);
+    router.push(`/wiki/${res.data.id}`);
     refetch();
   };
 
@@ -347,15 +347,15 @@ export function Aside() {
             ) : (
               pages.slice(0, 5).map((item: any) => (
                 <div
-                  key={item.documentId}
+                  key={item.id}
                   className={cn(
                     'group flex items-center justify-between px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer',
-                    activeDocId === item.documentId && 'bg-blue-50',
+                    activeDocId === item.id && 'bg-blue-50',
                   )}
                 >
                   <div
                     className="flex items-center gap-3 flex-1 min-w-0"
-                    onClick={() => router.push(`/wiki/${item.documentId}`)}
+                    onClick={() => router.push(`/wiki/${item.id}`)}
                   >
                     <span className="text-base shrink-0">{item.icon}</span>
                     <span className="text-sm text-gray-700 truncate">{item.title}</span>
@@ -377,7 +377,7 @@ export function Aside() {
                         {t('documentActions.copyLink')}
                       </DropdownMenuItem>
                       <DropdownMenuItem asChild>
-                        <Link href={`/wiki/${item.documentId}`} target="_blank">
+                        <Link href={`/wiki/${item.id}`} target="_blank">
                           <ArrowUpRight className="w-4 h-4 mr-2" />
                           {t('documentActions.openInNewTab')}
                         </Link>
@@ -412,7 +412,7 @@ export function Aside() {
                         className="text-red-600 hover:text-red-700 hover:bg-red-50"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleDelete(item.documentId);
+                          handleDelete(item.id);
                         }}
                       >
                         <Trash2 className="w-4 h-4 mr-2" />

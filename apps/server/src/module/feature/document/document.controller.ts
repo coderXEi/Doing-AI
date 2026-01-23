@@ -6,7 +6,6 @@ import {
   Put,
   Param,
   Delete,
-  UseGuards,
   Query,
   HttpException,
   HttpStatus,
@@ -20,10 +19,6 @@ import {
   CreateDocumentDto,
   ListDocumentDto,
   UpdateDocumentDto,
-  DeleteDocumentDto,
-  CreateDocumentBlockDto,
-  UpdateDocumentBlockDto,
-  DeleteDocumentBlockDto,
   PublishDocumentDto,
   RestoreDocumentDto,
   SaveDocumentContentDto,
@@ -31,7 +26,6 @@ import {
 import { User, UserDto } from 'src/module/system/user/user.decorator';
 import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { RequirePermission } from 'src/common/decorators/require-premission.decorator';
-import { v4 as uuidv4 } from 'uuid';
 
 @ApiTags('Document Management')
 @ApiBearerAuth()
@@ -119,8 +113,7 @@ export class DocumentController {
   async create(@Body() data: CreateDocumentDto, @User() user: UserDto) {
     try {
       const ownerId = user?.user?.id || user?.userId || user;
-      const documentId = uuidv4();
-      const payload: any = { ...data, ownerId, documentId };
+      const payload: any = { ...data, ownerId };
       return await this.documentService.createDocument(payload);
     } catch (error) {
       if (error instanceof BadRequestException) {
@@ -141,7 +134,7 @@ export class DocumentController {
   @Post('/publish')
   async publish(@Body() body: PublishDocumentDto) {
     try {
-      return await this.documentService.publishDocument(body.documentId);
+      return await this.documentService.publishDocument(body.id);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
@@ -162,7 +155,7 @@ export class DocumentController {
   async saveContent(@Body() body: SaveDocumentContentDto) {
     try {
       console.log('🚀 ~ log body ~:', body);
-      return await this.documentService.saveDocumentContent(body.documentId, body.jsonContent);
+      return await this.documentService.saveDocumentContent(body.id, body.jsonContent);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
@@ -182,7 +175,7 @@ export class DocumentController {
   @Put('/restore')
   async restore(@Body() body: RestoreDocumentDto) {
     try {
-      return await this.documentService.restoreDocument(body.documentId);
+      return await this.documentService.restoreDocument(body.id);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
@@ -194,7 +187,7 @@ export class DocumentController {
   /**
    * @description Update document
    * @descCN 更新文档
-   * @param body - Update data (including documentId)
+   * @param body - Update data (including id)
    * @returns Updated document
    */
   @ApiOperation({ summary: 'Update document' })
@@ -202,7 +195,7 @@ export class DocumentController {
   @Put()
   async updateDocument(@Body() body: UpdateDocumentDto) {
     try {
-      return await this.documentService.updateDocument(body.documentId, body);
+      return await this.documentService.updateDocument(body.id, body);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;

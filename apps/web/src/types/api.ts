@@ -66,9 +66,8 @@ export interface CreateApplicationPayload {
  * Page related models.
  */
 export interface Page {
-  pageId: number;
-  documentId: string;
-  emoji: string;
+  id: string;
+  icon: string;
   title: string;
   version: number;
   delFlag: string;
@@ -86,7 +85,7 @@ export interface CreatePagePayload {
  * Payload for updating a page.
  */
 export interface UpdatePagePayload {
-  documentId: string;
+  id: string;
   title: string;
 }
 
@@ -94,14 +93,14 @@ export interface UpdatePagePayload {
  * Payload for publishing a page.
  */
 export interface PublishPagePayload {
-  documentId: string;
+  id: string;
 }
 
 /**
  * Payload for restoring a soft-deleted page.
  */
 export interface RestorePagePayload {
-  documentId: string;
+  id: string;
 }
 
 /**
@@ -116,7 +115,7 @@ export interface PageListRes {
  */
 export interface PublishPageRes {
   data: {
-    documentId: string;
+    id: string;
     version: number;
     publishedAt: string;
   };
@@ -126,7 +125,7 @@ export interface PublishPageRes {
  * Payload for saving document content.
  */
 export interface SaveDocumentContentPayload {
-  documentId: string;
+  id: string;
   jsonContent: any;
 }
 
@@ -135,7 +134,7 @@ export interface SaveDocumentContentPayload {
  */
 export interface SaveDocumentContentRes {
   data: {
-    documentId: string;
+    id: string;
     blockId: number;
     characterCount: number;
     wordCount: number;

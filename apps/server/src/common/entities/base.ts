@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { Column, CreateDateColumn, UpdateDateColumn, PrimaryGeneratedColumn } from 'typeorm';
 
 import { ApiProperty } from '@nestjs/swagger';
 
@@ -58,4 +58,12 @@ export abstract class BaseEntity extends BaseStatusEntity {
 
   @Column({ type: 'varchar', name: 'remark', length: 500, default: null, comment: '备注' })
   public remark: string;
+}
+
+export abstract class BasePrimaryUidEntity extends BaseEntity {
+  @ApiProperty({ type: String, description: '随机唯一ID' })
+  @PrimaryGeneratedColumn('uuid', {
+    comment: '全局唯一主键 | UUID',
+  })
+  public id!: string;
 }

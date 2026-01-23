@@ -5542,19 +5542,19 @@
       "PublishDocumentDto": {
         "type": "object",
         "properties": {
-          "documentId": {
+          "id": {
             "type": "string",
             "description": "要发布的文档ID"
           }
         },
         "required": [
-          "documentId"
+          "id"
         ]
       },
       "SaveDocumentContentDto": {
         "type": "object",
         "properties": {
-          "documentId": {
+          "id": {
             "type": "string",
             "description": "文档ID"
           },
@@ -5564,19 +5564,19 @@
           }
         },
         "required": [
-          "documentId"
+          "id"
         ]
       },
       "RestoreDocumentDto": {
         "type": "object",
         "properties": {
-          "documentId": {
+          "id": {
             "type": "string",
             "description": "要恢复的文档ID"
           }
         },
         "required": [
-          "documentId"
+          "id"
         ]
       },
       "UpdateDocumentDto": {
@@ -5604,13 +5604,13 @@
           "sortOrder": {
             "type": "number"
           },
-          "documentId": {
+          "id": {
             "type": "string"
           }
         },
         "required": [
           "title",
-          "documentId"
+          "id"
         ]
       },
       "LoginDto": {
