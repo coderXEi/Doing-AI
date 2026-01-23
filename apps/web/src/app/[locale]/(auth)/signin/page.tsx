@@ -42,8 +42,14 @@ const SignIn = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
+  const clearAuth = async () => {
+    await authClient.signOut();
+    localStorage.removeItem('token');
+  };
+
   const onSignIn = async (values: any) => {
     if (signinLoading) return;
+    await clearAuth();
     setSigninLoading(true);
     try {
       const res = await api.login({
@@ -69,12 +75,16 @@ const SignIn = () => {
 
   const onSignInSocial = async (provider: 'google' | 'github') => {
     if (socialProvider) return;
+    await clearAuth();
     setSocialProvider(provider);
     try {
       await authClient.signIn.social({
         provider,
         callbackURL: '/wiki',
         errorCallbackURL: '/error',
+      });
+      toast.success(t('success'), {
+        position: 'top-center',
       });
     } finally {
       setSocialProvider(null);

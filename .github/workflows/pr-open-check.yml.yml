@@ -66,7 +66,7 @@ jobs:
 
                 const errorMessages = errors.map(e => e.replace(/❌\s*/, '')).join('\n');
 
-                const comment = `## ⚠️ PR Check Failed\n\n${errorMessages}\n\n${typeTable}\n\n---\n\n## ⚠️ PR 检查失败\n\n${errorMessagesCN}\n\n${typeTable}`;
+                const comment = `## ⚠️ PR Check Failed\n\n${errorMessages}\n\n${typeTable}`;
 
                 await github.rest.issues.createComment({
                   owner,

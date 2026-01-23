@@ -5,8 +5,12 @@ import { createContext, useContext } from 'react';
 import AntdProvider from '@/provider/antd';
 
 import { createAuthClient } from 'better-auth/client';
+
+const BASE_URL =
+  typeof window !== 'undefined' ? `${window.location.origin}` : process.env.NEXT_PUBLIC_API_URL;
+
 export const authClient = createAuthClient({
-  baseURL: `${window.location.origin}${process.env.NEXT_PUBLIC_API_URL_PREFIX}/auth`,
+  baseURL: `${BASE_URL}${process.env.NEXT_PUBLIC_API_URL_PREFIX}/auth`,
 });
 
 export const { signIn, signOut, signUp, useSession } = authClient;
