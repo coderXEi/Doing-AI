@@ -48,6 +48,9 @@ docs/.local
 # cache directories
 .cache
 
+# env
+*.env
+
 # config files
 pnpm-lock.yaml
 LICENSE.md

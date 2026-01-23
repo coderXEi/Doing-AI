@@ -176,7 +176,6 @@ export function DocEditor(props: DocEditorProps) {
         }),
       ],
       collaboration: {
-        // eslint-disable-next-line ts/ban-ts-comment
         // @ts-ignore
         provider,
         fragment: doc.getXmlFragment(`document-collaborate-${pageId}`),

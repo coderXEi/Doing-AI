@@ -11,9 +11,9 @@
 - [ ] ✅ test
 - [ ] 👷 build
 - [ ] 🤖 ci
-- [ ] 🔨 chore
-- [ ] ⏮️ revert
-- [ ] 📘 types
+- [ ] 🐳 chore
+- [ ] 🔙 revert
+- [ ] 📚 types
 
 #### 🔗 Related Issue
 

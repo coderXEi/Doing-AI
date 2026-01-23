@@ -34,9 +34,9 @@ jobs:
               '✅ test',
               '👷 build',
               '🤖 ci',
-              '🔨 chore',
-              '⏮️ revert',
-              '📘 types'
+              '🐳 chore',
+              '🔙 revert',
+              '📚 types'
             ];
 
             const errors = [];
@@ -62,15 +62,9 @@ jobs:
               const eventAction = context.payload.action;
               // Only comment on 'opened' action to avoid duplicate comments
               if (eventAction === 'opened') {
-                const typeTable = '| ✨ feat | 🐛 fix | 📝 docs |\n| --- | --- | --- |\n| 💄 style | ♻️ refactor | ⚡️ perf |\n| ✅ test | 👷 build | 🤖 ci |\n| 🔨 chore | ⏮️ revert | 📘 types |';
+                const typeTable = '| ✨ feat | 🐛 fix | 📝 docs |\n| --- | --- | --- |\n| 💄 style | ♻️ refactor | ⚡️ perf |\n| ✅ test | 👷 build | 🤖 ci |\n| 🐳 chore | 🔙 revert | 📚 types |';
 
                 const errorMessages = errors.map(e => e.replace(/❌\s*/, '')).join('\n');
-                const errorMessagesCN = errors.map(e => {
-                  return e
-                    .replace('❌ ', '')
-                    .replace('PR title must start with one of the following:', 'PR 标题必须以以下内容之一开头：')
-                    .replace('❌ Please fill in the English / Chinese changelog in "🇺🇸 English" / "🇨🇳 Chinese" field', '请在 "🇺🇸 English" / "🇨🇳 Chinese" 字段中填写变更日志')
-                }).join('\n');
 
                 const comment = `## ⚠️ PR Check Failed\n\n${errorMessages}\n\n${typeTable}\n\n---\n\n## ⚠️ PR 检查失败\n\n${errorMessagesCN}\n\n${typeTable}`;
 

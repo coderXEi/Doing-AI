@@ -233,7 +233,6 @@ const App: React.FC = () => {
 
       {/* Messages List */}
       <MessageList
-        // eslint-disable-next-line ts/ban-ts-comment
         /** @ts-ignore */
         messages={messages}
         streamingContent={streamingContent}
