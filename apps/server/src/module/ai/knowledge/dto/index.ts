@@ -56,12 +56,12 @@ export class UpdateCollectionDto {
 // ============== Document Chunk DTOs ==============
 
 export class CreateChunkDto {
-  @IsNumber()
-  collectionId: number;
+  @IsString()
+  collectionId: string;
 
   @IsOptional()
-  @IsNumber()
-  documentId?: number;
+  @IsString()
+  documentId?: string;
 
   @IsNumber()
   chunkIndex: number;
@@ -86,8 +86,8 @@ export class CreateChunkDto {
 }
 
 export class BatchCreateChunksDto {
-  @IsNumber()
-  collectionId: number;
+  @IsString()
+  collectionId: string;
 
   chunks: Array<{
     chunkIndex: number;
@@ -96,13 +96,13 @@ export class BatchCreateChunksDto {
     metadata?: Record<string, any>;
     sourceType?: string;
     sourceName?: string;
-    documentId?: number;
+    documentId?: string;
   }>;
 }
 
 export class VectorSearchDto {
-  @IsNumber()
-  collectionId: number;
+  @IsString()
+  collectionId: string;
 
   @IsString()
   embedding: string; // 查询向量

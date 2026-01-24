@@ -218,7 +218,7 @@ export class KnowledgeController {
    */
   @ApiOperation({ summary: 'Get chunks' })
   @Get('chunks/:documentId')
-  async getChunks(@Param('documentId') documentId: number) {
+  async getChunks(@Param('documentId') documentId: string) {
     try {
       return await this.knowledgeService.getChunks(documentId);
     } catch (error) {
@@ -251,7 +251,7 @@ export class KnowledgeController {
    */
   @ApiOperation({ summary: 'Get embeddings' })
   @Get('embeddings/:chunkId')
-  async getEmbeddings(@Param('chunkId') chunkId: number) {
+  async getEmbeddings(@Param('chunkId') chunkId: string) {
     try {
       return await this.knowledgeService.getEmbeddings(chunkId);
     } catch (error) {

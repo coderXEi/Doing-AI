@@ -176,7 +176,7 @@ export class SessionService {
       avatar: dto.avatar ?? null,
       backgroundColor: dto.backgroundColor ?? null,
       type,
-      groupId: dto.groupId ?? null,
+      chatId: dto.chatId ?? null,
       clientId: dto.clientId ?? null,
       pinned: dto.pinned ?? false,
     };
@@ -210,7 +210,7 @@ export class SessionService {
 
     const qb = this.sessionRepo.createQueryBuilder('s').where('s.user_id = :userId', { userId });
 
-    if (query.groupId) qb.andWhere('s.group_id = :groupId', { groupId: query.groupId });
+    if (query.chatId) qb.andWhere('s.chat_id = :chatId', { chatId: query.chatId });
     if (query.clientId) qb.andWhere('s.client_id = :clientId', { clientId: query.clientId });
     if (query.pinned !== undefined) {
       if (query.pinned === 'true' || query.pinned === 'false') {
@@ -264,7 +264,7 @@ export class SessionService {
         avatar: dto.avatar ?? found.avatar,
         backgroundColor: dto.backgroundColor ?? found.backgroundColor,
         type: dto.type ?? found.type,
-        groupId: dto.groupId ?? found.groupId,
+        chatId: dto.chatId ?? found.chatId,
         clientId: dto.clientId ?? found.clientId,
         pinned: dto.pinned ?? found.pinned,
       } as any,

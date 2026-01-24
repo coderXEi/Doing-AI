@@ -3,8 +3,7 @@
  */
 'use client';
 
-import React, { forwardRef, memo, useCallback, useState, useEffect, useRef } from 'react';
-import type { VirtuosoHandle } from 'react-virtuoso';
+import React, { forwardRef, memo, useCallback, useState } from 'react';
 import { Virtuoso } from 'react-virtuoso';
 import { MessageSquare } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -108,56 +107,14 @@ const MessageList = memo<MessageListProps>(
     //   </>
     // );
 
-    const virtuosoRef = useRef<VirtuosoHandle>(null);
-    const isAtBottomRef = useRef(true);
-    const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const [items, setItems] = useState(Array.from({ length: 200 }, (_, i) => i));
-    // 安全滚动到底部的函数 - 使用 setTimeout 延迟确保 DOM 已更新
-    const scrollToBottomSafe = useCallback(() => {
-      if (!isAtBottomRef.current || !virtuosoRef.current) return;
-      // 清除之前的 timeout
-      if (scrollTimeoutRef.current) {
-        clearTimeout(scrollTimeoutRef.current);
-      }
-      // 使用 rAF + setTimeout 确保 DOM 更新完成后再滚动
-      scrollTimeoutRef.current = setTimeout(() => {
-        requestAnimationFrame(() => {
-          virtuosoRef.current?.scrollTo({
-            top: Number.MAX_SAFE_INTEGER,
-            behavior: 'auto',
-          });
-        });
-      }, 16); // 约一帧的时间
-    }, []);
-    // 清理 timeout
-    useEffect(() => {
-      return () => {
-        if (scrollTimeoutRef.current) {
-          clearTimeout(scrollTimeoutRef.current);
-        }
-      };
-    }, []);
-    // 消息数量变化时滚动到底部
-    useEffect(() => {
-      scrollToBottomSafe();
-    }, [messages.length, scrollToBottomSafe]);
-    // 流式内容变化时滚动到底部
-    useEffect(() => {
-      if (isSendingMessage && streamingContent) {
-        scrollToBottomSafe();
-      }
-    }, [streamingContent, isSendingMessage, scrollToBottomSafe]);
-    // isSendingMessage 变化时滚动
-    useEffect(() => {
-      if (isSendingMessage) {
-        scrollToBottomSafe();
-      }
-    }, [isSendingMessage, scrollToBottomSafe]);
-    const handleAtBottomStateChange = useCallback((atBottom: boolean) => {
-      isAtBottomRef.current = atBottom;
-    }, []);
-    // 计算 item key
-    const computeItemKey = useCallback((_: number, message: Message) => message.id, []);
+    const followOutput = useCallback(
+      (isAtBottom: boolean) => {
+        if (isSendingMessage) return 'smooth';
+        return isAtBottom ? 'smooth' : false;
+      },
+      [isSendingMessage],
+    );
     // Footer 组件 - 渲染流式内容
     // const Footer = useCallback(() => {
     //   if (!isSendingMessage) return null;
@@ -197,7 +154,7 @@ const MessageList = memo<MessageListProps>(
         // atBottomStateChange={handleAtBottomStateChange}
         // atBottomThreshold={100}
         // 禁用 followOutput，使用手动滚动控制
-        // followOutput={false}
+        followOutput={followOutput}
         // 初始滚动到底部
         initialTopMostItemIndex={items.length > 0 ? items.length - 1 : 0}
         className="flex-1 overflow-y-auto"

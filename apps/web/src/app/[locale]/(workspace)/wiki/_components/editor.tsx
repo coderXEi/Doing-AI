@@ -166,7 +166,7 @@ export function DocEditor(props: DocEditorProps) {
       extensions: [
         AIExtension({
           transport: createCustomChatTransport({
-            api: `${window.location.origin}/api/ai/runner/augment/rewrite`,
+            api: `${process.env.NEXT_PUBLIC_PROXY_API_URL}${process.env.NEXT_PUBLIC_API_URL_PREFIX}/ai/runner/augment/rewrite`,
             headers: {
               Authorization: `Bearer ${window.localStorage.getItem('token') || ''}`,
             },

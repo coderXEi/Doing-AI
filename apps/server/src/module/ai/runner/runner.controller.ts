@@ -70,9 +70,10 @@ export class RunnerController {
   @ApiOperation({ summary: 'Chat with AI (SSE, server manages messages)' })
   @ApiBody({ type: ChatRequestDto })
   @Post('/chat')
+  @NotRequireAuth()
   async chat(
     @Body() body: ChatRequestDto,
-    @User() user: UserDto,
+    // @User() user: UserDto,
     @Res() response: Response,
   ): Promise<any> {
     const {
@@ -82,6 +83,11 @@ export class RunnerController {
       model = 'deepseek-chat',
       temperature,
     } = body;
+
+    const user = {
+      userId: 1,
+      userName: 112,
+    };
 
     response.writeHead(200, {
       'Content-Type': 'text/event-stream',

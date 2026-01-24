@@ -153,7 +153,7 @@ export class ProviderService {
    * @param userId - User id (optional)
    * @returns Provider data
    */
-  async findOneById(id: number, userId?: number) {
+  async findOneById(id: string, userId?: number) {
     const uid = this.resolveUserId(userId);
     const found = await this.providerRepo.findOne({
       where: { id, userId: uid, delFlag: '0' as any },

@@ -32,9 +32,7 @@ import Image from 'next/image';
 
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
-import { useState, useEffect } from 'react';
 import { Menu, Input, Typography, Skeleton, Divider, Space, Modal } from 'antd';
-import { myConfetti } from '@/utils/myConfetti';
 import { randomEmoji } from '@/utils/randomEmoji';
 import { cn } from '@/lib/utils';
 import {
@@ -44,7 +42,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { queryClient } from '@/provider/query-client';
 import { useUser } from '@/provider/workspace';
 import { Button } from '@/components/ui/button';
 
@@ -54,11 +51,9 @@ export function Aside() {
   const user = useUser();
 
   const t = useTranslations('workspace.wiki');
-  const [searchValue, setSearchValue] = useState('');
-  const [filteredPages, setFilteredPages] = useState<any[]>([]);
 
   const {
-    data: pages,
+    data: pages = [],
     refetch,
     isLoading,
   } = useQuery({
@@ -79,37 +74,15 @@ export function Aside() {
   const pathname = usePathname();
   const activeDocId = pathname?.match(/\/wiki\/([^/]+)/)?.[1];
 
-  // 同步文档数据到过滤状态
-  useEffect(() => {
-    if (pages && !searchValue) {
-      setFilteredPages(pages);
-    }
-  }, [pages]);
-
-  // 搜索功能
-  const handleSearch = (value: string) => {
-    setSearchValue(value);
-    if (!pages) return;
-
-    if (value.trim()) {
-      const filtered = pages.filter(
-        (page: any) =>
-          page.title.toLowerCase().includes(value.toLowerCase()) ||
-          page.content?.toLowerCase().includes(value.toLowerCase()),
-      );
-      setFilteredPages(filtered);
-    } else {
-      setFilteredPages(pages);
-    }
-  };
-
   const handleCreate = async () => {
     const fallbackUserName = user?.userName ?? t('fallbackUser');
     const res = await srv.createPage({
       icon: randomEmoji(),
       title: t('untitledSharedDocument', { userName: fallbackUserName }),
     });
-    router.push(`/wiki/${res.data.id}`);
+    if (res.data?.id) {
+      router.push(`/wiki/${res.data.id}`);
+    }
     refetch();
   };
 
@@ -134,37 +107,6 @@ export function Aside() {
         }
       },
     });
-  };
-
-  /**
-   * Restore a soft-deleted page from trash.
-   * @param documentId Identifier of the deleted page.
-   */
-  const handleRestore = async (documentId: string) => {
-    await srv.restorePage(documentId);
-    toast.success(t('toastRestored'));
-    refetch();
-    refetchTrash();
-  };
-
-  /**
-   * Permanently delete a page from trash.
-   * @param documentId Identifier of the page.
-   */
-  const handlePermanentDelete = async (documentId: string) => {
-    await srv.permanentRemovePage(documentId);
-    toast.success(t('toastPermanentDeleted'));
-    refetchTrash();
-  };
-
-  const handleConfetti = () => {
-    myConfetti.schoolPride();
-  };
-  const handleLogout = () => {
-    toast.success(t('toastLogout'));
-    localStorage.removeItem('token');
-    queryClient.clear();
-    router.push(`/signin?redirect=${window.location.pathname}`);
   };
 
   // 主导航菜单项
@@ -345,7 +287,7 @@ export function Aside() {
                 ))}
               </div>
             ) : (
-              pages.slice(0, 5).map((item: any) => (
+              pages?.map((item: any) => (
                 <div
                   key={item.id}
                   className={cn(

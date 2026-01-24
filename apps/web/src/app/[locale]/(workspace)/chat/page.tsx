@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import React, { useState, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import {
   LayoutGrid,
@@ -13,149 +12,112 @@ import {
   PanelRightClose,
 } from 'lucide-react';
 import Image from 'next/image';
-import { useChatStore } from '@/stores/chatStore';
+import { useQuery } from '@tanstack/react-query';
+import { useChatStore } from '@/stores/chat';
+import { createSession } from '@/services/session';
+import { fetchMessages } from '@/services/message';
+
 import MessageList from './_components/conversation/message-list';
 import InputArea from './_components/input-area';
+import { useRunnerChat } from './_hooks/use-runner-chat';
+
+export function isChatDefault(list: any): boolean {
+  return list?.config?.isDefault === true;
+}
 
 // --- Main Application Component ---
 const App: React.FC = () => {
   const [inputText, setInputText] = useState('');
-  const searchParams = useSearchParams();
-  const router = useRouter();
+
   const t = useTranslations('workspace.chat');
 
-  // Use zustand store
   const {
     chatAsideCollapsed,
     sessionAsideCollapsed,
-    activeChatGroup,
-    activeSession,
-    sessions,
-    chatGroups,
-    messages,
-    streamingContent,
-    isLoadingMessages,
-    isSendingMessage,
+    chats,
+    builtinChats,
+    active,
+    updateActive,
     toggleChatAsideCollapsed,
     toggleSessionAsideCollapsed,
-    loadChatGroups,
-    initializeDefaultChat,
-    setActiveChatGroup,
-    setActiveSession,
     loadSessions,
-    sendMessage,
-    setOnSessionChange,
-    setOnChatGroupChange,
   } = useChatStore();
+  const activeChat = [...chats, ...builtinChats].find((chat) => chat.id === active.chatId) || null;
+  const [streaming, setStreaming] = useState<any>({});
 
-  // Load chat groups on mount and handle URL params
-  useEffect(() => {
-    const init = async () => {
-      await loadChatGroups();
-      // If no chat groups, initialize default
-      const { chatGroups: groups, activeChatGroup } = useChatStore.getState();
-      if (groups.length === 0) {
-        await initializeDefaultChat();
+  const {
+    data: messages = [],
+    refetch: refetchMessages,
+    isLoading: isLoadingMessages,
+  } = useQuery({
+    queryKey: ['messages', active.chatId, active.sessionId],
+    queryFn: async () => {
+      if (!active.chatId || !active.sessionId) {
+        return [];
       }
-    };
-    init();
-  }, [loadChatGroups, initializeDefaultChat]);
+      const res = await fetchMessages({
+        page: 1,
+        pageSize: 200,
+        // chatId: active.chatId, // 这个没存是个bug
+        sessionId: active.sessionId,
+      });
+      return res?.data?.items || [];
+    },
+  });
 
-  // Load sessions when active chat group changes
-  useEffect(() => {
-    if (activeChatGroup) {
-      loadSessions(activeChatGroup.id);
+  const uiMessages = useMemo(() => {
+    if (streaming.id) {
+      return [...messages, streaming];
     }
-  }, [activeChatGroup, loadSessions]);
+    return messages;
+  }, [messages, streaming]);
 
-  // Handle URL chat parameter (chat group)
-  useEffect(() => {
-    const chatId = searchParams.get('chat');
-    if (chatId && chatGroups.length > 0 && activeChatGroup?.id !== chatId) {
-      const targetChatGroup = chatGroups.find((g) => g.id === chatId);
-      if (targetChatGroup) {
-        setActiveChatGroup(targetChatGroup);
-      }
-    }
-  }, [searchParams, chatGroups]);
+  const { runChat, loading, streamText } = useRunnerChat({
+    onStream: (data: any) => {
+      console.log('🚀 ~ log data ~:', data);
+    },
+    onFinally: () => {
+      setStreaming({});
+      refetchMessages();
+    },
+  });
 
-  // Handle URL session parameter
-  useEffect(() => {
-    const sessionId = searchParams.get('session');
-    const { activeChatGroup, activeSession } = useChatStore.getState();
-
-    if (activeChatGroup) {
-      if (sessionId) {
-        // Only set active session if URL param differs from current
-        if (activeSession?.id !== sessionId) {
-          const targetSession = sessions.find((s) => s.id === sessionId);
-          if (targetSession) {
-            setActiveSession(targetSession);
-          }
-        }
-      } else {
-        // URL has no session param, clear active session if currently has one
-        if (activeSession !== null) {
-          setActiveSession(null);
-        }
-      }
-    }
-  }, [searchParams, sessions]);
-
-  // Register URL sync callbacks - only sync when explicitly changed
-  useEffect(() => {
-    setOnChatGroupChange((chatGroupId: string | null) => {
-      const pathname = window.location.pathname;
-      const currentChatId = searchParams.get('chat');
-      const currentSessionId = searchParams.get('session');
-
-      // Build new query params
-      const params = new URLSearchParams();
-      if (chatGroupId) {
-        params.set('chat', chatGroupId);
-      }
-
-      // Only update URL if the chat group actually changed
-      const newSearch = params.toString();
-      const currentSearch = currentChatId ? `chat=${currentChatId}` : '';
-
-      if (newSearch !== currentSearch) {
-        if (newSearch) {
-          router.push(`${pathname}?${newSearch}`);
-        } else {
-          router.push(pathname);
-        }
-      }
-    });
-
-    setOnSessionChange((sessionId: string | null) => {
-      const pathname = window.location.pathname;
-      const currentChatId = searchParams.get('chat');
-      const currentSessionId = searchParams.get('session');
-
-      // Build query params with both chat and session
-      const params = new URLSearchParams();
-      if (currentChatId) {
-        params.set('chat', currentChatId);
-      }
-      if (sessionId) {
-        params.set('session', sessionId);
-      }
-
-      const newSearch = params.toString();
-      if (newSearch) {
-        router.push(`${pathname}?${newSearch}`);
-      } else {
-        router.push(pathname);
-      }
-    });
-  }, [setOnChatGroupChange, setOnSessionChange, router, searchParams]);
-
-  const handleSendMessage = async () => {
-    if (!inputText.trim() || isSendingMessage) return;
+  const sendMessage = async () => {
     const content = inputText.trim();
+    if (!content) return;
+    setStreaming({
+      id: new Date().getTime().toString(),
+      role: 'user',
+      content,
+    });
     setInputText('');
-    await sendMessage(content);
+    try {
+      let sessionId = active.sessionId;
+      if (!sessionId) {
+        const firstLine = content.slice(0, 30) + (content.length > 30 ? '...' : '');
+        const res = await createSession({ chatId: active.chatId, title: firstLine });
+        const session = (res as any)?.data || res;
+        if (!session?.id) {
+          throw new Error('Failed to create session');
+        }
+        sessionId = session.id;
+        await updateActive({
+          sessionId,
+        });
+        await loadSessions(active.chatId);
+      }
+
+      if (!sessionId) {
+        throw new Error('Missing session');
+      }
+
+      runChat({
+        sessionId,
+        content,
+        provider: 'deepseek',
+        model: 'deepseek-chat',
+      });
+    } catch (error) {}
   };
 
   return (
@@ -184,7 +146,7 @@ const App: React.FC = () => {
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span className="font-bold text-sm truncate">
-                {activeChatGroup?.title || t('titleFallback')}
+                {activeChat?.title || t('titleFallback')}
               </span>
               <div className="flex items-center gap-1.5">
                 <span className="text-[10px] bg-gray-50 text-gray-500 px-2 py-0.5 rounded-lg border border-gray-200 flex items-center gap-1.5 font-medium">
@@ -236,9 +198,9 @@ const App: React.FC = () => {
       {/* Messages List */}
       <MessageList
         /** @ts-ignore */
-        messages={messages}
-        streamingContent={streamingContent}
-        isSendingMessage={isSendingMessage}
+        messages={uiMessages || []}
+        streamingContent={streamText}
+        isSendingMessage={loading}
         isLoadingMessages={isLoadingMessages}
       />
 
@@ -246,9 +208,9 @@ const App: React.FC = () => {
       <InputArea
         value={inputText}
         onChange={setInputText}
-        onSend={handleSendMessage}
-        isSending={isSendingMessage}
-        disabled={!activeChatGroup}
+        onSend={sendMessage}
+        isSending={loading}
+        disabled={loading}
       />
     </main>
   );

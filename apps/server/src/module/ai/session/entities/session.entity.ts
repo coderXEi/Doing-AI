@@ -1,5 +1,5 @@
-import { Column, CreateDateColumn, Entity, Index, PrimaryColumn, UpdateDateColumn } from 'typeorm';
-import { BaseEntity } from 'src/common/entities/base';
+import { Column, Entity } from 'typeorm';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 
 export enum SessionType {
   AGENT = 'agent',
@@ -7,14 +7,7 @@ export enum SessionType {
 }
 
 @Entity('ai_session', { comment: 'AI会话表 | AI Sessions Table' })
-@Index('ai_session_slug_user_id_unique', ['slug', 'userId'], { unique: true })
-@Index('ai_session_client_id_user_id_unique', ['clientId', 'userId'], { unique: true })
-@Index('ai_session_user_id_idx', ['userId'])
-@Index('ai_session_id_user_id_idx', ['id', 'userId'])
-export class SessionEntity extends BaseEntity {
-  @PrimaryColumn({ type: 'text', name: 'id', comment: '会话ID | Session ID' })
-  id: string;
-
+export class SessionEntity extends BasePrimaryUidEntity {
   @Column({ type: 'varchar', length: 100, name: 'slug', comment: '会话标识 | Session Slug' })
   slug: string;
 
@@ -33,7 +26,8 @@ export class SessionEntity extends BaseEntity {
   avatar: string | null;
 
   @Column({
-    type: 'text',
+    type: 'varchar',
+    length: 20,
     name: 'background_color',
     nullable: true,
     comment: '背景颜色 | Background Color',
@@ -50,23 +44,26 @@ export class SessionEntity extends BaseEntity {
   })
   type: SessionType;
 
-  @Column({ type: 'text', name: 'user_id', comment: '用户ID | User ID' })
+  @Column({ type: 'varchar', length: 36, name: 'user_id', comment: '用户ID | User ID' })
   userId: string;
 
   @Column({
-    type: 'text',
-    name: 'group_id',
-    nullable: true,
-    comment: '会话组ID | Session Group ID',
+    type: 'varchar',
+    length: 36,
+    name: 'chat_id',
+    comment: '聊天ID | Chat ID',
   })
-  groupId: string | null;
+  chatId: string | null;
 
-  @Column({ type: 'text', name: 'client_id', nullable: true, comment: '客户端ID | Client ID' })
+  @Column({
+    type: 'varchar',
+    length: 100,
+    name: 'client_id',
+    nullable: true,
+    comment: '客户端ID | Client ID',
+  })
   clientId: string | null;
 
   @Column({ type: 'boolean', name: 'pinned', default: false, comment: '置顶 | Pinned' })
   pinned: boolean;
-  /** 不知道为啥继承不行了, 必须重新写一次 */
-  @Column({ type: 'char', name: 'status', default: '0', length: 1, comment: '状态' })
-  public status: string;
 }

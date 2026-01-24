@@ -21,6 +21,11 @@ request.interceptors.request.use((config) => {
 
 request.interceptors.response.use(
   (response) => {
+    const contentType = response.headers?.['content-type'];
+    if (contentType?.includes('text/event-stream') || response.request?.responseType === 'stream') {
+      return response;
+    }
+
     if (response.data.code === 200) {
       return response.data;
     }
@@ -30,6 +35,8 @@ request.interceptors.response.use(
     }
   },
   (error) => {
+    console.log('🚀 ~ log error ~:', error);
+
     // Force re-authentication when the token expires to maintain a clean session state.
     if (error.response.status === 401) {
       window.location.href = '/signin'; // Redirect to sign-in page

@@ -1,13 +1,10 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn } from 'typeorm';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 
 @Entity('ai_embedding', { comment: 'AI向量嵌入表 | AI Embeddings Table' })
-export class EmbeddingEntity extends BaseEntity {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', comment: '主键ID | Primary Key ID' })
-  public id: number;
-
-  @Column({ type: 'int', name: 'chunk_id', comment: '切片ID | Chunk ID' })
-  public chunkId: number;
+export class EmbeddingEntity extends BasePrimaryUidEntity {
+  @Column({ type: 'text', name: 'chunk_id', comment: '切片ID | Chunk ID' })
+  public chunkId: string;
 
   @Column({
     type: 'varchar',

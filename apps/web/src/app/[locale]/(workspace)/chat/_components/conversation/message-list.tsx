@@ -1,6 +1,6 @@
 'use client';
 
-import React, { memo, useEffect, useRef, useCallback } from 'react';
+import React, { memo, useRef, useCallback } from 'react';
 import { MessageSquare } from 'lucide-react';
 import { MessageBubble } from './message-bubble';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -60,65 +60,57 @@ const MessageList = memo<MessageListProps>(
     const scrollRef = useRef<HTMLDivElement>(null);
     const bottomRef = useRef<HTMLDivElement>(null);
     const isUserScrollingRef = useRef(false);
+    const prevMessageCountRef = useRef(0);
+    const prevStreamingRef = useRef('');
+    const prevSendingRef = useRef(false);
+    const shouldScrollRef = useRef(false);
 
-    // 滚动到底部
-    const scrollToBottom = useCallback(() => {
-      if (bottomRef.current) {
-        bottomRef.current.scrollIntoView({
+    if (messages.length !== prevMessageCountRef.current) {
+      if (!isUserScrollingRef.current) {
+        shouldScrollRef.current = true;
+      }
+      prevMessageCountRef.current = messages.length;
+    }
+
+    if (isSendingMessage && !prevSendingRef.current) {
+      shouldScrollRef.current = true;
+      isUserScrollingRef.current = false;
+    }
+    prevSendingRef.current = isSendingMessage;
+
+    if (streamingContent !== prevStreamingRef.current) {
+      if (isSendingMessage && !isUserScrollingRef.current) {
+        shouldScrollRef.current = true;
+      }
+      prevStreamingRef.current = streamingContent;
+    }
+
+    const setBottomRef = useCallback((node: HTMLDivElement | null) => {
+      bottomRef.current = node;
+      if (!node || !shouldScrollRef.current) return;
+      shouldScrollRef.current = false;
+      requestAnimationFrame(() => {
+        node.scrollIntoView({
           behavior: 'smooth',
           block: 'end',
         });
-      }
+      });
     }, []);
 
-    // 初始加载完成后滚动到底部
-    useEffect(() => {
-      if (!isLoadingMessages && messages.length > 0) {
-        // 延迟确保 DOM 渲染完成
-        const timer = setTimeout(() => scrollToBottom(), 50);
-        return () => clearTimeout(timer);
-      }
-    }, [isLoadingMessages, scrollToBottom]);
-
-    // 新消息时滚动到底部
-    useEffect(() => {
-      if (!isUserScrollingRef.current) {
-        scrollToBottom();
-      }
-    }, [messages.length, scrollToBottom]);
-
-    // 流式输出时持续滚动到底部
-    useEffect(() => {
-      if (isSendingMessage && streamingContent) {
-        scrollToBottom();
-      }
-    }, [streamingContent, isSendingMessage, scrollToBottom]);
-
-    // 开始发送消息时滚动到底部
-    useEffect(() => {
-      if (isSendingMessage) {
-        isUserScrollingRef.current = false;
-        scrollToBottom();
-      }
-    }, [isSendingMessage, scrollToBottom]);
-
-    // 检测用户是否手动滚动
-    useEffect(() => {
+    const handleScroll = useCallback(() => {
       const container = scrollRef.current;
       if (!container) return;
-
-      const handleScroll = () => {
-        const { scrollTop, scrollHeight, clientHeight } = container;
-        const isAtBottom = scrollHeight - scrollTop - clientHeight < 100;
-        isUserScrollingRef.current = !isAtBottom;
-      };
-
-      container.addEventListener('scroll', handleScroll, { passive: true });
-      return () => container.removeEventListener('scroll', handleScroll);
+      const { scrollTop, scrollHeight, clientHeight } = container;
+      const isAtBottom = scrollHeight - scrollTop - clientHeight < 100;
+      isUserScrollingRef.current = !isAtBottom;
     }, []);
 
     return (
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-3 py-10 space-y-8">
+      <div
+        ref={scrollRef}
+        onScroll={handleScroll}
+        className="flex-1 overflow-y-auto px-3 py-10 space-y-8"
+      >
         {isLoadingMessages ? (
           <MessageListSkeleton />
         ) : (
@@ -147,7 +139,7 @@ const MessageList = memo<MessageListProps>(
         )}
 
         {/* 底部锚点，用于滚动定位 */}
-        <div ref={bottomRef} />
+        <div ref={setBottomRef} />
       </div>
     );
   },

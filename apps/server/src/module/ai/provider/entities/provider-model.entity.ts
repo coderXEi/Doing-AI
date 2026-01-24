@@ -1,11 +1,8 @@
 import { Entity, Column, PrimaryColumn, PrimaryGeneratedColumn } from 'typeorm';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 
 @Entity('ai_provider-model', { comment: 'AI模型表 | AI Models Table' })
-export class ProviderModelEntity extends BaseEntity {
-  @PrimaryGeneratedColumn({ comment: '主键ID | Primary Key ID' })
-  id: number;
-
+export class ProviderModelEntity extends BasePrimaryUidEntity {
   @PrimaryColumn({
     type: 'varchar',
     length: 64,

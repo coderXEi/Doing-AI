@@ -46,7 +46,8 @@ const Page = () => {
       return await api.publishPage(documentId);
     },
     onSuccess: (data) => {
-      toast.success(t('publishSuccess', { version: data.data.version }));
+      const version = data.data?.version ?? 0;
+      toast.success(t('publishSuccess', { version }));
       refetchPage();
       queryClient.invalidateQueries({ queryKey: ['pages'] });
     },

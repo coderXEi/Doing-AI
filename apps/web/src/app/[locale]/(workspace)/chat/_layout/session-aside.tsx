@@ -1,30 +1,35 @@
-import { Search, MessageSquare, Trash2, Star, MoreHorizontal, Plus } from 'lucide-react';
+import { Search, MessageSquare, Trash2, Star, MoreHorizontal } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useChatStore } from '@/stores/chatStore';
+import { useChatStore } from '@/stores/chat';
+import { removeSession } from '@/services/session';
 import { Skeleton } from '@/components/ui/skeleton';
 import { motion } from 'framer-motion';
 
 const SessionAside = () => {
   const t = useTranslations('workspace.chat');
-  // Use zustand store
-  const {
-    sessions,
-    activeSession,
-    deleteSession,
-    isLoadingChats,
-    isLoadingSessions,
-    setActiveSession,
-    sessionAsideCollapsed,
-  } = useChatStore();
+  const { sessions, chats, active, loadSessions, updateActive, loading, sessionAsideCollapsed } =
+    useChatStore();
+  const activeChat = chats.find((chat) => chat.id === active.chatId) || null;
+  const activeSession = sessions.find((session) => session.id === active.sessionId) || null;
+  const isLoadingChats = loading.chat;
+  const isLoadingSessions = loading.session;
 
-  const handleDeleteSession = async (sessionId: string) => {
-    if (confirm(t('session.confirmDelete'))) {
-      await deleteSession(sessionId);
+  const onDeleteSession = async (sessionId: string) => {
+    await removeSession(sessionId);
+    if (activeSession?.id === sessionId) {
+      await updateActive({
+        sessionId: undefined,
+      });
+    }
+    if (activeChat) {
+      await loadSessions(activeChat.id);
     }
   };
 
-  const handleNewSession = () => {
-    setActiveSession(null);
+  const activateSession = async (sessionId: string) => {
+    await updateActive({
+      sessionId,
+    });
   };
 
   return (
@@ -40,14 +45,6 @@ const SessionAside = () => {
             {t('session.title', { count: sessions.length })}
           </h2>
           <div className="flex items-center gap-3 text-gray-400">
-            <button
-              type="button"
-              onClick={handleNewSession}
-              className="hover:text-gray-900 cursor-pointer transition-colors"
-              title={t('session.newSession')}
-            >
-              <Plus className="w-4 h-4" />
-            </button>
             <Search className="w-4 h-4 hover:text-gray-900 cursor-pointer transition-colors" />
             <MoreHorizontal className="w-4 h-4 hover:text-gray-900 cursor-pointer transition-colors" />
           </div>
@@ -76,7 +73,7 @@ const SessionAside = () => {
               {sessions.map((session) => (
                 <div
                   key={session.id}
-                  onClick={() => setActiveSession(session)}
+                  onClick={() => activateSession(session.id)}
                   className={`flex items-center gap-3 p-3.5 rounded-[12px] cursor-pointer transition-all text-[13px] group relative ${activeSession?.id === session.id ? 'bg-[#ebeaea] text-white shadow-xl shadow-black/10' : 'hover:bg-gray-50 text-gray-600'}`}
                 >
                   <Star className={`w-3.5 h-3.5 transition-colors flex-shrink-0 text-gray-400`} />
@@ -92,7 +89,7 @@ const SessionAside = () => {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      handleDeleteSession(session.id);
+                      onDeleteSession(session.id);
                     }}
                     className={`p-1 rounded-lg transition-all flex-shrink-0 ${activeSession?.id === session.id ? 'hover:bg-white/20' : 'hover:bg-red-100'}`}
                   >

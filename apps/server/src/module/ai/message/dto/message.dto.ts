@@ -63,16 +63,6 @@ export class CreateMessageDto {
   @IsString()
   sessionId?: string;
 
-  @ApiProperty({ required: false, description: '主题ID | Topic ID' })
-  @IsOptional()
-  @IsString()
-  topicId?: string;
-
-  @ApiProperty({ required: false, description: '线程ID | Thread ID' })
-  @IsOptional()
-  @IsString()
-  threadId?: string;
-
   @ApiProperty({ required: false, description: '父消息ID | Parent Message ID' })
   @IsOptional()
   @IsString()
@@ -88,20 +78,15 @@ export class CreateMessageDto {
   @IsString()
   agentId?: string;
 
-  @ApiProperty({ required: false, description: '聊天ID | Chat Group ID' })
+  @ApiProperty({ required: false, description: '聊天ID | Chat ID' })
   @IsOptional()
   @IsString()
-  groupId?: string;
+  chatId?: string;
 
   @ApiProperty({ required: false, description: '目标ID | Target ID' })
   @IsOptional()
   @IsString()
   targetId?: string;
-
-  @ApiProperty({ required: false, description: '消息组ID | Message Group ID' })
-  @IsOptional()
-  @IsString()
-  messageGroupId?: string;
 
   @ApiProperty({ required: false, description: '元数据 | Metadata' })
   @IsOptional()
@@ -129,25 +114,10 @@ export class ListMessagesDto {
   @IsString()
   sessionId?: string;
 
-  @ApiProperty({ required: false, description: '主题ID | Topic ID' })
+  @ApiProperty({ required: false, description: '聊天ID | Chat ID' })
   @IsOptional()
   @IsString()
-  topicId?: string;
-
-  @ApiProperty({ required: false, description: '线程ID | Thread ID' })
-  @IsOptional()
-  @IsString()
-  threadId?: string;
-
-  @ApiProperty({ required: false, description: '聊天ID | Chat Group ID' })
-  @IsOptional()
-  @IsString()
-  groupId?: string;
-
-  @ApiProperty({ required: false, description: '消息组ID | Message Group ID' })
-  @IsOptional()
-  @IsString()
-  messageGroupId?: string;
+  chatId?: string;
 }
 
 export class ToggleMessageFavoriteDto {

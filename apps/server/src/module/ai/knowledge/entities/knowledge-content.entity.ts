@@ -1,11 +1,8 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn } from 'typeorm';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 
 @Entity('ai_knowledge_content', { comment: 'AI知识库内容表 | AI Knowledge Base Content Table' })
-export class DocumentEntity extends BaseEntity {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', comment: '主键ID | Primary Key ID' })
-  public id: number;
-
+export class DocumentEntity extends BasePrimaryUidEntity {
   @Column({ type: 'text', name: 'file_id', nullable: true, comment: '文件ID | File ID' })
   public fileId: string | null;
 

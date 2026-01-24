@@ -84,10 +84,10 @@ export class CreateSessionDto {
   @IsEnum(SessionType)
   type?: SessionType;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: '聊天ID | Chat ID' })
   @IsOptional()
   @IsString()
-  groupId?: string;
+  chatId?: string;
 
   @ApiProperty({ required: false })
   @IsOptional()
@@ -126,10 +126,10 @@ export class UpdateSessionDto {
   @IsEnum(SessionType)
   type?: SessionType;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: '聊天ID | Chat ID' })
   @IsOptional()
   @IsString()
-  groupId?: string;
+  chatId?: string;
 
   @ApiProperty({ required: false })
   @IsOptional()
@@ -158,10 +158,10 @@ export class ListSessionsDto {
   @Max(100)
   pageSize?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: '聊天ID | Chat ID' })
   @IsOptional()
   @IsString()
-  groupId?: string;
+  chatId?: string;
 
   @ApiProperty({ required: false })
   @IsOptional()

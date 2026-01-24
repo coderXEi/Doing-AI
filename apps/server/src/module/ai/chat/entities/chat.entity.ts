@@ -1,7 +1,7 @@
 import { Column, CreateDateColumn, Entity, Index, PrimaryColumn, UpdateDateColumn } from 'typeorm';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 
-export interface ChatGroupConfig {
+export interface ChatConfig {
   allowDM?: boolean;
   enableSupervisor?: boolean;
   maxResponseInRow?: number;
@@ -27,10 +27,7 @@ export enum CHAT_SOURCE {
  * Allows multiple agents to participate in a single chat session
  */
 @Entity('ai_chat', { comment: 'AI 聊天表 | AI Chat Groups Table' })
-export class ChatEntity extends BaseEntity {
-  @PrimaryColumn({ type: 'text', name: 'id', comment: 'Chat Group ID | 聊天ID' })
-  id: string;
-
+export class ChatEntity extends BasePrimaryUidEntity {
   @Column({ type: 'text', name: 'title', nullable: true, comment: 'Chat Group Title | 聊天标题' })
   title: string | null;
 
@@ -48,7 +45,7 @@ export class ChatEntity extends BaseEntity {
     nullable: true,
     comment: 'Chat Group Configuration | 聊天配置',
   })
-  config: ChatGroupConfig | null;
+  config: ChatConfig | null;
 
   @Column({
     type: 'varchar',

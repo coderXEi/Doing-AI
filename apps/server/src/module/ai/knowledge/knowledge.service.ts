@@ -173,6 +173,7 @@ export class KnowledgeService {
       title: dto.title,
       content: dto.content,
       metadata: dto.metadata,
+      documentId: dto.documentId ?? uuidv4(),
     });
     const saved = await this.documentRepo.save(entity);
     return ResultData.ok(saved);
@@ -216,7 +217,7 @@ export class KnowledgeService {
    * @param documentId - Document ID
    * @returns Chunks list
    */
-  async getChunks(documentId: number) {
+  async getChunks(documentId: string) {
     const chunks = await this.chunkRepo.find({
       where: { documentId },
       order: { chunkIndex: 'ASC' },
@@ -247,7 +248,7 @@ export class KnowledgeService {
    * @param chunkId - Chunk ID
    * @returns Embeddings list
    */
-  async getEmbeddings(chunkId: number) {
+  async getEmbeddings(chunkId: string) {
     const embeddings = await this.embeddingRepo.find({
       where: { chunkId },
       order: { createTime: 'DESC' },

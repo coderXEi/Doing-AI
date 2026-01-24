@@ -1,12 +1,9 @@
 import { Column, CreateDateColumn, Entity, Index, PrimaryColumn, UpdateDateColumn } from 'typeorm';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 
 @Entity('ai_message', { comment: 'AI消息表 | AI Messages Table' })
-export class MessageEntity extends BaseEntity {
-  @PrimaryColumn({ type: 'text', name: 'id', comment: '消息ID | Message ID' })
-  id: string;
-
-  @Column({ type: 'varchar', length: 255, name: 'role', comment: '角色 | Role' })
+export class MessageEntity extends BasePrimaryUidEntity {
+  @Column({ type: 'varchar', length: 20, name: 'role', comment: '角色 | Role' })
   role: string;
 
   @Column({ type: 'text', name: 'content', nullable: true, comment: '内容 | Content' })
@@ -21,10 +18,16 @@ export class MessageEntity extends BaseEntity {
   @Column({ type: 'jsonb', name: 'metadata', nullable: true, comment: '元数据 | Metadata' })
   metadata: Record<string, any> | null;
 
-  @Column({ type: 'text', name: 'model', nullable: true, comment: '模型 | Model' })
+  @Column({ type: 'varchar', length: 36, name: 'model', nullable: true, comment: '模型 | Model' })
   model: string | null;
 
-  @Column({ type: 'text', name: 'provider', nullable: true, comment: '提供商 | Provider' })
+  @Column({
+    type: 'varchar',
+    length: 36,
+    name: 'provider',
+    nullable: true,
+    comment: '提供商 | Provider',
+  })
   provider: string | null;
 
   @Column({ type: 'boolean', name: 'favorite', default: false, comment: '收藏 | Favorite' })
@@ -36,7 +39,13 @@ export class MessageEntity extends BaseEntity {
   @Column({ type: 'jsonb', name: 'tools', nullable: true, comment: '工具调用 | Tools' })
   tools: Record<string, any> | null;
 
-  @Column({ type: 'text', name: 'trace_id', nullable: true, comment: '追踪ID | Trace ID' })
+  @Column({
+    type: 'varchar',
+    length: 64,
+    name: 'trace_id',
+    nullable: true,
+    comment: '追踪ID | Trace ID',
+  })
   traceId: string | null;
 
   @Column({
@@ -47,17 +56,29 @@ export class MessageEntity extends BaseEntity {
   })
   observationId: string | null;
 
-  @Column({ type: 'text', name: 'client_id', nullable: true, comment: '客户端ID | Client ID' })
+  @Column({
+    type: 'varchar',
+    length: 100,
+    name: 'client_id',
+    nullable: true,
+    comment: '客户端ID | Client ID',
+  })
   clientId: string | null;
 
-  @Column({ type: 'text', name: 'user_id', comment: '用户ID | User ID' })
+  @Column({ type: 'varchar', length: 36, name: 'user_id', comment: '用户ID | User ID' })
   userId: string;
 
-  @Column({ type: 'text', name: 'session_id', nullable: true, comment: '会话ID | Session ID' })
+  @Column({
+    type: 'varchar',
+    length: 36,
+    name: 'session_id',
+    comment: '会话ID | Session ID',
+  })
   sessionId: string | null;
 
   @Column({
-    type: 'text',
+    type: 'varchar',
+    length: 36,
     name: 'parent_id',
     nullable: true,
     comment: '父消息ID | Parent Message ID',
@@ -65,25 +86,41 @@ export class MessageEntity extends BaseEntity {
   parentId: string | null;
 
   @Column({
-    type: 'text',
+    type: 'varchar',
+    length: 36,
     name: 'quota_id',
     nullable: true,
     comment: '配额消息ID | Quota Message ID',
   })
   quotaId: string | null;
 
-  @Column({ type: 'text', name: 'agent_id', nullable: true, comment: '代理ID | Agent ID' })
+  @Column({
+    type: 'varchar',
+    length: 36,
+    name: 'agent_id',
+    nullable: true,
+    comment: '代理ID | Agent ID',
+  })
   agentId: string | null;
 
-  @Column({ type: 'text', name: 'group_id', nullable: true, comment: '聊天ID | Chat Group ID' })
-  groupId: string | null;
+  @Column({
+    type: 'varchar',
+    length: 36,
+    name: 'chat_id',
+    nullable: true,
+    comment: '聊天ID | Chat ID',
+  })
+  chatId: string | null;
 
-  @Column({ type: 'text', name: 'target_id', nullable: true, comment: '目标ID | Target ID' })
+  @Column({
+    type: 'varchar',
+    length: 36,
+    name: 'target_id',
+    nullable: true,
+    comment: '目标ID | Target ID',
+  })
   targetId: string | null;
 
-  /** 不知道为啥继承不行了, 必须重新写一次 */
-  @Column({ type: 'char', name: 'status', default: '0', length: 1, comment: '状态' })
-  public status: string;
   // @Column({
   //   type: 'varchar',
   //   length: 255,
