@@ -70,7 +70,6 @@ export class RunnerController {
   @ApiOperation({ summary: 'Chat with AI (SSE, server manages messages)' })
   @ApiBody({ type: ChatRequestDto })
   @Post('/chat')
-  @NotRequireAuth()
   async chat(
     @Body() body: ChatRequestDto,
     // @User() user: UserDto,

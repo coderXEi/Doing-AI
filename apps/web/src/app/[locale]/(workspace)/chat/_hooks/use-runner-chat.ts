@@ -14,17 +14,24 @@ type RunnerChatPayload = {
 type UseRunnerChatOptions = {
   onStream: (currentContent: string) => void;
   onFinally: (finallyText: string) => void;
+  headers?: Record<string, string>;
 };
 
 const isAbortError = (error: unknown) =>
   error instanceof Error && (error.name === 'AbortError' || error.name === 'CanceledError');
+
+const getCookieValue = (name: string) => {
+  const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = document.cookie.match(new RegExp(`(?:^|; )${escapedName}=([^;]*)`));
+  return match ? decodeURIComponent(match[1]) : undefined;
+};
 
 export const useRunnerChat = (options: UseRunnerChatOptions) => {
   const [loading, setLoading] = useState(false);
   const [prompt, setPrompt] = useState('');
   const [resText, setResText] = useState('');
   const [streamText, setStreamText] = useState('');
-  const { onStream, onFinally } = options;
+  const { onStream, onFinally, headers: extraHeaders } = options;
   const abortControllerRef = useRef<AbortController | null>(null);
 
   const runChat = useCallback(
@@ -47,18 +54,27 @@ export const useRunnerChat = (options: UseRunnerChatOptions) => {
       let fullContent = '';
 
       try {
-        const token = localStorage.getItem('token');
+        const tokenFromStorage = localStorage.getItem('token');
+        const tokenFromCookie = getCookieValue('token') || getCookieValue('Authorization');
+        const token = tokenFromStorage || tokenFromCookie;
+        if (tokenFromStorage) {
+          document.cookie = `token=${tokenFromStorage}; path=/; max-age=604800`;
+        }
+
+        const authHeaders: Record<string, string> = {};
         if (token) {
-          document.cookie = `token=${token}; path=/; max-age=604800`;
+          authHeaders.Authorization = `Bearer ${token}`;
         }
 
         const response = await fetch(
           `${process.env.NEXT_PUBLIC_PROXY_API_URL}${process.env.NEXT_PUBLIC_API_URL_PREFIX}/ai/runner/chat`,
           {
             method: 'POST',
+            credentials: 'include',
             headers: {
               'Content-Type': 'application/json',
-              ...(token ? { Authorization: `Bearer ${token}` } : {}),
+              ...authHeaders,
+              ...(extraHeaders || {}),
             },
             body: JSON.stringify(payload),
             signal: abortController.signal,
@@ -105,7 +121,7 @@ export const useRunnerChat = (options: UseRunnerChatOptions) => {
         onFinally?.(fullContent);
       }
     },
-    [options?.onStream],
+    [onStream, onFinally, extraHeaders],
   );
 
   const cancel = useCallback(() => {
