@@ -70,7 +70,6 @@ export const useRunnerChat = (options: UseRunnerChatOptions) => {
           `${process.env.NEXT_PUBLIC_PROXY_API_URL}${process.env.NEXT_PUBLIC_API_URL_PREFIX}/ai/runner/chat`,
           {
             method: 'POST',
-            credentials: 'include',
             headers: {
               'Content-Type': 'application/json',
               ...authHeaders,
