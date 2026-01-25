@@ -100,15 +100,16 @@ npm test -- --passWithNoTests 2>&1
 
 ### 常见检查命令（按项目）
 
-| 项目类型 | 类型检查 | Lint | 测试 |
-|---------|---------|------|-----|
-| antd | `npm run tsc` | `npm run lint` | `npm test` |
-| 通用 React | `npx tsc --noEmit` | `npm run lint` | `npm test` |
-| Next.js | `npm run build` | `npm run lint` | `npm test` |
+| 项目类型 | 类型检查 | Lint |
+|---------|---------|------|
+| 全局检查 | `pnpm run tsc` | `pnpm run lint` |
+| 通用 React | `npx tsc --noEmit` | `npm run lint` |
+| Next.js | `npm run build` | `npm run lint` |
 
 ### 处理检查失败
 
 如果检查失败：
+
 1. 显示错误信息给用户
 2. 询问是否需要帮助修复
 3. 修复后重新运行检查
@@ -140,6 +141,7 @@ git push -u origin HEAD
 ### 确定目标分支
 
 根据 Step 1 的分析自动选择：
+
 - **新特性 (feat/)** → `feature` 分支（若存在）
 - **其他所有类型** → `main` 分支（本仓库默认分支）
 
@@ -239,64 +241,6 @@ EOF
 )"
 ```
 
----
-
-## 项目特定配置
-
-### antd (ant-design/ant-design)
-
-- 新特性提交至 `feature` 分支
-- 其他提交至 `master` 分支
-- PR body 末尾添加 `> Submitted by Cursor`
-- 使用英文 PR 模板
-
-### 通用项目
-
-- 默认目标分支：`main` 或 `master`
-- 检查项目是否有 `.github/PULL_REQUEST_TEMPLATE.md`
-
----
-
-## 完整工作流示例
-
-```bash
-# 1. 创建分支
-git checkout -b fix/button-hover-style
-
-# 2. 预检查
-npm run lint && npm run tsc
-
-# 3. 推送
-git push -u origin HEAD
-
-# 4. 创建 PR
-gh pr create --base master --title "fix: resolve button hover style issue" --body "$(cat <<'EOF'
-### 🤔 This is a ...
-
-- [x] 🐞 Bug fix
-
-### 🔗 Related Issues
-
-> close #12345
-
-### 💡 Background and Solution
-
-> Fixed the button hover style that was not working correctly in dark mode.
-
-### 📝 Change Log
-
-| Language   | Changelog |
-| ---------- | --------- |
-| 🇺🇸 English | Fix Button hover style in dark mode |
-| 🇨🇳 Chinese | 修复 Button 在暗色模式下的悬停样式问题 |
-
-> Submitted by Cursor
-EOF
-)"
-```
-
----
-
 ## Troubleshooting
 
 ### gh 命令未安装
@@ -320,6 +264,7 @@ git branch -r | grep -E '(master|main|feature)'
 ### PR 创建失败
 
 常见原因：
+
 1. 没有 push 代码 → 先 `git push -u origin HEAD`
 2. 没有登录 gh → 运行 `gh auth login`
 3. 分支已有 PR → 使用 `gh pr view` 查看现有 PR

@@ -97,11 +97,11 @@ npm test -- --passWithNoTests 2>&1
 
 ### 常见检查命令（按项目）
 
-| 项目类型 | 类型检查 | Lint | 测试 |
-|---------|---------|------|-----|
-| antd | `npm run tsc` | `npm run lint` | `npm test` |
-| 通用 React | `npx tsc --noEmit` | `npm run lint` | `npm test` |
-| Next.js | `npm run build` | `npm run lint` | `npm test` |
+| 项目类型 | 类型检查 | Lint |
+|---------|---------|------|
+| 全局检查 | `pnpm run tsc` | `pnpm run lint` |
+| 通用 React | `npx tsc --noEmit` | `npm run lint` |
+| Next.js | `npm run build` | `npm run lint` |
 
 ### 处理检查失败
 
@@ -235,64 +235,6 @@ gh pr create --base <target-branch> --title "<emoji> <type>: <description>" --bo
 EOF
 )"
 ```
-
----
-
-## 项目特定配置
-
-### antd (ant-design/ant-design)
-
-- 新特性提交至 `feature` 分支
-- 其他提交至 `master` 分支
-- PR body 末尾添加 `> Submitted by Cursor`
-- 使用英文 PR 模板
-
-### 通用项目
-
-- 默认目标分支：`main` 或 `master`
-- 检查项目是否有 `.github/PULL_REQUEST_TEMPLATE.md`
-
----
-
-## 完整工作流示例
-
-```bash
-# 1. 创建分支
-git checkout -b fix/button-hover-style
-
-# 2. 预检查
-npm run lint && npm run tsc
-
-# 3. 推送
-git push -u origin HEAD
-
-# 4. 创建 PR
-gh pr create --base master --title "fix: resolve button hover style issue" --body "$(cat <<'EOF'
-### 🤔 This is a ...
-
-- [x] 🐞 Bug fix
-
-### 🔗 Related Issues
-
-> close #12345
-
-### 💡 Background and Solution
-
-> Fixed the button hover style that was not working correctly in dark mode.
-
-### 📝 Change Log
-
-| Language   | Changelog |
-| ---------- | --------- |
-| 🇺🇸 English | Fix Button hover style in dark mode |
-| 🇨🇳 Chinese | 修复 Button 在暗色模式下的悬停样式问题 |
-
-> Submitted by Cursor
-EOF
-)"
-```
-
----
 
 ## Troubleshooting
 
