@@ -97,14 +97,14 @@ export const useRunnerChat = (options: UseRunnerChatOptions) => {
           readableStream: response.body,
         })) {
           let data;
-          // if (chunk.event === 'message') {
-          try {
-            data = JSON.parse(chunk.data);
-            fullContent += data.token || '';
-            setStreamText(fullContent);
-          } catch (error) {}
-          onStream(data);
-          // }
+          if (chunk.event === 'message') {
+            try {
+              data = JSON.parse(chunk.data);
+              fullContent += data.token || '';
+              setStreamText(fullContent);
+            } catch (error) {}
+            onStream(data);
+          }
         }
         setResText(fullContent);
         return fullContent;

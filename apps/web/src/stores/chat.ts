@@ -7,7 +7,7 @@ import { fetchSessions, updateSession } from '@/services/session';
 type ChatGroup = Chat.ChatGroup;
 type Session = Chat.Session;
 
-const params = new URLSearchParams(window.location.search);
+const params = new URLSearchParams(window ? window.location.search : '');
 function syncParamToUrl(p: URLSearchParams) {
   const url = `${window.location.pathname}?${p.toString()}`;
   window.history.replaceState({}, '', url);

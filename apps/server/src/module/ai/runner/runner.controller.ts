@@ -144,9 +144,9 @@ export class RunnerController {
       try {
         for await (const chunk of await stream) {
           fullContent += chunk?.token || '';
-          response.write(`data: ${JSON.stringify(chunk)}\n\n`);
+          response.write(`event:message\n` + `data:${JSON.stringify(chunk)}\n\n`);
         }
-        response.write(`data: [DONE]\n\n`);
+        response.write(`event:done\n` + `data:[DONE]\n\n`);
         if (fullContent) {
           await this.messageService.createMessage(
             {
@@ -162,7 +162,8 @@ export class RunnerController {
       } catch (err) {
         console.error('[LLM Stream Error]', err);
         response.write(
-          `data: ${JSON.stringify({ error: 'stream_error', detail: err.message })}\n\n`,
+          `event:error\n` +
+            `data:${JSON.stringify({ error: 'stream_error', detail: err.message })}\n\n`,
         );
       } finally {
         response.end();
