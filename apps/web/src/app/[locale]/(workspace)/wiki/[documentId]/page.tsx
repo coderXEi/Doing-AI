@@ -158,7 +158,7 @@ const Page = () => {
   const loading = isPageLoading || !page || !doc || !provider || !isProviderConnected;
 
   return (
-    <SidebarInset>
+    <SidebarInset className="overflow-auto">
       <Spin
         spinning={loading}
         indicator={<LoadingOutlined spin />}

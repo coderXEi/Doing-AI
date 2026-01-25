@@ -276,7 +276,7 @@ export function Aside() {
               <Plus className="w-4 h-4 text-gray-500" />
             </button>
           </div>
-          <div className="space-y-1 max-h-64 overflow-y-auto">
+          <div className="space-y-1 max-h-96 overflow-y-auto">
             {isLoading ? (
               <div className="space-y-2">
                 {[...Array.from({ length: 3 })].map((_, i) => (
