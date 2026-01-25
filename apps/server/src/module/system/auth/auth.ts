@@ -6,7 +6,6 @@ import type { BetterAuthOptions } from 'better-auth';
 import { typeormAdapter } from '@jazim/typeorm-better-auth';
 import { createAuthMiddleware } from 'better-auth/api';
 import { dataSource } from 'src/database/data-source';
-import { UserEntity } from '../user/entities/sys-user.entity';
 
 const DEFAULT_ENTITIES = {
   user: 'UserEntity',
@@ -14,8 +13,6 @@ const DEFAULT_ENTITIES = {
   session: 'SessionEntity',
   verification: 'VerificationEntity',
 } as const;
-
-const userRepo = dataSource.getRepository(UserEntity);
 
 const authOptions: BetterAuthOptions = {
   baseURL: process.env.BETTER_AUTH_URL,
@@ -26,6 +23,47 @@ const authOptions: BetterAuthOptions = {
       ...DEFAULT_ENTITIES,
     },
   }),
+  user: {
+    modelName: 'sys_user',
+    fields: {
+      name: 'nickName',
+      image: 'avatar',
+      createdAt: 'createTime',
+      updatedAt: 'updatedTime',
+    },
+    // Allow persisting custom columns on user table.
+    // Without this, better-auth may ignore extra properties during create/update.
+    additionalFields: {
+      userName: {
+        type: 'string',
+        input: false,
+        required: false,
+      },
+    },
+  },
+  session: {
+    modelName: 'auth_session',
+  },
+  account: {
+    modelName: 'auth_account',
+  },
+  verification: {
+    modelName: 'auth_verification',
+  },
+  trustedOrigins: [
+    process.env.BETTER_AUTH_URL,
+    ...(process.env.CORS_ORIGINS?.split(',').map((origin) => origin.trim()) || []),
+  ],
+  plugins: [],
+  advanced: {
+    cookiePrefix: 'doing',
+    database: {
+      generateId: (options) => {
+        return false;
+      },
+    },
+  },
+
   databaseHooks: {
     user: {
       create: {
@@ -41,7 +79,6 @@ const authOptions: BetterAuthOptions = {
             updatedTime: updatedAt,
             createTime: createdAt,
           };
-          await userRepo.save(account as unknown as UserEntity);
           return {
             data: {
               ...account,
@@ -50,38 +87,6 @@ const authOptions: BetterAuthOptions = {
         },
       },
     },
-  },
-  user: {
-    modelName: 'sys_user',
-    fields: {
-      name: 'nickName',
-      image: 'avatar',
-      createdAt: 'createTime',
-      updatedAt: 'updatedTime',
-    },
-  },
-  trustedOrigins: [
-    process.env.BETTER_AUTH_URL,
-    ...(process.env.CORS_ORIGINS?.split(',').map((origin) => origin.trim()) || []),
-  ],
-  plugins: [],
-
-  advanced: {
-    cookiePrefix: 'doing',
-    database: {
-      generateId: (options) => {
-        return false;
-      },
-    },
-  },
-  session: {
-    modelName: 'auth_session',
-  },
-  account: {
-    modelName: 'auth_account',
-  },
-  verification: {
-    modelName: 'auth_verification',
   },
   socialProviders: {
     /**
