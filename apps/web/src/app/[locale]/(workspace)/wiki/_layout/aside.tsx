@@ -32,6 +32,7 @@ import Image from 'next/image';
 
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
+import { createStaticStyles } from 'antd-style';
 import { Menu, Input, Typography, Skeleton, Divider, Space, Modal } from 'antd';
 import { randomEmoji } from '@/utils/randomEmoji';
 import { cn } from '@/lib/utils';
@@ -46,6 +47,43 @@ import { useUser } from '@/provider/workspace';
 import { Button } from '@/components/ui/button';
 
 import * as srv from '@/services/document';
+
+const styles = createStaticStyles(({ css }) => {
+  return {
+    avatar: css`
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      position: relative;
+      box-sizing: border-box;
+      background: transparent;
+      box-shadow: 0 0 0 0 #222222;
+      transition: box-shadow 200ms ease-out;
+      &:hover {
+        box-shadow: 0 0 0 2px #222222;
+        &::before {
+          transform: skewX(-45deg) translateX(400%);
+          transition: transform 200ms ease-out;
+        }
+      }
+      &::before {
+        content: '';
+        position: absolute;
+        width: 25%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.5);
+        overflow: hidden;
+        box-sizing: border-box;
+        transform: skewX(-45deg) translateX(-400%);
+        transition: transform 200ms ease-out;
+      }
+    `,
+  };
+});
 
 export function Aside() {
   const user = useUser();
@@ -177,14 +215,11 @@ export function Aside() {
   ];
 
   return (
-    <div className="w-64 h-screen bg-white border-r border-gray-200 flex flex-col">
-      {/* 主容器 - 卡片样式 */}
-      {/* 工作区头部 */}
+    <div className="w-64 h-screen bg-white dark:bg-neutral-900 border-r border-neutral-200 dark:border-neutral-800 flex flex-col">
       <div className="p-3 pb-3">
-        <div className="flex items-center pb-4 border-b justify-between border-gray-200">
+        <div className="flex items-center pb-4 border-b border-neutral-200 dark:border-neutral-800 justify-between">
           <div className="flex items-center gap-2">
-            <div className="relative w-10 h-10 flex items-center justify-center bg-transparent transition-all duration-200 ease-out hover:shadow-[0_0_0_2px_#222222] rounded-lg group">
-              <div className="absolute inset-0 w-1/4 h-full bg-white/50 transform -skew-x-12 -translate-x-full transition-transform duration-200 ease-out group-hover:translate-x-[400%] pointer-events-none" />
+            <div className={cn(styles.avatar)}>
               <Image
                 src={
                   user?.avatar ||
@@ -197,19 +232,23 @@ export function Aside() {
               />
             </div>
             <div>
-              <div className="text-lg font-semibold text-gray-900">{user.nickName}</div>
-              <div className="text-sm text-gray-600">{t('profileWorkspace')}</div>
+              <div className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                {user.nickName}
+              </div>
+              <div className="text-sm text-neutral-600 dark:text-neutral-400">
+                {t('profileWorkspace')}
+              </div>
             </div>
           </div>
           <Button size="sm" variant="ghost" className="w-10 h-10 p-0">
-            <PanelLeft className="text-gray-400 w-5! h-5!" />
+            <PanelLeft className="text-neutral-400 dark:text-neutral-500 w-5! h-5!" />
           </Button>
         </div>
       </div>
 
       {/* MAIN 分组 */}
       <div className="px-3 pb-2">
-        <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-3">
+        <div className="text-xs font-medium text-neutral-400 dark:text-neutral-600 uppercase tracking-wider mb-3">
           {t('sections.main')}
         </div>
         <div className="space-y-1">
@@ -219,8 +258,8 @@ export function Aside() {
               className={cn(
                 'flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors group',
                 pathname === item.path
-                  ? 'bg-blue-50 text-blue-600'
-                  : 'text-gray-700 hover:bg-gray-50',
+                  ? 'bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400'
+                  : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800/50',
               )}
               onClick={() => router.push(item.path)}
             >
@@ -228,14 +267,18 @@ export function Aside() {
                 <span
                   className={cn(
                     'transition-colors',
-                    pathname === item.path ? 'text-blue-600' : 'text-gray-500',
+                    pathname === item.path
+                      ? 'text-blue-600 dark:text-blue-400'
+                      : 'text-neutral-500 dark:text-neutral-400',
                   )}
                 >
                   {item.icon}
                 </span>
                 <span className="text-sm font-medium">{item.label}</span>
               </div>
-              {item.hasSubmenu && <ChevronRight className="w-4 h-4 text-gray-400" />}
+              {item.hasSubmenu && (
+                <ChevronRight className="w-4 h-4 text-neutral-400 dark:text-neutral-600" />
+              )}
             </div>
           ))}
         </div>
@@ -243,37 +286,39 @@ export function Aside() {
 
       {/* FAVS 分组 */}
       <div className="px-3 flex-1 overflow-hidden">
-        <div className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-3">
+        <div className="text-xs font-medium text-neutral-400 dark:text-neutral-600 uppercase tracking-wider mb-3">
           {t('sections.favorites')}
         </div>
         <div className="space-y-2">
           {favoriteItems.map((item, index) => (
             <div
               key={index}
-              className="flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors hover:bg-gray-50 group"
+              className="flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/50 group"
               // onClick={() => router.push(item.path)}
             >
               <div className="flex items-center gap-3">
                 <div className={cn('w-2 h-2 rounded-full', item.color)} />
-                <span className="text-sm text-gray-700">{item.name}</span>
+                <span className="text-sm text-neutral-700 dark:text-neutral-300">{item.name}</span>
               </div>
-              <div className="text-xs text-gray-400 font-mono">{item.shortcut}</div>
+              <div className="text-xs text-neutral-400 dark:text-neutral-500 font-mono">
+                {item.shortcut}
+              </div>
             </div>
           ))}
         </div>
 
         <div className="mt-6">
           <div className="flex items-center justify-between mb-3">
-            <div className="text-xs font-medium text-gray-400 uppercase tracking-wider">
+            <div className="text-xs font-medium text-neutral-400 dark:text-neutral-600 uppercase tracking-wider">
               {t('sections.documents')}
             </div>
             <button
               type="button"
               onClick={handleCreate}
-              className="p-1 rounded hover:bg-gray-100 transition-colors"
+              className="p-1 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               title={t('newDocument')}
             >
-              <Plus className="w-4 h-4 text-gray-500" />
+              <Plus className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
             </button>
           </div>
           <div className="space-y-1 max-h-96 overflow-y-auto">
@@ -291,8 +336,8 @@ export function Aside() {
                 <div
                   key={item.id}
                   className={cn(
-                    'group flex items-center justify-between px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer',
-                    activeDocId === item.id && 'bg-blue-50',
+                    'flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/50 group',
+                    activeDocId === item.id && 'bg-blue-50 dark:bg-neutral-800/50',
                   )}
                 >
                   <div
@@ -300,12 +345,14 @@ export function Aside() {
                     onClick={() => router.push(`/wiki/${item.id}`)}
                   >
                     <span className="text-base shrink-0">{item.icon}</span>
-                    <span className="text-sm text-gray-700 truncate">{item.title}</span>
+                    <span className="text-sm text-neutral-700 dark:text-neutral-300 truncate">
+                      {item.title}
+                    </span>
                   </div>
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <div className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-gray-200 transition-all">
+                      <div className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-all">
                         <EllipsisVertical className="w-4 h-4" />
                       </div>
                     </DropdownMenuTrigger>
@@ -351,7 +398,7 @@ export function Aside() {
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
-                        className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                        className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:text-red-300 dark:hover:bg-red-950/30"
                         onClick={(e) => {
                           e.stopPropagation();
                           handleDelete(item.id);
@@ -362,7 +409,7 @@ export function Aside() {
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
-                  <div className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-gray-200 transition-all">
+                  <div className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-all">
                     <Plus className="w-4 h-4" />
                   </div>
                 </div>

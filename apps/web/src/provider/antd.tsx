@@ -1,24 +1,32 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { StyleProvider, legacyLogicalPropertiesTransformer } from '@ant-design/cssinjs';
+import {
+  StyleProvider,
+  createCache,
+  legacyLogicalPropertiesTransformer,
+} from '@ant-design/cssinjs';
 import { ConfigProvider } from 'antd';
 import { AntdRegistry } from '@ant-design/nextjs-registry';
-import defaultTheme from '@/theme/default';
+import { useTheme } from 'next-themes';
+import themes from '@/themes/index';
 import 'antd/dist/antd.css';
 
+const cache = createCache();
+
 export default function AntdProvider({ children }: { children: ReactNode }) {
+  const { theme } = useTheme();
+  const config = themes[theme || 'light'];
+
   return (
     <AntdRegistry>
-      <StyleProvider hashPriority="high" transformers={[legacyLogicalPropertiesTransformer]}>
-        <ConfigProvider
-          theme={{
-            // zeroRuntime: true,
-            ...defaultTheme,
-          }}
-        >
-          {children}
-        </ConfigProvider>
+      <StyleProvider
+        cache={cache}
+        key={theme}
+        hashPriority="high"
+        transformers={[legacyLogicalPropertiesTransformer]}
+      >
+        <ConfigProvider {...config}>{children}</ConfigProvider>
       </StyleProvider>
     </AntdRegistry>
   );

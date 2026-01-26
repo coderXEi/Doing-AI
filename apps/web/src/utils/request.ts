@@ -38,7 +38,7 @@ request.interceptors.response.use(
     console.log('🚀 ~ log error ~:', error);
 
     // Force re-authentication when the token expires to maintain a clean session state.
-    if (error.response.status === 401) {
+    if (error.response?.status === 401) {
       window.location.href = '/signin'; // Redirect to sign-in page
     }
     return Promise.reject(error);

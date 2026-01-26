@@ -10,7 +10,7 @@ export default function ChatLayout({ children }: { children: React.ReactNode }) 
     iniStore();
   }, [iniStore]);
   return (
-    <div className="flex h-screen w-full bg-[#f8f9fa] overflow-hidden font-['Inter',sans-serif] text-[#1a1d21]">
+    <div className="flex h-screen w-full bg-[#f8f9fa] dark:bg-neutral-950 overflow-hidden font-['Inter',sans-serif] text-[#1a1d21] dark:text-neutral-100">
       <ChatAside />
       {children}
       <SessionAside />

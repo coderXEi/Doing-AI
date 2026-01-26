@@ -18,10 +18,12 @@ import {
   LogOut,
 } from 'lucide-react';
 import { logout } from '@/services/user';
+import { ModeToggle } from '@/components/mode-toggle';
 
 const styles = createStaticStyles(({ css }) => {
   return {
     avatar: css`
+      overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -63,7 +65,7 @@ const styles = createStaticStyles(({ css }) => {
     `,
     userHeader: css`
       display: flex;
-      padding: 12px;
+      padding: 12px 12px 8px;
       align-items: center;
       gap: 12px;
     `,
@@ -106,7 +108,6 @@ const styles = createStaticStyles(({ css }) => {
       align-items: center;
       padding: 6px 12px !important;
       border-radius: 8px !important;
-      color: #080808 !important;
     `,
   };
 });
@@ -117,7 +118,7 @@ export const LogoIcon = () => {
       href="/"
       className="font-normal flex space-x-2 items-center text-sm mb-2 text-black relative z-20"
     >
-      <Image src="/logo.png" alt="logo" width={28} height={28} className="dark:invert" />
+      <Image src="/logo.png" alt="logo" width={28} height={28} />
     </Link>
   );
 };
@@ -213,7 +214,14 @@ export const Aside = () => {
         <div></div>
       </div>
       <Divider size="small" />
-      <div style={{ padding: 4 }}>
+      <div
+        style={{
+          padding: '4px 4px 8px',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '4px',
+        }}
+      >
         <Button
           type="text"
           icon={<LogOut size={16} />}
@@ -225,6 +233,9 @@ export const Aside = () => {
         >
           {t('logout')}
         </Button>
+        <div style={{ flex: 1 }}>
+          <ModeToggle />
+        </div>
       </div>
     </>
   );
@@ -238,44 +249,15 @@ export const Aside = () => {
         <Menu
           selectedKeys={getSelectedKeys()}
           mode="inline"
-          // theme="dark"
           inlineCollapsed={true}
           items={links}
           onClick={onMenuClick}
-          styles={(info) => {
-            if (info?.props?.inlineCollapsed) {
-              return {
-                item: {
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  width: 40,
-                  height: 40,
-                  padding: 0,
-                  margin: '8px auto',
-                },
-                itemContent: {
-                  display: 'none',
-                },
-                root: {
-                  width: 60,
-                  border: 0,
-                },
-              };
-            }
-            return {
-              item: {
-                padding: '0 16px',
-              },
-            };
-          }}
         />
       </div>
       <div className="flex flex-col items-center">
         <Menu
           selectedKeys={pathname === '/setting' ? ['/setting'] : []}
           mode="inline"
-          // theme="dark"
           inlineCollapsed={true}
           items={[
             {
@@ -285,33 +267,6 @@ export const Aside = () => {
             },
           ]}
           onClick={onMenuClick}
-          styles={(info) => {
-            if (info?.props?.inlineCollapsed) {
-              return {
-                item: {
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  width: 40,
-                  height: 40,
-                  padding: 0,
-                  margin: '4px auto',
-                },
-                itemContent: {
-                  display: 'none',
-                },
-                root: {
-                  width: 60,
-                  border: 0,
-                },
-              };
-            }
-            return {
-              item: {
-                padding: '0 16px',
-              },
-            };
-          }}
         />
         <Popover
           trigger="click"

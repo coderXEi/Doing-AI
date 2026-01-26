@@ -116,7 +116,7 @@ const MessageList = memo<MessageListProps>(
         ) : (
           <>
             {messages.length === 0 && (
-              <div className="flex flex-col items-center justify-center py-20 text-gray-400">
+              <div className="flex flex-col items-center justify-center py-20 text-gray-400 dark:text-muted-foreground">
                 <MessageSquare className="w-12 h-12 mb-4 opacity-50" />
                 <p className="text-sm">{t('emptyTitle')}</p>
                 <p className="text-xs mt-1">{t('emptySubtitle')}</p>

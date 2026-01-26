@@ -69,15 +69,17 @@ const ChatAside = () => {
       initial={{ width: 280 }}
       animate={{ width: chatAsideCollapsed ? 0 : 280 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
-      className="h-full flex flex-col bg-[#f8f9fa] border-r border-gray-200/60 select-none overflow-hidden"
+      className="h-full flex flex-col bg-[#f8f9fa] dark:bg-neutral-900 border-r border-gray-200/60 dark:border-neutral-800 select-none overflow-hidden"
     >
       <div className="w-70 h-full flex flex-col">
         <div className="p-4 flex items-center justify-between">
-          <h1 className="text-lg font-bold text-gray-800">{t('sidebar.title')}</h1>
+          <h1 className="text-lg font-bold text-gray-800 dark:text-neutral-100">
+            {t('sidebar.title')}
+          </h1>
           <button
             onClick={toggleChatAsideCollapsed}
             type="button"
-            className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
+            className="p-2.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-lg text-gray-500 dark:text-neutral-400 transition-all active:scale-90"
           >
             <PanelLeftClose className="size-5" strokeWidth={1.75} />
           </button>
@@ -86,13 +88,13 @@ const ChatAside = () => {
         {/* Search */}
         <div className="px-4 pb-4">
           <div className="relative group">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-neutral-500 group-focus-within:text-blue-500 dark:group-focus-within:text-blue-400 transition-colors" />
             <input
               type="text"
               placeholder={t('sidebar.searchPlaceholder')}
-              className="w-full bg-[#eef0f2] border-none rounded-[8px] py-2.5 pl-10 pr-12 text-sm focus:ring-2 focus:ring-blue-500/20 placeholder-gray-400 outline-none transition-all"
+              className="w-full bg-[#eef0f2] dark:bg-neutral-800 border border-gray-200 dark:border-neutral-700 rounded-[8px] py-2.5 pl-10 pr-12 text-sm text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-blue-500/20 placeholder-gray-400 dark:placeholder-neutral-500 outline-none transition-all"
             />
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 bg-white/80 backdrop-blur px-1.5 py-0.5 rounded border border-gray-200 flex items-center gap-0.5 font-medium shadow-sm">
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 dark:text-neutral-500 bg-white/80 dark:bg-neutral-800/80 backdrop-blur px-1.5 py-0.5 rounded border border-gray-200 dark:border-neutral-700 flex items-center gap-0.5 font-medium shadow-sm">
               ⌘ K
             </span>
           </div>
@@ -208,19 +210,19 @@ const ChatAside = () => {
         </div>
 
         {/* Promo Section */}
-        <div className="p-4 mx-3 mb-4 bg-gradient-to-br from-gray-50 to-white rounded-[12px] border border-gray-200/60 shadow-sm flex flex-col items-center text-center gap-3">
-          <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md border border-gray-100 text-gray-400">
+        <div className="p-4 mx-3 mb-4 bg-gradient-to-br from-gray-50 dark:from-neutral-800 to-white dark:to-neutral-900 rounded-[12px] border border-gray-200/60 dark:border-neutral-700/60 shadow-sm flex flex-col items-center text-center gap-3">
+          <div className="w-12 h-12 bg-white dark:bg-neutral-800 rounded-full flex items-center justify-center shadow-md border border-gray-100 dark:border-neutral-700 text-gray-400 dark:text-neutral-500">
             <ArrowUpCircle className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <h4 className="text-xs font-bold text-gray-800">{t('sidebar.upgradeTitle')}</h4>
-            <p className="text-[10px] text-gray-500 leading-relaxed px-2">
+            <h4 className="text-xs font-bold text-gray-800 dark:text-neutral-200">升级专业版</h4>
+            <p className="text-[10px] text-gray-500 dark:text-neutral-400 leading-relaxed px-2">
               {t('sidebar.upgradeDescription')}
             </p>
           </div>
           <button
             type="button"
-            className="w-full bg-[#1a1d21] text-white text-[11px] py-2.5 rounded-xl font-bold hover:bg-black transition-all transform hover:-translate-y-0.5 shadow-lg shadow-black/10 active:scale-95"
+            className="w-full bg-[#1a1d21] dark:bg-neutral-800 text-white dark:text-neutral-100 text-[11px] py-2.5 rounded-xl font-bold hover:bg-black dark:hover:bg-neutral-700 transition-all transform hover:-translate-y-0.5 shadow-lg shadow-black/10 dark:shadow-black/30 active:scale-95"
           >
             {t('sidebar.upgradeCta')}
           </button>

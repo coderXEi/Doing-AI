@@ -121,14 +121,14 @@ const App: React.FC = () => {
   };
 
   return (
-    <main className="flex-1 flex flex-col bg-white border-x border-gray-100 relative min-w-0">
+    <main className="flex-1 flex flex-col bg-white dark:bg-background border-x border-gray-100 dark:border-border relative min-w-0">
       {/* Header */}
-      <header className="h-16 flex items-center justify-between px-3 border-b border-gray-50/50 backdrop-blur-md bg-white/80 sticky top-0 z-10">
+      <header className="h-16 flex items-center justify-between px-3 border-b border-gray-50/50 dark:border-border/50 backdrop-blur-md bg-white/80 dark:bg-background/80 sticky top-0 z-10">
         <div className="flex items-center gap-4 min-w-0">
           {chatAsideCollapsed && (
             <button
               type="button"
-              className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
+              className="p-2.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-lg text-gray-500 dark:text-neutral-400 transition-all active:scale-90"
               onClick={toggleChatAsideCollapsed}
             >
               <PanelLeftOpen className="size-5" strokeWidth={1.75} />
@@ -188,7 +188,7 @@ const App: React.FC = () => {
           </button>
           <button
             type="button"
-            className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
+            className="p-2.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-lg text-gray-500 dark:text-neutral-400 transition-all active:scale-90"
           >
             <Menu className="w-5 h-5" strokeWidth={1.75} />
           </button>

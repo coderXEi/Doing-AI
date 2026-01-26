@@ -7,7 +7,7 @@ import React, { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Logo } from '../_components/logo';
 import { LocaleSwitcher } from '../_components/locale-switcher';
-import { ModeToggle } from '../_components/mode-toggle';
+import { ModeToggle } from '@/components/mode-toggle';
 import { useCalEmbed } from '@/hooks/use-cal-embed';
 import { CONSTANTS } from '@/constants/links';
 import Image from 'next/image';

@@ -37,11 +37,11 @@ const SessionAside = () => {
       initial={{ width: 260 }}
       animate={{ width: sessionAsideCollapsed ? 0 : 260 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
-      className="h-full flex flex-col bg-white border-l border-gray-100 overflow-hidden flex-shrink-0 select-none"
+      className="h-full flex flex-col bg-white dark:bg-neutral-900 border-l border-gray-100 dark:border-neutral-800 overflow-hidden flex-shrink-0 select-none"
     >
       <div className="w-65 h-full flex flex-col">
         <div className="p-5 flex items-center justify-between">
-          <h2 className="font-bold text-xs uppercase tracking-[0.15em] text-gray-400">
+          <h2 className="font-bold text-xs uppercase tracking-[0.15em] text-gray-400 dark:text-neutral-500">
             {t('session.title', { count: sessions.length })}
           </h2>
           <div className="flex items-center gap-3 text-gray-400">
@@ -50,7 +50,7 @@ const SessionAside = () => {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-3 py-2 space-y-4">
+        <div className="flex-1 overflow-y-auto px-3 py-2 space-y-4 bg-white dark:bg-neutral-900">
           {isLoadingChats || isLoadingSessions ? (
             <div className="space-y-4">
               {[1, 2, 3, 4, 5].map((i) => (
@@ -64,7 +64,7 @@ const SessionAside = () => {
           ) : (
             <>
               {sessions.length === 0 && (
-                <div className="flex flex-col items-center py-8 text-gray-400">
+                <div className="flex flex-col items-center py-8 text-gray-400 dark:text-neutral-500">
                   <MessageSquare className="w-8 h-8 mb-2 opacity-50" />
                   <p className="text-xs">{t('session.emptyHint')}</p>
                 </div>
@@ -76,13 +76,10 @@ const SessionAside = () => {
                   onClick={() => activateSession(session.id)}
                   className={`flex items-center gap-3 p-3.5 rounded-[12px] cursor-pointer transition-all text-[13px] group relative ${activeSession?.id === session.id ? 'bg-[#ebeaea] text-white shadow-xl shadow-black/10' : 'hover:bg-gray-50 text-gray-600'}`}
                 >
-                  <Star className={`w-3.5 h-3.5 transition-colors flex-shrink-0 text-gray-400`} />
-                  <span
-                    className="flex-1 truncate font-medium leading-tight"
-                    style={{
-                      color: '#000',
-                    }}
-                  >
+                  <Star
+                    className={`w-3.5 h-3.5 transition-colors flex-shrink-0 text-gray-400 dark:text-neutral-500`}
+                  />
+                  <span className="flex-1 truncate font-medium leading-tight text-gray-900 dark:text-neutral-100">
                     {session.title || t('session.untitledSession')}
                   </span>
                   <button
@@ -91,10 +88,10 @@ const SessionAside = () => {
                       e.stopPropagation();
                       onDeleteSession(session.id);
                     }}
-                    className={`p-1 rounded-lg transition-all flex-shrink-0 ${activeSession?.id === session.id ? 'hover:bg-white/20' : 'hover:bg-red-100'}`}
+                    className={`p-1 rounded-lg transition-all flex-shrink-0 ${activeSession?.id === session.id ? 'hover:bg-white/20 dark:hover:bg-white/10' : 'hover:bg-red-100 dark:hover:bg-red-950/30'}`}
                   >
                     <Trash2
-                      className={`w-3.5 h-3.5 ${activeSession?.id === session.id ? 'text-gray-400' : 'text-red-500'}`}
+                      className={`w-3.5 h-3.5 ${activeSession?.id === session.id ? 'text-gray-400 dark:text-neutral-500' : 'text-red-500 dark:text-red-400'}`}
                     />
                   </button>
                 </div>

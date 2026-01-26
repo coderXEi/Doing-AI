@@ -165,7 +165,7 @@ const Page = () => {
         size="large"
         className="min-h-screen flex items-center justify-center"
       >
-        <header className="sticky top-0 z-40 bg-white flex flex-row justify-between items-center h-14 px-3 border-b border-gray-200">
+        <header className="sticky top-0 z-40 bg-white dark:bg-neutral-900 flex flex-row justify-between items-center h-14 px-3 border-b border-neutral-200 dark:border-neutral-700">
           <div className="flex flex-row items-center gap-4 flex-1 min-w-0">
             <div className="flex flex-row items-center gap-2 flex-1 min-w-0">
               <Segmented
@@ -179,22 +179,37 @@ const Page = () => {
                 options={[
                   {
                     value: 'Document',
-                    icon: <BookText size={20} className="text-gray-600" strokeWidth={1.25} />,
+                    icon: (
+                      <BookText
+                        size={20}
+                        className="text-neutral-600 dark:text-neutral-400"
+                        strokeWidth={1.25}
+                      />
+                    ),
                   },
                   {
                     value: 'Kanban',
-                    icon: <GitGraph size={20} className="text-gray-600" strokeWidth={1.25} />,
+                    icon: (
+                      <GitGraph
+                        size={20}
+                        className="text-neutral-600 dark:text-neutral-400"
+                        strokeWidth={1.25}
+                      />
+                    ),
                   },
                 ]}
               />
-              <div className="font-semibold text-gray-900 truncate" title={page?.title}>
+              <div
+                className="font-semibold text-neutral-900 dark:text-neutral-100 truncate"
+                title={page?.title}
+              >
                 {page?.title}
               </div>
               <Button size="sm" variant="ghost" className="w-8 h-8 p-0">
-                <Star className="w-4 h-4 text-gray-400" />
+                <Star className="w-4 h-4 text-neutral-400 dark:text-neutral-500" />
               </Button>
               <Button size="sm" variant="ghost" className="w-8 h-8 p-0">
-                <MoreHorizontal className="w-4 h-4 text-gray-400" />
+                <MoreHorizontal className="w-4 h-4 text-neutral-400 dark:text-neutral-500" />
               </Button>
             </div>
           </div>
@@ -217,7 +232,7 @@ const Page = () => {
             <div className="flex items-center ">
               <Divider vertical />
               <Button size="sm" variant="ghost" className="w-8 h-8 p-0">
-                <PanelRight className="w-6 h-6 text-gray-400" />
+                <PanelRight className="w-6 h-6 text-neutral-400 dark:text-neutral-500" />
               </Button>
             </div>
           </div>

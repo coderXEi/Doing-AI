@@ -4,6 +4,13 @@
 
 @variant dark (&:is(.dark *));
 
+* {
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  scrollbar-width: thin;
+  box-sizing: border-box;
+  vertical-align: baseline;
+}
+
 :root {
   --radius: 0.65rem;
   --background: oklch(1 0 0);
@@ -271,3 +278,47 @@ body {
   flex-shrink: 0;
   border-radius: 1px;
 }
+/* ============ Ant Design Menu 深色模式适配 ============ */
+/* .dark .ant-menu {
+  background-color: transparent;
+  color: rgb(209, 213, 219);
+}
+
+.dark .ant-menu-item {
+  background-color: transparent;
+  color: rgb(209, 213, 219);
+}
+
+.dark .ant-menu-item-selected {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: rgb(96, 165, 250);
+}
+
+.dark .ant-menu-item:hover {
+  color: rgb(229, 231, 235);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark .ant-menu-item-selected:hover {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: rgb(96, 165, 250);
+}
+
+.dark .ant-menu-vertical.ant-menu-inline > .ant-menu-item::after {
+  border-right-color: rgb(96, 165, 250);
+}
+
+.dark .ant-menu-submenu-title {
+  background-color: transparent;
+  color: rgb(209, 213, 219);
+}
+
+.dark .ant-menu-submenu-title:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: rgb(229, 231, 235);
+}
+
+.dark .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: rgb(96, 165, 250);
+} */

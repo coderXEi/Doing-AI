@@ -1,12 +1,14 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Bubble, CodeHighlighter, Mermaid } from '@ant-design/x';
 import { XMarkdown } from '@ant-design/x-markdown';
 import type { ComponentProps, XMarkdownProps } from '@ant-design/x-markdown';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import { useTheme } from 'next-themes';
 import '@ant-design/x-markdown/themes/light.css';
+import '@ant-design/x-markdown/themes/dark.css';
 
 interface MessageBubbleProps {
   role: 'user' | 'assistant' | 'system';
@@ -67,6 +69,12 @@ const AssistantBubble: React.FC<{
   avatar?: React.ReactNode;
 }> = ({ content, isStreaming, avatar }) => {
   const t = useTranslations('workspace.chat');
+  const [isDark, setIsDark] = useState(false);
+  const { theme } = useTheme();
+
+  useEffect(() => {
+    setIsDark(theme === 'dark');
+  }, [theme]);
 
   return (
     <div className="flex flex-col gap-4 w-full">
@@ -82,15 +90,17 @@ const AssistantBubble: React.FC<{
             />
           </div>
         )}
-        <span className="text-[13px] font-bold text-gray-400 tracking-wide">
+        <span className="text-[13px] font-bold text-gray-400 dark:text-gray-500 tracking-wide">
           {t('assistantName')}{' '}
           {isStreaming && <span className="text-blue-500 animate-pulse">●</span>}
         </span>
       </div>
-      <div className="pl-4 pr-14 text-[15px] text-gray-700 leading-relaxed prose prose-sm max-w-none">
+      <div
+        className={`pl-4 pr-14 text-[15px] leading-relaxed prose prose-sm max-w-none ${isDark ? 'text-gray-200 dark:prose-invert' : 'text-gray-700'}`}
+      >
         {content ? (
           <XMarkdown
-            className="x-markdown-light"
+            className={isDark ? 'x-markdown-dark' : 'x-markdown-light'}
             content={content}
             streaming={{
               enableAnimation: isStreaming,
@@ -98,19 +108,7 @@ const AssistantBubble: React.FC<{
             components={{ code: Code }}
             paragraphTag="div"
           />
-        ) : // <XMarkdown
-        //   className="x-markdown-light"
-        //   content={content}
-        //   components={{ code: Code }}
-        //   paragraphTag="div"
-        // />
-        // <XMarkdown
-        //   className="x-markdown-light"
-        //   content={content}
-        //   components={{ code: Code }}
-        //   paragraphTag="div"
-        // />
-        null}
+        ) : null}
       </div>
     </div>
   );

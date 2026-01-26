@@ -99,13 +99,7 @@ const SignIn = () => {
         <div className="flex flex-col gap-4">
           <Card className="mx-auto w-full max-w-sm">
             <CardHeader className="flex flex-col items-center space-y-0">
-              <Image
-                src="/logo.png"
-                alt="logo"
-                width={60}
-                height={60}
-                className="mb-7 dark:invert"
-              />
+              <Image src="/logo.png" alt="logo" width={60} height={60} className="mb-7" />
               <p className="mb-2 text-2xl font-bold">{t('title')}</p>
               <p className="text-muted-foreground">{t('subtitle')}</p>
             </CardHeader>
