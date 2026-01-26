@@ -1,5 +1,4 @@
 'use client';
-import { useEffect } from 'react';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { Aside } from './_layout/aside';
 

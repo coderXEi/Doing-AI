@@ -7,14 +7,8 @@ import {
   ChevronRight,
   FileText,
   Upload,
-  Database,
-  MessageSquare,
-  Compass,
-  Settings,
   ChevronLeft,
   PanelLeftClose,
-  FolderUp,
-  HardDrive,
 } from 'lucide-react';
 
 // --- Precise Stylized Icons for Action Cards ---
