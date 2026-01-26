@@ -58,7 +58,7 @@ const App: React.FC = () => {
       const res = await fetchMessages({
         page: 1,
         pageSize: 200,
-        // chatId: active.chatId, // 这个没存是个bug
+        chatId: active.chatId,
         sessionId: active.sessionId,
       });
       return res?.data?.items || [];
@@ -74,7 +74,7 @@ const App: React.FC = () => {
 
   const { runChat, loading, streamText } = useRunnerChat({
     onStream: (data: any) => {
-      console.log('🚀 ~ log data ~:', data);
+      // console.log('🚀 ~ log data ~:', data);
     },
     onFinally: () => {
       setStreaming({});
@@ -114,6 +114,7 @@ const App: React.FC = () => {
       runChat({
         sessionId,
         content,
+        chatId: activeChat?.id,
         provider: 'deepseek',
         model: 'deepseek-chat',
       });

@@ -45,7 +45,7 @@
       },
       "session": {
         "confirmDelete": "Are you sure you want to delete this session?",
-        "title": "Chats {count}",
+        "title": "Session {count}",
         "newSession": "New Chat",
         "emptyHint": "Send a message to create a session",
         "untitledSession": "New Session"

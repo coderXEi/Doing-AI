@@ -7,7 +7,7 @@ import { fetchSessions, updateSession } from '@/services/session';
 type ChatGroup = Chat.ChatGroup;
 type Session = Chat.Session;
 
-const params = new URLSearchParams(window ? window.location.search : '');
+const params = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
 function syncParamToUrl(p: URLSearchParams) {
   const url = `${window.location.pathname}?${p.toString()}`;
   window.history.replaceState({}, '', url);
@@ -178,6 +178,12 @@ export const useChatStore = create<ChatState>((set, get) => ({
   },
 
   updateActive: async ({ chatId, sessionId }: { chatId?: string; sessionId?: string }) => {
+    if (chatId && !sessionId) {
+      set((state) => ({ active: { ...state.active, chatId } }));
+      params.set('id', chatId);
+      syncParamToUrl(params);
+    }
+
     if (sessionId && !chatId) {
       set((state) => ({ active: { ...state.active, sessionId } }));
       params.set('session', sessionId);

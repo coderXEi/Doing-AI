@@ -72,7 +72,7 @@ export class RunnerController {
   @Post('/chat')
   async chat(
     @Body() body: ChatRequestDto,
-    // @User() user: UserDto,
+    @User() user: UserDto,
     @Res() response: Response,
   ): Promise<any> {
     const {
@@ -81,12 +81,8 @@ export class RunnerController {
       provider = 'deepseek',
       model = 'deepseek-chat',
       temperature,
+      chatId,
     } = body;
-
-    const user = {
-      userId: 1,
-      userName: 112,
-    };
 
     response.writeHead(200, {
       'Content-Type': 'text/event-stream',
@@ -111,6 +107,7 @@ export class RunnerController {
           sessionId,
           provider,
           model,
+          chatId,
         },
         user,
       );
@@ -120,12 +117,10 @@ export class RunnerController {
         { sessionId, page: 1, pageSize: 50 },
         user,
       );
-      const historyMessages = ((historyResult as any)?.data?.items || [])
-        .reverse() // oldest first
-        .map((msg: any) => ({
-          role: msg.role,
-          content: msg.content || '',
-        }));
+      const historyMessages = ((historyResult as any)?.data?.items || []).map((msg: any) => ({
+        role: msg.role,
+        content: msg.content || '',
+      }));
       const llm = new ChatDeepSeek({
         model,
         temperature: temperature ?? 0,
@@ -155,6 +150,7 @@ export class RunnerController {
               sessionId,
               provider,
               model,
+              chatId,
             },
             user,
           );
@@ -168,7 +164,6 @@ export class RunnerController {
       } finally {
         response.end();
       }
-      console.log('🚀 ~ log fullContent ~:', fullContent);
     } catch (error: any) {
       console.error('[Chat Error]', error);
       throw new HttpException(

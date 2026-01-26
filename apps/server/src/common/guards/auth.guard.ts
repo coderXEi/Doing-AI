@@ -85,7 +85,6 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
 
     if (!accessToken) throw new ForbiddenException('请重新登录');
     const atUserId = await this.userService.parseToken(accessToken);
-    console.log('🚀 ~ log atUserId ~:', atUserId);
 
     if (!atUserId) throw new UnauthorizedException('当前登录已过期，请重新登录');
     return await this.activate(ctx);

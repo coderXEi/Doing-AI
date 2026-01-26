@@ -7319,6 +7319,10 @@
       "ChatRequestDto": {
         "type": "object",
         "properties": {
+          "chatId": {
+            "type": "string",
+            "description": "Chat ID"
+          },
           "sessionId": {
             "type": "string",
             "description": "Session ID"
@@ -7343,6 +7347,7 @@
           }
         },
         "required": [
+          "chatId",
           "sessionId",
           "content"
         ]

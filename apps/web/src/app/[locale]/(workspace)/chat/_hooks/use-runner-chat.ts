@@ -9,6 +9,7 @@ type RunnerChatPayload = {
   model: string;
   temperature?: number;
   provider: string;
+  chatId: string;
 };
 
 type UseRunnerChatOptions = {
@@ -103,7 +104,7 @@ export const useRunnerChat = (options: UseRunnerChatOptions) => {
               fullContent += data.token || '';
               setStreamText(fullContent);
             } catch (error) {}
-            onStream(data);
+            onStream?.(data);
           }
         }
         setResText(fullContent);
