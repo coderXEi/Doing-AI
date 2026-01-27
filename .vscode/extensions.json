@@ -1,5 +1,6 @@
 {
     "recommendations": [
+        "dbaeumer.vscode-eslint",
         "Anthropic.claude-code",
         "jrr997.antd-docs",
         "seatonjiang.gitmoji-vscode",
