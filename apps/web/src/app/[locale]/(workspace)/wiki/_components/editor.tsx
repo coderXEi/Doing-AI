@@ -1,7 +1,12 @@
 import { zh } from '@blocknote/core/locales';
 import type { BlockNoteEditor, PartialBlock } from '@blocknote/core';
 import { filterSuggestionItems } from '@blocknote/core/extensions';
-import { BlockNoteSchema, defaultBlockSpecs, defaultInlineContentSpecs } from '@blocknote/core';
+import {
+  BlockNoteSchema,
+  defaultBlockSpecs,
+  createCodeBlockSpec,
+  defaultInlineContentSpecs,
+} from '@blocknote/core';
 import {
   SuggestionMenuController,
   useCreateBlockNote,
@@ -20,6 +25,8 @@ import {
 } from '@blocknote/xl-ai';
 import { useTranslations } from 'next-intl';
 
+import { useTheme } from 'next-themes';
+
 import { useMemo, useEffect, useRef } from 'react';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
 import type * as Y from 'yjs';
@@ -31,6 +38,7 @@ import * as api from '@/services/document';
 import { useUser } from '@/provider/workspace';
 import { debounce } from '@/utils/debounce';
 import { cursorRender } from './cursor-render';
+import { codeBlockOptions } from '@blocknote/code-block';
 import { toast } from 'sonner';
 import '@blocknote/core/fonts/inter.css';
 import '@blocknote/shadcn/style.css';
@@ -56,6 +64,7 @@ const schema = BlockNoteSchema.create({
   },
   blockSpecs: {
     ...defaultBlockSpecs,
+    codeBlock: createCodeBlockSpec(codeBlockOptions),
   },
 });
 
@@ -135,6 +144,7 @@ function CustomAIMenu() {
 }
 
 export function DocEditor(props: DocEditorProps) {
+  const { theme } = useTheme();
   const { pageId, doc, provider, remoteUsers = new Map(), remoteCursors = new Map() } = props;
   const user = useUser();
   const t = useTranslations('workspace.wiki');
@@ -238,7 +248,13 @@ export function DocEditor(props: DocEditorProps) {
   }, [editor]);
 
   return (
-    <BlockNoteView editor={editor} theme="light" formattingToolbar={false} slashMenu={false}>
+    <BlockNoteView
+      editor={editor}
+      // @ts-ignore
+      theme={theme || 'light'}
+      formattingToolbar={false}
+      slashMenu={false}
+    >
       <FormattingToolbarWithAI editor={editor} />
       <AIMenuController aiMenu={CustomAIMenu} />
       <SuggestionMenuWithAI editor={editor} />

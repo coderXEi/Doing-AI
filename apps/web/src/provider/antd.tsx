@@ -22,7 +22,6 @@ export default function AntdProvider({ children }: { children: ReactNode }) {
     <AntdRegistry>
       <StyleProvider
         cache={cache}
-        key={theme}
         hashPriority="high"
         transformers={[legacyLogicalPropertiesTransformer]}
       >
