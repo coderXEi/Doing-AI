@@ -43,8 +43,8 @@ interface ChatState {
   sessionAsideCollapsed: boolean;
 
   // Actions - UI
-  toggleChatAsideCollapsed: () => void;
-  toggleSessionAsideCollapsed: () => void;
+  toggleChatAsideCollapsed: (collapsed?: boolean) => void;
+  toggleSessionAsideCollapsed: (collapsed?: boolean) => void;
 }
 
 export const useChatStore = create<ChatState>((set, get) => ({
@@ -202,11 +202,11 @@ export const useChatStore = create<ChatState>((set, get) => ({
     }
   },
 
-  toggleChatAsideCollapsed: () => {
-    set((state) => ({ chatAsideCollapsed: !state.chatAsideCollapsed }));
+  toggleChatAsideCollapsed: (collapsed?: boolean) => {
+    set((state) => ({ chatAsideCollapsed: collapsed ?? !state.chatAsideCollapsed }));
   },
 
-  toggleSessionAsideCollapsed: () => {
-    set((state) => ({ sessionAsideCollapsed: !state.sessionAsideCollapsed }));
+  toggleSessionAsideCollapsed: (collapsed?: boolean) => {
+    set((state) => ({ sessionAsideCollapsed: collapsed ?? !state.sessionAsideCollapsed }));
   },
 }));

@@ -36,6 +36,7 @@ ormlogs.log*
 *.launch
 .settings/
 *.sublime-workspace
+.trae/
 
 # IDE - VSCode
 .vscode/*

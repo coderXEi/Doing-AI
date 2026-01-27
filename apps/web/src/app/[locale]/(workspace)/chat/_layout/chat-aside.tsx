@@ -1,4 +1,4 @@
-import React from 'react';
+import { useState } from 'react';
 import {
   Search,
   Plus,
@@ -13,9 +13,11 @@ import { useTranslations } from 'next-intl';
 import { useChatStore } from '@/stores/chat';
 import { createChat, removeChat } from '@/services/chat';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Collapse } from 'antd';
 import { motion } from 'framer-motion';
 
 const ChatAside = () => {
+  const [showCustomChatsList, setShowCustomChatsList] = useState(true);
   const t = useTranslations('workspace.chat');
   const {
     builtinChats,
@@ -66,18 +68,18 @@ const ChatAside = () => {
 
   return (
     <motion.aside
-      initial={{ width: 280 }}
+      initial={{ width: chatAsideCollapsed ? 0 : 280 }}
       animate={{ width: chatAsideCollapsed ? 0 : 280 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
       className="h-full flex flex-col bg-[#f8f9fa] dark:bg-neutral-900 border-r border-gray-200/60 dark:border-neutral-800 select-none overflow-hidden"
     >
-      <div className="w-70 h-full flex flex-col">
+      <div className="w-70 flex flex-col">
         <div className="p-4 flex items-center justify-between">
           <h1 className="text-lg font-bold text-gray-800 dark:text-neutral-100">
             {t('sidebar.title')}
           </h1>
           <button
-            onClick={toggleChatAsideCollapsed}
+            onClick={() => toggleChatAsideCollapsed()}
             type="button"
             className="p-2.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-lg text-gray-500 dark:text-neutral-400 transition-all active:scale-90"
           >
@@ -99,18 +101,38 @@ const ChatAside = () => {
             </span>
           </div>
         </div>
+      </div>
 
+      <div className="h-full w-70 flex flex-col overflow-y-auto">
         {loading.builtinChat ? (
-          <div className="space-y-3 mt-2">
-            {[1].map((i) => (
-              <div key={i} className="flex items-center gap-3 p-2">
-                <Skeleton className="w-11 h-11 rounded-[10px] shrink-0" />
-                <div className="flex-1 space-y-2">
-                  <Skeleton className="h-4 w-20 rounded" />
-                  <Skeleton className="h-3 w-28 rounded" />
-                </div>
+          <div className="flex-1 px-4 space-y-4">
+            {/* Default Chat Skeleton */}
+            <div className="flex items-center gap-3 p-2">
+              <Skeleton className="w-11 h-11 rounded-2xl shrink-0" />
+              <div className="flex-1 space-y-2">
+                <Skeleton className="h-4 w-24 rounded" />
+                <Skeleton className="h-3 w-32 rounded" />
               </div>
-            ))}
+            </div>
+
+            {/* Custom Chats Title Skeleton */}
+            <div className="flex justify-between px-2 mt-6">
+              <Skeleton className="h-3 w-16 rounded" />
+              <Skeleton className="h-3 w-3 rounded" />
+            </div>
+
+            {/* Custom Chats List Skeleton */}
+            <div className="space-y-3 mt-2">
+              {[1, 2].map((i) => (
+                <div key={i} className="flex items-center gap-3 p-2">
+                  <Skeleton className="w-11 h-11 rounded-[10px] shrink-0" />
+                  <div className="flex-1 space-y-2">
+                    <Skeleton className="h-4 w-20 rounded" />
+                    <Skeleton className="h-3 w-28 rounded" />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         ) : (
           <>
@@ -140,74 +162,89 @@ const ChatAside = () => {
                 </div>
               </div>
             ))}
-          </>
-        )}
-        {/* Custom Chats List */}
-        <div className="flex-1 overflow-y-auto px-2 space-y-4">
-          <div>
-            <div className="flex items-center justify-between px-3 py-1 text-[11px] font-bold text-gray-400 uppercase tracking-widest cursor-pointer group hover:text-gray-600 transition-colors">
-              <span className="flex items-center gap-1.5">
-                {t('sidebar.myAssistants')} <ChevronDown className="w-3 h-3" />
-              </span>
 
-              <Plus
-                onClick={onCreateChat}
-                className="w-4 h-4 text-gray-700 cursor-pointer hover:text-gray-900 transition-colors"
-                strokeWidth={2.5}
-              />
-            </div>
-            {loading.chat ? (
-              <div className="space-y-3 mt-2">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="flex items-center gap-3 p-2">
-                    <Skeleton className="w-11 h-11 rounded-[10px] shrink-0" />
-                    <div className="flex-1 space-y-2">
-                      <Skeleton className="h-4 w-20 rounded" />
-                      <Skeleton className="h-3 w-28 rounded" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="mt-2 space-y-1">
-                {chats.map((chat) => (
-                  <div
-                    key={chat.id}
-                    onClick={() => activateChat(chat.id)}
-                    style={{
-                      borderRadius: 12,
-                    }}
-                    className={`flex items-center gap-3 p-2 cursor-pointer transition-all group ${active.chatId === chat.id ? 'bg-white shadow-md border border-gray-100 ring-1 ring-black/5' : 'hover:bg-gray-200/50'}`}
-                  >
-                    <div className="w-11 h-11 bg-gray-100 rounded-[10px] flex items-center justify-center shadow-inner border border-gray-200/50">
-                      <MessageSquare className="w-5 h-5 text-indigo-500" />
-                    </div>
-                    <div className="flex-1 overflow-hidden">
-                      <div className="flex justify-between items-baseline">
-                        <span className="text-sm font-semibold truncate text-gray-700">
-                          {chat.title || t('sidebar.untitled')}
+            {/* Custom Chats List */}
+            <div className="flex-1 px-2 space-y-4">
+              <Collapse
+                ghost
+                bordered={false}
+                styles={{
+                  header: {
+                    padding: '4px 12px',
+                  },
+                  body: {
+                    padding: 0,
+                  },
+                }}
+                activeKey={showCustomChatsList ? ['customChats'] : []}
+                onChange={() => setShowCustomChatsList((prev) => !prev)}
+                items={[
+                  {
+                    key: 'customChats',
+                    showArrow: false,
+                    label: (
+                      <div className="flex items-center justify-between text-[11px] font-bold text-gray-400 uppercase tracking-widest cursor-pointer group hover:text-gray-600 transition-colors">
+                        <span className="flex items-center gap-1.5">
+                          {t('sidebar.myAssistants')}
+                          <ChevronDown
+                            className={`w-3 h-3 transition-transform duration-200 
+                              ${showCustomChatsList ? '' : '-rotate-90'}`}
+                          />
                         </span>
-                        <button
-                          type="button"
+                        <Plus
                           onClick={(e) => {
                             e.stopPropagation();
-                            onDeleteChat(chat.id);
+                            onCreateChat();
                           }}
-                          className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-100 rounded-lg transition-all"
-                        >
-                          <Trash2 className="w-3.5 h-3.5 text-red-500" />
-                        </button>
+                          className="w-4 h-4 text-gray-700 cursor-pointer hover:text-gray-900 transition-colors"
+                          strokeWidth={2.5}
+                        />
                       </div>
-                      <div className="text-[11px] text-gray-400 truncate mt-0.5">
-                        {chat.description || t('sidebar.customAssistant')}
+                    ),
+                    children: (
+                      <div className="mt-2 space-y-1">
+                        {chats.map((chat) => (
+                          <div
+                            key={chat.id}
+                            onClick={() => activateChat(chat.id)}
+                            className={`flex items-center gap-3 p-2 rounded-[8px] cursor-pointer transition-all group 
+                              ${active?.chatId === chat.id ? 'bg-white shadow-md border border-gray-100 ring-1 ring-black/5' : 'hover:bg-gray-200/50'}`}
+                          >
+                            <div className="w-11 h-11 bg-gray-100 rounded-[10px] flex items-center justify-center shadow-inner border border-gray-200/50">
+                              <MessageSquare className="w-5 h-5 text-indigo-500" />
+                            </div>
+                            <div className="flex-1 overflow-hidden">
+                              <div className="flex justify-between items-baseline">
+                                <span className="text-sm font-semibold truncate text-gray-700">
+                                  {chat.title || t('sidebar.untitled')}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onDeleteChat(chat.id);
+                                  }}
+                                  className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-100 rounded-lg transition-all"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5 text-red-500" />
+                                </button>
+                              </div>
+                              <div className="text-[11px] text-gray-400 truncate mt-0.5">
+                                {chat.description || t('sidebar.customAssistant')}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
+                    ),
+                  },
+                ]}
+              />
+            </div>
+          </>
+        )}
+
+        <div className="flex-1" />
 
         {/* Promo Section */}
         <div className="p-4 mx-3 mb-4 bg-gradient-to-br from-gray-50 dark:from-neutral-800 to-white dark:to-neutral-900 rounded-[12px] border border-gray-200/60 dark:border-neutral-700/60 shadow-sm flex flex-col items-center text-center gap-3">

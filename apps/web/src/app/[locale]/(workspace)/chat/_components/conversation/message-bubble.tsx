@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, memo } from 'react';
 import { Bubble, CodeHighlighter, Mermaid } from '@ant-design/x';
 import { XMarkdown } from '@ant-design/x-markdown';
-import type { ComponentProps, XMarkdownProps } from '@ant-design/x-markdown';
+import type { ComponentProps } from '@ant-design/x-markdown';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
@@ -114,8 +114,7 @@ const AssistantBubble: React.FC<{
   );
 };
 
-/** Main message bubble component */
-export const MessageBubble: React.FC<MessageBubbleProps> = ({
+const MessageBubbleInner: React.FC<MessageBubbleProps> = ({
   role,
   content,
   isStreaming = false,
@@ -141,5 +140,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
   // System messages (optional, usually hidden)
   return null;
 };
+
+export const MessageBubble = memo(MessageBubbleInner);
 
 export default MessageBubble;

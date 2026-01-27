@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import {
   LayoutGrid,
@@ -17,9 +17,11 @@ import { useChatStore } from '@/stores/chat';
 import { createSession } from '@/services/session';
 import { fetchMessages } from '@/services/message';
 
-import MessageList from './_components/conversation/message-list';
+import type { Message } from './_components/conversation/message-v-list';
+import MessageList from './_components/conversation/message-v-list';
 import InputArea from './_components/input-area';
 import { useRunnerChat } from './_hooks/use-runner-chat';
+import { useResponsive } from 'antd-style';
 
 export function isChatDefault(list: any): boolean {
   return list?.config?.isDefault === true;
@@ -42,8 +44,17 @@ const App: React.FC = () => {
     toggleSessionAsideCollapsed,
     loadSessions,
   } = useChatStore();
+
+  const { md = true, lg = true } = useResponsive();
+
+  useEffect(() => {
+    toggleChatAsideCollapsed(!md);
+    toggleSessionAsideCollapsed(!lg);
+  }, [lg, md]);
   const activeChat = [...chats, ...builtinChats].find((chat) => chat.id === active.chatId) || null;
-  const [streaming, setStreaming] = useState<any>({});
+  const [prompt, setPrompt] = useState<Message | null>(null);
+  const [streaming, setStreaming] = useState<Message | null>(null);
+  const prevMessagesLengthRef = React.useRef<number>(0);
 
   const {
     data: messages = [],
@@ -65,30 +76,49 @@ const App: React.FC = () => {
     },
   });
 
-  const uiMessages = useMemo(() => {
-    if (streaming.id) {
-      return [...messages, streaming];
-    }
-    return messages;
-  }, [messages, streaming]);
-
   const { runChat, loading, streamText } = useRunnerChat({
     onStream: (data: any) => {
-      // console.log('🚀 ~ log data ~:', data);
+      // console.log('onStream', data);
+      if (!data?.token) return;
+      setStreaming((prev) => ({
+        ...prev!,
+        content: prev!.content + data?.token || '',
+      }));
     },
-    onFinally: () => {
-      setStreaming({});
-      refetchMessages();
+    onFinally: async () => {
+      await refetchMessages();
+      setStreaming(null);
+      setPrompt(null);
     },
   });
+
+  const uiMessages: Message[] = useMemo(() => {
+    const list: Message[] = [...(messages as any[])];
+
+    if (list.length !== prevMessagesLengthRef.current) {
+      return list;
+    }
+
+    if (prompt?.id) list.push(prompt);
+    if (streaming?.id) list.push(streaming);
+
+    return list;
+  }, [messages, prompt, streaming, loading]);
 
   const sendMessage = async () => {
     const content = inputText.trim();
     if (!content) return;
-    setStreaming({
-      id: new Date().getTime().toString(),
+    prevMessagesLengthRef.current = messages.length;
+    setPrompt({
+      id: 'PROMPT',
       role: 'user',
       content,
+    });
+    setStreaming({
+      id: 'STREAMING',
+      role: 'assistant',
+      isStreaming: true,
+      content: '',
     });
     setInputText('');
     try {
@@ -129,8 +159,8 @@ const App: React.FC = () => {
           {chatAsideCollapsed && (
             <button
               type="button"
-              className="p-2.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-lg text-gray-500 dark:text-neutral-400 transition-all active:scale-90"
-              onClick={toggleChatAsideCollapsed}
+              className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
+              onClick={() => toggleChatAsideCollapsed()}
             >
               <PanelLeftOpen className="size-5" strokeWidth={1.75} />
             </button>
@@ -179,7 +209,7 @@ const App: React.FC = () => {
           <button
             type="button"
             className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
-            onClick={toggleSessionAsideCollapsed}
+            onClick={() => toggleSessionAsideCollapsed()}
           >
             {sessionAsideCollapsed ? (
               <PanelRightOpen className="w-5 h-5" strokeWidth={1.75} />
@@ -200,7 +230,6 @@ const App: React.FC = () => {
       <MessageList
         /** @ts-ignore */
         messages={uiMessages || []}
-        streamingContent={streamText}
         isSendingMessage={loading}
         isLoadingMessages={isLoadingMessages}
       />

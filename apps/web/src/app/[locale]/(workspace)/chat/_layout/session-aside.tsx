@@ -41,7 +41,7 @@ const SessionAside = () => {
 
   return (
     <motion.aside
-      initial={{ width: 260 }}
+      initial={{ width: sessionAsideCollapsed ? 0 : 260 }}
       animate={{ width: sessionAsideCollapsed ? 0 : 260 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
       className="h-full flex flex-col bg-white dark:bg-neutral-900 border-l border-gray-100 dark:border-neutral-800 overflow-hidden flex-shrink-0 select-none"
