@@ -396,7 +396,7 @@ export class UserService {
       os: clientInfo.os,
       permissions,
       roles,
-      token: uuid,
+      token,
       user: userData,
       userId: userData.id,
       userName: userData.userName,
@@ -417,6 +417,7 @@ export class UserService {
     /** 优先去缓存获取 */
 
     const uuid = GenerateUUID();
+    const token = this.createToken({ uuid, userId });
     const oldMetaData = await this.redisService.get(`${CacheEnum.LOGIN_TOKEN_KEY}${uuid}`);
 
     if (oldMetaData) {
@@ -462,6 +463,7 @@ export class UserService {
       permissions,
       roles,
       user: userData,
+      token,
       userId: userData.id,
       userName: userData.userName,
       deptId: userData.deptId,

@@ -113,7 +113,10 @@ export class MainController {
       code: 200,
       permissions: user.permissions,
       roles: user.roles,
-      user: user.user,
+      user: {
+        ...user.user,
+        token: user.token,
+      },
     };
   }
 

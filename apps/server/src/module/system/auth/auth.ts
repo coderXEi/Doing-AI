@@ -6,6 +6,7 @@ import type { BetterAuthOptions } from 'better-auth';
 import { typeormAdapter } from '@jazim/typeorm-better-auth';
 import { createAuthMiddleware } from 'better-auth/api';
 import { dataSource } from 'src/database/data-source';
+import { jwt } from 'better-auth/plugins';
 
 const DEFAULT_ENTITIES = {
   user: 'UserEntity',
@@ -41,8 +42,14 @@ const authOptions: BetterAuthOptions = {
       },
     },
   },
+
   session: {
     modelName: 'auth_session',
+    // cookieCache: {
+    //   enabled: true,
+    //   strategy: 'jwt',
+    //   refreshCache: true,
+    // },
   },
   account: {
     modelName: 'auth_account',
@@ -54,7 +61,22 @@ const authOptions: BetterAuthOptions = {
     process.env.BETTER_AUTH_URL,
     ...(process.env.CORS_ORIGINS?.split(',').map((origin) => origin.trim()) || []),
   ],
-  plugins: [],
+  // plugins: [
+  //   jwt({
+  //     disableSettingJwtHeader: true,
+  //     jwks: {
+  //       disablePrivateKeyEncryption: false,
+  //     },
+  //     jwt: {
+  //       definePayload: ({ user }) => {
+  //         return {
+  //           id: user.id,
+  //           email: user.email,
+  //         };
+  //       },
+  //     },
+  //   }),
+  // ],
   advanced: {
     cookiePrefix: 'doing',
     database: {

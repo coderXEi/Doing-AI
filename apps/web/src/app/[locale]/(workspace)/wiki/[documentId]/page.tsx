@@ -19,10 +19,13 @@ import { DocEditor } from '../_components/editor';
 import { SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
+import { useUser } from '@/provider/workspace';
 
 const Page = () => {
   const t = useTranslations('workspace.wiki');
   const params: any = useParams();
+  const user = useUser();
+
   const documentId = params?.documentId;
 
   const {
@@ -73,7 +76,7 @@ const Page = () => {
 
     // 获取用户认证 token
     const getUserToken = (): string => {
-      const token = localStorage.getItem('token');
+      const token = user.token || localStorage.getItem('token');
       return token || '';
     };
 

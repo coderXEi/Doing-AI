@@ -69,17 +69,19 @@ function extractDocumentId(documentName: string): string | null {
 
               try {
                 // 1. 验证 JWT token
-                const payload = jwtService.verify(token.replace('Bearer ', ''), {
+                const payload: any = jwtService.verify(token.replace('Bearer ', ''), {
                   secret: jwtSecret,
                 });
 
-                if (!payload || !payload.userId) {
+                const userId = payload.id || payload.userId || payload.user?.id;
+
+                if (!payload || !userId) {
                   throw new Error('Invalid token payload');
                 }
 
                 // 2. 从数据库获取用户信息
                 const user = await userRepo.findOne({
-                  where: { id: payload.userId },
+                  where: { id: userId },
                   select: ['id', 'userName', 'nickName', 'email', 'avatar'],
                 });
 
