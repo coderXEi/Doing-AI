@@ -44,13 +44,11 @@ ormlogs.log*
 !.vscode/launch.json
 !.vscode/extensions.json
 
-# dotenv environment variable files
-.env*
+
+# environment variable files
 !.env.example
 /apps/**/.env*
-!/apps/**/.env.example
 prod.yml
-
 
 # temp directory
 .temp
