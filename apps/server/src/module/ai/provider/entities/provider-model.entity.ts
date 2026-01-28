@@ -20,8 +20,8 @@ export class ProviderModelEntity extends BasePrimaryUidEntity {
   })
   public providerId: string;
 
-  @PrimaryColumn({ type: 'int', name: 'user_id', comment: '用户ID | User ID' })
-  public userId: number;
+  @PrimaryColumn({ type: 'varchar', length: 36, name: 'user_id', comment: '用户ID | User ID' })
+  public userId: string;
 
   @Column({
     type: 'varchar',

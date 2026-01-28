@@ -76,6 +76,7 @@ export const useRunnerChat = (options: UseRunnerChatOptions) => {
               ...authHeaders,
               ...(extraHeaders || {}),
             },
+            credentials: 'include',
             body: JSON.stringify(payload),
             signal: abortController.signal,
           },

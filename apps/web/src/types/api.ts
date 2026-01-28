@@ -22,7 +22,7 @@ export interface LoginRes {
 export interface CurrentUserRes {
   user: {
     id: string;
-    userId: number;
+    userId: string;
     userName: string;
     nickName: string;
     email: string;

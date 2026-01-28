@@ -24,8 +24,8 @@ export class AccountEntity {
   @Column('text', { comment: '提供商ID | Provider ID' })
   providerId!: string;
 
-  @Column('int', { comment: '用户ID | User ID' })
-  userId!: number;
+  @Column({ type: 'varchar', length: 36, name: 'user_id', comment: '用户ID | User ID' })
+  userId!: string;
 
   @Column('text', { nullable: true, comment: '访问令牌 | Access Token' })
   accessToken?: string | null;

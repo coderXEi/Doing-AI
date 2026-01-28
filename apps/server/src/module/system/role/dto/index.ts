@@ -133,8 +133,8 @@ export class AuthUserCancelDto {
   @ApiProperty({
     required: true,
   })
-  @IsNumber()
-  userId: number;
+  @IsString()
+  userId: string;
 }
 
 export class AuthUserCancelAllDto {

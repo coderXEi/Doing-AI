@@ -2,7 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ResultData } from 'src/common/utils/result';
-import { ChatEntity, ChatConfig, CHAT_SOURCE } from './entities/chat.entity';
+import { ChatAgentEntity, ChatConfig, CHAT_SOURCE } from './entities/chat.entity';
 
 import { SessionEntity } from 'src/module/ai/session/entities/session.entity';
 import { MessageEntity } from 'src/module/ai/message/entities/message.entity';
@@ -11,8 +11,8 @@ import { CreateChatDto, ListChatDto, UpdateChatDto } from './dto';
 @Injectable()
 export class ChatService {
   constructor(
-    @InjectRepository(ChatEntity)
-    private readonly chatRepo: Repository<ChatEntity>,
+    @InjectRepository(ChatAgentEntity)
+    private readonly chatRepo: Repository<ChatAgentEntity>,
     @InjectRepository(SessionEntity)
     private readonly sessionRepo: Repository<SessionEntity>,
     @InjectRepository(MessageEntity)

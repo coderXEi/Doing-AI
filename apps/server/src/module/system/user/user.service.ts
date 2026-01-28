@@ -203,7 +203,7 @@ export class UserService {
   }
 
   @Cacheable(CacheEnum.SYS_USER_KEY, '{userId}')
-  async findOne(userId: number) {
+  async findOne(userId: string) {
     const data = await this.userRepo.findOne({
       where: {
         delFlag: '0',
@@ -256,9 +256,9 @@ export class UserService {
    * @returns ResultData
    */
   @CacheEvict(CacheEnum.SYS_USER_KEY, '{updateUserDto.userId}')
-  async update(updateUserDto: UpdateUserDto, userId: number) {
+  async update(updateUserDto: UpdateUserDto, userId: string) {
     // Cannot modify super admin
-    if (updateUserDto.userId === 1) throw new BadRequestException('非法操作！'); // "Illegal operation!"
+    if (updateUserDto.userId === SYS_USER_TYPE.SYS) throw new BadRequestException('非法操作！'); // "Illegal operation!"
 
     // TODO: Filter out super admin role assignment
     updateUserDto.roleIds = updateUserDto.roleIds.filter((v) => v != 1);
@@ -328,7 +328,7 @@ export class UserService {
   }
 
   @CacheEvict(CacheEnum.SYS_USER_KEY, '{userId}')
-  clearCacheByUserId(userId: number) {
+  clearCacheByUserId(userId: string) {
     return userId;
   }
 
@@ -413,7 +413,7 @@ export class UserService {
     );
   }
 
-  async getFullInfo(userId: number) {
+  async getFullInfo(userId: string) {
     /** 优先去缓存获取 */
 
     const uuid = GenerateUUID();
@@ -475,7 +475,7 @@ export class UserService {
   /**
    * Refresh user roles and permissions stored in Redis
    */
-  async updateRedisUserRolesAndPermissions(uuid: string, userId: number) {
+  async updateRedisUserRolesAndPermissions(uuid: string, userId: string) {
     const userData = await this.getUserinfo(userId);
 
     const permissions = await this.getUserPermissions(userId);
@@ -512,7 +512,7 @@ export class UserService {
    * @param userIds list of user IDs
    * @returns unique role IDs
    */
-  async getRoleIds(userIds: Array<number>) {
+  async getRoleIds(userIds: Array<string>) {
     const roleList = await this.sysUserWithRoleEntityRep.find({
       where: {
         userId: In(userIds),
@@ -528,7 +528,7 @@ export class UserService {
    * @param userId user ID
    * @returns permission array
    */
-  async getUserPermissions(userId: number) {
+  async getUserPermissions(userId: string) {
     // Super admin has all permissions (optionally uncomment)
     // if (userId === 1) {
     //   return ['*:*:*'];
@@ -545,7 +545,7 @@ export class UserService {
    * Get full user information including department, roles, and posts
    */
   async getUserinfo(
-    userId: number,
+    userId: string,
   ): Promise<
     { dept: SysDeptEntity; roles: Array<SysRoleEntity>; posts: Array<SysPostEntity> } & UserEntity
   > {
@@ -624,7 +624,7 @@ export class UserService {
    * @param payload data claims to encode
    * @returns signed JWT string
    */
-  createToken(payload: { uuid: string; userId: number }): string {
+  createToken(payload: { uuid: string; userId: string }): string {
     const accessToken = this.jwtService.sign(payload);
     return accessToken;
   }
@@ -651,7 +651,7 @@ export class UserService {
    * @returns ResultData
    */
   async resetPwd(body: ResetPwdDto) {
-    if (body.userId === 1) {
+    if (body.userId === SYS_USER_TYPE.SYS) {
       return ResultData.fail(500, '系统用户不能重置密码'); // "System user password cannot be reset"
     }
     if (body.password) {
@@ -673,7 +673,9 @@ export class UserService {
    * @param ids user IDs to delete
    * @returns ResultData
    */
-  async remove(ids: number[]) {
+  async remove(ids: string[]) {
+    console.log('🚀 ~ log ids ~:', ids);
+
     // Skip deletion of system role users
     const data = await this.userRepo.update(
       { id: In(ids), userType: Not(SYS_USER_TYPE.SYS) },
@@ -689,7 +691,7 @@ export class UserService {
    * @param id
    * @returns
    */
-  async authRole(userId: number) {
+  async authRole(userId: string) {
     const allRoles = await this.roleService.findRoles({
       where: {
         delFlag: '0',

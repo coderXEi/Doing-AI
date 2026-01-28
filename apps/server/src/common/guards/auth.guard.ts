@@ -68,7 +68,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
 
     if (session?.user?.id) {
       request.session = session;
-      const fullInfo: any = await this.userService.getFullInfo(+session?.user.id);
+      const fullInfo: any = await this.userService.getFullInfo(session?.user.id);
       request.user = {
         ...fullInfo,
         user: {

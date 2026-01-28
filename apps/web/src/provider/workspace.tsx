@@ -17,7 +17,7 @@ export const { signIn, signOut, signUp, useSession } = authClient;
 
 interface User {
   id: string;
-  userId: number;
+  userId: string;
   userName: string;
   nickName: string;
   email: string;

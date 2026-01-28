@@ -20,6 +20,13 @@ async function bootstrap() {
     bodyParser: false,
   });
 
+  app.enableCors({
+    credentials: true,
+    origin: String(process.env.CORS_ORIGINS)
+      ?.split(',')
+      .map((origin) => origin.trim()),
+  });
+
   // Configure WebSocket adapter
   app.useWebSocketAdapter(new WsAdapter(app));
 

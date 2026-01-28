@@ -17,7 +17,7 @@ import ProviderModels from './models/index';
 @Injectable()
 export class ProviderService {
   private readonly logger = new Logger(ProviderService.name);
-  private readonly defaultUserId = 1;
+  private readonly defaultUserId = '1';
 
   constructor(
     @InjectRepository(ProviderEntity)
@@ -27,12 +27,6 @@ export class ProviderService {
     private readonly dataSource: DataSource,
     private readonly httpService: HttpService,
   ) {}
-
-  private resolveUserId(input?: unknown): number {
-    const n = Number(input);
-    if (Number.isFinite(n) && n > 0) return n;
-    return this.defaultUserId;
-  }
 
   private normalizeProviderId(raw: string): string {
     return raw
@@ -49,7 +43,7 @@ export class ProviderService {
       .andWhere('p.user_id = :userId', { userId });
   }
 
-  private async mustFindProvider(provider: string, userId: number): Promise<ProviderEntity> {
+  private async mustFindProvider(provider: string, userId: string): Promise<ProviderEntity> {
     const found = await this.providerRepo.findOne({
       where: { provider, userId, delFlag: '0' as any },
     });
@@ -64,7 +58,7 @@ export class ProviderService {
   }
 
   async createProvider(provider: Partial<ProviderEntity>) {
-    const userId = this.resolveUserId((provider as any).userId);
+    const userId = provider.userId;
     (provider as any).userId = userId;
 
     // ensure provider identifier exists
@@ -112,7 +106,7 @@ export class ProviderService {
    * @returns Paginated providers
    */
   async findAll({ page = 1, pageSize = 20, name, enabled, userId }: any) {
-    const uid = this.resolveUserId(userId);
+    const uid = userId;
     const qb = this.baseProviderQb(uid);
 
     if (name) qb.andWhere('p.name ILIKE :name', { name: `%${name}%` });
@@ -140,8 +134,8 @@ export class ProviderService {
    * @param userId - User id (optional)
    * @returns Provider data
    */
-  async findOneByProvider(provider: string, userId?: number) {
-    const uid = this.resolveUserId(userId);
+  async findOneByProvider(provider: string, userId?: string) {
+    const uid = userId;
     const found = await this.mustFindProvider(provider, uid);
     return ResultData.ok(found);
   }
@@ -153,10 +147,9 @@ export class ProviderService {
    * @param userId - User id (optional)
    * @returns Provider data
    */
-  async findOneById(id: string, userId?: number) {
-    const uid = this.resolveUserId(userId);
+  async findOneById(id: string, userId?: string) {
     const found = await this.providerRepo.findOne({
-      where: { id, userId: uid, delFlag: '0' as any },
+      where: { id, userId, delFlag: '0' as any },
     });
     if (!found) throw new NotFoundException('Provider not found');
     return ResultData.ok(found);
@@ -191,13 +184,12 @@ export class ProviderService {
    * @param userId - User id (optional)
    * @returns Success status
    */
-  async deleteProvider(provider: string, userId?: number) {
-    const uid = this.resolveUserId(userId);
-    const found = await this.mustFindProvider(provider, uid);
+  async deleteProvider(provider: string, userId?: string) {
+    const found = await this.mustFindProvider(provider, userId);
     this.assertMutable(found);
 
     await this.providerRepo.update(
-      { provider, userId: uid } as any,
+      { provider, userId } as any,
       { delFlag: '1', status: '1' } as any,
     );
     return ResultData.ok({ success: true });
@@ -211,7 +203,7 @@ export class ProviderService {
    * @param updatedBy - User id who updates (optional)
    * @returns Updated provider
    */
-  async toggleProvider(provider: string, isEnabled: boolean, updatedBy?: number) {
+  async toggleProvider(provider: string, isEnabled: boolean, updatedBy?: string) {
     const uid = this.defaultUserId;
     const found = await this.mustFindProvider(provider, uid);
     this.assertMutable(found);
@@ -242,7 +234,7 @@ export class ProviderService {
    * @param userId - User id (optional)
    * @returns Import result with imported count
    */
-  async syncModels(providerId: string, userId?: number) {
+  async syncModels(providerId: string, userId?: string) {
     const cfg = ProviderModels[providerId];
     if (!cfg) throw new BadRequestException('Provider models configuration not found');
 
@@ -261,13 +253,12 @@ export class ProviderService {
       const list = Array.isArray(raw) ? raw : (raw?.data ?? []);
       if (!Array.isArray(list)) throw new BadRequestException('Invalid models payload');
 
-      const uid = this.resolveUserId(userId);
       const incoming = list
         .map((m: any) => ({
           providerId,
           displayName: m.displayName || m.id || m.name,
           modelId: m.id || m.name,
-          userId: uid,
+          userId,
           organization: m.organization || providerId,
           description: m.description ?? '',
           enabled: true,
@@ -293,7 +284,7 @@ export class ProviderService {
 
       // 幂等：过滤已存在的 modelId
       const existing = await this.modelRepo.find({
-        where: { providerId, userId: uid } as any,
+        where: { providerId, userId } as any,
         select: ['modelId'] as any,
       });
       const existingSet = new Set(existing.map((e) => e.modelId));

@@ -30,8 +30,8 @@ export class CreateProviderDto {
 
   @ApiProperty({ description: '用户 ID（admin 场景下可指定）', required: false, example: 1 })
   @IsOptional()
-  @IsNumber()
-  userId?: number;
+  @IsString()
+  userId?: string;
 
   // @ApiProperty({
   //   description: '服务商类型',
@@ -109,8 +109,8 @@ export class UpdateProviderDto {
 
   @ApiProperty({ description: '用户 ID（admin 场景下可指定）', required: false })
   @IsOptional()
-  @IsNumber()
-  userId?: number;
+  @IsString()
+  userId?: string;
 
   @ApiProperty({ description: 'logo 链接', required: false })
   @IsOptional()
@@ -160,8 +160,8 @@ export class ToggleProviderDto {
 
   @ApiProperty({ description: '用户 ID（admin 场景下可指定）', required: false })
   @IsOptional()
-  @IsNumber()
-  userId?: number;
+  @IsString()
+  userId?: string;
 }
 
 export class ProviderModelDto {
@@ -189,8 +189,8 @@ export class SyncProviderModelsDto {
 
   @ApiProperty({ description: '用户 ID（admin 场景下可指定）', required: false })
   @IsOptional()
-  @IsNumber()
-  userId?: number;
+  @IsString()
+  userId?: string;
 
   // @ApiProperty({ description: '模型列表', type: 'array', required: true })
   // @IsArray()

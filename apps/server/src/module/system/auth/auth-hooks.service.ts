@@ -28,7 +28,7 @@ export class AuthHooksService {
    * @param userId 用户 ID
    * @param clientInfo 客户端信息
    */
-  async handleAuthSuccess(userId: number, clientInfo?: any) {
+  async handleAuthSuccess(userId: string, clientInfo?: any) {
     try {
       const uuid = GenerateUUID();
       const token = this.jwtService.sign({ uuid, userId });

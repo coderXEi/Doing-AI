@@ -59,6 +59,7 @@ export class DocumentController {
   @Get('/list')
   @RequirePermission('ability:notice:list')
   async findAll(@Query() query: ListDocumentDto) {
+    console.log('🚀 ~ log query ~:', query);
     try {
       return await this.documentService.findAll(query);
     } catch (error) {
@@ -76,8 +77,8 @@ export class DocumentController {
   @Get('/trash')
   async findDeleted(@User() user: UserDto) {
     try {
-      const userId = user?.user?.id || user?.userId || user;
-      return await this.documentService.findDeletedDocuments(+userId);
+      const userId = (user?.user?.id || user?.userId || user) as string;
+      return await this.documentService.findDeletedDocuments(userId);
     } catch (error) {
       throw new HttpException('Failed to get deleted documents', HttpStatus.INTERNAL_SERVER_ERROR);
     }
@@ -93,8 +94,8 @@ export class DocumentController {
   @Get()
   async findByOwner(@User() user: UserDto) {
     try {
-      const userId = user?.user?.id || user?.userId || user;
-      return await this.documentService.findAllByOwner(+userId);
+      const userId = (user?.user?.id || user?.userId || user) as string;
+      return await this.documentService.findAllByOwner(userId);
     } catch (error) {
       throw new HttpException('Failed to get documents by owner', HttpStatus.INTERNAL_SERVER_ERROR);
     }
@@ -112,8 +113,8 @@ export class DocumentController {
   @Post()
   async create(@Body() data: CreateDocumentDto, @User() user: UserDto) {
     try {
-      const ownerId = user?.user?.id || user?.userId || user;
-      const payload: any = { ...data, ownerId };
+      const userId = user?.user?.id || user?.userId || user;
+      const payload: any = { ...data, userId };
       return await this.documentService.createDocument(payload);
     } catch (error) {
       if (error instanceof BadRequestException) {

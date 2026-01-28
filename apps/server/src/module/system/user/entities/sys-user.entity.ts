@@ -1,15 +1,12 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity } from 'typeorm';
 import { Exclude } from 'class-transformer';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 import { SYS_USER_TYPE } from 'src/common/constant/index';
 
 @Entity('sys_user', {
   comment: '用户信息表',
 })
-export class UserEntity extends BaseEntity {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'user_id', comment: '用户ID' })
-  public id!: number;
-
+export class UserEntity extends BasePrimaryUidEntity {
   @Column({ type: 'int', name: 'dept_id', default: null, comment: '部门ID' })
   public deptId: number;
 

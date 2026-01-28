@@ -126,7 +126,7 @@ export class MainController {
   @Get('/getRouters')
   getRouters(@User() user: UserDto) {
     const userId = user.user.id.toString();
-    return this.mainService.getRouters(+userId);
+    return this.mainService.getRouters(userId);
   }
 
   // @ApiOperation({

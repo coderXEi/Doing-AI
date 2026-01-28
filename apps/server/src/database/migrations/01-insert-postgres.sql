@@ -357,8 +357,8 @@ INSERT INTO public.sys_role_menu (role_id, menu_id) VALUES ('2', '1060');
 --
 
 -- Converted COPY block for table public.sys_user
-INSERT INTO public.sys_user (user_id, dept_id, user_name, nick_name, user_type, email, phonenumber, sex, password, status, del_flag, login_ip, create_by, create_time, update_by, update_time, remark, avatar, login_date) VALUES ('1', '103', 'admin', 'Doing', '0', 'ry@163.com', '15888888888', '1', '$2b$10$d4Z9Iq.v9J4pjX55I9mzRuPHsOMKLupOqxlb/UfbD9oYsYxd5ezeS', '0', '0', '127.0.0.1', 'admin', '2025-02-28 16:52:10', '', NULL, '管理员', '', NULL);
-INSERT INTO public.sys_user (user_id, dept_id, user_name, nick_name, user_type, email, phonenumber, sex, password, status, del_flag, login_ip, create_by, create_time, update_by, update_time, remark, avatar, login_date) VALUES ('2', '105', 'meet', '遇见', '0', 'admin@doing.com', '15666666666', '1', '$2b$10$d4Z9Iq.v9J4pjX55I9mzRuPHsOMKLupOqxlb/UfbD9oYsYxd5ezeS', '0', '0', '127.0.0.1', 'admin', '2025-02-28 16:52:10', '', NULL, '测试员', '', NULL);
+INSERT INTO public.sys_user (id, dept_id, user_name, nick_name, user_type, email, phonenumber, sex, password, status, del_flag, login_ip, create_by, create_time, update_by, update_time, remark, avatar, login_date) VALUES ('c7b9c2e4-4d1a-4f3e-9a9f-2f8b2e3c6d91', '103', 'admin', 'Doing', '00', 'ry@163.com', '15888888888', '1', '$2b$10$d4Z9Iq.v9J4pjX55I9mzRuPHsOMKLupOqxlb/UfbD9oYsYxd5ezeS', '0', '0', '127.0.0.1', 'admin', '2025-02-28 16:52:10', '', NULL, '管理员', '', NULL);
+INSERT INTO public.sys_user (id, dept_id, user_name, nick_name, user_type, email, phonenumber, sex, password, status, del_flag, login_ip, create_by, create_time, update_by, update_time, remark, avatar, login_date) VALUES ('5a2e8f10-9c7d-4e91-bb2c-6a1e3d4f0b88', '105', 'meet', '遇见', '10', 'admin@doing.com', '15666666666', '1', '$2b$10$d4Z9Iq.v9J4pjX55I9mzRuPHsOMKLupOqxlb/UfbD9oYsYxd5ezeS', '0', '0', '127.0.0.1', 'admin', '2025-02-28 16:52:10', '', NULL, '测试员', '', NULL);
 
 
 
@@ -367,8 +367,8 @@ INSERT INTO public.sys_user (user_id, dept_id, user_name, nick_name, user_type, 
 --
 
 -- Converted COPY block for table public.sys_user_post
-INSERT INTO public.sys_user_post (user_id, post_id) VALUES ('1', '1');
-INSERT INTO public.sys_user_post (user_id, post_id) VALUES ('2', '2');
+INSERT INTO public.sys_user_post (user_id, post_id) VALUES ('c7b9c2e4-4d1a-4f3e-9a9f-2f8b2e3c6d91', '1');
+INSERT INTO public.sys_user_post (user_id, post_id) VALUES ('5a2e8f10-9c7d-4e91-bb2c-6a1e3d4f0b88', '2');
 
 
 
@@ -377,8 +377,8 @@ INSERT INTO public.sys_user_post (user_id, post_id) VALUES ('2', '2');
 --
 
 -- Converted COPY block for table public.sys_user_role
-INSERT INTO public.sys_user_role (user_id, role_id) VALUES ('1', '1');
-INSERT INTO public.sys_user_role (user_id, role_id) VALUES ('2', '2');
+INSERT INTO public.sys_user_role (user_id, role_id) VALUES ('c7b9c2e4-4d1a-4f3e-9a9f-2f8b2e3c6d91', '1');
+INSERT INTO public.sys_user_role (user_id, role_id) VALUES ('5a2e8f10-9c7d-4e91-bb2c-6a1e3d4f0b88', '2');
 
 
 

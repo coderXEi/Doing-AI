@@ -50,13 +50,13 @@ export class DocumentService {
    */
   async _checkDocumentPermission(
     id: string,
-    userId: number,
+    userId: string,
     permission: DocumentPermission = DocumentPermission.VIEW,
   ): Promise<PermissionCheckResult> {
     // 1. 查找文档
     const document = await this.documentRepo.findOne({
       where: { id },
-      select: ['id', 'ownerId', 'title', 'delFlag'],
+      select: ['id', 'userId', 'title', 'delFlag'],
     });
 
     // 文档不存在
@@ -80,7 +80,7 @@ export class DocumentService {
     // 目前使用简单的所有者模式：
     // - 所有者拥有所有权限
     // - 非所有者暂时没有任何权限（后续可扩展为分享、协作者等）
-    const isOwner = document.ownerId === userId;
+    const isOwner = document.userId === userId;
 
     if (isOwner) {
       return {
@@ -114,7 +114,7 @@ export class DocumentService {
    */
   async validateDocumentPermission(
     id: string,
-    userId: number,
+    userId: string,
     permission: DocumentPermission = DocumentPermission.VIEW,
   ): Promise<DocumentEntity> {
     const result = await this._checkDocumentPermission(id, userId, permission);
@@ -210,11 +210,11 @@ export class DocumentService {
   /**
    * @description Find documents by owner
    * @descCN 根据所有者查找文档
-   * @param ownerId - Owner ID
+   * @param userId - userId ID
    * @returns Documents list
    */
-  async findAllByOwner(ownerId: number) {
-    const docs = await this.documentRepo.find({ where: { ownerId, delFlag: '0' } });
+  async findAllByOwner(userId: string) {
+    const docs = await this.documentRepo.find({ where: { userId, delFlag: '0' } });
     return ResultData.ok(docs);
   }
 
@@ -337,12 +337,12 @@ export class DocumentService {
   /**
    * @description Get deleted documents list
    * @descCN 获取已删除的文档列表
-   * @param ownerId - Owner ID
+   * @param userId - userId ID
    * @returns Deleted documents list
    */
-  async findDeletedDocuments(ownerId: number) {
+  async findDeletedDocuments(userId: string) {
     const docs = await this.documentRepo.find({
-      where: { ownerId, delFlag: '1' },
+      where: { userId, delFlag: '1' },
     });
     return ResultData.ok(docs);
   }

@@ -20,8 +20,8 @@ export class DocumentEntity extends BasePrimaryUidEntity {
   })
   public type: DocumentType;
 
-  @Column({ type: 'int', name: 'owner_id', comment: '所有者ID | Owner ID' })
-  public ownerId: number;
+  @Column({ type: 'varchar', length: 36, name: 'user_id', comment: '用户所有者ID | User ID' })
+  public userId: string;
 
   @Column({
     type: 'int',

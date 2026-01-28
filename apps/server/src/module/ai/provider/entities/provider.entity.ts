@@ -17,8 +17,8 @@ export class ProviderEntity extends BasePrimaryUidEntity {
   })
   public provider: string;
 
-  @Column({ type: 'int', name: 'user_id', comment: '用户ID | User ID' })
-  public userId: number;
+  @Column({ type: 'varchar', length: 36, name: 'user_id', comment: '用户ID | User ID' })
+  public userId: string;
 
   @Column({ type: 'text', name: 'name', comment: '提供商名称 | Provider Name' })
   public name: string;

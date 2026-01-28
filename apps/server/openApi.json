@@ -6209,7 +6209,7 @@
         "type": "object",
         "properties": {
           "userId": {
-            "type": "number"
+            "type": "string"
           },
           "status": {
             "type": "string"
@@ -6271,7 +6271,7 @@
             "type": "number"
           },
           "userId": {
-            "type": "number"
+            "type": "string"
           }
         },
         "required": [
@@ -6471,7 +6471,7 @@
             "type": "number"
           },
           "userId": {
-            "type": "number"
+            "type": "string"
           }
         },
         "required": [
@@ -6482,7 +6482,7 @@
         "type": "object",
         "properties": {
           "userId": {
-            "type": "number"
+            "type": "string"
           },
           "password": {
             "type": "string"
@@ -6747,7 +6747,7 @@
             "example": "openai"
           },
           "userId": {
-            "type": "number",
+            "type": "string",
             "description": "用户 ID（admin 场景下可指定）",
             "example": 1
           },
@@ -6815,7 +6815,7 @@
             "description": "服务商描述"
           },
           "userId": {
-            "type": "number",
+            "type": "string",
             "description": "用户 ID（admin 场景下可指定）"
           },
           "logo": {
@@ -6864,7 +6864,7 @@
             "description": "是否启用"
           },
           "userId": {
-            "type": "number",
+            "type": "string",
             "description": "用户 ID（admin 场景下可指定）"
           }
         },
@@ -6880,7 +6880,7 @@
             "description": "服务商 providerId"
           },
           "userId": {
-            "type": "number",
+            "type": "string",
             "description": "用户 ID（admin 场景下可指定）"
           }
         },

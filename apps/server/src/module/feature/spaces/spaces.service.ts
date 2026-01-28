@@ -41,11 +41,11 @@ export class SpacesService {
   /**
    * @description Find all spaces owned by a user
    * @descCN 查找用户拥有的所有空间
-   * @param ownerId - User ID
+   * @param userId - User ID
    * @returns Spaces list
    */
-  async findSpacesByOwner(ownerId: number) {
-    const spaces = await this.spaceRepo.find({ where: { ownerId } });
+  async findSpacesByOwner(userId: string) {
+    const spaces = await this.spaceRepo.find({ where: { userId } });
     return ResultData.ok(spaces);
   }
 
@@ -81,7 +81,7 @@ export class SpacesService {
    * @param role - Member role
    * @returns Added member
    */
-  async addMember(spaceId: number, userId: number, role = 0) {
+  async addMember(spaceId: number, userId: string, role = 0) {
     const member = this.spaceMemberRepo.create({ spaceId, userId, role });
     const saved = await this.spaceMemberRepo.save(member);
     return ResultData.ok(saved);
@@ -105,7 +105,7 @@ export class SpacesService {
    * @param userId - User ID
    * @returns Remove result
    */
-  async removeMember(spaceId: number, userId: number) {
+  async removeMember(spaceId: number, userId: string) {
     const result = await this.spaceMemberRepo.delete({ spaceId, userId });
     return ResultData.ok(result);
   }
@@ -116,7 +116,7 @@ export class SpacesService {
    * @param userId - User ID
    * @returns Spaces list
    */
-  async getUserSpaces(userId: number) {
+  async getUserSpaces(userId: string) {
     const memberships = await this.spaceMemberRepo.find({ where: { userId } });
     const spaceIds = memberships.map((m) => m.spaceId);
     if (spaceIds.length === 0) return ResultData.ok([]);

@@ -43,6 +43,6 @@ export class SpaceEntity extends BasePrimaryUidEntity {
   @Column({ type: 'boolean', default: false, name: 'is_public', comment: '是否公开 | Is Public' })
   public isPublic: boolean;
 
-  @Column({ type: 'int', name: 'owner_id', comment: '所有者ID | Owner ID' })
-  public ownerId: number;
+  @Column({ type: 'varchar', length: 36, name: 'user_id', comment: '用户所有者ID | User ID' })
+  public userId: string;
 }

@@ -69,7 +69,7 @@ declare namespace Document {
     /** 文档类型 */
     type: DocumentType;
     /** 所有者ID */
-    ownerId: number;
+    userId: string;
     /** 父文档ID */
     parentId: number | null;
     /** 子文档ID列表 */

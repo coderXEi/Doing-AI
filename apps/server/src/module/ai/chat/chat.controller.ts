@@ -7,14 +7,12 @@ import {
   Post,
   Put,
   Query,
-  UseGuards,
   HttpException,
   HttpStatus,
   NotFoundException,
   BadRequestException,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { User, UserDto } from 'src/module/system/user/user.decorator';
 import { ChatService } from './chat.service';
 import { CreateChatDto, ListChatDto, UpdateChatDto } from './dto';

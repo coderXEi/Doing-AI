@@ -70,7 +70,7 @@ export class MainService {
   /**
    * Retrieve dynamic route menus for a user
    */
-  async getRouters(userId: number) {
+  async getRouters(userId: string) {
     const menus = await this.menuService.getMenuListByUserId(userId);
     return ResultData.ok(menus);
   }

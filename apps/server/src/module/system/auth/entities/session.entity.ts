@@ -30,6 +30,6 @@ export class SessionEntity {
   @Column('text', { nullable: true, comment: '用户代理 | User Agent' })
   userAgent?: string | null;
 
-  @Column('int', { comment: '用户ID | User ID' })
-  userId!: number;
+  @Column({ type: 'varchar', length: 36, name: 'user_id', comment: '用户ID | User ID' })
+  userId!: string;
 }

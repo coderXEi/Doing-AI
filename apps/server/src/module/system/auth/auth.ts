@@ -91,6 +91,7 @@ const authOptions: BetterAuthOptions = {
       create: {
         before: async (user) => {
           const { id, ...rest } = user;
+
           const { createdAt, updatedAt, name, userName, image } = rest;
           const account = {
             ...rest,

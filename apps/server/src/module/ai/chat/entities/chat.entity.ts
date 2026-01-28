@@ -26,8 +26,8 @@ export enum CHAT_SOURCE {
  * Chat groups table for multi-agent conversations
  * Allows multiple agents to participate in a single chat session
  */
-@Entity('ai_chat', { comment: 'AI 聊天表 | AI Chat Groups Table' })
-export class ChatEntity extends BasePrimaryUidEntity {
+@Entity('ai_chat_agent', { comment: 'AI 聊天助手表 | AI Chat Groups Table' })
+export class ChatAgentEntity extends BasePrimaryUidEntity {
   @Column({ type: 'text', name: 'title', nullable: true, comment: 'Chat Group Title | 聊天标题' })
   title: string | null;
 
@@ -70,43 +70,3 @@ export class ChatEntity extends BasePrimaryUidEntity {
   })
   pinned: boolean;
 }
-
-// @Entity('ai_chat_agent', { comment: 'Chat Group Agents | 聊天代理关联表' })
-// @Index('ai_chat_agent_chat_id_agent_id_unique', ['chatGroupId', 'agentId'], {
-//   unique: true,
-// })
-// @Index('ai_chat_agent_user_id_idx', ['userId'])
-// export class ChatGroupAgentEntity {
-//   @PrimaryColumn({ type: 'text', name: 'chat_id', comment: 'Chat Group ID | 聊天ID' })
-//   chatGroupId: string;
-
-//   @PrimaryColumn({ type: 'text', name: 'agent_id', comment: 'Agent ID | 代理ID' })
-//   agentId: string;
-
-//   @Column({ type: 'text', name: 'user_id', comment: 'User ID | 用户ID' })
-//   userId: string;
-
-//   @Column({
-//     type: 'boolean',
-//     name: 'enabled',
-//     default: true,
-//     comment: 'Is Enabled | 是否启用',
-//   })
-//   enabled: boolean;
-
-//   @Column({
-//     type: 'integer',
-//     name: 'order',
-//     default: 0,
-//     comment: 'Display Order | 显示顺序',
-//   })
-//   order: number;
-
-//   @Column({
-//     type: 'text',
-//     name: 'role',
-//     default: 'participant',
-//     comment: 'Role in Group | 组内角色',
-//   })
-//   role: string;
-// }
