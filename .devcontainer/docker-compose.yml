@@ -1,4 +1,4 @@
-name: doing-p
+name: doing
 services:
   postgresql:
     image: pgvector/pgvector:pg16

@@ -63,3 +63,9 @@ pids
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+
+# docker
+.devcontainer
+!.devcontainer/docker-compose.yml
+!.devcontainer/devcontainer.json
