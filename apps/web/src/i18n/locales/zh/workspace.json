@@ -31,6 +31,7 @@
       "inputPlaceholder": "输入聊天内容，按 ⌘ ↵ 发送...",
       "usage": "使用 {count}",
       "assistantName": "Do",
+      "scrollToBottom": "跳转到最新",
       "sidebar": {
         "title": "Super Agent",
         "searchPlaceholder": "搜索助手...",

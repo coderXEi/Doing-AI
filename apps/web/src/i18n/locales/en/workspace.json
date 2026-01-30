@@ -31,6 +31,7 @@
       "inputPlaceholder": "Type a message, press ⌘ ↵ to send...",
       "usage": "Usage {count}",
       "assistantName": "Do",
+      "scrollToBottom": "Jump to latest",
       "sidebar": {
         "title": "Super Agent",
         "searchPlaceholder": "Search assistants...",

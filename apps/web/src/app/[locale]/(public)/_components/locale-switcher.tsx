@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/routing';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { IconLanguage } from '@tabler/icons-react';
 import { useState } from 'react';
 

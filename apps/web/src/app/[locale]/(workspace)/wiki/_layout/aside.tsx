@@ -215,7 +215,7 @@ export function Aside() {
   ];
 
   return (
-    <div className="w-64 h-screen bg-white dark:bg-neutral-900 border-r border-neutral-200 dark:border-neutral-800 flex flex-col">
+    <div className="w-64 h-screen bg-white dark:bg-neutral-900 flex flex-col">
       <div className="p-3 pb-3">
         <div className="flex items-center pb-4 border-b border-neutral-200 dark:border-neutral-800 justify-between">
           <div className="flex items-center gap-2">

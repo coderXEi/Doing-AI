@@ -17,11 +17,10 @@ import { useChatStore } from '@/stores/chat';
 import { createSession } from '@/services/session';
 import { fetchMessages } from '@/services/message';
 
-import type { Message } from './_components/conversation/message-v-list';
-import MessageList from './_components/conversation/message-v-list';
+import type { Message } from './_components/conversation/list';
+import MessageList from './_components/conversation/list';
 import InputArea from './_components/input-area';
 import { useRunnerChat } from './_hooks/use-runner-chat';
-import { useResponsive } from 'antd-style';
 
 export function isChatDefault(list: any): boolean {
   return list?.config?.isDefault === true;
@@ -40,17 +39,9 @@ const App: React.FC = () => {
     builtinChats,
     active,
     updateActive,
-    toggleChatAsideCollapsed,
-    toggleSessionAsideCollapsed,
     loadSessions,
   } = useChatStore();
 
-  const { md = true, lg = true } = useResponsive();
-
-  useEffect(() => {
-    toggleChatAsideCollapsed(!md);
-    toggleSessionAsideCollapsed(!lg);
-  }, [lg, md]);
   const activeChat = [...chats, ...builtinChats].find((chat) => chat.id === active.chatId) || null;
   const [prompt, setPrompt] = useState<Message | null>(null);
   const [streaming, setStreaming] = useState<Message | null>(null);
@@ -59,7 +50,7 @@ const App: React.FC = () => {
   const {
     data: messages = [],
     refetch: refetchMessages,
-    isLoading: isLoadingMessages,
+    isFetching: isLoadingMessages,
   } = useQuery({
     queryKey: ['messages', active.chatId, active.sessionId],
     queryFn: async () => {
@@ -152,7 +143,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <main className="flex-1 flex flex-col bg-white dark:bg-background border-x border-gray-100 dark:border-border relative min-w-0">
+    <main className="flex-1 flex flex-col h-full bg-white dark:bg-background border-x border-gray-100 dark:border-border relative min-w-0">
       {/* Header */}
       <header className="h-16 flex items-center justify-between px-3 border-b border-gray-50/50 dark:border-border/50 backdrop-blur-md bg-white/80 dark:bg-background/80 sticky top-0 z-10">
         <div className="flex items-center gap-4 min-w-0">
@@ -160,7 +151,6 @@ const App: React.FC = () => {
             <button
               type="button"
               className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
-              onClick={() => toggleChatAsideCollapsed()}
             >
               <PanelLeftOpen className="size-5" strokeWidth={1.75} />
             </button>
@@ -209,7 +199,6 @@ const App: React.FC = () => {
           <button
             type="button"
             className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
-            onClick={() => toggleSessionAsideCollapsed()}
           >
             {sessionAsideCollapsed ? (
               <PanelRightOpen className="w-5 h-5" strokeWidth={1.75} />

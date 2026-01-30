@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useEffect, useState, memo } from 'react';
-import { Bubble, CodeHighlighter, Mermaid } from '@ant-design/x';
+import { CodeHighlighter, Mermaid } from '@ant-design/x';
 import { XMarkdown } from '@ant-design/x-markdown';
 import type { ComponentProps } from '@ant-design/x-markdown';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
+import { useUser } from '@/provider/workspace';
 import '@ant-design/x-markdown/themes/light.css';
 import '@ant-design/x-markdown/themes/dark.css';
 
@@ -121,10 +122,11 @@ const MessageBubbleInner: React.FC<MessageBubbleProps> = ({
   avatar,
   className = '',
 }) => {
+  const { user } = useUser();
   if (role === 'user') {
     return (
       <div className={className}>
-        <UserBubble content={content} avatar={avatar} />
+        <UserBubble content={content} avatar={avatar || user?.avatar} />
       </div>
     );
   }

@@ -10,7 +10,7 @@ import {
   useSpring,
   animate,
   stagger,
-} from 'framer-motion';
+} from 'motion/react';
 
 import { BsStarFill } from 'react-icons/bs';
 import { HiArrowRight } from 'react-icons/hi2';

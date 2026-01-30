@@ -178,28 +178,29 @@ export const useChatStore = create<ChatState>((set, get) => ({
   },
 
   updateActive: async ({ chatId, sessionId }: { chatId?: string; sessionId?: string }) => {
-    if (chatId && !sessionId) {
-      set((state) => ({ active: { ...state.active, chatId } }));
+    // 1. 优先更新状态以保证 UI 响应 (Optimistic UI)
+    set((state) => ({
+      active: {
+        chatId: chatId ?? state.active.chatId,
+        sessionId, // 如果是 undefined，则表示清除选中状态
+      },
+    }));
+
+    // 2. 如果传入了 chatId，说明切换了上下文，需要加载对应会话并更新 URL id
+    if (chatId !== undefined) {
       params.set('id', chatId);
-      syncParamToUrl(params);
+      await get().loadSessions(chatId);
     }
 
-    if (sessionId && !chatId) {
-      set((state) => ({ active: { ...state.active, sessionId } }));
+    // 3. 根据 sessionId 更新或清除 URL 参数
+    if (sessionId) {
       params.set('session', sessionId);
-      syncParamToUrl(params);
+    } else {
+      params.delete('session');
     }
-    if (chatId) {
-      set((state) => ({ active: { ...state.active, chatId, sessionId } }));
-      await get().loadSessions(chatId);
-      params.set('id', chatId);
-      if (sessionId) {
-        params.set('session', sessionId);
-      } else {
-        params.delete('session');
-      }
-      syncParamToUrl(params);
-    }
+
+    // 4. 同步 URL
+    syncParamToUrl(params);
   },
 
   toggleChatAsideCollapsed: (collapsed?: boolean) => {

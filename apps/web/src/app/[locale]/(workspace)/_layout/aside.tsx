@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
@@ -135,34 +136,39 @@ export const Aside = () => {
     'https://img.clerk.com/eyJ0eXBlIjoicHJveHkiLCJzcmMiOiJodHRwczovL2ltYWdlcy5jbGVyay5kZXYvb2F1dGhfZ2l0aHViL2ltZ18zMVJQeVNaTWNueUN3dnIxdkh2U3ZEczV5R0YifQ';
   const displayName = user?.nickName || user?.userName;
   const displayHandle = user?.userName || user?.email;
+  const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
+  const [settingSelectedKeys, setSettingSelectedKeys] = useState<string[]>([]);
 
-  const links: MenuItem[] = [
-    {
-      label: t('dashboard'),
-      key: '/dashboard',
-      icon: <LayoutDashboard className="text-neutral-700  shrink-0 dark:text-neutral-200" />,
-    },
-    {
-      label: t('wiki'),
-      key: '/wiki',
-      icon: <Book className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
-    },
-    {
-      label: t('chat'),
-      key: '/chat',
-      icon: <MessageSquare className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
-    },
-    {
-      label: t('knowledge'),
-      key: '/knowledge',
-      icon: <FolderPen className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
-    },
-    {
-      label: t('discover'),
-      key: '/discover',
-      icon: <Store className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
-    },
-  ];
+  const links: MenuItem[] = useMemo(
+    () => [
+      {
+        label: t('dashboard'),
+        key: '/dashboard',
+        icon: <LayoutDashboard className="text-neutral-700  shrink-0 dark:text-neutral-200" />,
+      },
+      {
+        label: t('wiki'),
+        key: '/wiki',
+        icon: <Book className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
+      },
+      {
+        label: t('chat'),
+        key: '/chat',
+        icon: <MessageSquare className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
+      },
+      {
+        label: t('knowledge'),
+        key: '/knowledge',
+        icon: <FolderPen className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
+      },
+      {
+        label: t('discover'),
+        key: '/discover',
+        icon: <Store className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
+      },
+    ],
+    [t],
+  );
 
   // 处理菜单点击事件
   const onMenuClick = ({ key }: { key: string }) => {
@@ -171,23 +177,22 @@ export const Aside = () => {
     }
   };
 
-  // 获取当前选中的菜单项
-  const getSelectedKeys = () => {
+  useEffect(() => {
     const currentPath = pathname;
     // 检查是否有完全匹配的路径
     const exactMatch = links.find((link) => link.key === currentPath);
     if (exactMatch) {
-      return [currentPath];
+      setSelectedKeys([currentPath]);
+    } else {
+      // 检查是否有路径前缀匹配
+      const prefixMatch = links.find(
+        (link) => link.key !== '#' && currentPath.startsWith(link.key),
+      );
+      setSelectedKeys(prefixMatch ? [prefixMatch.key] : []);
     }
 
-    // 检查是否有路径前缀匹配
-    const prefixMatch = links.find((link) => link.key !== '#' && currentPath.startsWith(link.key));
-    if (prefixMatch) {
-      return [prefixMatch.key];
-    }
-
-    return [];
-  };
+    setSettingSelectedKeys(pathname === '/setting' ? ['/setting'] : []);
+  }, [t, pathname]);
 
   const onSignOut = async () => {
     try {
@@ -247,7 +252,7 @@ export const Aside = () => {
           <LogoIcon />
         </div>
         <Menu
-          selectedKeys={getSelectedKeys()}
+          selectedKeys={selectedKeys}
           mode="inline"
           inlineCollapsed={true}
           items={links}
@@ -256,7 +261,7 @@ export const Aside = () => {
       </div>
       <div className="flex flex-col items-center">
         <Menu
-          selectedKeys={pathname === '/setting' ? ['/setting'] : []}
+          selectedKeys={settingSelectedKeys}
           mode="inline"
           inlineCollapsed={true}
           items={[

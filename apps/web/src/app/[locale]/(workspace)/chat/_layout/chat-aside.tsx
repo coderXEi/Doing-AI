@@ -7,6 +7,7 @@ import {
   Trash2,
   ChevronDown,
   PanelLeftClose,
+  PanelLeft,
 } from 'lucide-react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
@@ -14,21 +15,12 @@ import { useChatStore } from '@/stores/chat';
 import { createChat, removeChat } from '@/services/chat';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Collapse } from 'antd';
-import { motion } from 'framer-motion';
 
-const ChatAside = () => {
+const ChatAside = (props: any) => {
   const [showCustomChatsList, setShowCustomChatsList] = useState(true);
   const t = useTranslations('workspace.chat');
-  const {
-    builtinChats,
-    chatAsideCollapsed,
-    chats,
-    active,
-    loading,
-    updateActive,
-    toggleChatAsideCollapsed,
-    loadChats,
-  } = useChatStore();
+  const { builtinChats, chats, active, loading, updateActive, loadChats } = useChatStore();
+  const { toggle } = props;
 
   const onCreateChat = async () => {
     const customAssistantName = t('sidebar.customAssistant');
@@ -67,23 +59,18 @@ const ChatAside = () => {
   };
 
   return (
-    <motion.aside
-      initial={{ width: chatAsideCollapsed ? 0 : 280 }}
-      animate={{ width: chatAsideCollapsed ? 0 : 280 }}
-      transition={{ duration: 0.3, ease: 'easeInOut' }}
-      className="h-full flex flex-col bg-[#f8f9fa] dark:bg-neutral-900 border-r border-gray-200/60 dark:border-neutral-800 select-none overflow-hidden"
-    >
-      <div className="w-70 flex flex-col">
+    <aside className="size-full min-w-70 flex flex-col bg-[#f8f9fa] dark:bg-neutral-900 border-r border-gray-200/60 dark:border-neutral-800 select-none overflow-hidden">
+      <div className="w-full flex flex-col">
         <div className="p-4 flex items-center justify-between">
           <h1 className="text-lg font-bold text-gray-800 dark:text-neutral-100">
             {t('sidebar.title')}
           </h1>
           <button
-            onClick={() => toggleChatAsideCollapsed()}
+            onClick={() => toggle('left')}
             type="button"
             className="p-2.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-lg text-gray-500 dark:text-neutral-400 transition-all active:scale-90"
           >
-            <PanelLeftClose className="size-5" strokeWidth={1.75} />
+            <PanelLeft className="text-neutral-400 size-5 dark:text-neutral-500" />
           </button>
         </div>
 
@@ -103,7 +90,7 @@ const ChatAside = () => {
         </div>
       </div>
 
-      <div className="h-full w-70 flex flex-col overflow-y-auto">
+      <div className="size-full min-w-70 flex flex-col overflow-y-auto">
         {loading.builtinChat ? (
           <div className="flex-1 px-4 space-y-4">
             {/* Default Chat Skeleton */}
@@ -163,7 +150,6 @@ const ChatAside = () => {
               </div>
             ))}
 
-            {/* Custom Chats List */}
             <div className="flex-1 px-2 space-y-4">
               <Collapse
                 ghost
@@ -187,7 +173,7 @@ const ChatAside = () => {
                         <span className="flex items-center gap-1.5">
                           {t('sidebar.myAssistants')}
                           <ChevronDown
-                            className={`w-3 h-3 transition-transform duration-200 
+                            className={`w-3 h-3 transition-transform duration-200
                               ${showCustomChatsList ? '' : '-rotate-90'}`}
                           />
                         </span>
@@ -207,7 +193,7 @@ const ChatAside = () => {
                           <div
                             key={chat.id}
                             onClick={() => activateChat(chat.id)}
-                            className={`flex items-center gap-3 p-2 rounded-[8px] cursor-pointer transition-all group 
+                            className={`flex items-center gap-3 p-2 rounded-[8px] cursor-pointer transition-all group
                               ${active?.chatId === chat.id ? 'bg-white shadow-md border border-gray-100 ring-1 ring-black/5' : 'hover:bg-gray-200/50'}`}
                           >
                             <div className="w-11 h-11 bg-gray-100 rounded-[10px] flex items-center justify-center shadow-inner border border-gray-200/50">
@@ -247,25 +233,29 @@ const ChatAside = () => {
         <div className="flex-1" />
 
         {/* Promo Section */}
-        <div className="p-4 mx-3 mb-4 bg-gradient-to-br from-gray-50 dark:from-neutral-800 to-white dark:to-neutral-900 rounded-[12px] border border-gray-200/60 dark:border-neutral-700/60 shadow-sm flex flex-col items-center text-center gap-3">
-          <div className="w-12 h-12 bg-white dark:bg-neutral-800 rounded-full flex items-center justify-center shadow-md border border-gray-100 dark:border-neutral-700 text-gray-400 dark:text-neutral-500">
-            <ArrowUpCircle className="w-6 h-6" />
+        <div className="sticky bottom-0 py-4">
+          <div className="p-4 mx-3 bg-linear-to-br from-gray-50 dark:from-neutral-800 to-white dark:to-neutral-900 rounded-[12px] border border-gray-200/60 dark:border-neutral-700/60 shadow-sm flex flex-col items-center text-center gap-3">
+            <div className="w-12 h-12 bg-white dark:bg-neutral-800 rounded-full flex items-center justify-center shadow-md border border-gray-100 dark:border-neutral-700 text-gray-400 dark:text-neutral-500">
+              <ArrowUpCircle className="w-6 h-6" />
+            </div>
+            <div className="space-y-1">
+              <h4 className="text-xs font-bold text-gray-800 dark:text-neutral-200">
+                {t('sidebar.upgradeTitle')}
+              </h4>
+              <p className="text-[10px] text-gray-500 dark:text-neutral-400 leading-relaxed px-2">
+                {t('sidebar.upgradeDescription')}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="w-full bg-[#1a1d21] dark:bg-neutral-800 text-white dark:text-neutral-100 text-[11px] py-2.5 rounded-xl font-bold hover:bg-black dark:hover:bg-neutral-700 transition-all transform hover:-translate-y-0.5 shadow-lg shadow-black/10 dark:shadow-black/30 active:scale-95"
+            >
+              {t('sidebar.upgradeCta')}
+            </button>
           </div>
-          <div className="space-y-1">
-            <h4 className="text-xs font-bold text-gray-800 dark:text-neutral-200">升级专业版</h4>
-            <p className="text-[10px] text-gray-500 dark:text-neutral-400 leading-relaxed px-2">
-              {t('sidebar.upgradeDescription')}
-            </p>
-          </div>
-          <button
-            type="button"
-            className="w-full bg-[#1a1d21] dark:bg-neutral-800 text-white dark:text-neutral-100 text-[11px] py-2.5 rounded-xl font-bold hover:bg-black dark:hover:bg-neutral-700 transition-all transform hover:-translate-y-0.5 shadow-lg shadow-black/10 dark:shadow-black/30 active:scale-95"
-          >
-            {t('sidebar.upgradeCta')}
-          </button>
         </div>
       </div>
-    </motion.aside>
+    </aside>
   );
 };
 
