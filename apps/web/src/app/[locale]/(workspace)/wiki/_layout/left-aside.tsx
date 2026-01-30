@@ -21,6 +21,7 @@ import {
   FileText,
   ChevronRight,
   PanelLeft,
+  PanelRight,
   Link as LinkIcon,
   Edit3,
   EllipsisVertical,
@@ -45,6 +46,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useUser } from '@/provider/workspace';
 import { Button } from '@/components/ui/button';
+import { useLayoutSizeValue } from '@/hooks/use-layout-size';
 
 import * as srv from '@/services/document';
 
@@ -85,8 +87,9 @@ const styles = createStaticStyles(({ css }) => {
   };
 });
 
-export function Aside() {
+export function LeftAside() {
   const user = useUser();
+  const { toggleCollapsed, collapsed } = useLayoutSizeValue();
 
   const t = useTranslations('workspace.wiki');
 
@@ -215,7 +218,7 @@ export function Aside() {
   ];
 
   return (
-    <div className="w-64 h-screen bg-white dark:bg-neutral-900 flex flex-col">
+    <div className="w-full h-screen bg-white dark:bg-neutral-900 border-r border-neutral-200 dark:border-neutral-800 flex flex-col">
       <div className="p-3 pb-3">
         <div className="flex items-center pb-4 border-b border-neutral-200 dark:border-neutral-800 justify-between">
           <div className="flex items-center gap-2">
@@ -240,8 +243,17 @@ export function Aside() {
               </div>
             </div>
           </div>
-          <Button size="sm" variant="ghost" className="w-10 h-10 p-0">
-            <PanelLeft className="text-neutral-400 dark:text-neutral-500 w-5! h-5!" />
+          <Button
+            size="sm"
+            variant="ghost"
+            className="w-10 h-10 p-0"
+            onClick={() => toggleCollapsed('left')}
+          >
+            {collapsed.left ? (
+              <PanelRight className="text-neutral-400 dark:text-neutral-500 w-5! h-5!" />
+            ) : (
+              <PanelLeft className="text-neutral-400 dark:text-neutral-500 w-5! h-5!" />
+            )}
           </Button>
         </div>
       </div>

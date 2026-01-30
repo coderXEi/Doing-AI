@@ -16,7 +16,6 @@ import { queryClient } from '@/utils/query-client';
 
 import { AvatarList } from '../_components/avatar-list';
 import { DocEditor } from '../_components/editor';
-import { SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import { useUser } from '@/provider/workspace';
@@ -161,115 +160,113 @@ const Page = () => {
   const loading = isPageLoading || !page || !doc || !provider || !isProviderConnected;
 
   return (
-    <SidebarInset className="overflow-auto">
-      <Spin
-        spinning={loading}
-        indicator={<LoadingOutlined spin />}
-        size="large"
-        className="min-h-screen flex items-center justify-center"
-      >
-        <header className="sticky top-0 z-40 bg-white dark:bg-neutral-900 flex flex-row justify-between items-center h-14 px-3 border-b border-neutral-200 dark:border-neutral-700">
-          <div className="flex flex-row items-center gap-4 flex-1 min-w-0">
-            <div className="flex flex-row items-center gap-2 flex-1 min-w-0">
-              <Segmented
-                styles={{
-                  label: {
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  },
-                }}
-                options={[
-                  {
-                    value: 'Document',
-                    icon: (
-                      <BookText
-                        size={20}
-                        className="text-neutral-600 dark:text-neutral-400"
-                        strokeWidth={1.25}
-                      />
-                    ),
-                  },
-                  {
-                    value: 'Kanban',
-                    icon: (
-                      <GitGraph
-                        size={20}
-                        className="text-neutral-600 dark:text-neutral-400"
-                        strokeWidth={1.25}
-                      />
-                    ),
-                  },
-                ]}
-              />
-              <div
-                className="font-semibold text-neutral-900 dark:text-neutral-100 truncate"
-                title={page?.title}
-              >
-                {page?.title}
-              </div>
-              <Button size="sm" variant="ghost" className="w-8 h-8 p-0">
-                <Star className="w-4 h-4 text-neutral-400 dark:text-neutral-500" />
-              </Button>
-              <Button size="sm" variant="ghost" className="w-8 h-8 p-0">
-                <MoreHorizontal className="w-4 h-4 text-neutral-400 dark:text-neutral-500" />
-              </Button>
+    <Spin
+      spinning={loading}
+      indicator={<LoadingOutlined spin />}
+      size="large"
+      className="min-h-screen flex items-center justify-center"
+    >
+      <header className="sticky top-0 z-40 bg-white dark:bg-neutral-900 flex flex-row justify-between items-center h-14 px-3 border-b border-neutral-200 dark:border-neutral-700">
+        <div className="flex flex-row items-center gap-4 flex-1 min-w-0">
+          <div className="flex flex-row items-center gap-2 flex-1 min-w-0">
+            <Segmented
+              styles={{
+                label: {
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                },
+              }}
+              options={[
+                {
+                  value: 'Document',
+                  icon: (
+                    <BookText
+                      size={20}
+                      className="text-neutral-600 dark:text-neutral-400"
+                      strokeWidth={1.25}
+                    />
+                  ),
+                },
+                {
+                  value: 'Kanban',
+                  icon: (
+                    <GitGraph
+                      size={20}
+                      className="text-neutral-600 dark:text-neutral-400"
+                      strokeWidth={1.25}
+                    />
+                  ),
+                },
+              ]}
+            />
+            <div
+              className="font-semibold text-neutral-900 dark:text-neutral-100 truncate"
+              title={page?.title}
+            >
+              {page?.title}
             </div>
-          </div>
-
-          <div className="flex flex-row items-center gap-3 shrink-0">
-            {remoteUsers && <AvatarList remoteUsers={remoteUsers} />}
-            <Button size="sm" variant="secondary" onClick={handlePublish}>
-              {t('shareButton')}
+            <Button size="sm" variant="ghost" className="w-8 h-8 p-0">
+              <Star className="w-4 h-4 text-neutral-400 dark:text-neutral-500" />
             </Button>
-            <Button size="sm" onClick={handlePublish}>
-              {publishMutation.isPending ? (
-                <>
-                  <span className="animate-spin">⏳</span>
-                  {t('publishing')}
-                </>
-              ) : (
-                <>{t('publishButton')}</>
-              )}
+            <Button size="sm" variant="ghost" className="w-8 h-8 p-0">
+              <MoreHorizontal className="w-4 h-4 text-neutral-400 dark:text-neutral-500" />
             </Button>
-            <div className="flex items-center ">
-              <Divider vertical />
-              <Button size="sm" variant="ghost" className="w-8 h-8 p-0">
-                <PanelRight className="w-6 h-6 text-neutral-400 dark:text-neutral-500" />
-              </Button>
-            </div>
           </div>
-        </header>
-        <div className="w-full max-w-5xl mx-auto min-h-screen px-4 sm:px-6 lg:px-8">
-          {!loading && (
-            <>
-              <h1
-                className="flex flex-row items-center gap-4 py-8 sm:py-12 text-3xl sm:text-4xl font-bold"
-                style={{
-                  marginBottom: 0,
-                  padding: '48px 54px 16px',
-                }}
-              >
-                {page?.icon && <span className="text-4xl">{page.icon}</span>}
-                <div
-                  contentEditable
-                  className="flex-1 outline-none rounded px-2 -mx-2 transition-all"
-                  onInput={handleTitleInput}
-                  dangerouslySetInnerHTML={{ __html: page?.title ?? '' }}
-                />
-              </h1>
-              <DocEditor
-                key={page?.id}
-                pageId={page.id}
-                doc={doc!}
-                provider={provider!}
-                remoteUsers={remoteUsers}
-              />
-            </>
-          )}
         </div>
-      </Spin>
-    </SidebarInset>
+
+        <div className="flex flex-row items-center gap-3 shrink-0">
+          {remoteUsers && <AvatarList remoteUsers={remoteUsers} />}
+          <Button size="sm" variant="secondary" onClick={handlePublish}>
+            {t('shareButton')}
+          </Button>
+          <Button size="sm" onClick={handlePublish}>
+            {publishMutation.isPending ? (
+              <>
+                <span className="animate-spin">⏳</span>
+                {t('publishing')}
+              </>
+            ) : (
+              <>{t('publishButton')}</>
+            )}
+          </Button>
+          <div className="flex items-center ">
+            <Divider vertical />
+            <Button size="sm" variant="ghost" className="w-8 h-8 p-0">
+              <PanelRight className="w-6 h-6 text-neutral-400 dark:text-neutral-500" />
+            </Button>
+          </div>
+        </div>
+      </header>
+      <div className="w-full max-w-5xl mx-auto min-h-screen px-4 sm:px-6 lg:px-8">
+        {!loading && (
+          <>
+            <h1
+              className="flex flex-row items-center gap-4 py-8 sm:py-12 text-3xl sm:text-4xl font-bold"
+              style={{
+                marginBottom: 0,
+                padding: '48px 54px 16px',
+              }}
+            >
+              {page?.icon && <span className="text-4xl">{page.icon}</span>}
+              <div
+                contentEditable
+                className="flex-1 outline-none rounded px-2 -mx-2 transition-all"
+                onInput={handleTitleInput}
+                dangerouslySetInnerHTML={{ __html: page?.title ?? '' }}
+              />
+            </h1>
+            <DocEditor
+              key={page?.id}
+              pageId={page.id}
+              doc={doc!}
+              provider={provider!}
+              remoteUsers={remoteUsers}
+            />
+          </>
+        )}
+      </div>
+    </Spin>
   );
 };
 

@@ -6,7 +6,6 @@ import {
   ArrowUpCircle,
   Trash2,
   ChevronDown,
-  PanelLeftClose,
   PanelLeft,
 } from 'lucide-react';
 import Image from 'next/image';
@@ -14,13 +13,14 @@ import { useTranslations } from 'next-intl';
 import { useChatStore } from '@/stores/chat';
 import { createChat, removeChat } from '@/services/chat';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useLayoutSizeValue } from '@/hooks/use-layout-size';
 import { Collapse } from 'antd';
 
-const ChatAside = (props: any) => {
+const ChatAside = () => {
   const [showCustomChatsList, setShowCustomChatsList] = useState(true);
   const t = useTranslations('workspace.chat');
   const { builtinChats, chats, active, loading, updateActive, loadChats } = useChatStore();
-  const { toggle } = props;
+  const { toggleCollapsed } = useLayoutSizeValue();
 
   const onCreateChat = async () => {
     const customAssistantName = t('sidebar.customAssistant');
@@ -66,7 +66,7 @@ const ChatAside = (props: any) => {
             {t('sidebar.title')}
           </h1>
           <button
-            onClick={() => toggle('left')}
+            onClick={() => toggleCollapsed('left')}
             type="button"
             className="p-2.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-lg text-gray-500 dark:text-neutral-400 transition-all active:scale-90"
           >

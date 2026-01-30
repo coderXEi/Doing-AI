@@ -7,8 +7,8 @@ import {
   Share2,
   Menu,
   Hash,
-  PanelLeftOpen,
-  PanelRightOpen,
+  PanelLeft,
+  PanelRight,
   PanelRightClose,
 } from 'lucide-react';
 import Image from 'next/image';
@@ -21,6 +21,7 @@ import type { Message } from './_components/conversation/list';
 import MessageList from './_components/conversation/list';
 import InputArea from './_components/input-area';
 import { useRunnerChat } from './_hooks/use-runner-chat';
+import { useLayoutSizeValue } from '@/hooks/use-layout-size';
 
 export function isChatDefault(list: any): boolean {
   return list?.config?.isDefault === true;
@@ -46,6 +47,7 @@ const App: React.FC = () => {
   const [prompt, setPrompt] = useState<Message | null>(null);
   const [streaming, setStreaming] = useState<Message | null>(null);
   const prevMessagesLengthRef = React.useRef<number>(0);
+  const { toggleCollapsed, collapsed } = useLayoutSizeValue();
 
   const {
     data: messages = [],
@@ -147,14 +149,6 @@ const App: React.FC = () => {
       {/* Header */}
       <header className="h-16 flex items-center justify-between px-3 border-b border-gray-50/50 dark:border-border/50 backdrop-blur-md bg-white/80 dark:bg-background/80 sticky top-0 z-10">
         <div className="flex items-center gap-4 min-w-0">
-          {chatAsideCollapsed && (
-            <button
-              type="button"
-              className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
-            >
-              <PanelLeftOpen className="size-5" strokeWidth={1.75} />
-            </button>
-          )}
           <div className="w-11 h-11 flex items-center justify-center text-2xl shadow-2xl">
             <Image
               src={'/images/chat.png'}
@@ -198,12 +192,13 @@ const App: React.FC = () => {
           </button>
           <button
             type="button"
+            onClick={() => toggleCollapsed('right')}
             className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
           >
-            {sessionAsideCollapsed ? (
-              <PanelRightOpen className="w-5 h-5" strokeWidth={1.75} />
+            {collapsed.right ? (
+              <PanelLeft className="text-neutral-400 size-5 dark:text-neutral-500" />
             ) : (
-              <PanelRightClose className="w-5 h-5" strokeWidth={1.75} />
+              <PanelRight className="w-5 h-5" strokeWidth={1.75} />
             )}
           </button>
           <button
