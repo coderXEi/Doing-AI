@@ -33,15 +33,7 @@ const App: React.FC = () => {
 
   const t = useTranslations('workspace.chat');
 
-  const {
-    chatAsideCollapsed,
-    sessionAsideCollapsed,
-    chats,
-    builtinChats,
-    active,
-    updateActive,
-    loadSessions,
-  } = useChatStore();
+  const { chats, builtinChats, active, updateActive, loadSessions } = useChatStore();
 
   const activeChat = [...chats, ...builtinChats].find((chat) => chat.id === active.chatId) || null;
   const [prompt, setPrompt] = useState<Message | null>(null);
@@ -178,35 +170,31 @@ const App: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-1">
-          <button
+          {/* <button
             type="button"
             className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
           >
             <LayoutGrid className="w-5 h-5" strokeWidth={1.75} />
-          </button>
-          <button
+          </button> */}
+          {/* <button
             type="button"
             className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
           >
             <Share2 className="w-5 h-5" strokeWidth={1.75} />
-          </button>
+          </button> */}
           <button
             type="button"
             onClick={() => toggleCollapsed('right')}
             className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
           >
-            {collapsed.right ? (
-              <PanelLeft className="text-neutral-400 size-5 dark:text-neutral-500" />
-            ) : (
-              <PanelRight className="w-5 h-5" strokeWidth={1.75} />
-            )}
+            <PanelRight className="text-neutral-400 size-5 dark:text-neutral-500" />
           </button>
-          <button
+          {/* <button
             type="button"
             className="p-2.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-lg text-gray-500 dark:text-neutral-400 transition-all active:scale-90"
           >
             <Menu className="w-5 h-5" strokeWidth={1.75} />
-          </button>
+          </button> */}
         </div>
       </header>
 

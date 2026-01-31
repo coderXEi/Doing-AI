@@ -24,6 +24,7 @@ import { useTranslations } from 'next-intl';
 import { createStaticStyles } from 'antd-style';
 import { Menu, Input, Typography, Skeleton, Divider, Space, Modal } from 'antd';
 import { randomEmoji } from '@/utils/randomEmoji';
+import { useLayoutSizeValue } from '@/hooks/use-layout-size';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -76,6 +77,7 @@ const styles = createStaticStyles(({ css }) => {
 
 export function LeftAside() {
   const user = useUser();
+  const { toggleCollapsed } = useLayoutSizeValue();
 
   const t = useTranslations('workspace.wiki');
 
@@ -190,9 +192,13 @@ export function LeftAside() {
               </div>
             </div>
           </div>
-          <Button size="sm" variant="ghost" className="w-10 h-10 p-0">
-            <PanelLeft className="text-neutral-400 dark:text-neutral-500 w-5! h-5!" />
-          </Button>
+          <button
+            onClick={() => toggleCollapsed('left')}
+            type="button"
+            className="p-2.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-lg text-gray-500 dark:text-neutral-400 transition-all active:scale-90"
+          >
+            <PanelLeft className="text-neutral-400 size-5 dark:text-neutral-500" />
+          </button>
         </div>
       </div>
 

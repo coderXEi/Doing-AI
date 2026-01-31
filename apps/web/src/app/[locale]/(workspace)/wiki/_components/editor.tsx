@@ -45,7 +45,7 @@ import '@blocknote/shadcn/style.css';
 import '@blocknote/xl-ai/style.css';
 import './index.css';
 
-interface DocEditorProps {
+interface EditorProps {
   pageId: string;
   initialContent?: PartialBlock[];
   doc: Y.Doc;
@@ -143,7 +143,7 @@ function CustomAIMenu() {
   );
 }
 
-export function DocEditor(props: DocEditorProps) {
+export function Editor(props: EditorProps) {
   const { theme } = useTheme();
   const { pageId, doc, provider, remoteUsers = new Map(), remoteCursors = new Map() } = props;
   const user = useUser();

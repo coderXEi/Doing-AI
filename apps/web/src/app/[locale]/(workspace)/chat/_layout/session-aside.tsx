@@ -5,10 +5,8 @@ import { removeSession } from '@/services/session';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const SessionAside = (props: any) => {
-  const { toggle } = props;
   const t = useTranslations('workspace.chat');
-  const { sessions, chats, active, loadSessions, updateActive, loading, sessionAsideCollapsed } =
-    useChatStore();
+  const { sessions, chats, active, loadSessions, updateActive, loading } = useChatStore();
   const activeChat = chats.find((chat) => chat.id === active.chatId) || null;
   const activeSession = sessions.find((session) => session.id === active.sessionId) || null;
   const isLoadingSessions = loading.session || loading.chat;

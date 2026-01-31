@@ -15,7 +15,7 @@ import { debounce } from '@/utils/debounce';
 import { queryClient } from '@/utils/query-client';
 
 import { AvatarList } from '../_components/avatar-list';
-import { DocEditor } from '../_components/editor';
+import { Editor } from '../_components/editor';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import { useUser } from '@/provider/workspace';
@@ -251,12 +251,17 @@ const Page = () => {
               {page?.icon && <span className="text-4xl">{page.icon}</span>}
               <div
                 contentEditable
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                  }
+                }}
                 className="flex-1 outline-none rounded px-2 -mx-2 transition-all"
                 onInput={handleTitleInput}
                 dangerouslySetInnerHTML={{ __html: page?.title ?? '' }}
               />
             </h1>
-            <DocEditor
+            <Editor
               key={page?.id}
               pageId={page.id}
               doc={doc!}
