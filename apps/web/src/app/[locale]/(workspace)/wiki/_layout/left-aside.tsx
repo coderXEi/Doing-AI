@@ -1,30 +1,18 @@
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowUpRight,
-  FileStack,
-  MoreHorizontal,
   Plus,
   Search,
   Star,
   Trash2,
-  Waypoints,
-  Settings,
-  Brain,
-  BookOpen,
-  LayoutDashboard,
-  Calendar,
-  Clock,
-  FolderOpen,
-  Users,
-  Zap,
-  Gift,
-  FileText,
   ChevronRight,
   PanelLeft,
-  PanelRight,
   Link as LinkIcon,
   Edit3,
   EllipsisVertical,
+  Pin,
+  PinOff,
+  FolderOpen,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useRouter } from '@bprogress/next';
@@ -46,7 +34,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useUser } from '@/provider/workspace';
 import { Button } from '@/components/ui/button';
-import { useLayoutSizeValue } from '@/hooks/use-layout-size';
 
 import * as srv from '@/services/document';
 
@@ -89,7 +76,6 @@ const styles = createStaticStyles(({ css }) => {
 
 export function LeftAside() {
   const user = useUser();
-  const { toggleCollapsed, collapsed } = useLayoutSizeValue();
 
   const t = useTranslations('workspace.wiki');
 
@@ -108,6 +94,13 @@ export function LeftAside() {
     queryKey: ['trashPages'],
     queryFn: async () => {
       return (await srv.fetchTrashPages()).data;
+    },
+  });
+
+  const { data: pinnedPages = [], refetch: refetchPinned } = useQuery({
+    queryKey: ['pinnedPages'],
+    queryFn: async () => {
+      return (await srv.fetchPinnedPages()).data;
     },
   });
 
@@ -150,70 +143,24 @@ export function LeftAside() {
     });
   };
 
+  /**
+   * Toggle pin status for a document.
+   * @param documentId Identifier of the document.
+   * @param currentPinned Current pin status.
+   */
+  const handleTogglePin = async (documentId: string, currentPinned: boolean) => {
+    await srv.togglePinPage(documentId, !currentPinned);
+    toast.success(currentPinned ? t('toastUnpinned') : t('toastPinned'));
+    refetch();
+    refetchPinned();
+  };
+
   // 主导航菜单项
   const mainMenuItems: any = [
     {
       icon: <Search className="w-5 h-5" />,
       label: t('mainMenu.search'),
       path: '/dashboard',
-    },
-    // {
-    //   icon: <Calendar className="w-5 h-5" />,
-    //   label: 'Calendar',
-    //   path: '/calendar',
-    //   hasSubmenu: true,
-    // },
-    // {
-    //   icon: <Clock className="w-5 h-5" />,
-    //   label: 'Time Off',
-    //   path: '/time-off',
-    // },
-    // {
-    //   icon: <FolderOpen className="w-5 h-5" />,
-    //   label: 'Projects',
-    //   path: '/projects',
-    // },
-    // {
-    //   icon: <Users className="w-5 h-5" />,
-    //   label: 'Teams',
-    //   path: '/teams',
-    // },
-    // {
-    //   icon: <Zap className="w-5 h-5" />,
-    //   label: 'Integrations',
-    //   path: '/integrations',
-    // },
-    // {
-    //   icon: <Gift className="w-5 h-5" />,
-    //   label: 'Benefits',
-    //   path: '/benefits',
-    // },
-    // {
-    //   icon: <FileText className="w-5 h-5" />,
-    //   label: 'Documents',
-    //   path: '/wiki',
-    // },
-  ];
-
-  // 收藏项目
-  const favoriteItems = [
-    {
-      name: t('favorites.loomMobileApp'),
-      shortcut: '⌘1',
-      color: 'bg-purple-500',
-      // path: '/projects/loom-mobile',
-    },
-    {
-      name: t('favorites.mondayRedesign'),
-      shortcut: '⌘2',
-      color: 'bg-red-500',
-      // path: '/projects/monday-redesign',
-    },
-    {
-      name: t('favorites.udemyCourses'),
-      shortcut: '⌘7',
-      color: 'bg-green-500',
-      // path: '/projects/udemy-courses',
     },
   ];
 
@@ -243,17 +190,8 @@ export function LeftAside() {
               </div>
             </div>
           </div>
-          <Button
-            size="sm"
-            variant="ghost"
-            className="w-10 h-10 p-0"
-            onClick={() => toggleCollapsed('left')}
-          >
-            {collapsed.left ? (
-              <PanelRight className="text-neutral-400 dark:text-neutral-500 w-5! h-5!" />
-            ) : (
-              <PanelLeft className="text-neutral-400 dark:text-neutral-500 w-5! h-5!" />
-            )}
+          <Button size="sm" variant="ghost" className="w-10 h-10 p-0">
+            <PanelLeft className="text-neutral-400 dark:text-neutral-500 w-5! h-5!" />
           </Button>
         </div>
       </div>
@@ -296,27 +234,48 @@ export function LeftAside() {
         </div>
       </div>
 
-      {/* FAVS 分组 */}
+      {/* PINNED 分组 */}
       <div className="px-3 flex-1 overflow-hidden">
         <div className="text-xs font-medium text-neutral-400 dark:text-neutral-600 uppercase tracking-wider mb-3">
-          {t('sections.favorites')}
+          {t('sections.pinned')}
         </div>
-        <div className="space-y-2">
-          {favoriteItems.map((item, index) => (
-            <div
-              key={index}
-              className="flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/50 group"
-              // onClick={() => router.push(item.path)}
-            >
-              <div className="flex items-center gap-3">
-                <div className={cn('w-2 h-2 rounded-full', item.color)} />
-                <span className="text-sm text-neutral-700 dark:text-neutral-300">{item.name}</span>
-              </div>
-              <div className="text-xs text-neutral-400 dark:text-neutral-500 font-mono">
-                {item.shortcut}
-              </div>
+        <div className="space-y-1 max-h-40 overflow-y-auto">
+          {pinnedPages.length === 0 ? (
+            <div className="text-xs text-neutral-400 dark:text-neutral-500 px-3 py-2">
+              {t('noPinnedDocuments')}
             </div>
-          ))}
+          ) : (
+            pinnedPages.map((item: any) => (
+              <div
+                key={item.id}
+                className={cn(
+                  'group flex items-center justify-between px-3 py-2 rounded-lg hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors cursor-pointer',
+                  activeDocId === item.id && 'bg-blue-50 dark:bg-neutral-800/50',
+                )}
+              >
+                <div
+                  className="flex items-center gap-3 flex-1 min-w-0"
+                  onClick={() => router.push(`/wiki/${item.id}`)}
+                >
+                  <span className="text-base shrink-0">{item.icon}</span>
+                  <span className="text-sm text-neutral-700 dark:text-neutral-300 truncate">
+                    {item.title}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-all"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleTogglePin(item.id, true);
+                  }}
+                  title={t('documentActions.unpin')}
+                >
+                  <PinOff className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
+                </button>
+              </div>
+            ))
+          )}
         </div>
 
         <div className="mt-6">
@@ -388,25 +347,23 @@ export function LeftAside() {
                         {t('documentActions.removeFromFolder')}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem disabled>
-                        <Star className="w-4 h-4 mr-2" />
-                        {t('addFavorite')}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem>
-                        <FileStack className="w-4 h-4 mr-2" />
-                        {t('documentActions.copy')}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem>
-                        <Waypoints className="w-4 h-4 mr-2" />
-                        {t('documentActions.move')}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem>
-                        <ArrowUpRight className="w-4 h-4 mr-2" />
-                        {t('documentActions.export')}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem>
-                        <Star className="w-4 h-4 mr-2" />
-                        {t('documentActions.pin')}
+                      <DropdownMenuItem
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleTogglePin(item.id, item.pinned);
+                        }}
+                      >
+                        {item.pinned ? (
+                          <>
+                            <PinOff className="w-4 h-4 mr-2" />
+                            {t('documentActions.unpin')}
+                          </>
+                        ) : (
+                          <>
+                            <Pin className="w-4 h-4 mr-2" />
+                            {t('documentActions.pin')}
+                          </>
+                        )}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem

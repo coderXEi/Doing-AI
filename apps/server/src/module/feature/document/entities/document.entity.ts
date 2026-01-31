@@ -75,4 +75,20 @@ export class DocumentEntity extends BasePrimaryUidEntity {
     nullable: true,
   })
   public lastViewed: Date;
+
+  @Column({
+    type: 'boolean',
+    name: 'pinned',
+    comment: '是否置顶 | Pinned',
+    default: false,
+  })
+  public pinned: boolean;
+
+  @Column({
+    type: 'timestamp',
+    name: 'pinned_at',
+    comment: '置顶时间 | Pinned At',
+    nullable: true,
+  })
+  public pinnedAt: Date;
 }

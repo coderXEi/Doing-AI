@@ -64,17 +64,21 @@
       "confirmDeleteCancel": "取消",
       "toastMovedToTrash": "文档已移至回收站",
       "toastRestored": "文档已恢复",
-      "toastPermanentDeleted": "文档已永久删除",
-      "toastLogout": "退出登录！",
+    "toastPermanentDeleted": "文档已永久删除",
+    "toastPinned": "文档已置顶",
+    "toastUnpinned": "已取消置顶",
+    "noPinnedDocuments": "暂无置顶文档",
+    "toastLogout": "退出登录！",
       "profileWorkspace": "工作区",
       "mainMenu": {
         "search": "搜索"
       },
-      "sections": {
-        "main": "主菜单",
-        "favorites": "收藏",
-        "documents": "文档"
-      },
+    "sections": {
+      "main": "主菜单",
+      "pinned": "置顶",
+      "favorites": "收藏",
+      "documents": "文档"
+    },
       "favorites": {
         "loomMobileApp": "Loom Mobile App",
         "mondayRedesign": "Monday Redesign",
@@ -88,8 +92,9 @@
         "copy": "复制",
         "move": "移动",
         "export": "导出",
-        "pin": "置顶文档",
-        "delete": "删除"
+      "pin": "置顶文档",
+      "unpin": "取消置顶",
+      "delete": "删除"
       },
       "shareButton": "分享",
       "welcome": "🎉 欢迎！",

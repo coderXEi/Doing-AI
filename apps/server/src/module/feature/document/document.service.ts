@@ -226,7 +226,15 @@ export class DocumentService {
    * @returns Updated document
    */
   async updateDocument(id: string, data: Partial<DocumentEntity>) {
-    const { id: _id, ...update } = data;
+    const { id: _id, pinned, ...rest } = data as any;
+
+    // 处理置顶字段：如果 pinned 字段存在，自动更新 pinnedAt
+    const update: any = { ...rest };
+    if (pinned !== undefined) {
+      update.pinned = pinned;
+      update.pinnedAt = pinned ? new Date() : null;
+    }
+
     const result = await this.documentRepo.update({ id }, update);
     if (result.affected === 0) throw new NotFoundException('Document not found');
     const updated = await this.documentRepo.findOne({ where: { id } });
@@ -405,6 +413,20 @@ export class DocumentService {
       order: { version: 'DESC' },
     });
     return ResultData.ok(block?.jsonContent || null);
+  }
+
+  /**
+   * @description Get pinned documents by owner
+   * @descCN 获取用户的置顶文档
+   * @param userId - User ID
+   * @returns Pinned documents list
+   */
+  async findPinnedByOwner(userId: string) {
+    const docs = await this.documentRepo.find({
+      where: { userId, delFlag: '0', pinned: true },
+      order: { pinnedAt: 'DESC' },
+    });
+    return ResultData.ok(docs);
   }
 
   /** 获取文档图谱（含 mention 链接） */

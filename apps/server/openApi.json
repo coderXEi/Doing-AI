@@ -110,6 +110,26 @@
         ]
       }
     },
+    "/api/feature/document/pinned": {
+      "get": {
+        "operationId": "DocumentController_findPinned",
+        "summary": "Get pinned documents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Document Management"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/api/feature/document": {
       "get": {
         "operationId": "DocumentController_findByOwner",
@@ -5555,6 +5575,9 @@
       "UpdateDocumentDto": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string"
+          },
           "title": {
             "type": "string"
           },
@@ -5577,12 +5600,12 @@
           "sortOrder": {
             "type": "number"
           },
-          "id": {
-            "type": "string"
+          "pinned": {
+            "type": "boolean",
+            "description": "是否置顶"
           }
         },
         "required": [
-          "title",
           "id"
         ]
       },

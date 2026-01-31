@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsOptional, IsInt, IsNumber, IsEnum, Length, IsNotEmpty } from 'class-validator';
+import { IsString, IsOptional, IsInt, IsNumber, IsEnum, IsBoolean } from 'class-validator';
 import { DocumentType } from '../entities/document.entity';
 import { PagingDto } from 'src/common/dto/index';
 
@@ -50,13 +50,55 @@ export class CreateDocumentDto {
  * UpdateDocumentDto
  *
  * 更新文档 DTO。
- * 继承自 `CreateDocumentDto`，并新增 `id` 字段用于标识要更新的文档。
+ * 所有字段都是可选的，只需要提供 `id` 和需要更新的字段。
  */
-export class UpdateDocumentDto extends CreateDocumentDto {
+export class UpdateDocumentDto {
   @ApiProperty({ required: true })
   @IsString()
   // Document ID to update (required)
   id: string;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsString()
+  // Document title (optional)
+  title?: string;
+
+  @ApiProperty({ required: false, enum: DocumentType })
+  @IsOptional()
+  @IsEnum(DocumentType)
+  // Document type (optional)
+  type?: DocumentType;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsInt()
+  // Parent document ID (optional)
+  parentId?: number;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsString()
+  // Icon path or name (optional)
+  icon?: string;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsInt()
+  // Root space ID (optional)
+  rootSpaceId?: number;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsNumber()
+  // Sort order (optional)
+  sortOrder?: number;
+
+  @ApiProperty({ required: false, description: '是否置顶' })
+  @IsOptional()
+  @IsBoolean()
+  // Pin status (optional)
+  pinned?: boolean;
 }
 
 /**

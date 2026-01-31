@@ -85,6 +85,23 @@ export class DocumentController {
   }
 
   /**
+   * @description Get pinned documents
+   * @descCN 获取置顶文档列表
+   * @param user - User object
+   * @returns Pinned documents list
+   */
+  @ApiOperation({ summary: 'Get pinned documents' })
+  @Get('/pinned')
+  async findPinned(@User() user: UserDto) {
+    try {
+      const userId = user?.user?.id || user?.userId;
+      return await this.documentService.findPinnedByOwner(userId);
+    } catch (error) {
+      throw new HttpException('Failed to get pinned documents', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+  }
+
+  /**
    * @description Find all documents by owner
    * @descCN 查找某用户的所有文档
    * @param user - User object

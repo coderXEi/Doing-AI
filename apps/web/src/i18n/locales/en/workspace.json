@@ -64,17 +64,21 @@
       "confirmDeleteCancel": "Cancel",
       "toastMovedToTrash": "Document moved to trash",
       "toastRestored": "Document restored",
-      "toastPermanentDeleted": "Document permanently deleted",
-      "toastLogout": "Signed out!",
+    "toastPermanentDeleted": "Document permanently deleted",
+    "toastPinned": "Document pinned",
+    "toastUnpinned": "Document unpinned",
+    "noPinnedDocuments": "No pinned documents",
+    "toastLogout": "Signed out!",
       "profileWorkspace": "Workspace",
       "mainMenu": {
         "search": "Search"
       },
-      "sections": {
-        "main": "MAIN",
-        "favorites": "FAVS",
-        "documents": "DOCUMENTS"
-      },
+    "sections": {
+      "main": "MAIN",
+      "pinned": "PINNED",
+      "favorites": "FAVS",
+      "documents": "DOCUMENTS"
+    },
       "favorites": {
         "loomMobileApp": "Loom Mobile App",
         "mondayRedesign": "Monday Redesign",
@@ -88,8 +92,9 @@
         "copy": "Copy",
         "move": "Move",
         "export": "Export",
-        "pin": "Pin document",
-        "delete": "Delete"
+      "pin": "Pin document",
+      "unpin": "Unpin document",
+      "delete": "Delete"
       },
       "shareButton": "Share",
       "welcome": "🎉 Welcome!",

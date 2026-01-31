@@ -89,9 +89,18 @@ export const saveDocumentContent = async (
   return await request.post('/feature/document/content', { id, jsonContent });
 };
 
-// /**
-//  * Fetch the relationship graph so the UI can draw linked pages.
-//  */
-// export const fetchPageGraph = async (): Promise<PageGraphRes> => {
-//   return await request.get('/feature/document/graph');
-// };
+/**
+ * Toggle document pin status.
+ * @param id Identifier of the document.
+ * @param pinned Pin status to set.
+ */
+export const togglePinPage = async (id: string, pinned: boolean): Promise<any> => {
+  return await request.put(`/feature/document/${id}`, { id, pinned });
+};
+
+/**
+ * Fetch the list of pinned documents.
+ */
+export const fetchPinnedPages = async (): Promise<any> => {
+  return await request.get('/feature/document/pinned');
+};
