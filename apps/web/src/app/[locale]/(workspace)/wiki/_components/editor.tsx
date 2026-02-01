@@ -188,6 +188,7 @@ export function Editor(props: EditorProps) {
       },
       extensions: [
         AIExtension({
+          //@ts-ignore
           transport: createCustomChatTransport({
             api: `${process.env.NEXT_PUBLIC_PROXY_API_URL}${process.env.NEXT_PUBLIC_API_URL_PREFIX}/ai/runner/augment/rewrite`,
             headers: {
