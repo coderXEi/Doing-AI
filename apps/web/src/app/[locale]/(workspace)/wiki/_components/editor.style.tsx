@@ -90,7 +90,6 @@ export const styles = createStaticStyles(({ css }) => {
       .bn-suggestion-menu-item {
         margin-bottom: 4px;
       }
-
       .bn-block-content[data-content-type='toggleListItem'] .bn-inline-content::before {
         white-space: nowrap;
       }
@@ -98,8 +97,6 @@ export const styles = createStaticStyles(({ css }) => {
         height: 44px;
         padding: 2px 8px;
         border-radius: var(--bn-border-radius);
-        &:hover {
-        }
       }
       .bn-mt-suggestion-menu-item-title {
         font-size: 14px;
@@ -128,6 +125,23 @@ export const styles = createStaticStyles(({ css }) => {
         .bn-suggestion-menu-label {
           font-size: 12px;
           color: var(--bn-colors-highlights-gray-text);
+        }
+      }
+      /* AI  */
+      .bn-combobox {
+        .bn-combobox-input .mantine-Input-input.mantine-TextInput-input {
+          height: 40px !important;
+          .bn-mantine .bn-mt-input-large .mantine-TextInput-input {
+          }
+        }
+        .bn-suggestion-menu-item {
+          height: 34px;
+          gap: 2px;
+          padding: 2px 8px;
+          border-radius: var(--bn-border-radius);
+        }
+        .bn-suggestion-menu-item {
+          margin-bottom: 0px;
         }
       }
     `,

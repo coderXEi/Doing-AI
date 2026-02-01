@@ -269,7 +269,7 @@ export function Editor(props: EditorProps) {
       // @ts-ignore
       theme={theme || 'light'}
       formattingToolbar={false}
-      slashMenu={true}
+      slashMenu={false}
     >
       <FormattingToolbarWithAI editor={editor} />
       <AIMenuController aiMenu={CustomAIMenu} />
