@@ -27,6 +27,7 @@ import { useTranslations } from 'next-intl';
 
 import { useTheme } from 'next-themes';
 
+import * as React from 'react';
 import { useMemo, useEffect, useRef } from 'react';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
 import type * as Y from 'yjs';
@@ -55,6 +56,7 @@ interface EditorProps {
     number,
     { x: number; y: number; windowSize: { width: number; height: number } }
   >;
+  onEditorReady: (editor: BlockNoteEditor<any, any, any>) => void;
 }
 
 const schema = BlockNoteSchema.create({
@@ -87,7 +89,11 @@ function SuggestionMenuWithAI(props: { editor: BlockNoteEditor<any, any, any> })
   );
 }
 
-function FormattingToolbarWithAI({ editor }: { editor: BlockNoteEditor<any, any, any> }) {
+const FormattingToolbarWithAI = React.memo(function FormattingToolbarWithAI({
+  editor,
+}: {
+  editor: BlockNoteEditor<any, any, any>;
+}) {
   return (
     <FormattingToolbarController
       formattingToolbar={() => (
@@ -98,7 +104,7 @@ function FormattingToolbarWithAI({ editor }: { editor: BlockNoteEditor<any, any,
       )}
     />
   );
-}
+});
 
 function CustomAIMenu() {
   return (
@@ -145,7 +151,14 @@ function CustomAIMenu() {
 
 export function Editor(props: EditorProps) {
   const { theme } = useTheme();
-  const { pageId, doc, provider, remoteUsers = new Map(), remoteCursors = new Map() } = props;
+  const {
+    pageId,
+    doc,
+    provider,
+    remoteUsers = new Map(),
+    remoteCursors = new Map(),
+    onEditorReady,
+  } = props;
   const user = useUser();
   const t = useTranslations('workspace.wiki');
 
@@ -231,6 +244,11 @@ export function Editor(props: EditorProps) {
   // 监听编辑器内容变化
   useEffect(() => {
     if (!editor) return;
+
+    // 将 editor 传递给父组件
+    if (onEditorReady) {
+      onEditorReady(editor);
+    }
 
     const handleChange = () => {
       const content = editor.document;

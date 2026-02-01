@@ -15,6 +15,7 @@
     "e2e:server": "pnpm run -C apps/server test:e2e",
     "build": "pnpm install --filter server && pnpm --filter server build:test",
     "docker:start": "docker compose -p doing -f .devcontainer/docker-compose.yml up -d",
+    "docker:stop": "docker compose -p doing -f .devcontainer/docker-compose.yml down",
     "lint:script": "eslint . --cache",
     "prettier": "prettier --write \"**/*.{js,jsx,cjs,ts,tsx,mjs,mts,md,vue,scss,css,less,html,json}\"",
     "format": "npm run prettier && npm run lint:fix",

@@ -1,10 +1,22 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useCallback } from 'react';
+import type { BlockNoteEditor } from '@blocknote/core';
+import { PDFExporter, pdfDefaultSchemaMappings } from '@blocknote/xl-pdf-exporter';
+import { pdf } from '@react-pdf/renderer';
+import { saveAs } from 'file-saver';
 import { LoadingOutlined } from '@ant-design/icons';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { useParams } from 'next/navigation';
 import { HocuspocusProvider } from '@hocuspocus/provider';
-import { GitGraph, BookText, Star, MoreHorizontal, PanelRight } from 'lucide-react';
+import {
+  GitGraph,
+  BookText,
+  Star,
+  MoreHorizontal,
+  PanelRight,
+  FileText,
+  Download,
+} from 'lucide-react';
 import { Spin, Segmented, Divider } from 'antd';
 import * as Y from 'yjs';
 import { toast } from 'sonner';
@@ -18,6 +30,12 @@ import { AvatarList } from '../_components/avatar-list';
 import { Editor } from '../_components/editor';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { useUser } from '@/provider/workspace';
 
 const Page = () => {
@@ -60,6 +78,38 @@ const Page = () => {
 
   const handlePublish = () => {
     publishMutation.mutate();
+  };
+
+  const [editor, setEditor] = useState<BlockNoteEditor<any, any, any> | null>(null);
+
+  const handleExportMarkdown = async () => {
+    if (!editor) {
+      toast.error('Editor not ready');
+      return;
+    }
+    const markdown = await editor.blocksToMarkdownLossy(editor.document);
+    const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
+    saveAs(blob, `${page?.title || 'document'}.md`);
+  };
+
+  const handleExportPDF = async () => {
+    if (!editor) {
+      toast.error('Editor not ready');
+      return;
+    }
+    const toastId = toast.loading('Exporting PDF...');
+    try {
+      // @ts-ignore editor.schema type
+      const exporter = new PDFExporter(editor.schema, pdfDefaultSchemaMappings);
+      const pdfDocument = await exporter.toReactPDFDocument(editor.document);
+
+      const blob = await pdf(pdfDocument).toBlob();
+      saveAs(blob, `${page?.title || 'document'}.pdf`);
+      toast.success('PDF exported successfully', { id: toastId });
+    } catch (error) {
+      console.error('Failed to export PDF:', error);
+      toast.error('Failed to export PDF', { id: toastId });
+    }
   };
 
   const [provider, setProvider] = useState<HocuspocusProvider | null>(null);
@@ -209,9 +259,23 @@ const Page = () => {
             <Button size="sm" variant="ghost" className="w-8 h-8 p-0">
               <Star className="w-4 h-4 text-neutral-400 dark:text-neutral-500" />
             </Button>
-            <Button size="sm" variant="ghost" className="w-8 h-8 p-0">
-              <MoreHorizontal className="w-4 h-4 text-neutral-400 dark:text-neutral-500" />
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button size="sm" variant="ghost" className="w-8 h-8 p-0">
+                  <MoreHorizontal className="w-4 h-4 text-neutral-400 dark:text-neutral-500" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start">
+                <DropdownMenuItem className="cursor-pointer" onClick={handleExportMarkdown}>
+                  <FileText className="mr-2 h-4 w-4" />
+                  <span>Export Markdown</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer" onClick={handleExportPDF}>
+                  <Download className="mr-2 h-4 w-4" />
+                  <span>Export PDF</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
 
@@ -267,6 +331,7 @@ const Page = () => {
               doc={doc!}
               provider={provider!}
               remoteUsers={remoteUsers}
+              onEditorReady={setEditor}
             />
           </>
         )}
