@@ -25,7 +25,7 @@
     "@blocknote/code-block": "^0.46.2",
     "@blocknote/core": "^0.46.2",
     "@blocknote/react": "^0.46.2",
-    "@blocknote/shadcn": "^0.46.2",
+    "@blocknote/mantine": "^0.46.2",
     "@blocknote/xl-ai": "^0.46.2",
     "@blocknote/xl-pdf-exporter": "^0.46.2",
     "@bprogress/next": "3.2.12",

@@ -34,7 +34,7 @@ import type * as Y from 'yjs';
 import { createCustomChatTransport } from './custom-chat-transport';
 import { zh as aiZh } from '@blocknote/xl-ai/locales';
 import { Mention } from '../_components/blocks/mention';
-import { BlockNoteView } from '@blocknote/shadcn';
+import { BlockNoteView } from '@blocknote/mantine';
 import * as api from '@/services/document';
 import { useUser } from '@/provider/workspace';
 import { debounce } from '@/utils/debounce';
@@ -42,9 +42,9 @@ import { cursorRender } from './cursor-render';
 import { codeBlockOptions } from '@blocknote/code-block';
 import { toast } from 'sonner';
 import '@blocknote/core/fonts/inter.css';
-import '@blocknote/shadcn/style.css';
+import '@blocknote/mantine/style.css';
 import '@blocknote/xl-ai/style.css';
-import './index.css';
+import { styles } from './editor.style';
 
 interface EditorProps {
   pageId: string;
@@ -77,11 +77,7 @@ function SuggestionMenuWithAI(props: { editor: BlockNoteEditor<any, any, any> })
       triggerCharacter="/"
       getItems={async (query) =>
         filterSuggestionItems(
-          [
-            ...getDefaultReactSlashMenuItems(props.editor),
-            // add the default AI slash menu items, or define your own
-            ...getAISlashMenuItems(props.editor),
-          ],
+          [...getAISlashMenuItems(props.editor), ...getDefaultReactSlashMenuItems(props.editor)],
           query,
         )
       }
@@ -268,11 +264,12 @@ export function Editor(props: EditorProps) {
 
   return (
     <BlockNoteView
+      className={styles.edit}
       editor={editor}
       // @ts-ignore
       theme={theme || 'light'}
       formattingToolbar={false}
-      slashMenu={false}
+      slashMenu={true}
     >
       <FormattingToolbarWithAI editor={editor} />
       <AIMenuController aiMenu={CustomAIMenu} />

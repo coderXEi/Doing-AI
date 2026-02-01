@@ -1,6 +1,9 @@
-# Create Pull Request Workflow
+---
+name: create-pull-request
+description: Create branches, run pre-submit checks, and submit Pull Requests via gh CLI. Auto-detects target branch based on change type. Use when the user wants to create a PR, submit changes, push code, or asks for help with the PR workflow.
+---
 
-Create branches, run pre-submit checks, and submit Pull Requests via gh CLI. Auto-detects target branch based on change type. Use when the user wants to create a PR, submit changes, push code, or asks for help with the PR workflow.
+# Create Pull Request Workflow
 
 帮助创建分支、运行预检查、并通过 gh 命令创建 Pull Request 的完整工作流。
 
@@ -106,6 +109,7 @@ npm test -- --passWithNoTests 2>&1
 ### 处理检查失败
 
 如果检查失败：
+
 1. 显示错误信息给用户
 2. 询问是否需要帮助修复
 3. 修复后重新运行检查
@@ -137,6 +141,7 @@ git push -u origin HEAD
 ### 确定目标分支
 
 根据 Step 1 的分析自动选择：
+
 - **新特性 (feat/)** → `feature` 分支（若存在）
 - **其他所有类型** → `main` 分支（本仓库默认分支）
 
@@ -259,6 +264,7 @@ git branch -r | grep -E '(master|main|feature)'
 ### PR 创建失败
 
 常见原因：
+
 1. 没有 push 代码 → 先 `git push -u origin HEAD`
 2. 没有登录 gh → 运行 `gh auth login`
 3. 分支已有 PR → 使用 `gh pr view` 查看现有 PR
