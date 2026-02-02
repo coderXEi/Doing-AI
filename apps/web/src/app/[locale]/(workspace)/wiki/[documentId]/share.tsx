@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
@@ -48,6 +49,7 @@ export function SharePanel() {
   const [allowSearch, setAllowSearch] = useState(true);
   const [currentView, setCurrentView] = useState<PanelView>('main');
   const [showQrCode, setShowQrCode] = useState(false);
+  const [isCloseDialogOpen, setIsCloseDialogOpen] = useState(false);
 
   const shareScopeMap: Record<ShareScope, string> = {
     space_all: t('scopeMap.space_all'),
@@ -63,13 +65,53 @@ export function SharePanel() {
 
   const passwordHints = [t('passwordHints.0'), t('passwordHints.1'), t('passwordHints.2')];
 
+  // Fallback copy function using document.execCommand
+  const fallbackCopyToClipboard = (text: string): boolean => {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.left = '-999999px';
+    textArea.style.top = '-999999px';
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+
+    try {
+      document.execCommand('copy');
+      return true;
+    } catch {
+      return false;
+    } finally {
+      document.body.removeChild(textArea);
+    }
+  };
+
   const handleCopyLink = async () => {
     try {
-      await navigator.clipboard.writeText(shareLink);
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000);
-    } catch (err) {
-      console.error(t('copyFailed'), err);
+      // Feature detection for Clipboard API
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareLink);
+        setIsCopied(true);
+        setTimeout(() => setIsCopied(false), 2000);
+      } else {
+        // Fallback for browsers without Clipboard API
+        const success = fallbackCopyToClipboard(shareLink);
+        if (success) {
+          setIsCopied(true);
+          setTimeout(() => setIsCopied(false), 2000);
+        } else {
+          toast.error(t('copyFailed'));
+        }
+      }
+    } catch {
+      // Fallback if Clipboard API throws error
+      const success = fallbackCopyToClipboard(shareLink);
+      if (success) {
+        setIsCopied(true);
+        setTimeout(() => setIsCopied(false), 2000);
+      } else {
+        toast.error(t('copyFailed'));
+      }
     }
   };
 
@@ -108,6 +150,7 @@ export function SharePanel() {
     setIsPublicShare(false);
     setShareScope('only_collaborator');
     setPasswordStatus('none');
+    setIsCloseDialogOpen(false);
   };
 
   const handleReopenPublicShare = () => {
@@ -340,7 +383,7 @@ export function SharePanel() {
         <>
           <Separator className="bg-border/60" />
           <div className="px-8 py-4 bg-muted/20">
-            <Dialog>
+            <Dialog open={isCloseDialogOpen} onOpenChange={setIsCloseDialogOpen}>
               <DialogTrigger asChild>
                 <Button
                   variant="ghost"
@@ -358,7 +401,13 @@ export function SharePanel() {
                   </DialogDescription>
                 </DialogHeader>
                 <DialogFooter className="gap-2 sm:gap-2 mt-6">
-                  <Button type="button" variant="outline" size="default" className="h-10">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="default"
+                    className="h-10"
+                    onClick={() => setIsCloseDialogOpen(false)}
+                  >
                     {t('cancel')}
                   </Button>
                   <Button
@@ -536,5 +585,3 @@ export function SharePanel() {
     </div>
   );
 }
-
-export default SharePanel;
