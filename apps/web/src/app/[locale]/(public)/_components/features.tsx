@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/utils';
 import React, { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import Image from 'next/image';
 import createGlobe from 'cobe';
 import { useTranslations } from 'next-intl';
@@ -134,7 +134,8 @@ const Header = ({ children }: { children: React.ReactNode }) => {
 // Skeletons
 
 export const SkeletonOne = () => {
-  // eslint-disable-next-line react/no-nested-component-definitions
+  const t = useTranslations('home.features');
+
   const Container = ({
     children,
     ...props
@@ -256,9 +257,9 @@ export const SkeletonOne = () => {
           }}
           className="overflow-hidden px-2 flex-col justify-center font-mono items-start text-neutral-800 dark:text-neutral-300"
         >
-          <p className="text-[8px] bg-transparent ">git add .</p>
-          <p className="text-[8px] bg-transparent">git commit -m &quot;update&quot;</p>
-          <p className="text-[8px] bg-transparent">git push</p>
+          <p className="text-[8px] bg-transparent ">{t('terminal.commands.add')}</p>
+          <p className="text-[8px] bg-transparent">{t('terminal.commands.commit')}</p>
+          <p className="text-[8px] bg-transparent">{t('terminal.commands.push')}</p>
         </Container>
         <Container
           initial={{ y: 0 }}
@@ -286,7 +287,7 @@ export const SkeletonOne = () => {
           className="flex flex-col justify-center items-center"
         >
           <AWSLogo />
-          <p className="text-[8px] bg-transparent ">your site is live ✨</p>
+          <p className="text-[8px] bg-transparent ">{t('terminal.status')}</p>
         </Container>
       </div>
     </div>

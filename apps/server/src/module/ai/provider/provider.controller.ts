@@ -54,10 +54,7 @@ export class ProviderController {
   @ApiOperation({ summary: '获取服务商详情（使用 provider 字段）' })
   @Get(':provider')
   async getProvider(@Param('provider') provider: string, @Query('userId') userId?: string) {
-    return await this.providerService.findOneByProvider(
-      provider,
-      userId ? Number(userId) : undefined,
-    );
+    return await this.providerService.findOneByProvider(provider, userId);
   }
 
   /**
@@ -97,7 +94,7 @@ export class ProviderController {
   @ApiOperation({ summary: '删除服务商（软删除）' })
   @Delete(':provider')
   async deleteProvider(@Param('provider') provider: string, @Query('userId') userId?: string) {
-    return await this.providerService.deleteProvider(provider, userId ? Number(userId) : undefined);
+    return await this.providerService.deleteProvider(provider, userId);
   }
 
   /**

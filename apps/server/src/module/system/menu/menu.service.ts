@@ -120,7 +120,7 @@ export class MenuService {
    * @param userId User ID
    * @return Menu list
    */
-  async getMenuListByUserId(userId: number) {
+  async getMenuListByUserId(userId: string) {
     let menuWidthRoleList = [];
     const roleIds = await this.userService.getRoleIds([userId]);
     if (roleIds.includes(1)) {

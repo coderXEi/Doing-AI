@@ -3,9 +3,11 @@
     "sidebar": {
       "dashboard": "Dashboard",
       "wiki": "Wiki",
+      "chat": "Chat",
       "knowledge": "Knowledge",
       "discover": "Discover",
-      "settings": "Settings"
+      "settings": "Settings",
+      "logout": "Logout"
     },
     "dashboard": {
       "title": "Dashboard",
@@ -21,8 +23,81 @@
       "top": "Top",
       "topRight": "Top Right"
     },
+    "chat": {
+      "titleFallback": "Just Chat",
+      "loadingMessages": "Loading messages...",
+      "emptyTitle": "Start a new conversation",
+      "emptySubtitle": "Send the first message to create a session",
+      "inputPlaceholder": "Type a message, press ⌘ ↵ to send...",
+      "usage": "Usage {count}",
+      "assistantName": "Do",
+      "scrollToBottom": "Jump to latest",
+      "sidebar": {
+        "title": "Super Agent",
+        "searchPlaceholder": "Search assistants...",
+        "defaultChatTitle": "Just Chat",
+        "defaultChatDescription": "Start a new conversation",
+        "myAssistants": "My Assistants",
+        "untitled": "Untitled",
+        "customAssistant": "Custom Assistant",
+        "upgradeTitle": "Upgrade to Pro",
+        "upgradeDescription": "Unlock more powerful models and unlimited history storage.",
+        "upgradeCta": "View Plans"
+      },
+      "session": {
+        "confirmDelete": "Are you sure you want to delete this session?",
+        "title": "Session {count}",
+        "newSession": "New Chat",
+        "emptyHint": "Send a message to create a session",
+        "untitledSession": "New Session"
+      }
+    },
     "wiki": {
       "titleSaveSuccess": "Title saved successfully",
+      "titleSaveSuccess": "Save successful",
+      "titleSaveError": "Failed to save title",
+      "anonymous": "Anonymous",
+      "fallbackUser": "User",
+      "untitledSharedDocument": "Untitled shared document@{userName}",
+      "confirmDeleteTitle": "Confirm deletion",
+      "confirmDeleteContent": "Are you sure you want to move this document to the trash?",
+      "confirmDeleteOk": "Confirm",
+      "confirmDeleteCancel": "Cancel",
+      "toastMovedToTrash": "Document moved to trash",
+      "toastRestored": "Document restored",
+    "toastPermanentDeleted": "Document permanently deleted",
+    "toastPinned": "Document pinned",
+    "toastUnpinned": "Document unpinned",
+    "noPinnedDocuments": "No pinned documents",
+    "toastLogout": "Signed out!",
+      "profileWorkspace": "Workspace",
+      "mainMenu": {
+        "search": "Search"
+      },
+    "sections": {
+      "main": "MAIN",
+      "pinned": "PINNED",
+      "favorites": "FAVS",
+      "documents": "DOCUMENTS"
+    },
+      "favorites": {
+        "loomMobileApp": "Loom Mobile App",
+        "mondayRedesign": "Monday Redesign",
+        "udemyCourses": "Udemy Courses"
+      },
+      "documentActions": {
+        "rename": "Rename",
+        "copyLink": "Copy link",
+        "openInNewTab": "Open in new tab",
+        "removeFromFolder": "Remove from folder",
+        "copy": "Copy",
+        "move": "Move",
+        "export": "Export",
+      "pin": "Pin document",
+      "unpin": "Unpin document",
+      "delete": "Delete"
+      },
+      "shareButton": "Share",
       "welcome": "🎉 Welcome!",
       "welcomeMessage": "Start creating your first document",
       "searchPlaceholder": "Search",

@@ -1,5 +1,5 @@
 import { Entity, PrimaryColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 
 export enum KnowledgeBaseVisibility {
   PRIVATE = 'private',
@@ -8,10 +8,7 @@ export enum KnowledgeBaseVisibility {
 }
 
 @Entity('ai_knowledge', { comment: 'AI知识库表 | AI Knowledge Base Table' })
-export class KnowledgeBaseEntity extends BaseEntity {
-  @PrimaryColumn({ type: 'text', name: 'id', comment: '知识库ID | Knowledge Base ID' })
-  public id: string;
-
+export class KnowledgeBaseEntity extends BasePrimaryUidEntity {
   @Column({ type: 'text', name: 'user_id', comment: '用户ID | User ID' })
   public userId: string;
 

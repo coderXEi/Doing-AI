@@ -17,7 +17,7 @@ export type UserType = {
     roles: Array<SysRoleEntity>;
     posts: Array<SysPostEntity>;
   } & UserEntity;
-  userId: number;
+  userId: string;
   userName: string;
   deptId: number;
 };

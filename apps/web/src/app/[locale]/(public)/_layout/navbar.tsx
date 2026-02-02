@@ -1,17 +1,18 @@
 'use client';
 import { cn } from '@/lib/utils';
 import { IconMenu2, IconX } from '@tabler/icons-react';
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
 import { Link } from '@/i18n/routing';
 import React, { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Logo } from '../_components/logo';
 import { LocaleSwitcher } from '../_components/locale-switcher';
-import { ModeToggle } from '../_components/mode-toggle';
+import { ModeToggle } from '@/components/mode-toggle';
 import { useCalEmbed } from '@/hooks/use-cal-embed';
 import { CONSTANTS } from '@/constants/links';
 import Image from 'next/image';
 import { Github } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 interface NavbarProps {
   navItems: {
@@ -22,17 +23,18 @@ interface NavbarProps {
 }
 
 export const Navbar = () => {
+  const t = useTranslations('common.navbar');
   const navItems = [
     {
-      name: 'Features',
+      name: t('features'),
       link: '/#features',
     },
     {
-      name: 'Pricing',
+      name: t('pricing'),
       link: '/#pricing',
     },
     {
-      name: 'Marketplace',
+      name: t('marketplace'),
       link: '/#marketplace',
     },
     // {
@@ -40,15 +42,15 @@ export const Navbar = () => {
     //   link: '/#contact',
     // },
     {
-      name: 'Docs',
+      name: t('docs'),
       link: '/#doc',
     },
     {
-      name: 'Blog',
+      name: t('blog'),
       link: '/#blog',
     },
     {
-      name: 'Changelog',
+      name: t('changelog'),
       link: '/#changelog',
     },
   ];
@@ -78,6 +80,7 @@ export const Navbar = () => {
 
 const DesktopNav = ({ navItems, visible }: NavbarProps) => {
   const [hovered, setHovered] = useState<number | null>(null);
+  const t = useTranslations('common.navbar');
 
   const calOptions = useCalEmbed({
     namespace: CONSTANTS.CALCOM_NAMESPACE,
@@ -148,7 +151,7 @@ const DesktopNav = ({ navItems, visible }: NavbarProps) => {
         <button className='className="relative flex cursor-pointer items-center justify-center rounded-xl p-2 text-neutral-500 hover:shadow-input hover:bg-neutral-100 dark:hover:bg-neutral-800/50 dark:text-neutral-500"'>
           <a href="https://github.com/doing-magic/doing-ai">
             <Github className="size-4" />
-            <span className="sr-only">github</span>
+            <span className="sr-only">{t('github')}</span>
           </a>
         </button>
 
@@ -171,8 +174,8 @@ const DesktopNav = ({ navItems, visible }: NavbarProps) => {
               ease: 'easeOut',
             }}
           >
-            <Link href="/login">
-              <Button className="hidden md:block cursor-pointer">Get Stared</Button>
+            <Link href="/signin">
+              <Button className="hidden md:block cursor-pointer">{t('getStarted')}</Button>
             </Link>
           </motion.div>
         </AnimatePresence>
@@ -192,6 +195,7 @@ const DesktopNav = ({ navItems, visible }: NavbarProps) => {
 
 const MobileNav = ({ navItems, visible }: NavbarProps) => {
   const [open, setOpen] = useState(false);
+  const t = useTranslations('common.navbar');
 
   const calOptions = useCalEmbed({
     namespace: 'chat-with-manu-demo',
@@ -266,8 +270,8 @@ const MobileNav = ({ navItems, visible }: NavbarProps) => {
                 </Link>
               ))}
               <Button className="block md:hidden w-full">
-                <Link href="/login" onClick={() => setOpen(false)}>
-                  Login
+                <Link href="/signin" onClick={() => setOpen(false)}>
+                  {t('login')}
                 </Link>
               </Button>
               <Button
@@ -277,7 +281,7 @@ const MobileNav = ({ navItems, visible }: NavbarProps) => {
                 onClick={() => setOpen(false)}
                 className="block md:hidden w-full"
               >
-                Book a call
+                {t('bookCall')}
               </Button>
             </motion.div>
           )}

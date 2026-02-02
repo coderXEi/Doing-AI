@@ -49,35 +49,35 @@ const AssistantCard: React.FC<AssistantCardProps> = ({
   isCustomIcon,
 }) => {
   return (
-    <div className="flex flex-col bg-white border border-gray-100 rounded-[20px] overflow-hidden hover:shadow-xl hover:shadow-gray-100 transition-all duration-300 group cursor-pointer h-full">
+    <div className="flex flex-col bg-white dark:bg-neutral-900 border border-gray-100 dark:border-neutral-800 rounded-[20px] overflow-hidden hover:shadow-xl hover:shadow-gray-100 dark:hover:shadow-neutral-900/50 transition-all duration-300 group cursor-pointer h-full">
       <div className="p-5 flex-1">
         <div className="flex items-start justify-between mb-4">
           <div
-            className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner border border-gray-50 ${isCustomIcon ? '' : 'bg-gray-50'}`}
+            className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner border border-gray-50 dark:border-neutral-700 ${isCustomIcon ? '' : 'bg-gray-50 dark:bg-neutral-800'}`}
           >
             {icon}
           </div>
-          <Github className="w-5 h-5 text-gray-300 hover:text-black transition-colors" />
+          <Github className="w-5 h-5 text-gray-300 dark:text-neutral-600 hover:text-black dark:hover:text-white transition-colors" />
         </div>
 
         <div className="mb-2">
-          <h3 className="text-[16px] font-bold text-gray-900 group-hover:text-blue-500 transition-colors truncate">
+          <h3 className="text-[16px] font-bold text-gray-900 dark:text-neutral-100 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors truncate">
             {title}
           </h3>
-          <p className="text-[12px] text-gray-400 font-medium">{author}</p>
+          <p className="text-[12px] text-gray-400 dark:text-neutral-500 font-medium">{author}</p>
         </div>
 
-        <p className="text-[13px] text-gray-500 leading-relaxed line-clamp-2 mb-6 min-h-[40px]">
+        <p className="text-[13px] text-gray-500 dark:text-neutral-400 leading-relaxed line-clamp-2 mb-6 min-h-[40px]">
           {desc}
         </p>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 px-2 py-1 bg-gray-50 rounded-lg text-[11px] font-bold text-gray-500 border border-gray-100">
+          <div className="flex items-center gap-1 px-2 py-1 bg-gray-50 dark:bg-neutral-800 rounded-lg text-[11px] font-bold text-gray-500 dark:text-neutral-400 border border-gray-100 dark:border-neutral-700">
             <Users className="w-3 h-3" />
             {usage}
           </div>
           {tools && (
-            <div className="flex items-center gap-1 px-2 py-1 bg-gray-50 rounded-lg text-[11px] font-bold text-gray-500 border border-gray-100">
+            <div className="flex items-center gap-1 px-2 py-1 bg-gray-50 dark:bg-neutral-800 rounded-lg text-[11px] font-bold text-gray-500 dark:text-neutral-400 border border-gray-100 dark:border-neutral-700">
               <Puzzle className="w-3 h-3" />
               {tools}
             </div>
@@ -85,12 +85,14 @@ const AssistantCard: React.FC<AssistantCardProps> = ({
         </div>
       </div>
 
-      <div className="px-5 py-4 border-t border-gray-50 flex items-center justify-between bg-gray-50/30">
-        <div className="flex items-center gap-1.5 text-[11px] text-gray-400 font-medium">
+      <div className="px-5 py-4 border-t border-gray-50 dark:border-neutral-800 flex items-center justify-between bg-gray-50/30 dark:bg-neutral-800/20">
+        <div className="flex items-center gap-1.5 text-[11px] text-gray-400 dark:text-neutral-500 font-medium">
           <Clock className="w-3.5 h-3.5" />
           发布于 {date}
         </div>
-        <span className="text-[11px] text-gray-400 font-bold">{category}</span>
+        <span className="text-[11px] text-gray-400 dark:text-neutral-500 font-bold">
+          {category}
+        </span>
       </div>
     </div>
   );
@@ -189,28 +191,30 @@ const App: React.FC = () => {
   ];
 
   return (
-    <div className="flex h-screen w-full bg-white overflow-hidden font-['Inter',sans-serif] text-[#1a1d21] select-none">
+    <div className="flex h-screen w-full bg-white dark:bg-neutral-950 overflow-hidden font-['Inter',sans-serif] text-[#1a1d21] dark:text-neutral-100 select-none">
       {/* --- Global Sidebar --- */}
 
       {/* --- Main Discover Area --- */}
-      <div className="flex-1 flex flex-col min-w-0 bg-white">
+      <div className="flex-1 flex flex-col min-w-0 bg-white dark:bg-neutral-950">
         {/* Header Section */}
-        <header className="px-8 h-16 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white/80 backdrop-blur-md z-20">
+        <header className="px-8 h-16 border-b border-gray-100 dark:border-neutral-800 flex items-center justify-between sticky top-0 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md z-20">
           <div className="flex items-center gap-3">
-            <h1 className="text-xl font-bold">Marketplace</h1>
-            <span className="text-gray-300 font-light">/</span>
-            <span className="text-xl font-normal text-gray-500">Discover</span>
+            <h1 className="text-xl font-bold dark:text-neutral-100">Marketplace</h1>
+            <span className="text-gray-300 dark:text-neutral-700 font-light">/</span>
+            <span className="text-xl font-normal text-gray-500 dark:text-neutral-400">
+              Discover
+            </span>
           </div>
 
           <div className="flex-1 max-w-2xl px-8">
             <div className="relative group">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-black transition-colors" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-neutral-500 group-focus-within:text-black dark:group-focus-within:text-blue-400 transition-colors" />
               <input
                 type="text"
                 placeholder="搜索名称介绍或关键词..."
-                className="w-full h-10 bg-gray-50 border-none rounded-2xl pl-11 pr-12 text-sm focus:ring-1 focus:ring-gray-200 placeholder-gray-400 transition-all"
+                className="w-full h-10 bg-gray-50 dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-2xl pl-11 pr-12 text-sm text-neutral-900 dark:text-neutral-100 focus:ring-1 focus:ring-gray-200 dark:focus:ring-blue-500/30 placeholder-gray-400 dark:placeholder-neutral-500 transition-all"
               />
-              <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 bg-white border border-gray-200 px-1.5 py-0.5 rounded-lg text-[10px] text-gray-400 font-bold shadow-sm">
+              <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 bg-white dark:bg-neutral-800 border border-gray-200 dark:border-neutral-700 px-1.5 py-0.5 rounded-lg text-[10px] text-gray-400 dark:text-neutral-500 font-bold shadow-sm">
                 ⌘ K
               </div>
             </div>
@@ -223,12 +227,12 @@ const App: React.FC = () => {
         </header>
 
         {/* Navigation Tabs */}
-        <div className="px-8 border-b border-gray-50 flex items-center gap-8 h-14 overflow-x-auto no-scrollbar">
+        <div className="px-8 border-b border-gray-50 dark:border-neutral-800 flex items-center gap-8 h-14 overflow-x-auto no-scrollbar">
           {tabs.map((tab) => (
             <button
               key={tab.name}
               onClick={() => setActiveTab(tab.name)}
-              className={`flex items-center gap-2 h-full text-[14px] font-bold transition-all relative whitespace-nowrap px-1 ${activeTab === tab.name ? 'text-black' : 'text-gray-400 hover:text-gray-600'}`}
+              className={`flex items-center gap-2 h-full text-[14px] font-bold transition-all relative whitespace-nowrap px-1 ${activeTab === tab.name ? 'text-black dark:text-white' : 'text-gray-400 dark:text-neutral-500 hover:text-gray-600 dark:hover:text-neutral-400'}`}
             >
               {tab.icon}
               {tab.name}
@@ -240,12 +244,14 @@ const App: React.FC = () => {
         </div>
 
         {/* Content Area */}
-        <main className="flex-1 overflow-y-auto px-8 py-10 bg-[#fdfdfd]">
+        <main className="flex-1 overflow-y-auto px-8 py-10 bg-[#fdfdfd] dark:bg-neutral-950">
           <div className="max-w-[1400px] mx-auto">
             {/* Recommendation Header */}
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-[24px] font-bold text-gray-900 tracking-tight">推荐助手</h2>
-              <button className="flex items-center gap-1 text-sm text-gray-400 hover:text-gray-700 font-bold transition-colors">
+              <h2 className="text-[24px] font-bold text-gray-900 dark:text-neutral-100 tracking-tight">
+                推荐助手
+              </h2>
+              <button className="flex items-center gap-1 text-sm text-gray-400 dark:text-neutral-500 hover:text-gray-700 dark:hover:text-neutral-300 font-bold transition-colors">
                 发现更多
                 <ChevronRight className="w-4 h-4" />
               </button>

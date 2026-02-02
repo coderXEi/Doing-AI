@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 
 export enum DocumentType {
   FILE = 'file',
@@ -7,13 +7,7 @@ export enum DocumentType {
 }
 
 @Entity('feat_document', { comment: '功能文档表 | Feature Document Table' })
-export class DocumentEntity extends BaseEntity {
-  @PrimaryGeneratedColumn({ comment: '主键ID | Primary Key ID' })
-  id: number;
-
-  @Column({ type: 'varchar', name: 'document_id', comment: '文档ID | Document ID', unique: true })
-  public documentId: string;
-
+export class DocumentEntity extends BasePrimaryUidEntity {
   @Column({ type: 'varchar', length: 255, name: 'title', comment: '文档标题 | Document Title' })
   public title: string;
 
@@ -26,8 +20,8 @@ export class DocumentEntity extends BaseEntity {
   })
   public type: DocumentType;
 
-  @Column({ type: 'int', name: 'owner_id', comment: '所有者ID | Owner ID' })
-  public ownerId: number;
+  @Column({ type: 'varchar', length: 36, name: 'user_id', comment: '用户所有者ID | User ID' })
+  public userId: string;
 
   @Column({
     type: 'int',
@@ -81,4 +75,20 @@ export class DocumentEntity extends BaseEntity {
     nullable: true,
   })
   public lastViewed: Date;
+
+  @Column({
+    type: 'boolean',
+    name: 'pinned',
+    comment: '是否置顶 | Pinned',
+    default: false,
+  })
+  public pinned: boolean;
+
+  @Column({
+    type: 'timestamp',
+    name: 'pinned_at',
+    comment: '置顶时间 | Pinned At',
+    nullable: true,
+  })
+  public pinnedAt: Date;
 }

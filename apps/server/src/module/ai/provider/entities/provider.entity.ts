@@ -1,5 +1,5 @@
 import { Entity, Column, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 
 export enum PROVIDER_SOURCE {
   BUILTIN = 'builtin',
@@ -7,10 +7,7 @@ export enum PROVIDER_SOURCE {
 }
 
 @Entity('ai_provider', { comment: 'AI服务商表 | AI Providers Table' })
-export class ProviderEntity extends BaseEntity {
-  @PrimaryGeneratedColumn({ comment: '主键ID | Primary Key ID' })
-  id: number;
-
+export class ProviderEntity extends BasePrimaryUidEntity {
   @PrimaryColumn({
     type: 'varchar',
     length: 64,
@@ -20,8 +17,8 @@ export class ProviderEntity extends BaseEntity {
   })
   public provider: string;
 
-  @Column({ type: 'int', name: 'user_id', comment: '用户ID | User ID' })
-  public userId: number;
+  @Column({ type: 'varchar', length: 36, name: 'user_id', comment: '用户ID | User ID' })
+  public userId: string;
 
   @Column({ type: 'text', name: 'name', comment: '提供商名称 | Provider Name' })
   public name: string;

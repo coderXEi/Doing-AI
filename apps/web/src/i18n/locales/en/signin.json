@@ -1,0 +1,19 @@
+{
+  "signin": {
+    "title": "Sign in to Doing",
+    "subtitle": "Please enter your details.",
+    "email": "Enter your email",
+    "username": "Enter your username",
+    "password": "Enter your password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password",
+    "createAccount": "Create an account",
+    "signUpWithGoogle": "Continue with Google",
+    "signUpWithGithub": "Continue with GitHub",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up",
+    "signIn": "Sign in",
+    "success": "Sign in success",
+    "or": "Or"
+  }
+}

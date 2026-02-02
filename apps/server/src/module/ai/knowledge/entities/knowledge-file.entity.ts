@@ -5,7 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
 
 export enum KnowledgeBaseFileStatus {
   PENDING = 'pending',
@@ -15,10 +15,7 @@ export enum KnowledgeBaseFileStatus {
 }
 
 @Entity('ai_knowledge_file', { comment: 'AI知识库文件表 | AI Knowledge Base Files Table' })
-export class KnowledgeBaseFileEntity extends BaseEntity {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', comment: '主键ID | Primary Key ID' })
-  public id: number;
-
+export class KnowledgeBaseFileEntity extends BasePrimaryUidEntity {
   @Column({ type: 'text', name: 'knowledge_base_id', comment: '知识库ID | Knowledge Base ID' })
   public knowledgeBaseId: string;
 

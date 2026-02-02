@@ -22,8 +22,8 @@ export class SpaceMemberEntity {
   @Column({ type: 'int', name: 'space_id', comment: '空间ID | Space ID' })
   public spaceId: number;
 
-  @Column({ type: 'int', name: 'user_id', comment: '用户ID | User ID' })
-  public userId: number;
+  @Column({ type: 'varchar', length: 36, name: 'user_id', comment: '用户ID | User ID' })
+  public userId: string;
 
   @Column({
     type: 'enum',

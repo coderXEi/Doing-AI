@@ -91,16 +91,16 @@ export class UpdateUserDto extends PartialType(CreateUserDto) {
   @ApiProperty({
     required: true,
   })
-  @IsNumber()
-  userId: number;
+  @IsString()
+  userId: string;
 }
 
 export class ChangeStatusDto {
   @ApiProperty({
     required: true,
   })
-  @IsNumber()
-  userId: number;
+  @IsString()
+  userId: string;
 
   @ApiProperty({ required: true })
   @IsString()
@@ -148,8 +148,8 @@ export class ResetPwdDto {
   @ApiProperty({
     required: true,
   })
-  @IsNumber()
-  userId: number;
+  @IsString()
+  userId: string;
 
   @ApiProperty({
     required: true,

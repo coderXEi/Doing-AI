@@ -1,8 +1,8 @@
 import { Module, Global } from '@nestjs/common';
-import { join } from 'node:path';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { APP_GUARD } from '@nestjs/core';
+import { dataSource } from 'src/database/data-source';
 import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { PermissionGuard } from 'src/common/guards/permission.guard';
 import { RolesGuard } from './common/guards/roles.guard';
@@ -14,6 +14,7 @@ import { CommonModule } from './module/common/common.module';
 import { MonitorModule } from './module/monitor/monitor.module';
 import { SocketModule } from './module/socket/socket.module';
 import { AiModule } from './module/ai/ai.module';
+
 import configuration from './config/index';
 @Global()
 @Module({
@@ -29,18 +30,18 @@ import configuration from './config/index';
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => {
-        return {
-          type: 'postgres',
-          // eslint-disable-next-line node/no-path-concat
-          entities: [`${__dirname}/**/*.entity{.ts,.js}`],
-          autoLoadEntities: true,
-          keepConnectionAlive: true,
-          timezone: '+08:00',
-          ...config.get('db.postgres'),
-        } as TypeOrmModuleOptions;
+      useFactory: () => ({
+        ...dataSource.options,
+        autoLoadEntities: true,
+      }),
+      dataSourceFactory: async () => {
+        if (!dataSource.isInitialized) {
+          await dataSource.initialize();
+        }
+        return dataSource;
       },
     }),
+
     FeatureModule,
     MainModule,
     UploadModule,

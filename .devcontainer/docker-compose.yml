@@ -1,32 +1,57 @@
+name: doing
 services:
-  doing-postgres:
-    image: bitnami/postgresql:17.5.0
+  postgresql:
+    image: pgvector/pgvector:pg16
     container_name: doing-postgres
     ports:
       - '5432:5432'
-    environment:
-      - POSTGRESQL_USERNAME=postgres
-      - POSTGRESQL_PASSWORD=123456
-      - POSTGRESQL_DATABASE=doing
     volumes:
-      - doing_postgres_data:/bitnami/postgresql
+      - postgres_data:/data
+    environment:
+      - 'POSTGRESQL_USERNAME=postgres'
+      - 'POSTGRES_DB=doing'
+      - 'POSTGRES_PASSWORD=123456'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 5
     networks:
       - doing-network
+    restart: always
 
-  doing-redis:
+  redis:
     image: redis:7.2.8
     container_name: doing-redis
     ports:
       - '6379:6379'
     command: [redis-server, --requirepass, '123456', --appendonly, yes]
     volumes:
-      - doing_redis_data:/data
+      - redis_data:/data
     networks:
       - doing-network
 
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    container_name: doing-minio
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - minio_data:/data
+    environment:
+      - 'MINIO_ROOT_USER=YOUR_MINIO_USER'
+      - 'MINIO_ROOT_PASSWORD=YOUR_MINIO_PASSWORD'
+      - 'MINIO_DOMAIN=lobe-s3-api.example.com'
+      - 'MINIO_API_CORS_ALLOW_ORIGIN=https://doing.example.com' # Your Doing's domain name.
+    restart: always
+    command: >
+      server /etc/minio/data --address ":9000" --console-address ":9001"
+
 volumes:
-  doing_postgres_data:
-  doing_redis_data:
+  postgres_data:
+  redis_data:
+  minio_data:
 
 networks:
   doing-network:

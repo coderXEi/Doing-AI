@@ -6,7 +6,6 @@ import {
   Put,
   Param,
   Delete,
-  UseGuards,
   Query,
   HttpException,
   HttpStatus,
@@ -20,22 +19,16 @@ import {
   CreateDocumentDto,
   ListDocumentDto,
   UpdateDocumentDto,
-  DeleteDocumentDto,
-  CreateDocumentBlockDto,
-  UpdateDocumentBlockDto,
-  DeleteDocumentBlockDto,
   PublishDocumentDto,
   RestoreDocumentDto,
   SaveDocumentContentDto,
 } from './dto';
 import { User, UserDto } from 'src/module/system/user/user.decorator';
-import { AuthGuard } from '@nestjs/passport';
+import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { RequirePermission } from 'src/common/decorators/require-premission.decorator';
-import { v4 as uuidv4 } from 'uuid';
 
 @ApiTags('Document Management')
 @ApiBearerAuth()
-@UseGuards(AuthGuard('jwt'))
 @Controller('feature/document')
 export class DocumentController {
   constructor(private readonly documentService: DocumentService) {}
@@ -66,6 +59,7 @@ export class DocumentController {
   @Get('/list')
   @RequirePermission('ability:notice:list')
   async findAll(@Query() query: ListDocumentDto) {
+    console.log('🚀 ~ log query ~:', query);
     try {
       return await this.documentService.findAll(query);
     } catch (error) {
@@ -83,10 +77,27 @@ export class DocumentController {
   @Get('/trash')
   async findDeleted(@User() user: UserDto) {
     try {
-      const userId = user?.user?.userId || user?.userId || user;
-      return await this.documentService.findDeletedDocuments(+userId);
+      const userId = (user?.user?.id || user?.userId || user) as string;
+      return await this.documentService.findDeletedDocuments(userId);
     } catch (error) {
       throw new HttpException('Failed to get deleted documents', HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+  }
+
+  /**
+   * @description Get pinned documents
+   * @descCN 获取置顶文档列表
+   * @param user - User object
+   * @returns Pinned documents list
+   */
+  @ApiOperation({ summary: 'Get pinned documents' })
+  @Get('/pinned')
+  async findPinned(@User() user: UserDto) {
+    try {
+      const userId = user?.user?.id || user?.userId;
+      return await this.documentService.findPinnedByOwner(userId);
+    } catch (error) {
+      throw new HttpException('Failed to get pinned documents', HttpStatus.INTERNAL_SERVER_ERROR);
     }
   }
 
@@ -100,8 +111,8 @@ export class DocumentController {
   @Get()
   async findByOwner(@User() user: UserDto) {
     try {
-      const userId = user?.user?.userId || user?.userId || user;
-      return await this.documentService.findAllByOwner(+userId);
+      const userId = (user?.user?.id || user?.userId || user) as string;
+      return await this.documentService.findAllByOwner(userId);
     } catch (error) {
       throw new HttpException('Failed to get documents by owner', HttpStatus.INTERNAL_SERVER_ERROR);
     }
@@ -119,9 +130,8 @@ export class DocumentController {
   @Post()
   async create(@Body() data: CreateDocumentDto, @User() user: UserDto) {
     try {
-      const ownerId = user?.user?.userId || user?.userId || user;
-      const documentId = uuidv4();
-      const payload: any = { ...data, ownerId, documentId };
+      const userId = user?.user?.id || user?.userId || user;
+      const payload: any = { ...data, userId };
       return await this.documentService.createDocument(payload);
     } catch (error) {
       if (error instanceof BadRequestException) {
@@ -142,7 +152,7 @@ export class DocumentController {
   @Post('/publish')
   async publish(@Body() body: PublishDocumentDto) {
     try {
-      return await this.documentService.publishDocument(body.documentId);
+      return await this.documentService.publishDocument(body.id);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
@@ -163,7 +173,7 @@ export class DocumentController {
   async saveContent(@Body() body: SaveDocumentContentDto) {
     try {
       console.log('🚀 ~ log body ~:', body);
-      return await this.documentService.saveDocumentContent(body.documentId, body.jsonContent);
+      return await this.documentService.saveDocumentContent(body.id, body.jsonContent);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
@@ -183,7 +193,7 @@ export class DocumentController {
   @Put('/restore')
   async restore(@Body() body: RestoreDocumentDto) {
     try {
-      return await this.documentService.restoreDocument(body.documentId);
+      return await this.documentService.restoreDocument(body.id);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
@@ -195,7 +205,7 @@ export class DocumentController {
   /**
    * @description Update document
    * @descCN 更新文档
-   * @param body - Update data (including documentId)
+   * @param body - Update data (including id)
    * @returns Updated document
    */
   @ApiOperation({ summary: 'Update document' })
@@ -203,7 +213,7 @@ export class DocumentController {
   @Put()
   async updateDocument(@Body() body: UpdateDocumentDto) {
     try {
-      return await this.documentService.updateDocument(body.documentId, body);
+      return await this.documentService.updateDocument(body.id, body);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
@@ -287,7 +297,7 @@ export class DocumentController {
   @Delete(':documentId')
   async remove(@Param('documentId') documentId: string, @User() user: UserDto) {
     try {
-      const userId = user?.user?.userId || user?.userId;
+      const userId = user?.user?.id || user?.userId;
 
       // 验证用户对文档的管理权限（删除需要管理权限）
       await this.documentService.validateDocumentPermission(
@@ -316,7 +326,7 @@ export class DocumentController {
   @Delete(':documentId/permanent')
   async permanentDelete(@Param('documentId') documentId: string, @User() user: UserDto) {
     try {
-      const userId = user?.user?.userId || user?.userId;
+      const userId = user?.user?.id || user?.userId;
 
       // 验证用户对文档的管理权限（永久删除需要管理权限）
       await this.documentService.validateDocumentPermission(

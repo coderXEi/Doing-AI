@@ -6,19 +6,34 @@ import { mw as requestIpMw } from 'request-ip';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { HttpExceptionsFilter } from './common/filters/http-exceptions-filter';
-import { ValidationPipe } from '@nestjs/common';
+import { ValidationPipe, Module, Global, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
 import { WsAdapter } from '@nestjs/platform-ws';
 
+const logger = new Logger('Bootstrap');
+
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     cors: true, // Enable CORS support
+    bodyParser: false,
+  });
+
+  app.enableCors({
+    credentials: true,
+    origin: String(process.env.CORS_ORIGINS)
+      ?.split(',')
+      .map((origin) => origin.trim()),
   });
 
   // Configure WebSocket adapter
   app.useWebSocketAdapter(new WsAdapter(app));
+
+  app.use((req, _res, next) => {
+    logger.log(`Incoming request: ${req.method} ${req.originalUrl}`);
+    next();
+  });
 
   const config = app.get(ConfigService);
   // Configure request rate limiting

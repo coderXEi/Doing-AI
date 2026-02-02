@@ -1,221 +1,255 @@
+<div align="center">
+  <a name="readme-top"></a>
 
+  # Doing-AI
 
-# Doing‑AI
+  <p>🧠 <strong>Record · Collaborate · Generate · Govern</strong> — a modern full-stack AI workspace for multi-app synergy.</p>
 
-A modern full-stack AI workspace for recording, collaboration, generation, and governance.
+  **English** · [简体中文](./README.zh-CN.md)
 
-![Monorepo](https://img.shields.io/badge/Monorepo-pnpm%20workspace-blue)
-![License](https://img.shields.io/badge/License-Proprietary-red)
-![Node](https://img.shields.io/badge/Node-%3E=18.0.0-brightgreen)
-![NestJS](https://img.shields.io/badge/NestJS-10.x-red)
-![Vue](https://img.shields.io/badge/Vue-3.x-%2334C759)
-![Next.js](https://img.shields.io/badge/Next.js-15/16-black)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-blue)
-![pgvector](https://img.shields.io/badge/pgvector-0.7-purple)
-![Redis](https://img.shields.io/badge/Redis-7-red)
-![Stars](https://img.shields.io/github/stars/doing-magic/donig-ai?style=social)
-![Forks](https://img.shields.io/github/forks/doing-magic/donig-ai?style=social)
-![Issues](https://img.shields.io/github/issues/doing-magic/donig-ai)
-![PRs](https://img.shields.io/github/issues-pr/doing-magic/donig-ai)
-![Last Commit](https://img.shields.io/github/last-commit/doing-magic/donig-ai)
+  <p>
+    <img alt="Monorepo" src="https://img.shields.io/badge/Monorepo-pnpm%20workspace-blue" />
+    <img alt="License" src="https://img.shields.io/badge/License-Proprietary-red" />
+    <img alt="Node" src="https://img.shields.io/badge/Node-%3E=18.0.0-brightgreen" />
+    <img alt="NestJS" src="https://img.shields.io/badge/NestJS-10.x-red" />
+    <img alt="Vue" src="https://img.shields.io/badge/Vue-3.x-%2334C759" />
+    <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15/16-black" />
+    <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-17-blue" />
+    <img alt="pgvector" src="https://img.shields.io/badge/pgvector-0.7-purple" />
+    <img alt="Redis" src="https://img.shields.io/badge/Redis-7-red" />
+  </p>
+  <p>
+    <img alt="Stars" src="https://img.shields.io/github/stars/doing-magic/doing-ai?style=social" />
+    <img alt="Forks" src="https://img.shields.io/github/forks/doing-magic/doing-ai?style=social" />
+    <img alt="Issues" src="https://img.shields.io/github/issues/doing-magic/doing-ai" />
+    <img alt="PRs" src="https://img.shields.io/github/issues-pr/doing-magic/doing-ai" />
+    <img alt="Last Commit" src="https://img.shields.io/github/last-commit/doing-magic/doing-ai" />
+  </p>
 
-This repository is a pnpm monorepo that aggregates a NestJS backend, a Vue3 admin panel, a Next.js web content site with collaborative editing, and provides PostgreSQL/Redis scripts along with a Docker-based development environment.
+  <sup>Built for teams that want a secure, composable, and AI-native workspace.</sup>
+</div>
 
----
+<details>
+  <summary><kbd>Table of contents</kbd></summary>
 
-## Directory Overview
-
-| App / Directory | Stack | Port (default) | Description |
-|-----------------|-------|----------------|-------------|
-| `apps/server` | NestJS 10 + TypeORM + PostgreSQL + Redis | 8080 | Core backend service (auth, users, orgs, files, tasks, monitoring, AI modules, etc.) |
-| `apps/admin` | Vue3 + Vite + Element-Plus | 8888 | Admin panel (proxy to backend) |
-| `apps/web` | Next.js 16 + TipTap collaboration | 3001 (example) | Collaborative editor, real-time docs, AI extension playground |
-| `apps/server/db` | SQL scripts | - | PostgreSQL initialization and migration scripts |
-| `.devcontainer/docker-compose.yml` | Docker | 5432 / 6379 | Local Postgres / Redis development environment |
-
-> The backend uses **PostgreSQL** (with pgvector extension) and **Redis** by default (`dev.yml` / `test.yml`).
-
----
-
-## Core Features
-
-### Highlights
-
-- **AI Module**: Multi-provider management, model configuration, encrypted API Key storage, knowledge base RAG
-- **Knowledge Base**: File upload, document parsing, vector chunking, pgvector semantic search
-- **Config Separation**: Load `dev.yml` / `test.yml` based on `NODE_ENV`
-- **Auth & Identity**: JWT, RBAC, route whitelisting
-- **Security & Governance**: Helmet, rate limiting, logging & auditing
-- **Data & Cache**: PostgreSQL + TypeORM, Redis cache
-- **Developer Experience**: Docker one-click service startup, Monorepo unified dependencies
+  - [Overview](#overview)
+  - [Monorepo Apps](#monorepo-apps)
+  - [Core Capabilities](#core-capabilities)
+  - [AI Module Map](#ai-module-map)
+  - [System Requirements](#system-requirements)
+  - [Quick Start](#quick-start)
+  - [Docker Development](#docker-development)
+  - [FAQ](#faq)
+  - [License](#license)
+</details>
 
 ---
 
-## AI Module Architecture
+## Overview
+
+Doing-AI is a **pnpm monorepo** combining NestJS backend services, a Vue 3 admin console, a Next.js collaborative workspace, and an Electron desktop client. It ships with ready-to-run PostgreSQL + Redis development infrastructure and a modular AI stack for multi-provider integration.
+
+[![][back-to-top]](#readme-top)
+
+---
+
+## Monorepo Apps
+
+| App / Directory | Stack | Port | Description |
+| --- | --- | --- | --- |
+| `apps/server` | NestJS 10 + TypeORM + PostgreSQL + Redis | 8080 | Core backend: auth, users, orgs, files, tasks, monitoring, AI modules |
+| `apps/admin` | Vue 3 + Vite + Element Plus | 8888 | Admin console |
+| `apps/web` | Next.js 16 + TipTap | 3001 | Collaborative workspace & AI editor |
+| `apps/desktop` | Electron + Vue 3 | Desktop app | Cross-platform desktop client |
+| `packages/*` | Shared libraries | — | Shared hooks, UI components, providers |
+| `.devcontainer` | Docker Compose | 5432/6379 | PostgreSQL + Redis dev stack |
+
+**Storage layer**: PostgreSQL (pgvector enabled) + Redis for cache/session/notifications.
+
+[![][back-to-top]](#readme-top)
+
+---
+
+## Core Capabilities
+
+- 🧠 **AI Module** — multi-provider integration, model registry, encrypted key vault, knowledge-base RAG retrieval
+- 📚 **Knowledge Base** — file uploads, document parsing, vector chunking, semantic search via pgvector
+- 🔐 **Authentication** — JWT + RBAC with multi-tenant isolation
+- 🛡️ **Security & Governance** — Helmet, request throttling, audit trails
+- ⚡ **Performance** — Redis caching, session management, real-time signals
+- 🏗️ **Modern Architecture** — environment separation, type-safe modules, monorepo dependency control
+- 🐳 **Dev Experience** — Docker Compose one-click startup
+
+[![][back-to-top]](#readme-top)
+
+---
+
+## AI Module Map
 
 ```text
 apps/server/src/module/ai/
-├── provider/                # AI Provider Management
+├── provider/                # AI provider management
 │   ├── entities/
-│   │   ├── provider.entity.ts      # Provider config (multi-user isolation)
-│   │   ├── provider-model.entity.ts # Model configuration
-│   │   └── api-key.entity.ts       # API Key management
+│   │   ├── provider.entity.ts       # Provider config (multi-tenant)
+│   │   ├── provider-model.entity.ts # Model registry
+│   │   └── api-key.entity.ts        # API key vault
 │   ├── provider.service.ts
 │   └── provider.controller.ts
-│
-└── knowledge/               # Knowledge Base & RAG
+└── knowledge/               # Knowledge base & RAG
     ├── entities/
-    │   ├── knowledge-file.entity.ts  # Knowledge base + file association
-    │   ├── document.entity.ts        # Parsed documents
-    │   ├── chunk.entity.ts           # Document chunks
-    │   ├── embedding.entity.ts       # Vector embeddings (pgvector)
-    │   └── rag-eval.entity.ts        # RAG evaluation & audit
+    │   ├── knowledge-file.entity.ts # Knowledge base + file mapping
+    │   ├── document.entity.ts       # Parsed documents
+    │   ├── chunk.entity.ts          # Vector chunks
+    │   ├── embedding.entity.ts      # pgvector embeddings
+    │   └── rag-eval.entity.ts       # RAG evaluation audit
     ├── knowledge.service.ts
     └── knowledge.controller.ts
 ```
 
-
-## Requirements
-
-| Component | Recommended Version | Notes |
-|-----------|---------------------|-------|
-| Node.js | >= 18 | Required for backend and Next.js compatibility |
-| pnpm | >= 8 | Monorepo package manager |
-| PostgreSQL | >= 14 (scripts use 17 image) | Main database |
-| pgvector | >= 0.5 | Vector search extension |
-| Redis | >= 6 | Cache / sessions / rate limiting |
-| Git | >= 2.0 | Version control |
-| Docker (optional) | Latest | Quick start dependencies |
+[![][back-to-top]](#readme-top)
 
 ---
 
-## Installation & Startup
+## System Requirements
 
-### 1. Clone and enter
+| Component | Version | Notes |
+| --- | --- | --- |
+| **Node.js** | >= 18.0.0 | Backend + Next.js runtime |
+| **pnpm** | >= 8.0 | Monorepo package manager |
+| **PostgreSQL** | >= 14 | Main database (Docker uses 17) |
+| **pgvector** | >= 0.5 | Vector extension |
+| **Redis** | >= 6.0 | Cache & session store |
+| **Docker** | Latest | Optional for local infra |
+| **Git** | >= 2.0 | Version control |
+
+[![][back-to-top]](#readme-top)
+
+---
+
+## Quick Start
+
+### 1) Install Dependencies
 
 ```bash
-git clone https://github.com/doing-magic/donig-ai.git
-cd donig-ai
-```
-
-### 2. Install dependencies (root)
-
-```bash
+git clone https://github.com/doing-magic/doing-ai.git
+cd doing-ai
 pnpm install
 ```
 
-### 3. Start base services (optional: Docker)
+### 2) Start Database & Cache
 
 ```bash
-# Use docker-compose in devcontainer (Postgres + Redis)
 pnpm run docker:start
 ```
 
-Compose file: `.devcontainer/docker-compose.yml`
+> Manual alternative: `docker-compose -f .devcontainer/docker-compose.yml up -d`
 
-### 4. Database initialization
+### 3) Configure Environment
 
-PostgreSQL uses `synchronize: true` for auto table creation in development. For production/testing, disable auto-sync and use migration tools.
-
-### 5. Configuration files
-
-Backend config path: `apps/server/src/config/`
-
-- `dev.yml` for local development (default 127.0.0.1 Postgres + Redis)
-- `test.yml` for cloud-hosted Neon / Redis Cloud
-
-Key example:
+**Backend** (`apps/server/src/config/dev.yml`):
 
 ```yaml
 db:
   postgres:
     host: '127.0.0.1'
+    port: 5432
     username: 'postgres'
     password: '123456'
     database: 'doing'
-    port: 5432
+
 redis:
   host: 'localhost'
-  password: '123456'
   port: 6379
+  password: '123456'
+
 jwt:
-  secretkey: 'you_secretkey'
-# AI key encryption (for key_vaults field encryption)
+  secretkey: 'your-secret-key-min-32-chars'
+  expiresIn: 24h
+
 KEY_VAULT_SECRET: 'your-32-byte-secret-key-here'
 ```
 
-### 6. Frontend env example (`apps/admin`)
-
-`.env.development`:
+**Admin UI** (`apps/admin/.env.development`):
 
 ```env
 VITE_APP_TITLE=Doing Admin
 VITE_APP_BASE_API=/dev-api
+VITE_API_BASE_URL=http://localhost:8080
 ```
 
-Proxy in `vite.config.js`:
-
-```js
-proxy: {
-  [VITE_APP_BASE_API]: { target: 'http://localhost:8080', changeOrigin: true, rewrite: p => p.replace(new RegExp('^' + VITE_APP_BASE_API), '') }
-}
-```
-
-### 7. Start individual apps
+### 4) Run Apps
 
 ```bash
-# Backend
 pnpm run dev:server
-# Admin frontend
 pnpm run dev:admin
-# Web content site
 pnpm run dev:web
 ```
 
-### 8. Parallel development
+### 5) Access URLs
 
-You can create a concurrent dev script in the root for parallel startups (e.g., using `concurrently`).
+| Application | URL |
+| --- | --- |
+| Backend API | http://localhost:8080 |
+| Admin Console | http://localhost:8888 |
+| Web Workspace | http://localhost:3001 |
+
+> PostgreSQL uses `synchronize: true` in development, so tables are created automatically.
+
+[![][back-to-top]](#readme-top)
 
 ---
 
-## Docker Development Environment
+## Docker Development
 
-Compose file: `.devcontainer/docker-compose.yml`
+Services provisioned in `.devcontainer/docker-compose.yml`:
 
-```yaml
-services:
-  doing-postgres:
-    image: bitnami/postgresql:17.5.0
-    environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=123456
-      - POSTGRES_DB=doing
-    ports:
-      - "5432:5432"
-  doing-redis:
-    image: redis:7.2.8
-    command: ["redis-server", "--requirepass", "123456", "--appendonly", "yes"]
-    ports:
-      - "6379:6379"
-```
+- PostgreSQL 17 (pgvector enabled)
+- Redis 7 (password protected)
 
-Start:
+Common commands:
 
 ```bash
 pnpm run docker:start
+pnpm run docker:logs
+pnpm run docker:stop
 ```
+
+Connection checks:
+
+```bash
+psql -h localhost -U postgres -d doing
+redis-cli -h localhost -p 6379
+```
+
+[![][back-to-top]](#readme-top)
 
 ---
 
-## License (Proprietary / Commercial)
+## FAQ
 
-This project is proprietary software. All rights reserved.
+**Q: How do I connect to a remote database?**
+Update `db.postgres.host` in `apps/server/src/config/dev.yml`.
 
-- Unauthorized copying, distribution, public transmission, sublicensing, commercial use, and removal/modification of copyright notices are prohibited.
-- Reverse engineering, decompilation, or disassembly of the source code is prohibited.
-- Use is only permitted within the scope of authorization for internal evaluation or development testing.
-- Violations may be subject to legal action under applicable laws (including but not limited to copyright law, unfair competition law, and criminal law).
+**Q: How do I change the Redis password?**
+Update both `.devcontainer/docker-compose.yml` and `apps/server/src/config/dev.yml`.
 
-For commercial licensing or collaboration, please open an issue to contact the repository owner.
+**Q: Port conflict?**
+Adjust the port in `apps/*/vite.config.ts` or `apps/server/src/main.ts`.
 
-— Copyright © doing‑hub. All rights reserved.
+**Q: How do I debug the backend?**
+Use the NestJS debug config in VS Code or `pnpm run dev:server -- --debug`.
+
+[![][back-to-top]](#readme-top)
+
+---
+
+## License
+
+This project is **proprietary**. Unauthorized copying, distribution, public transmission, or commercial use is prohibited. Reverse engineering and removal of copyright notices are not allowed.
+
+For commercial licensing or collaboration, please open an issue with the repository owner.
+
+© 2024-2025 doing-hub. All rights reserved.
+
+<!-- LINK GROUP -->
+[back-to-top]: https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square

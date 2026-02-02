@@ -10,7 +10,7 @@ import {
   useSpring,
   animate,
   stagger,
-} from 'framer-motion';
+} from 'motion/react';
 
 import { BsStarFill } from 'react-icons/bs';
 import { HiArrowRight } from 'react-icons/hi2';
@@ -61,7 +61,7 @@ export function CTA() {
           data-cal-config={`{"layout":"${calOptions.layout}"}`}
           className="flex space-x-2 items-center group text-base px-4 py-2 rounded-lg bg-gradient-to-b from-blue-500 to-blue-700 text-white shadow-[0px_2px_0px_0px_rgba(255,255,255,0.3)_inset]"
         >
-          <span>Book a call</span>
+          <span>{t('bookCall')}</span>
           <HiArrowRight className="text-white group-hover:translate-x-1 stroke-[1px] h-3 w-3 mt-0.5 transition-transform duration-200" />
         </button>
       </div>
@@ -81,6 +81,44 @@ export const FeaturedImages = ({
   containerClassName?: string;
 }) => {
   const t = useTranslations('home.cta');
+  const testimonials = [
+    {
+      name: t('people.johnDoe.name'),
+      designation: t('people.johnDoe.designation'),
+      image:
+        'https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3387&q=80',
+    },
+    {
+      name: t('people.robertJohnson.name'),
+      designation: t('people.robertJohnson.designation'),
+      image:
+        'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YXZhdGFyfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60',
+    },
+    {
+      name: t('people.janeSmith.name'),
+      designation: t('people.janeSmith.designation'),
+      image:
+        'https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YXZhdGFyfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60',
+    },
+    {
+      name: t('people.emilyDavis.name'),
+      designation: t('people.emilyDavis.designation'),
+      image:
+        'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGF2YXRhcnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60',
+    },
+    {
+      name: t('people.tylerDurden.name'),
+      designation: t('people.tylerDurden.designation'),
+      image:
+        'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3540&q=80',
+    },
+    {
+      name: t('people.dora.name'),
+      designation: t('people.dora.designation'),
+      image:
+        'https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3534&q=80',
+    },
+  ];
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const springConfig = { stiffness: 100, damping: 5 };
@@ -196,42 +234,3 @@ export const FeaturedImages = ({
     </div>
   );
 };
-
-const testimonials = [
-  {
-    name: 'John Doe',
-    designation: 'Software Engineer',
-    image:
-      'https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3387&q=80',
-  },
-  {
-    name: 'Robert Johnson',
-    designation: 'Product Manager',
-    image:
-      'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YXZhdGFyfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60',
-  },
-  {
-    name: 'Jane Smith',
-    designation: 'Data Scientist',
-    image:
-      'https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YXZhdGFyfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60',
-  },
-  {
-    name: 'Emily Davis',
-    designation: 'UX Designer',
-    image:
-      'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGF2YXRhcnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60',
-  },
-  {
-    name: 'Tyler Durden',
-    designation: 'Soap Developer',
-    image:
-      'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3540&q=80',
-  },
-  {
-    name: 'Dora',
-    designation: 'The Explorer',
-    image:
-      'https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3534&q=80',
-  },
-];

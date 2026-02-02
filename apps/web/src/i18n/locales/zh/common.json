@@ -10,10 +10,16 @@
       "features": "功能特性",
       "aboutUs": "关于我们",
       "pricing": "定价",
+      "marketplace": "市场",
       "faq": "常见问题",
       "contact": "联系我们",
       "login": "登录",
       "github": "GitHub",
+      "docs": "文档",
+      "blog": "博客",
+      "changelog": "更新日志",
+      "getStarted": "开始使用",
+      "bookCall": "预约电话",
       "modernTeams": "AI 驱动工作空间",
       "modernTeamsDescription": "Doing 通过智能 AI 编排和协作开发赋能团队",
       "resourceAllocation": "代理套件",
@@ -42,7 +48,38 @@
         "contact": "联系",
         "blog": "博客"
       },
+      "socials": {
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "twitter": "Twitter",
+        "linkedin": "LinkedIn"
+      },
+      "legals": {
+        "privacyPolicy": "隐私政策",
+        "termsOfService": "服务条款",
+        "cookiePolicy": "Cookie 政策"
+      },
+      "signups": {
+        "signUp": "注册",
+        "login": "登录",
+        "bookDemo": "预约演示"
+      },
       "copyright": "© Doing {year}。保留所有权利。"
+    },
+    "localeSwitcher": {
+      "languages": {
+        "zh": "中文",
+        "en": "English"
+      }
+    },
+    "modeToggle": {
+      "toggle": "切换主题"
+    },
+    "notFound": {
+      "title": "页面未找到",
+      "description": "抱歉，我们找不到你访问的页面。该页面可能已被移除或链接不正确。",
+      "backToHome": "返回首页",
+      "contactSupport": "联系支持"
     },
     "ui": {
       "loading": "加载中...",

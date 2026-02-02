@@ -38,6 +38,10 @@ export class RunModelDto {
  * Server will manage message creation automatically
  */
 export class ChatRequestDto {
+  @ApiProperty({ description: 'Chat ID' })
+  @IsString()
+  chatId: string;
+
   @ApiProperty({ description: 'Session ID' })
   @IsString()
   sessionId: string;

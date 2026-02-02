@@ -1,27 +1,48 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity } from 'typeorm';
 import { Exclude } from 'class-transformer';
-import { BaseEntity } from 'src/common/entities/base';
+import { BasePrimaryUidEntity } from 'src/common/entities/base';
+import { SYS_USER_TYPE } from 'src/common/constant/index';
+
 @Entity('sys_user', {
   comment: '用户信息表',
 })
-export class UserEntity extends BaseEntity {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'user_id', comment: '用户ID' })
-  public userId: number;
-
+export class UserEntity extends BasePrimaryUidEntity {
   @Column({ type: 'int', name: 'dept_id', default: null, comment: '部门ID' })
   public deptId: number;
 
-  @Column({ type: 'varchar', name: 'user_name', length: 30, nullable: false, comment: '用户账号' })
+  @Column({
+    type: 'varchar',
+    name: 'user_name',
+    length: 30,
+    default: null,
+    unique: true,
+    comment: '用户账号',
+  })
   public userName: string;
+
+  @Column({ type: 'boolean', name: 'email_verified', default: false, comment: '邮箱是否验证' })
+  public emailVerified!: boolean;
 
   @Column({ type: 'varchar', name: 'nick_name', length: 30, nullable: false, comment: '用户昵称' })
   public nickName: string;
 
-  // 00: system user
-  @Column({ type: 'varchar', name: 'user_type', length: 2, default: '00', comment: '用户类型' })
+  @Column({
+    type: 'varchar',
+    name: 'user_type',
+    length: 2,
+    default: SYS_USER_TYPE.CLIENT,
+    comment: '用户类型',
+  })
   public userType: string;
 
-  @Column({ type: 'varchar', name: 'email', length: 50, default: '', comment: '邮箱' })
+  @Column({
+    type: 'varchar',
+    name: 'email',
+    unique: true,
+    length: 50,
+    default: '',
+    comment: '邮箱',
+  })
   public email: string;
 
   @Column({ type: 'varchar', name: 'phonenumber', default: '', length: 11, comment: '手机号码' })

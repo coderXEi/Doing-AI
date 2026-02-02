@@ -46,14 +46,14 @@ export class SpacesController {
   /**
    * @description Find all spaces owned by user
    * @descCN 查找某用户拥有的所有空间
-   * @param ownerId - Owner ID
+   * @param userId - Owner ID
    * @returns Spaces list
    */
   @ApiOperation({ summary: 'Find spaces by owner' })
-  @Get('owner/:ownerId')
-  async findByOwner(@Param('ownerId') ownerId: string) {
+  @Get('owner/:userId')
+  async findByOwner(@Param('userId') userId: string) {
     try {
-      return await this.spacesService.findSpacesByOwner(+ownerId);
+      return await this.spacesService.findSpacesByOwner(userId);
     } catch (error) {
       throw new HttpException('Failed to find spaces by owner', HttpStatus.INTERNAL_SERVER_ERROR);
     }
@@ -71,7 +71,7 @@ export class SpacesController {
   @Put(':id')
   async update(@Param('id') id: string, @Body() data: Partial<SpaceEntity>) {
     try {
-      return await this.spacesService.updateSpace(+id, data);
+      return await this.spacesService.updateSpace(id, data);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
@@ -90,7 +90,7 @@ export class SpacesController {
   @Delete(':id')
   async remove(@Param('id') id: string) {
     try {
-      return await this.spacesService.deleteSpace(+id);
+      return await this.spacesService.deleteSpace(id);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
@@ -109,7 +109,7 @@ export class SpacesController {
   @Get(':id')
   async findOne(@Param('id') id: string) {
     try {
-      return await this.spacesService.findSpaceById(+id);
+      return await this.spacesService.findSpaceById(id);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
@@ -130,7 +130,7 @@ export class SpacesController {
   @Post(':spaceId/member')
   async addMember(
     @Param('spaceId') spaceId: string,
-    @Body() data: { userId: number; role?: number },
+    @Body() data: { userId: string; role?: number },
   ) {
     try {
       return await this.spacesService.addMember(+spaceId, data.userId, data.role);
@@ -166,7 +166,7 @@ export class SpacesController {
   @Delete(':spaceId/member/:userId')
   async removeMember(@Param('spaceId') spaceId: string, @Param('userId') userId: string) {
     try {
-      return await this.spacesService.removeMember(+spaceId, +userId);
+      return await this.spacesService.removeMember(+spaceId, userId);
     } catch (error) {
       throw new HttpException('Failed to remove member', HttpStatus.INTERNAL_SERVER_ERROR);
     }
@@ -182,7 +182,7 @@ export class SpacesController {
   @Get('user/:userId')
   async getUserSpaces(@Param('userId') userId: string) {
     try {
-      return await this.spacesService.getUserSpaces(+userId);
+      return await this.spacesService.getUserSpaces(userId);
     } catch (error) {
       throw new HttpException('Failed to get user spaces', HttpStatus.INTERNAL_SERVER_ERROR);
     }

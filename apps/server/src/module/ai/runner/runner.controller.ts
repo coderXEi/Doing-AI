@@ -1,7 +1,7 @@
 import { Controller, Post, Body, Res, HttpException, HttpStatus, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBody, ApiBearerAuth } from '@nestjs/swagger';
-import { AuthGuard } from '@nestjs/passport';
 import { Response } from 'express';
+import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { NotRequireAuth, User, UserDto } from 'src/module/system/user/user.decorator';
 import { RunModelDto, ChatRequestDto } from './dto/index.dto';
 import { ChatDeepSeek } from '@langchain/deepseek';
@@ -17,7 +17,6 @@ import { createAgentGraph } from '@do-kit/strategy';
 @ApiTags('AI Runner')
 @Controller('ai/runner')
 @ApiBearerAuth()
-@UseGuards(AuthGuard('jwt'))
 export class RunnerController {
   constructor(
     private readonly axiosService: AxiosService,
@@ -82,6 +81,7 @@ export class RunnerController {
       provider = 'deepseek',
       model = 'deepseek-chat',
       temperature,
+      chatId,
     } = body;
 
     response.writeHead(200, {
@@ -107,6 +107,7 @@ export class RunnerController {
           sessionId,
           provider,
           model,
+          chatId,
         },
         user,
       );
@@ -116,12 +117,10 @@ export class RunnerController {
         { sessionId, page: 1, pageSize: 50 },
         user,
       );
-      const historyMessages = ((historyResult as any)?.data?.items || [])
-        .reverse() // oldest first
-        .map((msg: any) => ({
-          role: msg.role,
-          content: msg.content || '',
-        }));
+      const historyMessages = ((historyResult as any)?.data?.items || []).map((msg: any) => ({
+        role: msg.role,
+        content: msg.content || '',
+      }));
       const llm = new ChatDeepSeek({
         model,
         temperature: temperature ?? 0,
@@ -140,9 +139,9 @@ export class RunnerController {
       try {
         for await (const chunk of await stream) {
           fullContent += chunk?.token || '';
-          response.write(`data: ${JSON.stringify(chunk)}\n\n`);
+          response.write(`event:message\n` + `data:${JSON.stringify(chunk)}\n\n`);
         }
-        response.write(`data: [DONE]\n\n`);
+        response.write(`event:done\n` + `data:[DONE]\n\n`);
         if (fullContent) {
           await this.messageService.createMessage(
             {
@@ -151,6 +150,7 @@ export class RunnerController {
               sessionId,
               provider,
               model,
+              chatId,
             },
             user,
           );
@@ -158,12 +158,12 @@ export class RunnerController {
       } catch (err) {
         console.error('[LLM Stream Error]', err);
         response.write(
-          `data: ${JSON.stringify({ error: 'stream_error', detail: err.message })}\n\n`,
+          `event:error\n` +
+            `data:${JSON.stringify({ error: 'stream_error', detail: err.message })}\n\n`,
         );
       } finally {
         response.end();
       }
-      console.log('🚀 ~ log fullContent ~:', fullContent);
     } catch (error: any) {
       console.error('[Chat Error]', error);
       throw new HttpException(

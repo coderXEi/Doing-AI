@@ -14,7 +14,6 @@ request.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) {
     document.cookie = `token=${token}; path=/; max-age=604800`; // 7 days
-
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
@@ -22,12 +21,25 @@ request.interceptors.request.use((config) => {
 
 request.interceptors.response.use(
   (response) => {
-    return response.data;
+    const contentType = response.headers?.['content-type'];
+    if (contentType?.includes('text/event-stream') || response.request?.responseType === 'stream') {
+      return response;
+    }
+
+    if (response.data.code === 200) {
+      return response.data;
+    }
+    if (response.data.code === 403) {
+      window.location.href = '/signin';
+      return Promise.reject(response.data);
+    }
   },
   (error) => {
+    console.log('🚀 ~ log error ~:', error);
+
     // Force re-authentication when the token expires to maintain a clean session state.
-    if (error.response.status === 401) {
-      window.location.href = '/login'; // Redirect to login page
+    if (error.response?.status === 401) {
+      window.location.href = '/signin'; // Redirect to sign-in page
     }
     return Promise.reject(error);
   },

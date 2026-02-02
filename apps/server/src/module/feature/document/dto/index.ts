@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsOptional, IsInt, IsNumber, IsEnum, Length, IsNotEmpty } from 'class-validator';
+import { IsString, IsOptional, IsInt, IsNumber, IsEnum, IsBoolean } from 'class-validator';
 import { DocumentType } from '../entities/document.entity';
 import { PagingDto } from 'src/common/dto/index';
 
@@ -50,26 +50,68 @@ export class CreateDocumentDto {
  * UpdateDocumentDto
  *
  * 更新文档 DTO。
- * 继承自 `CreateDocumentDto`，并新增 `documentId` 字段用于标识要更新的文档。
+ * 所有字段都是可选的，只需要提供 `id` 和需要更新的字段。
  */
-export class UpdateDocumentDto extends CreateDocumentDto {
+export class UpdateDocumentDto {
   @ApiProperty({ required: true })
   @IsString()
   // Document ID to update (required)
-  documentId: string;
+  id: string;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsString()
+  // Document title (optional)
+  title?: string;
+
+  @ApiProperty({ required: false, enum: DocumentType })
+  @IsOptional()
+  @IsEnum(DocumentType)
+  // Document type (optional)
+  type?: DocumentType;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsInt()
+  // Parent document ID (optional)
+  parentId?: number;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsString()
+  // Icon path or name (optional)
+  icon?: string;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsInt()
+  // Root space ID (optional)
+  rootSpaceId?: number;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsNumber()
+  // Sort order (optional)
+  sortOrder?: number;
+
+  @ApiProperty({ required: false, description: '是否置顶' })
+  @IsOptional()
+  @IsBoolean()
+  // Pin status (optional)
+  pinned?: boolean;
 }
 
 /**
  * DeleteDocumentDto
  *
  * 删除文档 DTO。
- * 通过 `documentId` 删除指定文档。
+ * 通过 `id` 删除指定文档。
  */
 export class DeleteDocumentDto {
   @ApiProperty({ required: true })
   @IsString()
   // Document ID to delete (required)
-  documentId: string;
+  id: string;
 }
 
 /**
@@ -81,7 +123,7 @@ export class DeleteDocumentDto {
 export class PublishDocumentDto {
   @ApiProperty({ required: true, description: '要发布的文档ID' })
   @IsString()
-  documentId: string;
+  id: string;
 }
 
 /**
@@ -92,7 +134,7 @@ export class PublishDocumentDto {
 export class RestoreDocumentDto {
   @ApiProperty({ required: true, description: '要恢复的文档ID' })
   @IsString()
-  documentId: string;
+  id: string;
 }
 
 /**
@@ -105,7 +147,7 @@ export class CreateDocumentBlockDto {
   @ApiProperty({ required: true })
   @IsString()
   // Document ID (required)
-  documentId: string;
+  id: string;
 
   @ApiProperty({ required: true, description: 'base64 of value or raw string' })
   @IsString()
@@ -167,7 +209,7 @@ export class ListDocumentDto extends PagingDto {}
 export class SaveDocumentContentDto {
   @ApiProperty({ required: true, description: '文档ID' })
   @IsString()
-  documentId: string;
+  id: string;
 
   @ApiProperty({ required: false, description: '文档JSON内容（BlockNote格式）', type: 'object' })
   @IsOptional()

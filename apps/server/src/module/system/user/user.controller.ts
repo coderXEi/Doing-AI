@@ -135,7 +135,7 @@ export class UserController {
   @RequireRole('admin')
   @Get('authRole/:id')
   authRole(@Param('id') id: string) {
-    return this.userService.authRole(+id);
+    return this.userService.authRole(id);
   }
 
   @ApiOperation({
@@ -153,7 +153,7 @@ export class UserController {
   @RequirePermission('system:user:query')
   @Get(':userId')
   findOne(@Param('userId') userId: string) {
-    return this.userService.findOne(+userId);
+    return this.userService.findOne(userId);
   }
 
   @ApiOperation({
@@ -179,7 +179,7 @@ export class UserController {
   @RequirePermission('system:user:edit')
   @Put()
   async update(@Body() updateUserDto: UpdateUserDto, @User() user: UserDto) {
-    const activeUserId = user.userId;
+    const activeUserId = user.userId as string;
     // const uuid = user.token;
     const result = await this.userService.update(updateUserDto, activeUserId);
     // await this.userService.updateRedisUserRolesAndPermissions(uuid, updateUserDto.userId);
@@ -205,7 +205,7 @@ export class UserController {
   @RequireRole('admin')
   @Delete(':id')
   remove(@Param('id') ids: string) {
-    const menuIds = ids.split(',').map((id) => +id);
+    const menuIds = ids.split(',').map((id) => id);
     return this.userService.remove(menuIds);
   }
 

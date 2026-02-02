@@ -7,14 +7,8 @@ import {
   ChevronRight,
   FileText,
   Upload,
-  Database,
-  MessageSquare,
-  Compass,
-  Settings,
   ChevronLeft,
   PanelLeftClose,
-  FolderUp,
-  HardDrive,
 } from 'lucide-react';
 
 // --- Precise Stylized Icons for Action Cards ---
@@ -59,20 +53,22 @@ const App: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   return (
-    <div className="flex h-screen w-full bg-white overflow-hidden font-['Inter',sans-serif] text-[#1a1d21] select-none">
+    <div className="flex h-screen w-full bg-white dark:bg-neutral-950 overflow-hidden font-['Inter',sans-serif] text-[#1a1d21] dark:text-neutral-100 select-none">
       {/* --- Global Module Switcher (Far Left) --- */}
       {/* --- Knowledge Base Sidebar --- */}
       <aside
-        className={`h-full flex flex-col bg-[#f8f9fa] border-r border-gray-200/60 transition-all duration-300 ease-in-out relative ${sidebarOpen ? 'w-[280px]' : 'w-0 overflow-hidden'}`}
+        className={`h-full flex flex-col bg-[#f8f9fa] dark:bg-neutral-900 border-r border-gray-200/60 dark:border-neutral-800 transition-all duration-300 ease-in-out relative ${sidebarOpen ? 'w-[280px]' : 'w-0 overflow-hidden'}`}
       >
         <div className="p-6 pt-8 pr-4 flex justify-between items-start">
           <div className="min-w-0">
-            <h1 className="text-[26px] font-bold tracking-tight mb-1 text-[#000]">知识库</h1>
-            <p className="text-[12px] text-gray-400 font-medium leading-tight opacity-80">
+            <h1 className="text-[26px] font-bold tracking-tight mb-1 text-[#000] dark:text-neutral-100">
+              知识库
+            </h1>
+            <p className="text-[12px] text-gray-400 dark:text-neutral-500 font-medium leading-tight opacity-80">
               管理你的工作、学习与生活知识。
             </p>
           </div>
-          <button className="p-1.5 hover:bg-gray-200 rounded-lg text-gray-400 transition-colors flex-shrink-0">
+          <button className="p-1.5 hover:bg-gray-200 dark:hover:bg-neutral-800 rounded-lg text-gray-400 dark:text-neutral-500 transition-colors flex-shrink-0">
             <PanelLeftClose className="w-4 h-4" />
           </button>
         </div>
@@ -86,17 +82,17 @@ const App: React.FC = () => {
             <span className="text-[14px] font-medium text-gray-800">首页</span>
           </div>
 
-          <div className="flex items-center justify-between p-2.5 px-3 rounded-xl hover:bg-gray-200/30 cursor-pointer text-gray-500 transition-colors">
+          <div className="flex items-center justify-between p-2.5 px-3 rounded-xl hover:bg-gray-200/30 dark:hover:bg-neutral-800/30 cursor-pointer text-gray-500 dark:text-neutral-400 transition-colors">
             <div className="flex items-center gap-3">
               <div className="w-4 h-4 flex items-center justify-center">
-                <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
+                <ChevronDown className="w-3.5 h-3.5 text-gray-400 dark:text-neutral-500" />
               </div>
               <span className="text-[14px] font-medium">知识库</span>
             </div>
             <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
           </div>
 
-          <div className="flex items-center gap-3 p-2.5 px-3 pl-10 rounded-xl hover:bg-gray-200/30 cursor-pointer text-[#3b82f6] transition-colors">
+          <div className="flex items-center gap-3 p-2.5 px-3 pl-10 rounded-xl hover:bg-gray-200/30 dark:hover:bg-neutral-800/30 cursor-pointer text-[#3b82f6] dark:text-blue-400 transition-colors">
             <FileText className="w-4.5 h-4.5" />
             <span className="text-[14px] font-medium">遇见测试</span>
           </div>
@@ -105,26 +101,27 @@ const App: React.FC = () => {
         {/* Bottom Usage Stats */}
         <div className="p-5 border-t border-gray-200/30 space-y-5">
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-semibold text-gray-400 uppercase tracking-tight">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-gray-400 dark:text-neutral-500 uppercase tracking-tight">
               <span>文件用量</span>
-              <span className="text-gray-900 font-bold">
-                0.0 KB <span className="text-gray-300 font-normal">/ 10.0 MB</span>
+              <span className="text-gray-900 dark:text-neutral-100 font-bold">
+                0.0 KB{' '}
+                <span className="text-gray-300 dark:text-neutral-400 font-normal">/ 10.0 MB</span>
               </span>
             </div>
-            <div className="h-1.5 w-full bg-gray-200/60 rounded-full overflow-hidden">
-              <div className="h-full bg-gray-300 w-0 rounded-full" />
+            <div className="h-1.5 w-full bg-gray-200/60 dark:bg-neutral-700/60 rounded-full overflow-hidden">
+              <div className="h-full bg-gray-300 dark:bg-neutral-600 w-0 rounded-full" />
             </div>
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-semibold text-gray-400 uppercase tracking-tight">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-gray-400 dark:text-neutral-500 uppercase tracking-tight">
               <span>向量存储</span>
-              <span className="text-gray-900 font-bold">
-                0 <span className="text-gray-300 font-normal">/ 100</span>
+              <span className="text-gray-900 dark:text-neutral-100 font-bold">
+                0 <span className="text-gray-300 dark:text-neutral-400 font-normal">/ 100</span>
               </span>
             </div>
-            <div className="h-1.5 w-full bg-gray-200/60 rounded-full overflow-hidden">
-              <div className="h-full bg-gray-300 w-0 rounded-full" />
+            <div className="h-1.5 w-full bg-gray-200/60 dark:bg-neutral-700/60 rounded-full overflow-hidden">
+              <div className="h-full bg-gray-300 dark:bg-neutral-600 w-0 rounded-full" />
             </div>
           </div>
         </div>
@@ -144,15 +141,15 @@ const App: React.FC = () => {
       </div>
 
       {/* --- Main Content Area --- */}
-      <main className="flex-1 bg-white overflow-y-auto z-0">
+      <main className="flex-1 bg-white dark:bg-neutral-950 overflow-y-auto z-0">
         <div className="max-w-4xl mx-auto px-12 pt-20">
-          <h2 className="text-[32px] font-bold mb-12 text-[#111]">开始</h2>
+          <h2 className="text-[32px] font-bold mb-12 text-[#111] dark:text-neutral-100">开始</h2>
 
           {/* Action Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* New Document Card */}
-            <div className="group relative h-[160px] p-6 border border-gray-100 rounded-[20px] bg-white shadow-[0_2px_15px_-3px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
-              <span className="text-[16px] font-semibold text-gray-700 tracking-tight">
+            <div className="group relative h-[160px] p-6 border border-gray-100 dark:border-neutral-800 rounded-[20px] bg-white dark:bg-neutral-900 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.03)] dark:shadow-[0_2px_15px_-3px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.4)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
+              <span className="text-[16px] font-semibold text-gray-700 dark:text-neutral-200 tracking-tight">
                 新建文稿
               </span>
               <div className="mt-auto self-end">
@@ -161,8 +158,8 @@ const App: React.FC = () => {
             </div>
 
             {/* Upload File Card */}
-            <div className="group relative h-[160px] p-6 border border-gray-100 rounded-[20px] bg-white shadow-[0_2px_15px_-3px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
-              <span className="text-[16px] font-semibold text-gray-700 tracking-tight">
+            <div className="group relative h-[160px] p-6 border border-gray-100 dark:border-neutral-800 rounded-[20px] bg-white dark:bg-neutral-900 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.03)] dark:shadow-[0_2px_15px_-3px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.4)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
+              <span className="text-[16px] font-semibold text-gray-700 dark:text-neutral-200 tracking-tight">
                 上传文件
               </span>
               <div className="mt-auto self-end">
@@ -171,8 +168,8 @@ const App: React.FC = () => {
             </div>
 
             {/* Upload Folder Card */}
-            <div className="group relative h-[160px] p-6 border border-gray-100 rounded-[20px] bg-white shadow-[0_2px_15px_-3px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
-              <span className="text-[16px] font-semibold text-gray-700 tracking-tight">
+            <div className="group relative h-[160px] p-6 border border-gray-100 dark:border-neutral-800 rounded-[20px] bg-white dark:bg-neutral-900 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.03)] dark:shadow-[0_2px_15px_-3px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.4)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
+              <span className="text-[16px] font-semibold text-gray-700 dark:text-neutral-200 tracking-tight">
                 上传文件夹
               </span>
               <div className="mt-auto self-end">

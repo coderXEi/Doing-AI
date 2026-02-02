@@ -7,21 +7,18 @@ import {
   Post,
   Put,
   Query,
-  UseGuards,
   HttpException,
   HttpStatus,
   NotFoundException,
   BadRequestException,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { AuthGuard } from '@nestjs/passport';
 import { User, UserDto } from 'src/module/system/user/user.decorator';
 import { ChatService } from './chat.service';
 import { CreateChatDto, ListChatDto, UpdateChatDto } from './dto';
 
 @ApiTags('AI Chat')
 @ApiBearerAuth()
-@UseGuards(AuthGuard('jwt'))
 @Controller('ai/chat')
 export class ChatController {
   constructor(private readonly chatService: ChatService) {}
@@ -68,43 +65,20 @@ export class ChatController {
   }
 
   /**
-   * @description Get default chat
-   * @descCN 获取默认聊天
-   * @param user - User object
+   * @description Get builtin chat
+   * @descCN 获取内置聊天
    * @returns Default chat
    */
   @ApiOperation({ summary: 'Get default chat ' })
-  @Get('default/chat')
-  async getDefaultChat(@User() user: UserDto) {
+  @Get('builtin/chat')
+  async getBuiltinChat(@Query() query: ListChatDto) {
     try {
-      return await this.chatService.getDefaultChat(user);
+      return await this.chatService.listBuiltinChat(query);
     } catch (error) {
       if (error instanceof NotFoundException) {
         throw error;
       }
       throw new HttpException('Failed to get default chat', HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-  }
-
-  /**
-   * @description Initialize default chat
-   * @descCN 初始化默认聊天
-   * @param user - User object
-   * @returns Default chat
-   */
-  @ApiOperation({ summary: 'Initialize default chat' })
-  @Post('default/init')
-  async initializeDefaultChat(@User() user: UserDto) {
-    try {
-      return await this.chatService.initializeDefaultChat(user);
-    } catch (error) {
-      if (error instanceof BadRequestException) {
-        throw error;
-      }
-      throw new HttpException(
-        'Failed to initialize default chat ',
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
     }
   }
 

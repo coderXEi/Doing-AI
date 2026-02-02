@@ -64,7 +64,6 @@ export class MessageService {
     const userId = this.resolveUserId(user);
 
     const entity = this.messageRepo.create({
-      id: uuidv4(),
       role: dto.role,
       content: dto.content ?? null,
       reasoning: (dto as any).reasoning ?? null,
@@ -74,7 +73,6 @@ export class MessageService {
       provider: dto.provider ?? null,
       favorite: dto.favorite ?? false,
       error: (dto as any).error ?? null,
-      tools: (dto as any).tools ?? null,
       traceId: (dto as any).traceId ?? null,
       observationId: (dto as any).observationId ?? null,
       clientId: dto.clientId ?? null,
@@ -82,8 +80,7 @@ export class MessageService {
       sessionId: dto.sessionId ?? null,
       parentId: dto.parentId ?? null,
       quotaId: dto.quotaId ?? null,
-      agentId: (dto as any).agentId ?? null,
-      groupId: dto.groupId ?? null,
+      chatId: dto.chatId ?? null,
       targetId: dto.targetId ?? null,
     });
 
@@ -99,23 +96,18 @@ export class MessageService {
    * @returns Paginated messages list
    */
   async listMessages(query: ListMessagesDto, user: any) {
-    const userId = this.resolveUserId(user);
     const safePage = Math.max(1, Number(query.page) || 1);
     const safePageSize = Math.min(200, Math.max(1, Number(query.pageSize) || 20));
 
-    const qb = this.messageRepo.createQueryBuilder('m').where('m.user_id = :userId', { userId });
+    const qb = this.messageRepo
+      .createQueryBuilder('m')
+      .where('m.user_id = :userId', { userId: user.userId });
 
     if (query.sessionId) qb.andWhere('m.session_id = :sessionId', { sessionId: query.sessionId });
-    if (query.topicId) qb.andWhere('m.topic_id = :topicId', { topicId: query.topicId });
-    if (query.threadId) qb.andWhere('m.thread_id = :threadId', { threadId: query.threadId });
-    if (query.groupId) qb.andWhere('m.group_id = :groupId', { groupId: query.groupId });
-    if (query.messageGroupId)
-      qb.andWhere('m.message_group_id = :messageGroupId', {
-        messageGroupId: query.messageGroupId,
-      });
+    if (query.chatId) qb.andWhere('m.chat_id = :chatId', { chatId: query.chatId });
 
     const [items, total] = await qb
-      .orderBy('m.create_time', 'DESC')
+      .orderBy('m.create_time', 'ASC')
       .skip((safePage - 1) * safePageSize)
       .take(safePageSize)
       .getManyAndCount();

@@ -1,18 +1,62 @@
 'use client';
+import { LeftAside } from './_layout/left-aside';
+import { Aside } from './_layout/right-aside';
 import { useEffect } from 'react';
-import { SidebarProvider } from '@/components/ui/sidebar';
-import { Aside } from './_layout/aside';
+import { Splitter } from 'antd';
+import { useChatStore } from '@/stores/chat';
+import { useLayoutSize, SizeContext } from '@/hooks/use-layout-size';
+
+const { Panel } = Splitter;
+
+const defaultSizes = {
+  left: 260,
+  right: 0,
+};
 
 export default function WikiLayout({ children }: { children: React.ReactNode }) {
-  useEffect(() => {
-    if (!localStorage.getItem('token')) {
-      window.location.href = `/login?redirect=${window.location.pathname}`;
-    }
-  }, []);
+  const { sizes, sizing, onChangeSizing, sizeState, collapsed, onResize, toggleCollapsed } =
+    useLayoutSize({
+      defaultLeft: defaultSizes.left,
+      defaultRight: defaultSizes.right,
+    });
+
   return (
-    <SidebarProvider className="bg-white">
-      <Aside />
-      {children}
-    </SidebarProvider>
+    <SizeContext.Provider
+      value={{
+        sizes,
+        sizing,
+        onChangeSizing,
+        sizeState,
+        collapsed,
+        onResize,
+        toggleCollapsed,
+      }}
+    >
+      <Splitter
+        onResizeStart={() => onChangeSizing(true)}
+        onResizeEnd={() => onChangeSizing(false)}
+        styles={{
+          panel: {
+            overflow: 'hidden',
+            transition: sizing ? 'none' : 'all 0.3s ease-in-out',
+          },
+        }}
+        onResize={(val) => {
+          const [left, center, right] = val;
+          onResize({
+            left,
+            right,
+          });
+        }}
+      >
+        <Panel max={360} min={280} size={sizes.left}>
+          <LeftAside />
+        </Panel>
+        <Panel collapsible={{ start: collapsed.left, end: collapsed.left }}>{children}</Panel>
+        <Panel max={360} min={280} size={sizes.right}>
+          <Aside />
+        </Panel>
+      </Splitter>
+    </SizeContext.Provider>
   );
 }

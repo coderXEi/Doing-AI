@@ -1,7 +1,12 @@
 import { zh } from '@blocknote/core/locales';
 import type { BlockNoteEditor, PartialBlock } from '@blocknote/core';
 import { filterSuggestionItems } from '@blocknote/core/extensions';
-import { BlockNoteSchema, defaultBlockSpecs, defaultInlineContentSpecs } from '@blocknote/core';
+import {
+  BlockNoteSchema,
+  defaultBlockSpecs,
+  createCodeBlockSpec,
+  defaultInlineContentSpecs,
+} from '@blocknote/core';
 import {
   SuggestionMenuController,
   useCreateBlockNote,
@@ -20,24 +25,28 @@ import {
 } from '@blocknote/xl-ai';
 import { useTranslations } from 'next-intl';
 
+import { useTheme } from 'next-themes';
+
+import * as React from 'react';
 import { useMemo, useEffect, useRef } from 'react';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
 import type * as Y from 'yjs';
 import { createCustomChatTransport } from './custom-chat-transport';
 import { zh as aiZh } from '@blocknote/xl-ai/locales';
 import { Mention } from '../_components/blocks/mention';
-import { BlockNoteView } from '@blocknote/shadcn';
+import { BlockNoteView } from '@blocknote/mantine';
 import * as api from '@/services/document';
 import { useUser } from '@/provider/workspace';
 import { debounce } from '@/utils/debounce';
 import { cursorRender } from './cursor-render';
+import { codeBlockOptions } from '@blocknote/code-block';
 import { toast } from 'sonner';
 import '@blocknote/core/fonts/inter.css';
-import '@blocknote/shadcn/style.css';
+import '@blocknote/mantine/style.css';
 import '@blocknote/xl-ai/style.css';
-import './index.css';
+import { styles } from './editor.style';
 
-interface DocEditorProps {
+interface EditorProps {
   pageId: string;
   initialContent?: PartialBlock[];
   doc: Y.Doc;
@@ -47,6 +56,7 @@ interface DocEditorProps {
     number,
     { x: number; y: number; windowSize: { width: number; height: number } }
   >;
+  onEditorReady: (editor: BlockNoteEditor<any, any, any>) => void;
 }
 
 const schema = BlockNoteSchema.create({
@@ -56,6 +66,7 @@ const schema = BlockNoteSchema.create({
   },
   blockSpecs: {
     ...defaultBlockSpecs,
+    codeBlock: createCodeBlockSpec(codeBlockOptions),
   },
 });
 
@@ -66,11 +77,7 @@ function SuggestionMenuWithAI(props: { editor: BlockNoteEditor<any, any, any> })
       triggerCharacter="/"
       getItems={async (query) =>
         filterSuggestionItems(
-          [
-            ...getDefaultReactSlashMenuItems(props.editor),
-            // add the default AI slash menu items, or define your own
-            ...getAISlashMenuItems(props.editor),
-          ],
+          [...getAISlashMenuItems(props.editor), ...getDefaultReactSlashMenuItems(props.editor)],
           query,
         )
       }
@@ -78,7 +85,11 @@ function SuggestionMenuWithAI(props: { editor: BlockNoteEditor<any, any, any> })
   );
 }
 
-function FormattingToolbarWithAI({ editor }: { editor: BlockNoteEditor<any, any, any> }) {
+const FormattingToolbarWithAI = React.memo(function FormattingToolbarWithAI({
+  editor,
+}: {
+  editor: BlockNoteEditor<any, any, any>;
+}) {
   return (
     <FormattingToolbarController
       formattingToolbar={() => (
@@ -89,7 +100,7 @@ function FormattingToolbarWithAI({ editor }: { editor: BlockNoteEditor<any, any,
       )}
     />
   );
-}
+});
 
 function CustomAIMenu() {
   return (
@@ -134,13 +145,21 @@ function CustomAIMenu() {
   );
 }
 
-export function DocEditor(props: DocEditorProps) {
-  const { pageId, doc, provider, remoteUsers = new Map(), remoteCursors = new Map() } = props;
+export function Editor(props: EditorProps) {
+  const { theme } = useTheme();
+  const {
+    pageId,
+    doc,
+    provider,
+    remoteUsers = new Map(),
+    remoteCursors = new Map(),
+    onEditorReady,
+  } = props;
   const user = useUser();
   const t = useTranslations('workspace.wiki');
 
   // 获取真实用户名 - 优先使用 nickName，其次是 userName
-  const userName = user?.nickName || user?.userName || user?.email || 'Anonymous';
+  const userName = user?.nickName || user?.userName || user?.email || t('anonymous');
   const userAvatar = user?.avatar || '';
 
   const randomColor = useMemo(() => {
@@ -165,8 +184,9 @@ export function DocEditor(props: DocEditorProps) {
       },
       extensions: [
         AIExtension({
+          //@ts-ignore
           transport: createCustomChatTransport({
-            api: `${process.env.NEXT_PUBLIC_API_URL}/api/ai/runner/augment/rewrite`,
+            api: `${process.env.NEXT_PUBLIC_PROXY_API_URL}${process.env.NEXT_PUBLIC_API_URL_PREFIX}/ai/runner/augment/rewrite`,
             headers: {
               Authorization: `Bearer ${window.localStorage.getItem('token') || ''}`,
             },
@@ -176,7 +196,6 @@ export function DocEditor(props: DocEditorProps) {
         }),
       ],
       collaboration: {
-        // eslint-disable-next-line ts/ban-ts-comment
         // @ts-ignore
         provider,
         fragment: doc.getXmlFragment(`document-collaborate-${pageId}`),
@@ -223,6 +242,11 @@ export function DocEditor(props: DocEditorProps) {
   useEffect(() => {
     if (!editor) return;
 
+    // 将 editor 传递给父组件
+    if (onEditorReady) {
+      onEditorReady(editor);
+    }
+
     const handleChange = () => {
       const content = editor.document;
       if (saveContentRef.current && content) {
@@ -239,7 +263,14 @@ export function DocEditor(props: DocEditorProps) {
   }, [editor]);
 
   return (
-    <BlockNoteView editor={editor} theme="light" formattingToolbar={false} slashMenu={false}>
+    <BlockNoteView
+      className={styles.edit}
+      editor={editor}
+      // @ts-ignore
+      theme={theme || 'light'}
+      formattingToolbar={false}
+      slashMenu={false}
+    >
       <FormattingToolbarWithAI editor={editor} />
       <AIMenuController aiMenu={CustomAIMenu} />
       <SuggestionMenuWithAI editor={editor} />

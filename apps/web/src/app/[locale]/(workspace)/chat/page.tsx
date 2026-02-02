@@ -1,153 +1,145 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
-import { LayoutGrid, Share2, Sidebar as SidebarIcon, Menu, Hash } from 'lucide-react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useTranslations } from 'next-intl';
+import {
+  LayoutGrid,
+  Share2,
+  Menu,
+  Hash,
+  PanelLeft,
+  PanelRight,
+  PanelRightClose,
+} from 'lucide-react';
 import Image from 'next/image';
-import { useChatStore } from '@/stores/chatStore';
-import MessageList from './_components/conversation/message-list';
+import { useQuery } from '@tanstack/react-query';
+import { useChatStore } from '@/stores/chat';
+import { createSession } from '@/services/session';
+import { fetchMessages } from '@/services/message';
+
+import type { Message } from './_components/conversation/list';
+import MessageList from './_components/conversation/list';
 import InputArea from './_components/input-area';
+import { useRunnerChat } from './_hooks/use-runner-chat';
+import { useLayoutSizeValue } from '@/hooks/use-layout-size';
+
+export function isChatDefault(list: any): boolean {
+  return list?.config?.isDefault === true;
+}
 
 // --- Main Application Component ---
 const App: React.FC = () => {
   const [inputText, setInputText] = useState('');
-  const searchParams = useSearchParams();
-  const router = useRouter();
 
-  // Use zustand store
+  const t = useTranslations('workspace.chat');
+
+  const { chats, builtinChats, active, updateActive, loadSessions } = useChatStore();
+
+  const activeChat = [...chats, ...builtinChats].find((chat) => chat.id === active.chatId) || null;
+  const [prompt, setPrompt] = useState<Message | null>(null);
+  const [streaming, setStreaming] = useState<Message | null>(null);
+  const prevMessagesLengthRef = React.useRef<number>(0);
+  const { toggleCollapsed, collapsed } = useLayoutSizeValue();
+
   const {
-    activeChatGroup,
-    activeSession,
-    sessions,
-    chatGroups,
-    messages,
-    streamingContent,
-    isLoadingMessages,
-    isSendingMessage,
-    loadChatGroups,
-    initializeDefaultChat,
-    setActiveChatGroup,
-    setActiveSession,
-    loadSessions,
-    sendMessage,
-    setOnSessionChange,
-    setOnChatGroupChange,
-  } = useChatStore();
-
-  // Load chat groups on mount and handle URL params
-  useEffect(() => {
-    const init = async () => {
-      await loadChatGroups();
-      // If no chat groups, initialize default
-      const { chatGroups: groups, activeChatGroup } = useChatStore.getState();
-      if (groups.length === 0) {
-        await initializeDefaultChat();
+    data: messages = [],
+    refetch: refetchMessages,
+    isFetching: isLoadingMessages,
+  } = useQuery({
+    queryKey: ['messages', active.chatId, active.sessionId],
+    queryFn: async () => {
+      if (!active.chatId || !active.sessionId) {
+        return [];
       }
-    };
-    init();
-  }, [loadChatGroups, initializeDefaultChat]);
+      const res = await fetchMessages({
+        page: 1,
+        pageSize: 200,
+        chatId: active.chatId,
+        sessionId: active.sessionId,
+      });
+      return res?.data?.items || [];
+    },
+  });
 
-  // Load sessions when active chat group changes
-  useEffect(() => {
-    if (activeChatGroup) {
-      loadSessions(activeChatGroup.id);
+  const { runChat, loading, streamText } = useRunnerChat({
+    onStream: (data: any) => {
+      // console.log('onStream', data);
+      if (!data?.token) return;
+      setStreaming((prev) => ({
+        ...prev!,
+        content: prev!.content + data?.token || '',
+      }));
+    },
+    onFinally: async () => {
+      await refetchMessages();
+      setStreaming(null);
+      setPrompt(null);
+    },
+  });
+
+  const uiMessages: Message[] = useMemo(() => {
+    const list: Message[] = [...(messages as any[])];
+
+    if (list.length !== prevMessagesLengthRef.current) {
+      return list;
     }
-  }, [activeChatGroup, loadSessions]);
 
-  // Handle URL chat parameter (chat group)
-  useEffect(() => {
-    const chatId = searchParams.get('chat');
-    if (chatId && chatGroups.length > 0 && activeChatGroup?.id !== chatId) {
-      const targetChatGroup = chatGroups.find((g) => g.id === chatId);
-      if (targetChatGroup) {
-        setActiveChatGroup(targetChatGroup);
-      }
-    }
-  }, [searchParams, chatGroups]);
+    if (prompt?.id) list.push(prompt);
+    if (streaming?.id) list.push(streaming);
 
-  // Handle URL session parameter
-  useEffect(() => {
-    const sessionId = searchParams.get('session');
-    const { activeChatGroup, activeSession } = useChatStore.getState();
+    return list;
+  }, [messages, prompt, streaming, loading]);
 
-    if (activeChatGroup) {
-      if (sessionId) {
-        // Only set active session if URL param differs from current
-        if (activeSession?.id !== sessionId) {
-          const targetSession = sessions.find((s) => s.id === sessionId);
-          if (targetSession) {
-            setActiveSession(targetSession);
-          }
-        }
-      } else {
-        // URL has no session param, clear active session if currently has one
-        if (activeSession !== null) {
-          setActiveSession(null);
-        }
-      }
-    }
-  }, [searchParams, sessions]);
-
-  // Register URL sync callbacks - only sync when explicitly changed
-  useEffect(() => {
-    setOnChatGroupChange((chatGroupId: string | null) => {
-      const pathname = window.location.pathname;
-      const currentChatId = searchParams.get('chat');
-      const currentSessionId = searchParams.get('session');
-
-      // Build new query params
-      const params = new URLSearchParams();
-      if (chatGroupId) {
-        params.set('chat', chatGroupId);
-      }
-
-      // Only update URL if the chat group actually changed
-      const newSearch = params.toString();
-      const currentSearch = currentChatId ? `chat=${currentChatId}` : '';
-
-      if (newSearch !== currentSearch) {
-        if (newSearch) {
-          router.push(`${pathname}?${newSearch}`);
-        } else {
-          router.push(pathname);
-        }
-      }
-    });
-
-    setOnSessionChange((sessionId: string | null) => {
-      const pathname = window.location.pathname;
-      const currentChatId = searchParams.get('chat');
-      const currentSessionId = searchParams.get('session');
-
-      // Build query params with both chat and session
-      const params = new URLSearchParams();
-      if (currentChatId) {
-        params.set('chat', currentChatId);
-      }
-      if (sessionId) {
-        params.set('session', sessionId);
-      }
-
-      const newSearch = params.toString();
-      if (newSearch) {
-        router.push(`${pathname}?${newSearch}`);
-      } else {
-        router.push(pathname);
-      }
-    });
-  }, [setOnChatGroupChange, setOnSessionChange, router, searchParams]);
-
-  const handleSendMessage = async () => {
-    if (!inputText.trim() || isSendingMessage) return;
+  const sendMessage = async () => {
     const content = inputText.trim();
+    if (!content) return;
+    prevMessagesLengthRef.current = messages.length;
+    setPrompt({
+      id: 'PROMPT',
+      role: 'user',
+      content,
+    });
+    setStreaming({
+      id: 'STREAMING',
+      role: 'assistant',
+      isStreaming: true,
+      content: '',
+    });
     setInputText('');
-    await sendMessage(content);
+    try {
+      let sessionId = active.sessionId;
+      if (!sessionId) {
+        const firstLine = content.slice(0, 30) + (content.length > 30 ? '...' : '');
+        const res = await createSession({ chatId: active.chatId, title: firstLine });
+        const session = (res as any)?.data || res;
+        if (!session?.id) {
+          throw new Error('Failed to create session');
+        }
+        sessionId = session.id;
+        await updateActive({
+          sessionId,
+        });
+        await loadSessions(active.chatId);
+      }
+
+      if (!sessionId) {
+        throw new Error('Missing session');
+      }
+
+      runChat({
+        sessionId,
+        content,
+        chatId: activeChat?.id,
+        provider: 'deepseek',
+        model: 'deepseek-chat',
+      });
+    } catch (error) {}
   };
 
   return (
-    <main className="flex-1 flex flex-col bg-white border-x border-gray-100 relative min-w-0">
+    <main className="flex-1 flex flex-col h-full bg-white dark:bg-background border-x border-gray-100 dark:border-border relative min-w-0">
       {/* Header */}
-      <header className="h-16 flex items-center justify-between px-3 border-b border-gray-50/50 backdrop-blur-md bg-white/80 sticky top-0 z-10">
+      <header className="h-16 flex items-center justify-between px-3 border-b border-gray-50/50 dark:border-border/50 backdrop-blur-md bg-white/80 dark:bg-background/80 sticky top-0 z-10">
         <div className="flex items-center gap-4 min-w-0">
           <div className="w-11 h-11 flex items-center justify-center text-2xl shadow-2xl">
             <Image
@@ -161,7 +153,7 @@ const App: React.FC = () => {
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span className="font-bold text-sm truncate">
-                {activeChatGroup?.title || '随便聊聊'}
+                {activeChat?.title || t('titleFallback')}
               </span>
               <div className="flex items-center gap-1.5">
                 <span className="text-[10px] bg-gray-50 text-gray-500 px-2 py-0.5 rounded-lg border border-gray-200 flex items-center gap-1.5 font-medium">
@@ -178,25 +170,39 @@ const App: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-1">
-          {[LayoutGrid, Share2, SidebarIcon, Menu].map((Icon, i) => (
-            <button
-              key={i}
-              type="button"
-              className="p-2.5 hover:bg-gray-100 rounded-xl text-gray-500 transition-all active:scale-90"
-            >
-              <Icon className="w-5 h-5" strokeWidth={1.75} />
-            </button>
-          ))}
+          {/* <button
+            type="button"
+            className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
+          >
+            <LayoutGrid className="w-5 h-5" strokeWidth={1.75} />
+          </button> */}
+          {/* <button
+            type="button"
+            className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
+          >
+            <Share2 className="w-5 h-5" strokeWidth={1.75} />
+          </button> */}
+          <button
+            type="button"
+            onClick={() => toggleCollapsed('right')}
+            className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
+          >
+            <PanelRight className="text-neutral-400 size-5 dark:text-neutral-500" />
+          </button>
+          {/* <button
+            type="button"
+            className="p-2.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-lg text-gray-500 dark:text-neutral-400 transition-all active:scale-90"
+          >
+            <Menu className="w-5 h-5" strokeWidth={1.75} />
+          </button> */}
         </div>
       </header>
 
       {/* Messages List */}
       <MessageList
-        // eslint-disable-next-line ts/ban-ts-comment
         /** @ts-ignore */
-        messages={messages}
-        streamingContent={streamingContent}
-        isSendingMessage={isSendingMessage}
+        messages={uiMessages || []}
+        isSendingMessage={loading}
         isLoadingMessages={isLoadingMessages}
       />
 
@@ -204,9 +210,9 @@ const App: React.FC = () => {
       <InputArea
         value={inputText}
         onChange={setInputText}
-        onSend={handleSendMessage}
-        isSending={isSendingMessage}
-        disabled={!activeChatGroup}
+        onSend={sendMessage}
+        isSending={loading}
+        disabled={loading}
       />
     </main>
   );

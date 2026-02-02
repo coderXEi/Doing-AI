@@ -1,0 +1,2 @@
+-- ai_chat DML
+INSERT INTO "ai_chat_agent" ("del_flag","status","access_by","access_time","create_by","create_time","update_by","update_time","remark","title","description","config","source","client_id","user_id","pinned","id") VALUES ('0','0','','2026-01-14 18:18:47','admin','2026-01-14 18:18:47','','2026-01-14 18:18:47',NULL,'随便聊聊','默认主聊天','{"scene": "casual", "isDefault": true, "systemPrompt": "你是一个有帮助的AI助手，可以帮助用户解决问题、提供建议和进行对话。"}','builtin',NULL,'5',false,'02593d55-df8c-49e3-bf56-f286db99a43a');

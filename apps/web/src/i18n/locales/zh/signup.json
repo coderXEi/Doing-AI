@@ -8,6 +8,7 @@
     "passwordHint": "至少 8 个字符。",
     "createAccount": "创建账户",
     "signUpWithGoogle": "使用 Google 注册",
+    "signUpWithGithub": "使用 Github 注册",
     "haveAccount": "已有账户？",
     "logIn": "登录",
     "passwordValidation": "密码必须包含至少一个小写字母、一个大写字母和一个数字。",

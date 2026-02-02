@@ -14,7 +14,6 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { AuthGuard } from '@nestjs/passport';
 import { User, UserDto } from 'src/module/system/user/user.decorator';
 import { SessionService } from './session.service';
 import {
@@ -28,7 +27,6 @@ import {
 
 @ApiTags('AI Session')
 @ApiBearerAuth()
-@UseGuards(AuthGuard('jwt'))
 @Controller('ai/session')
 export class SessionController {
   constructor(private readonly sessionService: SessionService) {}

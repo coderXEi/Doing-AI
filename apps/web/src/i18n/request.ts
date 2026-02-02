@@ -11,7 +11,7 @@ import { routing } from './routing';
  *    │   ├── common.json     (共用文本)
  *    │   ├── home.json       (首页)
  *    │   ├── about.json      (关于页面)
- *    │   ├── login.json      (登录页)
+ *    │   ├── signin.json     (登录页)
  *    │   ├── signup.json     (注册页)
  *    │   ├── contact.json    (联系页)
  *    │   ├── faq.json        (常见问题)
@@ -31,7 +31,7 @@ const LOCALE_PAGE_FILES = [
   'common',
   'home',
   'about',
-  'login',
+  'signin',
   'signup',
   'contact',
   'faq',

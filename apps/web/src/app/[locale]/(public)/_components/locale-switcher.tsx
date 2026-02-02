@@ -1,20 +1,21 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/routing';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { IconLanguage } from '@tabler/icons-react';
 import { useState } from 'react';
 
 export function LocaleSwitcher() {
   const locale = useLocale();
+  const t = useTranslations('common.localeSwitcher');
   const router = useRouter();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
   const locales = [
-    { code: 'zh', label: '中文' },
-    { code: 'en', label: 'English' },
+    { code: 'zh', label: t('languages.zh') },
+    { code: 'en', label: t('languages.en') },
   ];
 
   const handleLocaleChange = (newLocale: string) => {

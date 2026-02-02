@@ -6,7 +6,14 @@ export class HttpExceptionsFilter implements ExceptionFilter {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse();
     const status = exception.getStatus();
-    //exception.getStatus();
+
+    // Skip redirect responses (3xx status codes) - used by OAuth/Better Auth
+    // These should pass through untouched to the client
+    if (status >= 300 && status < 400) {
+      // Let redirect responses pass through with their original status
+      return;
+    }
+
     const exceptionResponse = exception.getResponse();
     let message = exceptionResponse.message ?? 'Service Error';
 

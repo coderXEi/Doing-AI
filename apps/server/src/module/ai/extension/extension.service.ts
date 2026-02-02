@@ -4,6 +4,7 @@ import { Repository, Like } from 'typeorm';
 import { ResultData } from 'src/common/utils/result';
 import { ExtensionEntity, ExtensionType } from './entities/extension.entity';
 import { CreateExtensionDto, UpdateExtensionDto, ExtensionQueryDto } from './dto/extension.dto';
+import { v4 as uuidv4 } from 'uuid';
 
 @Injectable()
 export class ExtensionService {
@@ -38,6 +39,7 @@ export class ExtensionService {
     }
 
     const extension = this.extensionRepo.create({
+      id: uuidv4(),
       ...dto,
       userId,
       delFlag: 0,

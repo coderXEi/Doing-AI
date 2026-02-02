@@ -1,84 +1,104 @@
-import { Search, MessageSquare, Trash2, Star, MoreHorizontal, Plus } from 'lucide-react';
-import { useChatStore } from '@/stores/chatStore';
+import { Search, MessageSquareDiff, Trash2, Star, MoreHorizontal } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { useChatStore } from '@/stores/chat';
+import { removeSession } from '@/services/session';
+import { Skeleton } from '@/components/ui/skeleton';
 
-const SessionAside = () => {
-  // Use zustand store
-  const { sessions, activeSession, deleteSession, isLoadingSessions, setActiveSession } =
-    useChatStore();
+const SessionAside = (props: any) => {
+  const t = useTranslations('workspace.chat');
+  const { sessions, chats, active, loadSessions, updateActive, loading } = useChatStore();
+  const activeChat = chats.find((chat) => chat.id === active.chatId) || null;
+  const activeSession = sessions.find((session) => session.id === active.sessionId) || null;
+  const isLoadingSessions = loading.session || loading.chat;
 
-  const handleDeleteSession = async (sessionId: string) => {
-    if (confirm('确定要删除这个会话吗？')) {
-      await deleteSession(sessionId);
+  const onDeleteSession = async (sessionId: string) => {
+    await removeSession(sessionId);
+    if (activeSession?.id === sessionId) {
+      await updateActive({
+        chatId: active.chatId,
+        sessionId: undefined,
+      });
+    }
+    if (activeChat) {
+      await loadSessions(activeChat.id);
     }
   };
 
-  const handleNewSession = () => {
-    setActiveSession(null);
+  const activateSession = async (sessionId: string | undefined) => {
+    await updateActive({
+      sessionId,
+    });
   };
 
   return (
-    <aside className="w-[260px] h-full flex flex-col bg-white border-l border-gray-100 overflow-hidden flex-shrink-0 select-none">
-      <div className="p-5 flex items-center justify-between">
-        <h2 className="font-bold text-xs uppercase tracking-[0.15em] text-gray-400">
-          对话 {sessions.length}
-        </h2>
-        <div className="flex items-center gap-3 text-gray-400">
-          <button
-            type="button"
-            onClick={handleNewSession}
-            className="hover:text-gray-900 cursor-pointer transition-colors"
-            title="新建对话"
-          >
-            <Plus className="w-4 h-4" />
-          </button>
-          <Search className="w-4 h-4 hover:text-gray-900 cursor-pointer transition-colors" />
-          <MoreHorizontal className="w-4 h-4 hover:text-gray-900 cursor-pointer transition-colors" />
+    <aside className="size-full min-w-65 flex flex-col bg-white dark:bg-neutral-900 border-l border-gray-100 dark:border-neutral-800 overflow-hidden flex-shrink-0 select-none">
+      <div className="size-full flex flex-col">
+        <div className="p-5 flex items-center justify-between">
+          <h2 className="font-bold text-xs uppercase tracking-[0.15em] text-gray-400 dark:text-neutral-500">
+            {t('session.title', { count: sessions.length > 0 ? sessions.length : '' })}
+          </h2>
+          <div className="flex items-center gap-3 text-gray-400">
+            <Search className="w-4 h-4 hover:text-gray-900 cursor-pointer transition-colors" />
+            <MoreHorizontal className="w-4 h-4 hover:text-gray-900 cursor-pointer transition-colors" />
+          </div>
         </div>
-      </div>
 
-      <div className="flex-1 overflow-y-auto px-3 py-2 space-y-4">
-        {isLoadingSessions && (
-          <div className="flex justify-center py-8">
-            <div className="text-gray-400 text-sm">加载中...</div>
-          </div>
-        )}
+        <div className="flex-1 overflow-y-auto px-3 py-2 space-y-4 bg-white dark:bg-neutral-900">
+          {isLoadingSessions ? (
+            <div className="space-y-4">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="flex items-center gap-3 p-3.5 rounded-[8px]">
+                  <Skeleton className="w-3.5 h-3.5 rounded-full shrink-0" />
+                  <Skeleton className="h-4 w-32 rounded flex-1" />
+                  <Skeleton className="w-3.5 h-3.5 rounded shrink-0" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              <div
+                onClick={() => activateSession(undefined)}
+                className={`flex items-center gap-3 p-3.5 rounded-[8px] cursor-pointer transition-all text-[13px] group relative  ${!activeSession?.id ? 'bg-[#ebeaea] text-white shadow-xl shadow-black/10' : 'hover:bg-gray-50 text-gray-600'}`}
+              >
+                <MessageSquareDiff
+                  size={18}
+                  className={`transition-colors flex-shrink-0 text-gray-400 dark:text-neutral-500`}
+                />
+                <span className="flex-1 truncate font-medium leading-tight text-gray-900 dark:text-neutral-100">
+                  {t('session.newSession')}
+                </span>
+              </div>
 
-        {!isLoadingSessions && sessions.length === 0 && (
-          <div className="flex flex-col items-center py-8 text-gray-400">
-            <MessageSquare className="w-8 h-8 mb-2 opacity-50" />
-            <p className="text-xs">发送消息自动创建会话</p>
-          </div>
-        )}
-
-        {sessions.map((session) => (
-          <div
-            key={session.id}
-            onClick={() => setActiveSession(session)}
-            className={`flex items-center gap-3 p-3.5 rounded-[12px] cursor-pointer transition-all text-[13px] group relative ${activeSession?.id === session.id ? 'bg-[#ebeaea] text-white shadow-xl shadow-black/10' : 'hover:bg-gray-50 text-gray-600'}`}
-          >
-            <Star className={`w-3.5 h-3.5 transition-colors flex-shrink-0 text-gray-400`} />
-            <span
-              className="flex-1 truncate font-medium leading-tight"
-              style={{
-                color: '#000',
-              }}
-            >
-              {session.title || '新会话'}
-            </span>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleDeleteSession(session.id);
-              }}
-              className={`p-1 rounded-lg transition-all flex-shrink-0 ${activeSession?.id === session.id ? 'hover:bg-white/20' : 'hover:bg-red-100'}`}
-            >
-              <Trash2
-                className={`w-3.5 h-3.5 ${activeSession?.id === session.id ? 'text-gray-400' : 'text-red-500'}`}
-              />
-            </button>
-          </div>
-        ))}
+              {sessions.map((session) => (
+                <div
+                  key={session.id}
+                  onClick={() => activateSession(session.id)}
+                  className={`flex items-center gap-3 p-3.5 rounded-[8px] cursor-pointer transition-all text-[13px] group relative ${activeSession?.id === session.id ? 'bg-[#ebeaea] text-white shadow-xl shadow-black/10' : 'hover:bg-gray-50 text-gray-600'}`}
+                >
+                  <Star
+                    size={18}
+                    className={`transition-colors flex-shrink-0 text-gray-400 dark:text-neutral-500`}
+                  />
+                  <span className="flex-1 truncate font-medium leading-tight text-gray-900 dark:text-neutral-100">
+                    {session.title || t('session.untitledSession')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onDeleteSession(session.id);
+                    }}
+                    className={`p-1 rounded-lg transition-all flex-shrink-0 ${activeSession?.id === session.id ? 'hover:bg-white/20 dark:hover:bg-white/10' : 'hover:bg-red-100 dark:hover:bg-red-950/30'}`}
+                  >
+                    <Trash2
+                      className={`w-3.5 h-3.5 ${activeSession?.id === session.id ? 'text-gray-400 dark:text-neutral-500' : 'text-red-500 dark:text-red-400'}`}
+                    />
+                  </button>
+                </div>
+              ))}
+            </>
+          )}
+        </div>
       </div>
     </aside>
   );

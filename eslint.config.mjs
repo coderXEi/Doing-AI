@@ -3,7 +3,7 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 
 export default antfu(
   {
-    // 全局忽略配置 (替代 .eslintignore)
+    // .eslintignore
     ignores: [
       // dependencies
       '**/apps/admin/**',
@@ -60,7 +60,7 @@ export default antfu(
     react: true,
     stylistic: false, // 格式化交给 Prettier 处理
     rules: {
-      // 通用规则
+      // base
       'no-console': 'off',
       'no-debugger': 'off',
       'no-alert': 'off',
@@ -110,6 +110,7 @@ export default antfu(
       'react-hooks/preserve-manual-memoization': 'off',
       'react-hooks/set-state-in-effect': 'off',
       'react-hooks/refs': 'off',
+      'react/no-nested-component-definitions': 'off',
 
       // Import
       'import/order': 'off',
@@ -143,10 +144,7 @@ export default antfu(
       'ts/no-extraneous-class': 'off',
       'ts/consistent-type-imports': 'off',
       'ts/interface-name-prefix': 'off',
-      'ts/explicit-function-return-type': 'off',
       'ts/explicit-module-boundary-types': 'off',
-      'ts/no-explicit-any': 'off',
-      'ts/no-unused-vars': 'off',
       'ts/no-unsafe-function-type': 'error', // 禁止使用 Function 类型
       'no-new-func': 'error', // 禁止使用 Function 构造函数
       'dot-notation': 'off',
@@ -167,7 +165,6 @@ export default antfu(
       'react-dom/no-dangerously-set-innerhtml': 'off',
 
       // TypeScript
-      'ts/ban-ts-comment': ['error', { 'ts-ignore': 'allow-with-description' }],
       'ts/no-empty-object-type': 'off',
 
       // A11y
@@ -183,9 +180,6 @@ export default antfu(
       'node/no-path-concat': 'off',
       // Import
       'import/no-named-as-default-member': 'off',
-
-      // Console
-      'no-console': 'warn',
     },
   },
   // Electron (apps/desktop) 特定配置
@@ -201,10 +195,6 @@ export default antfu(
   // Electron 主进程/预加载脚本
   {
     files: ['apps/desktop/src/main/**/*.ts', 'apps/desktop/src/preload/**/*.ts'],
-    rules: {
-      'ts/no-require-imports': 'off',
-      'no-console': 'off',
-    },
   },
   // Prettier 配置 (放在最后，覆盖其他格式化规则)
   eslintPluginPrettierRecommended,

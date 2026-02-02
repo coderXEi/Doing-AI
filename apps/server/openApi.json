@@ -110,6 +110,26 @@
         ]
       }
     },
+    "/api/feature/document/pinned": {
+      "get": {
+        "operationId": "DocumentController_findPinned",
+        "summary": "Get pinned documents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Document Management"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/api/feature/document": {
       "get": {
         "operationId": "DocumentController_findByOwner",
@@ -4453,7 +4473,7 @@
             "required": true,
             "in": "path",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           }
         ],
@@ -4502,7 +4522,7 @@
             "required": true,
             "in": "path",
             "schema": {
-              "type": "number"
+              "type": "string"
             }
           }
         ],
@@ -4568,9 +4588,10 @@
             }
           },
           {
-            "name": "groupId",
+            "name": "chatId",
             "required": false,
             "in": "query",
+            "description": "聊天ID | Chat ID",
             "schema": {
               "type": "string"
             }
@@ -4763,37 +4784,10 @@
             }
           },
           {
-            "name": "topicId",
+            "name": "chatId",
             "required": false,
             "in": "query",
-            "description": "主题ID | Topic ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "threadId",
-            "required": false,
-            "in": "query",
-            "description": "线程ID | Thread ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "groupId",
-            "required": false,
-            "in": "query",
-            "description": "聊天ID | Chat Group ID",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "messageGroupId",
-            "required": false,
-            "in": "query",
-            "description": "消息组ID | Message Group ID",
+            "description": "聊天ID | Chat ID",
             "schema": {
               "type": "string"
             }
@@ -5005,33 +4999,32 @@
         ]
       }
     },
-    "/api/ai/chat/default/chat": {
+    "/api/ai/chat/builtin/chat": {
       "get": {
-        "operationId": "ChatController_getDefaultChat",
+        "operationId": "ChatController_getBuiltinChat",
         "summary": "Get default chat ",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "number"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "AI Chat"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/api/ai/chat/default/init": {
-      "post": {
-        "operationId": "ChatController_initializeDefaultChat",
-        "summary": "Initialize default chat",
-        "parameters": [],
-        "responses": {
-          "201": {
             "description": ""
           }
         },
@@ -5542,19 +5535,19 @@
       "PublishDocumentDto": {
         "type": "object",
         "properties": {
-          "documentId": {
+          "id": {
             "type": "string",
             "description": "要发布的文档ID"
           }
         },
         "required": [
-          "documentId"
+          "id"
         ]
       },
       "SaveDocumentContentDto": {
         "type": "object",
         "properties": {
-          "documentId": {
+          "id": {
             "type": "string",
             "description": "文档ID"
           },
@@ -5564,24 +5557,27 @@
           }
         },
         "required": [
-          "documentId"
+          "id"
         ]
       },
       "RestoreDocumentDto": {
         "type": "object",
         "properties": {
-          "documentId": {
+          "id": {
             "type": "string",
             "description": "要恢复的文档ID"
           }
         },
         "required": [
-          "documentId"
+          "id"
         ]
       },
       "UpdateDocumentDto": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string"
+          },
           "title": {
             "type": "string"
           },
@@ -5604,13 +5600,13 @@
           "sortOrder": {
             "type": "number"
           },
-          "documentId": {
-            "type": "string"
+          "pinned": {
+            "type": "boolean",
+            "description": "是否置顶"
           }
         },
         "required": [
-          "title",
-          "documentId"
+          "id"
         ]
       },
       "LoginDto": {
@@ -6236,7 +6232,7 @@
         "type": "object",
         "properties": {
           "userId": {
-            "type": "number"
+            "type": "string"
           },
           "status": {
             "type": "string"
@@ -6298,7 +6294,7 @@
             "type": "number"
           },
           "userId": {
-            "type": "number"
+            "type": "string"
           }
         },
         "required": [
@@ -6498,7 +6494,7 @@
             "type": "number"
           },
           "userId": {
-            "type": "number"
+            "type": "string"
           }
         },
         "required": [
@@ -6509,7 +6505,7 @@
         "type": "object",
         "properties": {
           "userId": {
-            "type": "number"
+            "type": "string"
           },
           "password": {
             "type": "string"
@@ -6774,7 +6770,7 @@
             "example": "openai"
           },
           "userId": {
-            "type": "number",
+            "type": "string",
             "description": "用户 ID（admin 场景下可指定）",
             "example": 1
           },
@@ -6842,7 +6838,7 @@
             "description": "服务商描述"
           },
           "userId": {
-            "type": "number",
+            "type": "string",
             "description": "用户 ID（admin 场景下可指定）"
           },
           "logo": {
@@ -6891,7 +6887,7 @@
             "description": "是否启用"
           },
           "userId": {
-            "type": "number",
+            "type": "string",
             "description": "用户 ID（admin 场景下可指定）"
           }
         },
@@ -6907,7 +6903,7 @@
             "description": "服务商 providerId"
           },
           "userId": {
-            "type": "number",
+            "type": "string",
             "description": "用户 ID（admin 场景下可指定）"
           }
         },
@@ -6941,8 +6937,9 @@
             ],
             "default": "agent"
           },
-          "groupId": {
-            "type": "string"
+          "chatId": {
+            "type": "string",
+            "description": "聊天ID | Chat ID"
           },
           "clientId": {
             "type": "string"
@@ -6975,8 +6972,9 @@
               "group"
             ]
           },
-          "groupId": {
-            "type": "string"
+          "chatId": {
+            "type": "string",
+            "description": "聊天ID | Chat ID"
           },
           "clientId": {
             "type": "string"
@@ -7043,14 +7041,6 @@
             "type": "string",
             "description": "会话ID | Session ID"
           },
-          "topicId": {
-            "type": "string",
-            "description": "主题ID | Topic ID"
-          },
-          "threadId": {
-            "type": "string",
-            "description": "线程ID | Thread ID"
-          },
           "parentId": {
             "type": "string",
             "description": "父消息ID | Parent Message ID"
@@ -7063,17 +7053,13 @@
             "type": "string",
             "description": "代理ID | Agent ID"
           },
-          "groupId": {
+          "chatId": {
             "type": "string",
-            "description": "聊天ID | Chat Group ID"
+            "description": "聊天ID | Chat ID"
           },
           "targetId": {
             "type": "string",
             "description": "目标ID | Target ID"
-          },
-          "messageGroupId": {
-            "type": "string",
-            "description": "消息组ID | Message Group ID"
           },
           "metadata": {
             "type": "object",
@@ -7356,6 +7342,10 @@
       "ChatRequestDto": {
         "type": "object",
         "properties": {
+          "chatId": {
+            "type": "string",
+            "description": "Chat ID"
+          },
           "sessionId": {
             "type": "string",
             "description": "Session ID"
@@ -7380,6 +7370,7 @@
           }
         },
         "required": [
+          "chatId",
           "sessionId",
           "content"
         ]

@@ -36,6 +36,7 @@ db:
     logger: file
     logging: true
     dropSchema: false
+    migrationsRun: true
     synchronize: true
 
 # redis 配置 （未设置密码）
@@ -58,6 +59,7 @@ perm:
     whitelist:
       - { path: /captchaImage, method: GET }
       - { path: /registerUser, method: GET }
+      - { path: /sign-in/social, method: POST }
       - { path: /register, method: POST }
       - { path: /login, method: POST }
       - { path: /logout, method: POST }

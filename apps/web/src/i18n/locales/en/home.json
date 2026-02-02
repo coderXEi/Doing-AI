@@ -50,6 +50,14 @@
           "title": "MCP Marketplace Integration",
           "description": "One-click deployment of Model Context Protocol tools. Extend capabilities instantly without complex setup."
         }
+      },
+      "terminal": {
+        "commands": {
+          "add": "git add .",
+          "commit": "git commit -m \"update\"",
+          "push": "git push"
+        },
+        "status": "your site is live ✨"
       }
     },
     "resourceAllocation": {
@@ -79,7 +87,33 @@
       "title": "Start Building Your AI-Powered Future Today",
       "subtitle": "Experience lightning-fast deployment with unmatched reliability. Our advanced infrastructure ensures your workspace runs 24/7 with 99.9% uptime.",
       "bookCall": "Schedule Demo",
-      "trustedBy": "Trusted by 27,000+ developers"
+      "trustedBy": "Trusted by 27,000+ developers",
+      "people": {
+        "johnDoe": {
+          "name": "John Doe",
+          "designation": "Software Engineer"
+        },
+        "robertJohnson": {
+          "name": "Robert Johnson",
+          "designation": "Product Manager"
+        },
+        "janeSmith": {
+          "name": "Jane Smith",
+          "designation": "Data Scientist"
+        },
+        "emilyDavis": {
+          "name": "Emily Davis",
+          "designation": "UX Designer"
+        },
+        "tylerDurden": {
+          "name": "Tyler Durden",
+          "designation": "Soap Developer"
+        },
+        "dora": {
+          "name": "Dora",
+          "designation": "The Explorer"
+        }
+      }
     },
     "testimonials": {
       "title": "Trusted by Teams Worldwide",

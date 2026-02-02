@@ -1,4 +1,4 @@
-name: Server E2E Test CI
+name: ✅ Server E2E Test
 
 on:
   push:

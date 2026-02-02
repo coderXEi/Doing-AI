@@ -8,6 +8,7 @@
     "passwordHint": "Must be at least 8 characters.",
     "createAccount": "Create an account",
     "signUpWithGoogle": "Sign up with Google",
+    "signUpWithGithub": "Sign up with Github",
     "haveAccount": "Already have an account?",
     "logIn": "Log in",
     "nameRequired": "Name is required",

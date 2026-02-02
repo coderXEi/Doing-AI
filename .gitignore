@@ -18,6 +18,7 @@ yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
 ormlogs.log*
+.turbo
 
 # OS
 .DS_Store
@@ -35,6 +36,7 @@ ormlogs.log*
 *.launch
 .settings/
 *.sublime-workspace
+.trae/
 
 # IDE - VSCode
 .vscode/*
@@ -43,13 +45,11 @@ ormlogs.log*
 !.vscode/launch.json
 !.vscode/extensions.json
 
-# dotenv environment variable files
-.env*
+
+# environment variable files
 !.env.example
 /apps/**/.env*
-!/apps/**/.env.example
 prod.yml
-
 
 # temp directory
 .temp
@@ -63,3 +63,9 @@ pids
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+
+# docker
+.devcontainer
+!.devcontainer/docker-compose.yml
+!.devcontainer/devcontainer.json
