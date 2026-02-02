@@ -22,7 +22,7 @@
       "topRight": "Top Right"
     },
     "wiki": {
-      "titleSaveSuccess": "save success",
+      "titleSaveSuccess": "Title saved successfully",
       "welcome": "🎉 Welcome!",
       "welcomeMessage": "Start creating your first document",
       "searchPlaceholder": "Search",
@@ -36,9 +36,11 @@
       "publishing": "Publishing...",
       "publishSuccess": "Document published, current version: v{version}",
       "publishError": "Publish failed, please try again",
+      "titleSaveError": "Failed to save title",
       "version": "v{version}",
       "untitled": "Untitled",
       "newDocument": "New Document",
+      "share": "Share",
       "editor": {
         "placeholder": "Start typing...",
         "title": "Title"
@@ -48,6 +50,61 @@
         "disconnected": "Disconnected from collaboration server",
         "authenticated": "Authentication successful",
         "authenticationFailed": "Authentication failed"
+      },
+      "sharePanel": {
+        "publicShare": "Public Share",
+        "shareClosed": "Sharing Disabled",
+        "shareEnabled": "Enabled",
+        "shareLink": "Share Link",
+        "copyLink": "Copy Link",
+        "copied": "Copied",
+        "qrCode": "QR Code",
+        "scanToAccess": "Scan with Phone",
+        "scanDescription": "Use WeChat, browser, or any QR code scanner to quickly access this document",
+        "shareSettings": "Share Settings",
+        "shareScope": "Share Scope",
+        "passwordAccess": "Password Access",
+        "allowSearch": "Allow Search in Space",
+        "searchDescription": "Enable to make this document searchable in the space",
+        "scopeMap": {
+          "space_all": "All workspace members",
+          "public_all": "Anyone with the link",
+          "only_collaborator": "Collaborators only"
+        },
+        "scopeDesc": {
+          "space_all": " theAll members in workspace can view this document",
+          "public_all": "Anyone with the link can access this document",
+          "only_collaborator": "Only invited collaborators can view this document"
+        },
+        "setShareScope": "Set Share Scope",
+        "selectScope": "Choose who can access this document",
+        "setPassword": "Set Access Password",
+        "modifyPassword": "Change Password",
+        "passwordTip": "Visitors need to enter password to access",
+        "enterPassword": "Enter at least 6 characters",
+        "confirmPassword": "Enter password again",
+        "passwordMinLength": "Password must be at least 6 characters",
+        "passwordMismatch": "Passwords do not match",
+        "passwordHints": [
+          "Minimum 6 characters, recommend using letters and numbers",
+          "After setting, anyone accessing this document needs to enter the password",
+          "You can modify or clear the password anytime"
+        ],
+        "passwordSet": "Enabled",
+        "passwordNotSet": "Not set",
+        "clearPassword": "Clear Password",
+        "savePassword": "Save Password",
+        "updatePassword": "Update Password",
+        "done": "Done",
+        "closePublicShare": "Disable Public Share",
+        "confirmClose": "Confirm Disable",
+        "cancel": "Cancel",
+        "confirmCloseTitle": "Disable Public Share?",
+        "confirmCloseDesc": "After disabling, only collaborators can access this document. Shared links will no longer work. This can be reversed anytime.",
+        "shareClosedTitle": "Public Sharing Disabled",
+        "shareClosedDesc": "This document is only accessible to collaborators",
+        "shareClosedNote": "Previously generated share links are now invalid",
+        "reopenShare": "Re-enable Public Sharing"
       }
     }
   }

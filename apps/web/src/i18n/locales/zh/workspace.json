@@ -22,6 +22,7 @@
       "topRight": "右上"
     },
     "wiki": {
+      "titleSaveSuccess": "保存成功",
       "welcome": "🎉 欢迎！",
       "welcomeMessage": "开始创建您的第一个文档",
       "searchPlaceholder": "搜索",
@@ -35,9 +36,11 @@
       "publishing": "发布中...",
       "publishSuccess": "文档已发布，当前版本: v{version}",
       "publishError": "发布失败，请重试",
+      "titleSaveError": "标题保存失败",
       "version": "v{version}",
       "untitled": "无标题",
       "newDocument": "新建文档",
+      "share": "分享",
       "editor": {
         "placeholder": "开始输入...",
         "title": "标题"
@@ -47,6 +50,61 @@
         "disconnected": "已断开与协作服务器的连接",
         "authenticated": "身份验证成功",
         "authenticationFailed": "身份验证失败"
+      },
+      "sharePanel": {
+        "publicShare": "公开分享",
+        "shareClosed": "分享已关闭",
+        "shareEnabled": "已开启",
+        "shareLink": "分享链接",
+        "copyLink": "复制链接",
+        "copied": "已复制",
+        "qrCode": "二维码",
+        "scanToAccess": "手机扫码访问",
+        "scanDescription": "使用微信、浏览器或其他扫码工具扫描二维码即可快速访问文档",
+        "shareSettings": "分享设置",
+        "shareScope": "分享范围",
+        "passwordAccess": "密码访问",
+        "allowSearch": "允许空间内搜索",
+        "searchDescription": "开启后可在空间内搜索到此文档",
+        "scopeMap": {
+          "space_all": "空间所有成员可访问",
+          "public_all": "所有人可见",
+          "only_collaborator": "仅协作者可访问"
+        },
+        "scopeDesc": {
+          "space_all": "空间内的所有成员都可以查看此文档",
+          "public_all": "任何人通过链接都可以访问此文档",
+          "only_collaborator": "只有被邀请的协作者可以查看此文档"
+        },
+        "setShareScope": "设置分享范围",
+        "selectScope": "选择谁可以访问这个文档",
+        "setPassword": "设置访问密码",
+        "modifyPassword": "修改访问密码",
+        "passwordTip": "设置密码后访问者需要验证",
+        "enterPassword": "请输入至少6位密码",
+        "confirmPassword": "请再次输入密码",
+        "passwordMinLength": "密码长度不能少于6位",
+        "passwordMismatch": "两次输入的密码不一致",
+        "passwordHints": [
+          "密码长度至少6位，建议使用字母和数字组合",
+          "设置后，任何人访问该文档都需要输入密码",
+          "您可以随时修改或清除密码"
+        ],
+        "passwordSet": "已开启",
+        "passwordNotSet": "未设置",
+        "clearPassword": "清除密码",
+        "savePassword": "保存密码",
+        "updatePassword": "更新密码",
+        "done": "完成设置",
+        "closePublicShare": "关闭公开分享",
+        "confirmClose": "确认关闭",
+        "cancel": "取消",
+        "confirmCloseTitle": "确认关闭公开分享？",
+        "confirmCloseDesc": "关闭后该文档将仅协作者可访问，已分享的链接将失效。此操作可以随时撤销。",
+        "shareClosedTitle": "公开分享已关闭",
+        "shareClosedDesc": "该文档仅协作者可访问",
+        "shareClosedNote": "此前生成的分享链接已失效",
+        "reopenShare": "重新开启公开分享"
       }
     }
   }
