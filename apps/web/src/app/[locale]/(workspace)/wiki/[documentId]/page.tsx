@@ -102,7 +102,7 @@ const Page = () => {
         // 过滤掉当前用户，只保留远程用户
         const users = new Map<number, { name: string; color: string; avatar?: string }>();
         for (const current of states) {
-          const { clientId, user, cursor } = current;
+          const { clientId, user } = current;
           if (clientId === newProvider.awareness.clientID) {
             continue;
           }
@@ -110,9 +110,8 @@ const Page = () => {
             users.set(clientId, user);
           }
         }
-        setTimeout(() => {
-          setRemoteUsers(users);
-        }, 500);
+        // 直接更新状态，避免 500ms 延迟和竞态条件
+        setRemoteUsers(users);
       },
     });
 
