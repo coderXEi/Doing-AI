@@ -30,16 +30,16 @@
       "emptySubtitle": "发送第一条消息将自动创建会话",
       "inputPlaceholder": "输入聊天内容，按 ⌘ ↵ 发送...",
       "usage": "使用 {count}",
-      "assistantName": "Do",
+      "assistantName": "Do AI",
       "scrollToBottom": "跳转到最新",
       "sidebar": {
         "title": "Super Agent",
-        "searchPlaceholder": "搜索助手...",
+        "searchPlaceholder": "搜索助理...",
         "defaultChatTitle": "随便聊聊",
         "defaultChatDescription": "开启一段新的对话",
-        "myAssistants": "我的助手",
+        "myAssistants": "我的助理",
         "untitled": "未命名",
-        "customAssistant": "自定义助手",
+        "customAssistant": "未命名助理",
         "upgradeTitle": "升级专业版",
         "upgradeDescription": "解锁更强大的模型能力与无限历史记录存储。",
         "upgradeCta": "查看方案"
@@ -47,9 +47,12 @@
       "session": {
         "confirmDelete": "确定要删除这个会话吗？",
         "title": "对话 {count}",
-        "newSession": "新建对话",
+        "newSession": "开启新对话",
         "emptyHint": "发送消息自动创建会话",
         "untitledSession": "新会话"
+      },
+      "documentActions": {
+        "delete": "删除"
       }
     },
     "wiki": {

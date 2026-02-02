@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import {
-  Search,
   Plus,
-  MessageSquare,
-  ArrowUpCircle,
+  Search,
   Trash2,
-  ChevronDown,
   PanelLeft,
+  EllipsisVertical,
+  ArrowUpCircle,
+  ChevronDown,
 } from 'lucide-react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
@@ -15,6 +15,13 @@ import { createChat, removeChat } from '@/services/chat';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useLayoutSizeValue } from '@/hooks/use-layout-size';
 import { Collapse } from 'antd';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import Robot from '@/components/robot';
 
 const ChatAside = () => {
   const [showCustomChatsList, setShowCustomChatsList] = useState(true);
@@ -29,13 +36,14 @@ const ChatAside = () => {
       description: customAssistantName,
     });
     const newChat = (res as any)?.data || res;
-    await loadChats();
-    if (newChat) {
-      await updateActive({
-        chatId: newChat.id,
-        sessionId: undefined,
-      });
+    if (!newChat) {
+      return;
     }
+    await loadChats();
+    await updateActive({
+      chatId: newChat.id,
+      sessionId: undefined,
+    });
   };
 
   const onDeleteChat = async (chatId: string) => {
@@ -81,7 +89,7 @@ const ChatAside = () => {
             <input
               type="text"
               placeholder={t('sidebar.searchPlaceholder')}
-              className="w-full bg-[#eef0f2] dark:bg-neutral-800 border border-gray-200 dark:border-neutral-700 rounded-[8px] py-2.5 pl-10 pr-12 text-sm text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-blue-500/20 placeholder-gray-400 dark:placeholder-neutral-500 outline-none transition-all"
+              className="w-full bg-[#eef0f2] dark:bg-neutral-800 border border-gray-200 dark:border-neutral-700 rounded-[6px] py-2.5 pl-10 pr-12 text-sm text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-blue-500/20 placeholder-gray-400 dark:placeholder-neutral-500 outline-none transition-all"
             />
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 dark:text-neutral-500 bg-white/80 dark:bg-neutral-800/80 backdrop-blur px-1.5 py-0.5 rounded border border-gray-200 dark:border-neutral-700 flex items-center gap-0.5 font-medium shadow-sm">
               ⌘ K
@@ -112,7 +120,7 @@ const ChatAside = () => {
             <div className="space-y-3 mt-2">
               {[1, 2].map((i) => (
                 <div key={i} className="flex items-center gap-3 p-2">
-                  <Skeleton className="w-11 h-11 rounded-[10px] shrink-0" />
+                  <Skeleton className="w-11 h-11 rounded-[6px] shrink-0" />
                   <div className="flex-1 space-y-2">
                     <Skeleton className="h-4 w-20 rounded" />
                     <Skeleton className="h-3 w-28 rounded" />
@@ -127,16 +135,10 @@ const ChatAside = () => {
               <div className="px-2 mb-4" key={chat.id}>
                 <div
                   onClick={() => activateChat(chat.id)}
-                  className={`flex items-center gap-3 p-2 rounded-[10px] cursor-pointer transition-all ${active.chatId === chat.id ? 'bg-white shadow-md border border-gray-100 ring-1 ring-black/5' : 'hover:bg-gray-200/50'}`}
+                  className={`flex items-center gap-3 p-2 rounded-[6px] cursor-pointer transition-all ${active.chatId === chat.id ? 'bg-white shadow-md border border-gray-100 ring-1 ring-black/5' : 'hover:bg-gray-200/50'}`}
                 >
                   <div className="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-2xl">
-                    <Image
-                      src={'/images/chat.png'}
-                      className="shrink-0 rounded-full"
-                      width={35}
-                      height={35}
-                      alt="Avatar"
-                    />
+                    <Robot status="default" size={55} />
                   </div>
                   <div className="flex-1 overflow-hidden">
                     <div className="text-sm font-semibold truncate">
@@ -193,32 +195,44 @@ const ChatAside = () => {
                           <div
                             key={chat.id}
                             onClick={() => activateChat(chat.id)}
-                            className={`flex items-center gap-3 p-2 rounded-[8px] cursor-pointer transition-all group
+                            className={`flex items-center gap-3 p-2 rounded-[6px] cursor-pointer transition-all group
                               ${active?.chatId === chat.id ? 'bg-white shadow-md border border-gray-100 ring-1 ring-black/5' : 'hover:bg-gray-200/50'}`}
                           >
-                            <div className="w-11 h-11 bg-gray-100 rounded-[10px] flex items-center justify-center shadow-inner border border-gray-200/50">
-                              <MessageSquare className="w-5 h-5 text-indigo-500" />
-                            </div>
+                            <Image
+                              width={40}
+                              height={40}
+                              alt="default"
+                              src="https://app.lobehub.com/avatars/agent-default.png"
+                            />
                             <div className="flex-1 overflow-hidden">
                               <div className="flex justify-between items-baseline">
                                 <span className="text-sm font-semibold truncate text-gray-700">
                                   {chat.title || t('sidebar.untitled')}
                                 </span>
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    onDeleteChat(chat.id);
-                                  }}
-                                  className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-100 rounded-lg transition-all"
-                                >
-                                  <Trash2 className="w-3.5 h-3.5 text-red-500" />
-                                </button>
                               </div>
                               <div className="text-[11px] text-gray-400 truncate mt-0.5">
                                 {chat.description || t('sidebar.customAssistant')}
                               </div>
                             </div>
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <div className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-all">
+                                  <EllipsisVertical className="w-4 h-4" />
+                                </div>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent className="w-56" align="end">
+                                <DropdownMenuItem
+                                  className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:text-red-300 dark:hover:bg-red-950/30"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onDeleteChat(chat.id);
+                                  }}
+                                >
+                                  <Trash2 className="w-4 h-4 mr-2" />
+                                  {t('documentActions.delete')}
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
                           </div>
                         ))}
                       </div>

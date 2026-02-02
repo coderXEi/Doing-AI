@@ -4,7 +4,6 @@ import { betterAuth } from 'better-auth';
 import type { BetterAuthOptions } from 'better-auth';
 
 import { typeormAdapter } from '@jazim/typeorm-better-auth';
-import { createAuthMiddleware } from 'better-auth/api';
 import { dataSource } from 'src/database/data-source';
 import { jwt } from 'better-auth/plugins';
 
@@ -45,12 +44,13 @@ const authOptions: BetterAuthOptions = {
 
   session: {
     modelName: 'auth_session',
-    // cookieCache: {
-    //   enabled: true,
-    //   strategy: 'jwt',
-    //   refreshCache: true,
-    // },
+    cookieCache: {
+      enabled: true,
+      strategy: 'jwt',
+      refreshCache: true,
+    },
   },
+
   account: {
     modelName: 'auth_account',
   },
@@ -79,6 +79,14 @@ const authOptions: BetterAuthOptions = {
   // ],
   advanced: {
     cookiePrefix: 'doing',
+    cookies: {
+      session_data: {
+        attributes: {
+          httpOnly: false,
+          sameSite: 'lax',
+        },
+      },
+    },
     database: {
       generateId: (options) => {
         return false;

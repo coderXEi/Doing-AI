@@ -30,7 +30,7 @@
       "emptySubtitle": "Send the first message to create a session",
       "inputPlaceholder": "Type a message, press ⌘ ↵ to send...",
       "usage": "Usage {count}",
-      "assistantName": "Do",
+      "assistantName": "Do AI",
       "scrollToBottom": "Jump to latest",
       "sidebar": {
         "title": "Super Agent",
@@ -50,6 +50,9 @@
         "newSession": "New Chat",
         "emptyHint": "Send a message to create a session",
         "untitledSession": "New Session"
+      },
+      "documentActions": {
+        "delete": "Delete"
       }
     },
     "wiki": {
