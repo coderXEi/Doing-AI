@@ -110,7 +110,6 @@ const Page = () => {
             users.set(clientId, user);
           }
         }
-        /** 这里 不写 延迟会导致 加样式实效要点两次, 不知道为啥 */
         setTimeout(() => {
           setRemoteUsers(users);
         }, 500);
@@ -127,7 +126,6 @@ const Page = () => {
     };
   }, [documentId]);
 
-  // 标题自动保存 - 800ms 防抖
   const handleTitleInput = useMemo(() => {
     return debounce(async (e: React.FormEvent<HTMLDivElement>) => {
       if (!page) {
@@ -135,7 +133,6 @@ const Page = () => {
       }
       const title = (e.target as HTMLDivElement).textContent || '';
 
-      // 如果标题为空，不进行保存
       if (!title.trim()) {
         return;
       }
