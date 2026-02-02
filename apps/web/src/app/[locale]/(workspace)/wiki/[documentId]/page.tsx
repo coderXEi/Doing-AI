@@ -1,11 +1,10 @@
 'use client';
-import { useEffect, useMemo, useState, useCallback } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { BlockNoteEditor } from '@blocknote/core';
 import { PDFExporter, pdfDefaultSchemaMappings } from '@blocknote/xl-pdf-exporter';
 import { pdf } from '@react-pdf/renderer';
 import { saveAs } from 'file-saver';
 import { LoadingOutlined } from '@ant-design/icons';
-import { useQuery, useMutation } from '@tanstack/react-query';
 import { useParams } from 'next/navigation';
 import { HocuspocusProvider } from '@hocuspocus/provider';
 import {
@@ -22,13 +21,11 @@ import * as Y from 'yjs';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
 
-import * as api from '@/services/document';
 import { debounce } from '@/utils/debounce';
-import { queryClient } from '@/utils/query-client';
+import { useWikiStore } from '@/stores/wiki';
 
 import { AvatarList } from '../_components/avatar-list';
 import { Editor } from '../_components/editor';
-import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -44,40 +41,29 @@ const Page = () => {
   const user = useUser();
 
   const documentId = params?.documentId;
-
   const {
-    data: page,
-    refetch: refetchPage,
-    isLoading: isPageLoading,
-  } = useQuery({
-    queryKey: ['pageInfo', documentId],
-    queryFn: async () => {
-      if (!documentId) {
-        return;
-      }
-      return (await api.fetchPageDetail(documentId)).data;
-    },
-    enabled: !!documentId,
-  });
+    pageDetail,
+    loading: loadingState,
+    loadPageDetail,
+    publishPage,
+    updatePage,
+  } = useWikiStore();
+  const page = pageDetail && pageDetail.id === documentId ? pageDetail : null;
 
-  // 发布文档 mutation
-  const publishMutation = useMutation({
-    mutationFn: async () => {
-      return await api.publishPage(documentId);
-    },
-    onSuccess: (data) => {
-      const version = data.data?.version ?? 0;
-      toast.success(t('publishSuccess', { version }));
-      refetchPage();
-      queryClient.invalidateQueries({ queryKey: ['pages'] });
-    },
-    onError: () => {
-      toast.error(t('publishError'));
-    },
-  });
+  useEffect(() => {
+    if (documentId) {
+      loadPageDetail(documentId);
+    }
+  }, [documentId, loadPageDetail]);
 
-  const handlePublish = () => {
-    publishMutation.mutate();
+  const handlePublish = async () => {
+    if (!documentId) return;
+    const payload = await publishPage(documentId);
+    if (payload?.version !== undefined) {
+      toast.success(t('publishSuccess', { version: payload.version }));
+      return;
+    }
+    toast.error(t('publishError'));
   };
 
   const [editor, setEditor] = useState<BlockNoteEditor<any, any, any> | null>(null);
@@ -193,21 +179,19 @@ const Page = () => {
         return;
       }
 
-      try {
-        await api.updatePage({
-          id: page.id,
-          title: title.trim(),
-        });
+      const updated = await updatePage({
+        id: page.id,
+        title: title.trim(),
+      });
+      if (updated !== undefined) {
         toast.success(t('titleSaveSuccess'));
-        queryClient.invalidateQueries({ queryKey: ['pages'] });
-      } catch (error) {
-        console.error('Failed to update title:', error);
-        toast.error(t('titleSaveError'));
+        return;
       }
+      toast.error(t('titleSaveError'));
     }, 800);
-  }, [page, t]);
+  }, [page, t, updatePage]);
 
-  const loading = isPageLoading || !page || !doc || !provider || !isProviderConnected;
+  const loading = loadingState.detail || !page || !doc || !provider || !isProviderConnected;
 
   return (
     <Spin
@@ -285,7 +269,7 @@ const Page = () => {
             {t('shareButton')}
           </Button>
           <Button size="sm" onClick={handlePublish}>
-            {publishMutation.isPending ? (
+            {loadingState.publish ? (
               <>
                 <span className="animate-spin">⏳</span>
                 {t('publishing')}

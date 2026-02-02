@@ -35,12 +35,12 @@ import { createCustomChatTransport } from './custom-chat-transport';
 import { zh as aiZh } from '@blocknote/xl-ai/locales';
 import { Mention } from '../_components/blocks/mention';
 import { BlockNoteView } from '@blocknote/mantine';
-import * as api from '@/services/document';
 import { useUser } from '@/provider/workspace';
 import { debounce } from '@/utils/debounce';
 import { cursorRender } from './cursor-render';
 import { codeBlockOptions } from '@blocknote/code-block';
 import { toast } from 'sonner';
+import { useWikiStore } from '@/stores/wiki';
 import '@blocknote/core/fonts/inter.css';
 import '@blocknote/mantine/style.css';
 import '@blocknote/xl-ai/style.css';
@@ -157,6 +157,7 @@ export function Editor(props: EditorProps) {
   } = props;
   const user = useUser();
   const t = useTranslations('workspace.wiki');
+  const saveDocumentContent = useWikiStore((state) => state.saveDocumentContent);
 
   // 获取真实用户名 - 优先使用 nickName，其次是 userName
   const userName = user?.nickName || user?.userName || user?.email || t('anonymous');
@@ -225,7 +226,7 @@ export function Editor(props: EditorProps) {
   useEffect(() => {
     saveContentRef.current = debounce(async (content: any) => {
       try {
-        await api.saveDocumentContent(pageId, content);
+        await saveDocumentContent(pageId, content);
         toast.success(t('titleSaveSuccess'));
         console.log('Document content auto-saved');
       } catch (error) {
@@ -236,7 +237,7 @@ export function Editor(props: EditorProps) {
     return () => {
       saveContentRef.current = null;
     };
-  }, [pageId]);
+  }, [pageId, saveDocumentContent, t]);
 
   // 监听编辑器内容变化
   useEffect(() => {

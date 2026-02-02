@@ -1,9 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
 import {
   ArrowUpRight,
   Plus,
   Search,
-  Star,
   Trash2,
   ChevronRight,
   PanelLeft,
@@ -22,7 +20,7 @@ import Image from 'next/image';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
 import { createStaticStyles } from 'antd-style';
-import { Menu, Input, Typography, Skeleton, Divider, Space, Modal } from 'antd';
+import { Skeleton, Modal } from 'antd';
 import { randomEmoji } from '@/utils/randomEmoji';
 import { cn } from '@/lib/utils';
 import {
@@ -35,7 +33,7 @@ import {
 import { useUser } from '@/provider/workspace';
 import { Button } from '@/components/ui/button';
 
-import * as srv from '@/services/document';
+import { useWikiStore } from '@/stores/wiki';
 
 const styles = createStaticStyles(({ css }) => {
   return {
@@ -79,30 +77,7 @@ export function Aside() {
 
   const t = useTranslations('workspace.wiki');
 
-  const {
-    data: pages = [],
-    refetch,
-    isLoading,
-  } = useQuery({
-    queryKey: ['pages'],
-    queryFn: async () => {
-      return (await srv.fetchPageList()).data;
-    },
-  });
-
-  const { data: trashPages, refetch: refetchTrash } = useQuery({
-    queryKey: ['trashPages'],
-    queryFn: async () => {
-      return (await srv.fetchTrashPages()).data;
-    },
-  });
-
-  const { data: pinnedPages = [], refetch: refetchPinned } = useQuery({
-    queryKey: ['pinnedPages'],
-    queryFn: async () => {
-      return (await srv.fetchPinnedPages()).data;
-    },
-  });
+  const { pages, pinnedPages, loading, createPage, removePage, togglePin } = useWikiStore();
 
   const router = useRouter();
   const pathname = usePathname();
@@ -110,14 +85,13 @@ export function Aside() {
 
   const handleCreate = async () => {
     const fallbackUserName = user?.userName ?? t('fallbackUser');
-    const res = await srv.createPage({
+    const res = await createPage({
       icon: randomEmoji(),
       title: t('untitledSharedDocument', { userName: fallbackUserName }),
     });
-    if (res.data?.id) {
-      router.push(`/wiki/${res.data.id}`);
+    if (res?.id) {
+      router.push(`/wiki/${res.id}`);
     }
-    refetch();
   };
 
   /**
@@ -132,10 +106,8 @@ export function Aside() {
       cancelText: t('confirmDeleteCancel'),
       okButtonProps: { danger: true },
       onOk: async () => {
-        await srv.removePage(documentId);
+        await removePage(documentId);
         toast.success(t('toastMovedToTrash'));
-        refetch();
-        refetchTrash();
         if (activeDocId === documentId) {
           router.push('/wiki');
         }
@@ -149,10 +121,8 @@ export function Aside() {
    * @param currentPinned Current pin status.
    */
   const handleTogglePin = async (documentId: string, currentPinned: boolean) => {
-    await srv.togglePinPage(documentId, !currentPinned);
+    await togglePin(documentId, !currentPinned);
     toast.success(currentPinned ? t('toastUnpinned') : t('toastPinned'));
-    refetch();
-    refetchPinned();
   };
 
   // 主导航菜单项
@@ -293,7 +263,7 @@ export function Aside() {
             </button>
           </div>
           <div className="space-y-1 max-h-96 overflow-y-auto">
-            {isLoading ? (
+            {loading.pages ? (
               <div className="space-y-2">
                 {[...Array.from({ length: 3 })].map((_, i) => (
                   <div key={i} className="flex items-center gap-2 px-3 py-2">

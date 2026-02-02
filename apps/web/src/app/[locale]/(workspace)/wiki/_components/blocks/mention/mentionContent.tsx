@@ -1,6 +1,6 @@
-import { useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { useWikiStore } from '@/stores/wiki';
 
 interface MentionContentProps {
   pageId: string;
@@ -8,8 +8,7 @@ interface MentionContentProps {
 
 export function MentionContent(props: MentionContentProps) {
   const { pageId } = props;
-  const queryClient = useQueryClient();
-  const pages = queryClient.getQueryData<Document.DocumentEntity[]>(['pages']);
+  const pages = useWikiStore((state) => state.pages);
 
   const page = useMemo(() => {
     return pages?.find((page) => page.id === pageId);
