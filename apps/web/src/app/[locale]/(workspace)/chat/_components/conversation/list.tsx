@@ -67,7 +67,6 @@ const MessageList = memo<MessageListProps>(({ messages, isSendingMessage, isLoad
       align: 'end',
       smooth,
     });
-    // setIsAtBottom(true);
   };
 
   const handleScroll = useCallback(() => {
@@ -109,9 +108,12 @@ const MessageList = memo<MessageListProps>(({ messages, isSendingMessage, isLoad
     const lastMessage = messages.at(-1);
     const lastMessageContentLength =
       typeof lastMessage?.content === 'string' ? lastMessage.content.length : 0;
+
     useEffect(() => {
-      scrollToBottom(true);
-    }, [scrollToBottom, messages.length, lastMessageContentLength]);
+      if (lastMessage?.isStreaming) {
+        scrollToBottom(true);
+      }
+    }, [scrollToBottom, messages.length, lastMessageContentLength, lastMessage?.isStreaming]);
 
     return null;
   });
