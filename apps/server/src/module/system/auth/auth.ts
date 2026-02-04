@@ -84,6 +84,7 @@ const authOptions: BetterAuthOptions = {
         attributes: {
           httpOnly: false,
           sameSite: 'lax',
+          maxAge: 604800, // 设置为 7 天后过期
         },
       },
     },

@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, HttpCode, BadRequestException } from '@nestjs/common';
+import { Controller, Get, Post, Body, HttpCode, Req, Res } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBody } from '@nestjs/swagger';
 import { MainService } from './main.service';
 import { RegisterDto, LoginDto } from './dto/index';
@@ -10,6 +10,7 @@ import { CacheEnum } from 'src/common/enum/index';
 import { ConfigService } from 'src/module/system/config/config.service';
 import { ClientInfo, ClientInfoDto } from 'src/common/decorators/common.decorator';
 import { NotRequireAuth, User, UserDto } from 'src/module/system/user/user.decorator';
+import { Request, Response } from 'express';
 
 @ApiTags('根目录')
 @Controller('/')
@@ -19,6 +20,19 @@ export class MainController {
     private readonly redisService: RedisService,
     private readonly configService: ConfigService,
   ) {}
+
+  private clearAuthCookies(req: Request, res: Response) {
+    const cookieHeader = req.headers.cookie ?? '';
+    const cookieNames = cookieHeader
+      .split(';')
+      .map((cookie) => cookie.split('=')[0]?.trim())
+      .filter((cookieName): cookieName is string => Boolean(cookieName));
+
+    cookieNames.forEach((cookieName) => {
+      res.clearCookie(cookieName, { path: '/', sameSite: 'lax', httpOnly: false });
+    });
+  }
+
   @ApiOperation({
     summary: '用户登录',
   })
@@ -28,7 +42,13 @@ export class MainController {
   })
   @Post('/login')
   @HttpCode(200)
-  login(@Body() user: LoginDto, @ClientInfo() clientInfo: ClientInfoDto) {
+  login(
+    @Body() user: LoginDto,
+    @ClientInfo() clientInfo: ClientInfoDto,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    this.clearAuthCookies(req, res);
     return this.mainService.login(user, clientInfo);
   }
 
@@ -42,7 +62,13 @@ export class MainController {
   @NotRequireAuth()
   @Post('/logout')
   @HttpCode(200)
-  async logout(@User() user: UserDto, @ClientInfo() clientInfo: ClientInfoDto) {
+  async logout(
+    @User() user: UserDto,
+    @ClientInfo() clientInfo: ClientInfoDto,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    this.clearAuthCookies(req, res);
     if (user?.token) {
       await this.redisService.del(`${CacheEnum.LOGIN_TOKEN_KEY}${user.token}`);
     }
@@ -115,7 +141,6 @@ export class MainController {
       roles: user.roles,
       user: {
         ...user.user,
-        token: user.token,
       },
     };
   }

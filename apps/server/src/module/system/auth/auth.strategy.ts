@@ -4,6 +4,8 @@ import { ConfigService } from '@nestjs/config';
 import { UnauthorizedException, Injectable } from '@nestjs/common';
 import { RedisService } from 'src/module/common/redis/redis.service';
 import { CacheEnum } from 'src/common/enum/index';
+import { UserSession } from '@thallesp/nestjs-better-auth';
+import { UserService } from 'src/module/system/user/user.service';
 
 @Injectable()
 export class AuthStrategy extends PassportStrategy(Strategy) {
@@ -14,6 +16,7 @@ export class AuthStrategy extends PassportStrategy(Strategy) {
   constructor(
     private readonly config: ConfigService,
     private readonly redisService: RedisService,
+    private readonly userService: UserService,
   ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
@@ -27,7 +30,21 @@ export class AuthStrategy extends PassportStrategy(Strategy) {
    * 当用户不存在时，说明令牌有误，可能是被伪造了，此时需抛出 UnauthorizedException 未授权异常。
    * 当用户存在时，会将 user 对象添加到 req 中，在之后的 req 对象中，可以使用 req.user 获取当前登录用户。
    */
-  async validate(payload: { uuid: string; userId: string; iat: Date }) {
+  async validate(payload: { uuid: string; userId: string; iat: Date } & UserSession) {
+    /** 来自 better 生成的token 7d 过期 */
+    if (payload.user) {
+      const { id } = payload.user;
+      const fullInfo: any = await this.userService.getFullInfo(id);
+      if (!fullInfo) throw new UnauthorizedException('登录已过期，请重新登录');
+      const user = {
+        ...fullInfo,
+        user: {
+          ...fullInfo.user,
+          userId: id,
+        },
+      };
+      return user;
+    }
     const user = await this.redisService.get(`${CacheEnum.LOGIN_TOKEN_KEY}${payload.uuid}`);
     // If user info exists, token is valid; otherwise, token has expired
     if (!user) throw new UnauthorizedException('登录已过期，请重新登录');

@@ -1,6 +1,27 @@
 import axios from 'axios';
 import type { CreateAxiosDefaults } from 'axios';
 
+export function getToken() {
+  if (typeof window === 'undefined') return;
+
+  const localToken = localStorage.getItem('token');
+  if (localToken) {
+    return localToken;
+  }
+
+  const cookies = document.cookie.split('; ').reduce(
+    (acc, item) => {
+      const [name, value] = item.split('=');
+      acc[name.trim()] = value;
+      return acc;
+    },
+    {} as Record<string, string>,
+  );
+
+  const sessionKey = Object.keys(cookies).find((name) => name.endsWith('session_data'));
+  if (sessionKey) return cookies[sessionKey];
+}
+
 // Centralised axios configuration ensures every request uses the same base URL and timeout.
 const config: CreateAxiosDefaults = {
   baseURL: process.env.NEXT_PUBLIC_API_URL_PREFIX,
@@ -11,9 +32,8 @@ export const request = axios.create(config);
 
 // Attach the bearer token to every request when present so protected endpoints stay accessible.
 request.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
+  const token = getToken();
   if (token) {
-    document.cookie = `token=${token}; path=/; max-age=604800`; // 7 days
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;

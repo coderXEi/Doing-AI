@@ -415,14 +415,6 @@ export class UserService {
 
   async getFullInfo(userId: string) {
     /** 优先去缓存获取 */
-
-    const uuid = GenerateUUID();
-    const token = this.createToken({ uuid, userId });
-    const oldMetaData = await this.redisService.get(`${CacheEnum.LOGIN_TOKEN_KEY}${uuid}`);
-
-    if (oldMetaData) {
-      return oldMetaData;
-    }
     const userData = await this.getUserinfo(userId);
     /** TODO. throw */
     if (userData.delFlag === DelFlagEnum.DELETE) {
@@ -463,12 +455,10 @@ export class UserService {
       permissions,
       roles,
       user: userData,
-      token,
       userId: userData.id,
       userName: userData.userName,
       deptId: userData.deptId,
     };
-    await this.updateRedisToken(uuid, userInfo);
     return userInfo;
   }
 

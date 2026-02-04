@@ -34,6 +34,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useUser } from '@/provider/workspace';
+import { getToken } from '@/utils/request';
 
 const Page = () => {
   const t = useTranslations('workspace.wiki');
@@ -109,18 +110,12 @@ const Page = () => {
   useEffect(() => {
     if (!documentId) return;
 
-    // 获取用户认证 token
-    const getUserToken = (): string => {
-      const token = user.token || localStorage.getItem('token');
-      return token || '';
-    };
-
     const newDoc = new Y.Doc();
     const newProvider = new HocuspocusProvider({
       url: process.env.NEXT_PUBLIC_COLLABORATE_WS_URL || '',
       name: `document-collaborate-${documentId}`,
       document: newDoc,
-      token: getUserToken(),
+      token: getToken(),
       onConnect: () => {
         console.warn('Connected to collaboration server');
         setIsProviderConnected(true);

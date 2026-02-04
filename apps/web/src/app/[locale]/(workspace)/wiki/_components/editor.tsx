@@ -45,6 +45,7 @@ import '@blocknote/core/fonts/inter.css';
 import '@blocknote/mantine/style.css';
 import '@blocknote/xl-ai/style.css';
 import { styles } from './editor.style';
+import { getToken } from '@/utils/request';
 
 interface EditorProps {
   pageId: string;
@@ -189,7 +190,7 @@ export function Editor(props: EditorProps) {
           transport: createCustomChatTransport({
             api: `${process.env.NEXT_PUBLIC_PROXY_API_URL}${process.env.NEXT_PUBLIC_API_URL_PREFIX}/ai/runner/augment/rewrite`,
             headers: {
-              Authorization: `Bearer ${window.localStorage.getItem('token') || ''}`,
+              Authorization: `Bearer ${getToken()}`,
             },
             provider: 'deepseek',
             model: 'deepseek-chat',

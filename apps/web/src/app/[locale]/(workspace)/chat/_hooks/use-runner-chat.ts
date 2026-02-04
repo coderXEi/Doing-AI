@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react';
 import { XStream } from '@ant-design/x-sdk';
+import { getToken } from '@/utils/request';
 
 type RunnerChatPayload = {
   sessionId: string;
@@ -55,13 +56,7 @@ export const useRunnerChat = (options: UseRunnerChatOptions) => {
       let fullContent = '';
 
       try {
-        const tokenFromStorage = localStorage.getItem('token');
-        const tokenFromCookie = getCookieValue('token') || getCookieValue('Authorization');
-        const token = tokenFromStorage || tokenFromCookie;
-        if (tokenFromStorage) {
-          document.cookie = `token=${tokenFromStorage}; path=/; max-age=604800`;
-        }
-
+        const token = getToken();
         const authHeaders: Record<string, string> = {};
         if (token) {
           authHeaders.Authorization = `Bearer ${token}`;
