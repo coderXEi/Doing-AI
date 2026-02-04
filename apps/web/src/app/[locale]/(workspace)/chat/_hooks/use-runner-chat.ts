@@ -13,7 +13,7 @@ type RunnerChatPayload = {
 };
 
 type UseRunnerChatOptions = {
-  onStream: (currentContent: string) => void;
+  onStream: (chunk: any) => void;
   onFinally: (finallyText: string) => void;
   headers?: Record<string, string>;
 };

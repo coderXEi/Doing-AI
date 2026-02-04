@@ -61,7 +61,7 @@ const App: React.FC = () => {
     },
   });
 
-  const { runChat, loading, streamText } = useRunnerChat({
+  const { runChat, cancel, loading, streamText } = useRunnerChat({
     onStream: (data: any) => {
       // console.log('onStream', data);
       if (!data?.token) return;
@@ -205,6 +205,7 @@ const App: React.FC = () => {
         value={inputText}
         onChange={setInputText}
         onSend={sendMessage}
+        onAbort={cancel}
         isSending={loading}
         disabled={loading}
       />

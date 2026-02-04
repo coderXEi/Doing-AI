@@ -95,7 +95,7 @@ export const useAutoScroll = ({
       userScrollTimerRef.current = setTimeout(() => {
         setIsUserScrolling(false);
         if (isStreamingRef.current) {
-          scrollToBottom(false);
+          scrollToBottom(true);
         }
       }, USER_SCROLL_IDLE_MS);
     }
@@ -133,7 +133,7 @@ export const useAutoScroll = ({
     if (messageCount <= 0) return;
     if (!isStreamingRef.current) return;
     if (isUserScrolling) return;
-    scrollToBottom(false);
+    scrollToBottom(true);
   }, [isUserScrolling, lastMessageContentLength, messageCount, scrollToBottom]);
 
   useEffect(() => {

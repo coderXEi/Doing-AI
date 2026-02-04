@@ -14,18 +14,29 @@ import {
   Settings2,
   Trash2,
   Brain,
+  Loader2,
 } from 'lucide-react';
 
 interface OperationProps {
   onSend: () => void;
+  onAbort?: () => void;
   isSending?: boolean;
   hasContent?: boolean;
   disabled?: boolean;
 }
 
 const Operation = memo<OperationProps>(
-  ({ onSend, isSending = false, hasContent = false, disabled = false }) => {
+  ({ onSend, onAbort, isSending = false, hasContent = false, disabled = false }) => {
     const t = useTranslations('workspace.chat');
+    const handleSendClick = () => {
+      if (isSending) {
+        onAbort?.();
+        return;
+      }
+      onSend();
+    };
+
+    const isDisabled = isSending ? !onAbort : disabled || !hasContent;
 
     return (
       <div className="flex items-center justify-between mb-2 mr-2">
@@ -97,11 +108,15 @@ const Operation = memo<OperationProps>(
           </button>
           <button
             type="button"
-            onClick={onSend}
-            disabled={isSending || disabled}
-            className={`flex items-center gap-2 px-3 py-2.5 rounded-[8px] shadow-lg transition-all active:scale-95 font-bold text-sm disabled:opacity-50 ${hasContent ? 'bg-black text-white shadow-black/20' : 'bg-white text-gray-400 border border-gray-200 shadow-gray-100'}`}
+            onClick={handleSendClick}
+            disabled={isDisabled}
+            className={`flex items-center gap-2 px-3 py-2.5 rounded-[8px] shadow-lg transition-all active:scale-95 font-bold text-sm disabled:opacity-50 ${hasContent || isSending ? 'bg-black text-white shadow-black/20' : 'bg-white text-gray-400 border border-gray-200 shadow-gray-100'}`}
           >
-            <Send className="w-4 h-4" strokeWidth={2.5} />
+            {isSending ? (
+              <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2.5} />
+            ) : (
+              <Send className="w-4 h-4" strokeWidth={2.5} />
+            )}
             <div className="w-px h-4 bg-current opacity-20" />
             <ChevronDown className="w-4 h-4" strokeWidth={2.5} />
           </button>
