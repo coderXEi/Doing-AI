@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, memo, useCallback, useState } from 'react';
+import { useRef, memo } from 'react';
 import { VList } from 'virtua';
 import type { VListHandle } from 'virtua';
 import { ArrowDownIcon, MessageSquare } from 'lucide-react';
@@ -9,6 +9,7 @@ import { useTranslations } from 'next-intl';
 import { MessageBubble } from './bubble';
 import { MessageListSkeleton } from './skeleton';
 import { Tooltip } from 'antd';
+import { useAutoScroll } from '../../_hooks/use-auto-scroll';
 
 export interface Message {
   id: string;
@@ -36,55 +37,24 @@ const MessageItem = memo<{ message: Message }>(({ message }) => (
 
 MessageItem.displayName = 'MessageItem';
 
-const SCROLL_DEBOUNCE_MS = 80;
-const AT_BOTTOM_THRESHOLD = 16;
-
 const MessageList = memo<MessageListProps>(({ messages, isSendingMessage, isLoadingMessages }) => {
   const t = useTranslations('workspace.chat');
   const listRef = useRef<VListHandle | null>(null);
-  const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [isAtBottom, setIsAtBottom] = useState(true);
   const { active } = useChatStore();
 
   const bufferSize = typeof window !== 'undefined' ? window.innerHeight : 0;
 
-  const cleanupScrollTimer = useCallback(() => {
-    if (scrollTimerRef.current) {
-      clearTimeout(scrollTimerRef.current);
-      scrollTimerRef.current = null;
-    }
-  }, []);
+  const lastMessage = messages.at(-1);
+  const lastMessageContentLength =
+    typeof lastMessage?.content === 'string' ? lastMessage.content.length : 0;
 
-  const scrollToBottom = (smooth: boolean = false) => {
-    const list = listRef.current;
-    const targetIndex = messages.length - 1;
-    if (!list || targetIndex < 0) {
-      return;
-    }
-    console.log('🚀 ~ log smooth ~:', smooth);
-
-    list.scrollToIndex(targetIndex, {
-      align: 'end',
-      smooth,
-    });
-  };
-
-  const handleScroll = useCallback(() => {
-    cleanupScrollTimer();
-    scrollTimerRef.current = setTimeout(() => {
-      const list = listRef.current;
-      if (!list) return;
-      const scrollOffset = list.scrollOffset ?? 0;
-      const scrollSize = list.scrollSize ?? 0;
-      const viewportSize = list.viewportSize ?? 0;
-      const atBottom = scrollSize - scrollOffset - viewportSize <= AT_BOTTOM_THRESHOLD;
-      setIsAtBottom(atBottom);
-    }, SCROLL_DEBOUNCE_MS);
-  }, [cleanupScrollTimer]);
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [active.sessionId]);
+  const { isAtBottom, handleScroll, scrollToBottom } = useAutoScroll({
+    listRef,
+    messageCount: messages.length,
+    lastMessageContentLength,
+    isStreaming: lastMessage?.isStreaming,
+    activeSessionId: active.sessionId,
+  });
 
   if (messages.length === 0 && isLoadingMessages) {
     return (
@@ -104,20 +74,6 @@ const MessageList = memo<MessageListProps>(({ messages, isSendingMessage, isLoad
     );
   }
 
-  const AutoScroll = memo(() => {
-    const lastMessage = messages.at(-1);
-    const lastMessageContentLength =
-      typeof lastMessage?.content === 'string' ? lastMessage.content.length : 0;
-
-    useEffect(() => {
-      if (lastMessage?.isStreaming) {
-        scrollToBottom(true);
-      }
-    }, [scrollToBottom, messages.length, lastMessageContentLength, lastMessage?.isStreaming]);
-
-    return null;
-  });
-
   return (
     <div className="relative flex-1 h-full w-full px-3">
       <div className="h-full w-full">
@@ -128,14 +84,8 @@ const MessageList = memo<MessageListProps>(({ messages, isSendingMessage, isLoad
           style={{ height: '100%', width: '100%' }}
           onScroll={handleScroll}
         >
-          {(message, index) => {
-            const isLastItem = index === messages.length - 1;
-            return (
-              <>
-                <MessageItem key={message.id} message={message} />
-                {isLastItem && <AutoScroll />}
-              </>
-            );
+          {(message) => {
+            return <MessageItem key={message.id} message={message} />;
           }}
         </VList>
       </div>
