@@ -25,24 +25,23 @@ cos:
   region: ''
   domain: ''
   location: ''
-# 数据库配置 （默认密码 123456）
+# 数据库配置
 db:
   postgres:
     host: 127.0.0.1
     username: postgres
-    password: '123456'
+    password: postgres
     database: doing
     port: 5432
     logger: file
     logging: true
     dropSchema: false
-    migrationsRun: true
-    synchronize: true
+    migrationsRun: false
+    synchronize: true  # 开启自动同步，会根据 Entity 自动创建/更新表结构
 
-# redis 配置 （未设置密码）
+# redis 配置
 redis:
   host: localhost
-  # password: '*********'
   password: '123456'
   port: 6379
   db: 2

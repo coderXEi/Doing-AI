@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     root: '../../',
   },
   async rewrites() {
-    const apiHost = process.env.NEXT_PUBLIC_PROXY_API_URL;
+    const apiHost = process.env.NEXT_PUBLIC_PROXY_API_URL || 'http://localhost:8080';
     return [
       // Forward any `/api/*` request to the backend (e.g. POST /api/login => http://localhost:8080/login)
       {
