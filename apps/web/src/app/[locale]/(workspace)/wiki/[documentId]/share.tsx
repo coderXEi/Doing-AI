@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
@@ -34,7 +35,7 @@ type ShareScope = 'space_all' | 'public_all';
 type PasswordStatus = 'none' | 'set';
 type PanelView = 'main' | 'scope' | 'password';
 
-export function SharePanel() {
+export function SharePanel({ documentId }: { documentId: string }) {
   const [shareLink] = useState('https://doing-ai.yuque.com/or...');
   const [isCopied, setIsCopied] = useState(false);
 
@@ -91,18 +92,64 @@ export function SharePanel() {
     return true;
   };
 
-  const handleSavePassword = () => {
+  const handleSavePassword = async () => {
     if (!validatePassword()) return;
-    setPasswordStatus('set');
-    setCurrentView('main');
+    if (!documentId) {
+      toast.error('文档信息缺失，无法设置密码');
+      return;
+    }
+
+    try {
+      const token = window.localStorage.getItem('token');
+      const res = await fetch(`/api/documents/${documentId}/share/password`, {
+        method: 'PUT',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ password: passwordValue }),
+      });
+
+      if (!res.ok) {
+        throw new Error('request_failed');
+      }
+
+      setPasswordStatus('set');
+      setCurrentView('main');
+      toast.success('密码设置成功');
+    } catch {
+      toast.error('密码设置失败，请稍后重试');
+    }
   };
 
-  const handleClearPassword = () => {
-    setPasswordValue('');
-    // setConfirmPassword('');
-    setPasswordStatus('none');
-    setPasswordError('');
-    setCurrentView('main');
+  const handleClearPassword = async () => {
+    if (!documentId) {
+      toast.error('文档信息缺失，无法清除密码');
+      return;
+    }
+
+    try {
+      const token = window.localStorage.getItem('token');
+      const res = await fetch(`/api/documents/${documentId}/share/password`, {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
+
+      if (!res.ok) {
+        throw new Error('request_failed');
+      }
+
+      setPasswordValue('');
+      // setConfirmPassword('');
+      setPasswordStatus('none');
+      setPasswordError('');
+      setCurrentView('main');
+      toast.success('密码已清除');
+    } catch {
+      toast.error('清除密码失败，请稍后重试');
+    }
   };
 
   const handleSaveShareScope = (newScope: ShareScope) => {
