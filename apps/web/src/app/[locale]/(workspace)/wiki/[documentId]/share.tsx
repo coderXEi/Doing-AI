@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
-import { Switch } from '@/components/ui/switch';
 import {
   Dialog,
   DialogContent,
@@ -11,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogClose,
 } from '@/components/ui/dialog';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
@@ -21,7 +21,6 @@ import {
   QrCode,
   Settings,
   Lock,
-  Search,
   ChevronRight,
   Check,
   AlertCircle,
@@ -30,33 +29,43 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-type ShareScope = 'space_all' | 'public_all' | 'only_collaborator';
+// ✅ 分享范围只包含「开启状态下」的两种选项
+type ShareScope = 'space_all' | 'public_all';
 type PasswordStatus = 'none' | 'set';
 type PanelView = 'main' | 'scope' | 'password';
 
 export function SharePanel() {
   const [shareLink] = useState('https://doing-ai.yuque.com/or...');
   const [isCopied, setIsCopied] = useState(false);
+
+  // ✅ 两个独立维度：开关 + 范围
+  const [isPublicShare, setIsPublicShare] = useState(true);
   const [shareScope, setShareScope] = useState<ShareScope>('space_all');
+
   const [passwordStatus, setPasswordStatus] = useState<PasswordStatus>('none');
   const [passwordValue, setPasswordValue] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  // const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordError, setPasswordError] = useState('');
-  const [isPublicShare, setIsPublicShare] = useState(true);
-  const [allowSearch, setAllowSearch] = useState(true);
   const [currentView, setCurrentView] = useState<PanelView>('main');
   const [showQrCode, setShowQrCode] = useState(false);
 
-  const shareScopeMap = {
+  // ✅ 用于记住关闭前的分享范围，重新开启时恢复
+  const [lastShareScope, setLastShareScope] = useState<ShareScope>('space_all');
+
+  const shareScopeMap: Record<ShareScope, string> = {
     space_all: '空间所有成员可访问',
     public_all: '所有人可见',
-    only_collaborator: '仅协作者可访问',
   };
 
-  const scopeDescMap = {
+  const scopeDescMap: Record<ShareScope, string> = {
     space_all: '空间内的所有成员都可以查看此文档',
     public_all: '任何人通过链接都可以访问此文档',
-    only_collaborator: '只有被邀请的协作者可以查看此文档',
+  };
+
+  // ✅ 获取当前状态的描述文案
+  const getStatusDescription = () => {
+    if (!isPublicShare) return '仅协作者可访问此文档';
+    return shareScopeMap[shareScope];
   };
 
   const handleCopyLink = async () => {
@@ -74,10 +83,10 @@ export function SharePanel() {
       setPasswordError('密码长度不能少于6位');
       return false;
     }
-    if (passwordValue !== confirmPassword) {
-      setPasswordError('两次输入的密码不一致');
-      return false;
-    }
+    // if (passwordValue !== confirmPassword) {
+    //   setPasswordError('两次输入的密码不一致');
+    //   return false;
+    // }
     setPasswordError('');
     return true;
   };
@@ -90,7 +99,7 @@ export function SharePanel() {
 
   const handleClearPassword = () => {
     setPasswordValue('');
-    setConfirmPassword('');
+    // setConfirmPassword('');
     setPasswordStatus('none');
     setPasswordError('');
     setCurrentView('main');
@@ -100,15 +109,19 @@ export function SharePanel() {
     setShareScope(newScope);
   };
 
+  // ✅ 关闭分享：只切换开关，不修改 shareScope
   const handleClosePublicShare = () => {
+    setLastShareScope(shareScope); // 记住当前范围
     setIsPublicShare(false);
-    setShareScope('only_collaborator');
     setPasswordStatus('none');
+    setPasswordValue('');
+    // setConfirmPassword('');
   };
 
+  // ✅ 重新开启：恢复上次的分享范围
   const handleReopenPublicShare = () => {
     setIsPublicShare(true);
-    setShareScope('space_all');
+    setShareScope(lastShareScope); // 恢复之前的范围
   };
 
   const handleBackToMain = () => {
@@ -146,9 +159,7 @@ export function SharePanel() {
                 </Badge>
               )}
             </div>
-            <p className="text-xs text-muted-foreground/90">
-              {isPublicShare ? shareScopeMap[shareScope] : '仅协作者可访问此文档'}
-            </p>
+            <p className="text-xs text-muted-foreground/90">{getStatusDescription()}</p>
           </div>
         </div>
       </div>
@@ -226,7 +237,7 @@ export function SharePanel() {
               {/* 分享范围 */}
               <button
                 onClick={() => setCurrentView('scope')}
-                className="w-full h-12 flex items-center justify-between px-4 hover:bg-accent/60 rounded-lg transition-all group border border-transparent hover:border-border/40"
+                className="w-full h-12 flex items-center justify-between px-3 hover:bg-accent/60 rounded-lg transition-all group border border-transparent hover:border-border/40"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-lg bg-muted/60 flex items-center justify-center shrink-0 group-hover:bg-background/80 transition-all">
@@ -245,7 +256,7 @@ export function SharePanel() {
               {/* 密码访问 */}
               <button
                 onClick={() => setCurrentView('password')}
-                className="w-full h-12 flex items-center justify-between px-4 hover:bg-accent/60 rounded-lg transition-all group border border-transparent hover:border-border/40"
+                className="w-full h-12 flex items-center justify-between px-3 hover:bg-accent/60 rounded-lg transition-all group border border-transparent hover:border-border/40"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-lg bg-muted/60 flex items-center justify-center shrink-0 group-hover:bg-background/80 transition-all">
@@ -269,21 +280,6 @@ export function SharePanel() {
                   <ChevronRight className="w-4 h-4 text-muted-foreground/50 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </button>
-
-              {/* 允许搜索 */}
-              <div className="w-full h-12 flex items-center justify-between px-4 hover:bg-accent/40 rounded-lg transition-all border border-transparent">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-muted/60 flex items-center justify-center shrink-0">
-                    <Search className="w-4 h-4 text-muted-foreground" />
-                  </div>
-                  <span className="text-sm font-medium">允许空间内搜索</span>
-                </div>
-                <Switch
-                  checked={allowSearch}
-                  onCheckedChange={setAllowSearch}
-                  className="shrink-0"
-                />
-              </div>
             </div>
           </div>
         </div>
@@ -329,18 +325,22 @@ export function SharePanel() {
                   </DialogDescription>
                 </DialogHeader>
                 <DialogFooter className="gap-2 sm:gap-2 mt-4">
-                  <Button type="button" variant="outline" size="sm" className="h-9">
-                    取消
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="destructive"
-                    size="sm"
-                    className="h-9"
-                    onClick={handleClosePublicShare}
-                  >
-                    确认关闭
-                  </Button>
+                  <DialogClose asChild>
+                    <Button type="button" variant="outline" size="sm" className="h-9">
+                      取消
+                    </Button>
+                  </DialogClose>
+                  <DialogClose asChild>
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="sm"
+                      className="h-9"
+                      onClick={handleClosePublicShare}
+                    >
+                      确认关闭
+                    </Button>
+                  </DialogClose>
                 </DialogFooter>
               </DialogContent>
             </Dialog>
@@ -446,7 +446,7 @@ export function SharePanel() {
               className="h-9 text-sm bg-muted/40 border-muted-foreground/20 focus-visible:ring-primary/30"
             />
           </div>
-          <div className="space-y-2">
+          {/* <div className="space-y-2">
             <Label htmlFor="confirm-password" className="text-xs font-medium text-foreground/80">
               确认密码
             </Label>
@@ -461,7 +461,7 @@ export function SharePanel() {
               placeholder="请再次输入密码"
               className="h-9 text-sm bg-muted/40 border-muted-foreground/20 focus-visible:ring-primary/30"
             />
-          </div>
+          </div> */}
           {passwordError && (
             <div className="flex items-center gap-2 text-xs text-destructive bg-destructive/10 px-3 py-2.5 rounded-lg border border-destructive/20">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
@@ -501,7 +501,7 @@ export function SharePanel() {
   );
 
   return (
-    <div className="relative w-[420px] bg-card/95 text-card-foreground border border-border/60 rounded-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] overflow-hidden backdrop-blur-xl transition-all duration-300">
+    <div className="relative w-full bg-card/95 text-card-foreground rounded-xl overflow-hidden backdrop-blur-xl transition-all duration-300">
       {/* 装饰背景 */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-emerald-400/8 blur-3xl" />
