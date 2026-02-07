@@ -1,0 +1,230 @@
+/**
+ * 模块说明：文档访问验证 API 控制器。
+ */
+
+import {
+  Body,
+  Controller,
+  Delete,
+  ForbiddenException,
+  Get,
+  Param,
+  Post,
+  Put,
+  Req,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
+import { Request, Response } from 'express';
+import { IsNotEmpty, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { JwtAuthGuard } from 'src/common/guards/auth.guard';
+import { DocumentService } from 'src/module/feature/document/document.service';
+import { NotRequireAuth } from 'src/module/system/user/user.decorator';
+import { AccessVerifyEngine } from '../engine/access-verify.engine';
+import { AccessContext, AccessVerifyInternalResponse, AccessVerifyResponse } from '../types';
+import { ShareSettingsService } from '../services/share-settings.service';
+import { AccessTokenService } from '../services/access-token.service';
+
+/**
+ * 密码验证 DTO
+ */
+class VerifyPasswordDto {
+  /** 访问密码 */
+  @IsString()
+  @IsNotEmpty()
+  password: string;
+}
+
+/**
+ * 设置分享密码 DTO
+ */
+class SetPasswordDto {
+  /** 访问密码 */
+  @IsString()
+  @MinLength(6)
+  password: string;
+
+  /** 密码提示 */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  hint?: string;
+}
+
+/**
+ * 文档访问验证控制器
+ */
+@Controller('documents/:documentId')
+export class DocumentAccessController {
+  constructor(
+    private readonly accessVerifyEngine: AccessVerifyEngine,
+    private readonly shareSettingsService: ShareSettingsService,
+    private readonly accessTokenService: AccessTokenService,
+    private readonly documentService: DocumentService,
+  ) {}
+
+  /**
+   * 检查文档访问权限
+   * @param documentId 文档 ID
+   * @param request 请求对象
+   */
+  @Get('access')
+  @NotRequireAuth()
+  async checkAccess(
+    @Param('documentId') documentId: string,
+    @Req() request: Request,
+  ): Promise<AccessVerifyResponse> {
+    const cookieName = this.getCookieTokenName(documentId);
+    const cookieToken = request.cookies?.[cookieName];
+    const userId = this.getUserId(request);
+
+    const ctx: AccessContext = {
+      documentId,
+      userId,
+      cookieToken,
+      ip: this.getClientIp(request),
+      userAgent: request.headers['user-agent'] || '',
+    };
+
+    const response = await this.accessVerifyEngine.verify(ctx);
+    return this.stripInternalFields(response);
+  }
+
+  /**
+   * 校验访问密码
+   * @param documentId 文档 ID
+   * @param body 请求体
+   * @param request 请求对象
+   * @param response 响应对象
+   */
+  @Post('access/verify-password')
+  @NotRequireAuth()
+  async verifyPassword(
+    @Param('documentId') documentId: string,
+    @Body() body: VerifyPasswordDto,
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ): Promise<AccessVerifyResponse> {
+    const cookieName = this.getCookieTokenName(documentId);
+    const cookieToken = request.cookies?.[cookieName];
+    const userId = this.getUserId(request);
+
+    const ctx: AccessContext = {
+      documentId,
+      userId,
+      cookieToken,
+      password: body.password,
+      ip: this.getClientIp(request),
+      userAgent: request.headers['user-agent'] || '',
+    };
+
+    const verifyResult = await this.accessVerifyEngine.verify(ctx);
+    if (verifyResult.accessible && verifyResult._token) {
+      response.cookie(cookieName, verifyResult._token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict',
+        maxAge: 86400 * 1000,
+        path: '/',
+      });
+    }
+
+    return this.stripInternalFields(verifyResult);
+  }
+
+  /**
+   * 设置分享密码
+   * @param documentId 文档 ID
+   * @param body 请求体
+   * @param request 请求对象
+   */
+  @Put('share/password')
+  // TODO: 如项目使用其他 AuthGuard，请替换 JwtAuthGuard
+  @UseGuards(JwtAuthGuard)
+  async setSharePassword(
+    @Param('documentId') documentId: string,
+    @Body() body: SetPasswordDto,
+    @Req() request: Request,
+  ): Promise<{ success: boolean; message: string }> {
+    const userId = this.getUserId(request);
+    const document = await this.documentService.findDocumentEntityById(documentId);
+    if (!document || document.userId !== userId) {
+      throw new ForbiddenException('无权限设置分享密码');
+    }
+
+    await this.shareSettingsService.getOrCreate(documentId, userId);
+    await this.shareSettingsService.setPassword(documentId, body.password, body.hint);
+
+    return { success: true, message: '密码设置成功' };
+  }
+
+  /**
+   * 移除分享密码
+   * @param documentId 文档 ID
+   * @param request 请求对象
+   */
+  @Delete('share/password')
+  // TODO: 如项目使用其他 AuthGuard，请替换 JwtAuthGuard
+  @UseGuards(JwtAuthGuard)
+  async removeSharePassword(
+    @Param('documentId') documentId: string,
+    @Req() request: Request,
+  ): Promise<{ success: boolean; message: string }> {
+    const userId = this.getUserId(request);
+    const document = await this.documentService.findDocumentEntityById(documentId);
+    if (!document || document.userId !== userId) {
+      throw new ForbiddenException('无权限移除分享密码');
+    }
+
+    await this.shareSettingsService.removePassword(documentId);
+    await this.accessTokenService.revokeAllTokens(documentId);
+
+    return { success: true, message: '密码已清除' };
+  }
+
+  /**
+   * 去除响应中的内部字段
+   * @param response 验证结果
+   */
+  private stripInternalFields(response: AccessVerifyInternalResponse): AccessVerifyResponse {
+    const { _token, ...rest } = response;
+    return rest;
+  }
+
+  /**
+   * 获取客户端 IP
+   * @param request 请求对象
+   */
+  private getClientIp(request: Request): string {
+    const forwarded = request.headers['x-forwarded-for'];
+    if (typeof forwarded === 'string' && forwarded.trim().length > 0) {
+      return forwarded.split(',')[0].trim();
+    }
+    const realIp = request.headers['x-real-ip'];
+    if (typeof realIp === 'string' && realIp.trim().length > 0) {
+      return realIp.trim();
+    }
+    return request.ip || '';
+  }
+
+  /**
+   * 获取 Cookie Token 名称
+   * @param documentId 文档 ID
+   */
+  private getCookieTokenName(documentId: string): string {
+    return `doc_access_${documentId}`;
+  }
+
+  /**
+   * 获取当前用户 ID
+   * @param request 请求对象
+   */
+  private getUserId(request: Request): string | undefined {
+    console.log('request.session:', (request as any).session);
+    console.log('request.user:', (request as any).user);
+    const sessionUserId = (request as any).session?.user?.id;
+    if (sessionUserId) return sessionUserId;
+    const user = (request as any).user;
+    return user?.user?.userId || user?.user?.id || user?.userId || user?.id || undefined;
+  }
+}

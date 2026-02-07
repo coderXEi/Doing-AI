@@ -451,6 +451,26 @@ CREATE TABLE IF NOT EXISTS public.sys_user (
     login_date character varying(1) DEFAULT NULL::character varying
 );
 
+--
+-- Name: document_share_settings; Type: TABLE; Schema: public; Owner: rebasedata
+--
+
+CREATE TABLE IF NOT EXISTS public.document_share_settings (
+    document_id uuid NOT NULL,
+    is_public boolean NOT NULL DEFAULT false,
+    share_scope character varying(20) NOT NULL DEFAULT 'space_all',
+    password_hash character varying(255) DEFAULT NULL::character varying,
+    password_hint character varying(100) DEFAULT NULL::character varying,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    created_by character varying(64) DEFAULT NULL::character varying,
+    CONSTRAINT document_share_settings_pkey PRIMARY KEY (document_id),
+    CONSTRAINT document_share_settings_document_fk
+      FOREIGN KEY (document_id) REFERENCES public.feat_document(id) ON DELETE CASCADE,
+    CONSTRAINT document_share_settings_scope_check
+      CHECK (share_scope IN ('space_all', 'public_all'))
+);
+
 
 -- ALTER TABLE public.sys_user OWNER TO rebasedata;
 

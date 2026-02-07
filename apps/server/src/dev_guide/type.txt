@@ -1,0 +1,5 @@
+  1. 控制器里 request.session 和 request.user 的结构（可以临时 log）
+  2. 文档记录的 userId（数据库）                                                          
+     我继续排查。 
+request.session: undefined
+document.userId: c7b9c2e4-4d1a-4f3e-9a9f-2f8b2e3c6d91

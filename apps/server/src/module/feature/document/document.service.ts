@@ -1,8 +1,18 @@
 import { Repository, DataSource } from 'typeorm';
-import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ForbiddenException,
+  BadRequestException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import * as bcrypt from 'bcryptjs';
 import { ResultData } from 'src/common/utils/result';
-import { DocumentEntity } from './entities/document.entity';
+import {
+  DocumentEntity,
+  DocumentShareSettingsEntity,
+  ShareScope,
+} from './entities/document.entity';
 import { DocumentBlockEntity } from './entities/document-block.entity';
 import { ListDocumentDto } from './dto/index';
 
@@ -182,6 +192,17 @@ export class DocumentService {
     const doc = await this.documentRepo.findOne({ where: { id } });
     if (!doc) throw new NotFoundException('Document not found');
     return ResultData.ok(doc);
+  }
+
+  /**
+   * @description 获取文档实体（内部使用）
+   * @descCN 返回文档实体或 null，不抛出异常
+   * @param id - Document ID
+   */
+  async findDocumentEntityById(id: string): Promise<DocumentEntity | null> {
+    const doc = await this.documentRepo.findOne({ where: { id, delFlag: '0' } });
+    console.log('document.userId:', doc?.userId);
+    return doc;
   }
 
   /**
@@ -446,4 +467,61 @@ export class DocumentService {
 
   //   return ResultData.ok(result);
   // }
+}
+
+@Injectable()
+export class ShareSettingsService {
+  constructor(
+    @InjectRepository(DocumentShareSettingsEntity)
+    private readonly shareSettingsRepo: Repository<DocumentShareSettingsEntity>,
+  ) {}
+
+  async getByDocumentId(documentId: string) {
+    return this.shareSettingsRepo.findOne({ where: { documentId } });
+  }
+
+  async getOrCreate(documentId: string, userId?: string) {
+    const existing = await this.getByDocumentId(documentId);
+    if (existing) return existing;
+    const created = this.shareSettingsRepo.create({
+      documentId,
+      createdBy: userId ?? null,
+    });
+    return this.shareSettingsRepo.save(created);
+  }
+
+  async setPassword(documentId: string, password: string, hint?: string) {
+    const settings = await this.getOrCreate(documentId);
+    settings.passwordHash = await bcrypt.hash(password, 12);
+    settings.passwordHint = hint ?? null;
+    return this.shareSettingsRepo.save(settings);
+  }
+
+  async removePassword(documentId: string) {
+    const settings = await this.getOrCreate(documentId);
+    settings.passwordHash = null;
+    settings.passwordHint = null;
+    return this.shareSettingsRepo.save(settings);
+  }
+
+  async verifyPassword(documentId: string, inputPassword: string): Promise<boolean> {
+    const settings = await this.getByDocumentId(documentId);
+    if (!settings?.passwordHash) return false;
+    return bcrypt.compare(inputPassword, settings.passwordHash);
+  }
+
+  async updateShareScope(documentId: string, scope: ShareScope) {
+    if (!Object.values(ShareScope).includes(scope)) {
+      throw new BadRequestException('Invalid share scope');
+    }
+    const settings = await this.getOrCreate(documentId);
+    settings.shareScope = scope;
+    return this.shareSettingsRepo.save(settings);
+  }
+
+  async togglePublicShare(documentId: string, isPublic: boolean) {
+    const settings = await this.getOrCreate(documentId);
+    settings.isPublic = isPublic;
+    return this.shareSettingsRepo.save(settings);
+  }
 }

@@ -56,6 +56,17 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     });
 
     if (notRequireAuth) {
+      if (session?.user?.id) {
+        request.session = session;
+        const fullInfo: any = await this.userService.getFullInfo(session?.user.id);
+        request.user = {
+          ...fullInfo,
+          user: {
+            ...fullInfo.user,
+            userId: session?.user.id,
+          },
+        };
+      }
       await this.jumpActivate(ctx);
       return true;
     }

@@ -418,6 +418,104 @@
         ]
       }
     },
+    "/api/documents/{documentId}/access": {
+      "get": {
+        "operationId": "DocumentAccessController_checkAccess",
+        "parameters": [
+          {
+            "name": "documentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/documents/{documentId}/access/verify-password": {
+      "post": {
+        "operationId": "DocumentAccessController_verifyPassword",
+        "parameters": [
+          {
+            "name": "documentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/documents/{documentId}/share/password": {
+      "put": {
+        "operationId": "DocumentAccessController_setSharePassword",
+        "parameters": [
+          {
+            "name": "documentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      },
+      "delete": {
+        "operationId": "DocumentAccessController_removeSharePassword",
+        "parameters": [
+          {
+            "name": "documentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
     "/api/login": {
       "post": {
         "operationId": "MainController_login",
@@ -5608,6 +5706,14 @@
         "required": [
           "id"
         ]
+      },
+      "VerifyPasswordDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "SetPasswordDto": {
+        "type": "object",
+        "properties": {}
       },
       "LoginDto": {
         "type": "object",
