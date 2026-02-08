@@ -1,5 +1,121 @@
-  1. 控制器里 request.session 和 request.user 的结构（可以临时 log）
-  2. 文档记录的 userId（数据库）                                                          
-     我继续排查。 
-request.session: undefined
-document.userId: c7b9c2e4-4d1a-4f3e-9a9f-2f8b2e3c6d91
+文档密码验证的 Token 持久化功能已实现，但存在以下问题：
+
+用户成功验证密码后，Cookie 中已正确存储 token
+刷新页面或重新进入文档页时，仍然弹出密码输入框
+GET /documents/{id}/access 接口返回 { accessible: false, requirePassword: true }
+预期行为： Cookie 中存在有效 token 时，应自动通过验证，直接显示文档内容，无需再次输入密码。
+
+🔍 需要你排查的方向
+排查清单（请逐项检查并给出结论）
+text
+
+1. Cookie 是否正确携带到 access 请求？
+   - 浏览器 Cookie 名称是否与后端读取的一致？
+   - Cookie 的 path/domain 是否导致请求时未携带？
+   - 跨域请求是否缺少 credentials 配置？
+
+2. 后端是否正确解析 Cookie？
+   - NestJS 是否安装并启用了 cookie-parser 中间件？
+   - request.cookies 是否为 undefined？
+
+3. Token 在 Redis 中是否存在？
+   - generateAndStore() 是否成功写入？
+   - Redis key 格式在写入和读取时是否一致？
+   - TTL 是否设置正确？
+
+4. 指纹验证是否导致 token 校验失败？
+   - 写入时的 fingerprint 和验证时重新生成的是否一致？
+   - IP 是否在不同请求间发生变化？
+   - User-Agent 是否一致？
+
+5. 验证引擎流程是否正确？
+   - verify() 中 cookieToken 参数是否正确接收？
+   - token 验证分支是否被正确进入？
+   - 是否有逻辑短路导致跳过 token 验证？
+
+6. 前端请求是否携带 Cookie？
+   - fetch/axios 请求是否设置了 credentials: 'include' 或 withCredentials: true？
+   - 前端调用 access 接口的完整代码？
+
+
+   现有代码文件（请逐一审查）
+文件 1：Controller（已确认可工作）
+路径：apps/server/src/module/feature/document-access/controllers/document-access.controller.ts
+
+TypeScript
+
+[粘贴 controller 完整代码]
+文件 2：验证引擎
+路径：apps/server/src/module/feature/document-access/engine/access-verify.engine.ts
+
+TypeScript
+
+[粘贴 engine 完整代码]
+文件 3：Token 服务
+路径：apps/server/src/module/feature/document-access/services/access-token.service.ts
+
+TypeScript
+
+[粘贴 token service 完整代码]
+文件 4：指纹工具
+路径：apps/server/src/module/feature/document-access/utils/fingerprint.util.ts
+
+TypeScript
+
+[粘贴 fingerprint 完整代码]
+文件 5：前端文档页面组件
+路径：[你的前端文档页面路径]
+
+TypeScript
+
+[粘贴前端文档页面/访问验证相关的完整代码]
+文件 6：前端 API 请求封装
+路径：[你的前端 API 请求封装路径]
+
+TypeScript
+
+[粘贴前端调用 access 接口的代码，包括 axios/fetch 配置]
+文件 7：NestJS 主模块配置
+路径：apps/server/src/main.ts
+
+TypeScript
+
+[粘贴 main.ts，确认 cookie-parser 是否启用]
+🧪 调试信息
+请提供以下运行时信息帮助诊断：
+
+浏览器端
+text
+
+1. 打开 DevTools → Application → Cookies
+   - doc_access_{documentId} 的值是？
+   - 该 Cookie 的属性（path/domain/httpOnly/secure）截图
+
+2. 打开 DevTools → Network
+   - 刷新页面后找到 GET /documents/{id}/access 请求
+   - Request Headers 中是否包含 Cookie 头？
+   - 该请求的完整 Response Body 是什么？
+服务端
+text
+
+3. 在 controller 的 checkAccess 方法首行添加临时日志：
+   console.log('=== DEBUG ===');
+   console.log('cookies:', request.cookies);
+   console.log('cookieToken:', cookieToken);
+   
+   然后刷新页面，贴出服务端控制台输出
+
+4. 在 engine 的 verify 方法中添加临时日志：
+   console.log('=== ENGINE DEBUG ===');
+   console.log('cookieToken:', ctx.cookieToken);
+   console.log('has password:', !!ctx.password);
+   
+   贴出输出结果
+
+5. 检查 Redis 中是否存在对应 key：
+   执行命令：redis-cli KEYS "doc_access:*"
+   贴出结果
+✅ 期望输出
+定位根因：明确指出是哪个环节导致 token 验证失败
+修复代码：给出需要修改的文件和具体代码变更
+验证步骤：修复后如何验证功能正常

@@ -1,6 +1,5 @@
 /**
- * 模块说明：Token 相关类型定义。
- */
+ * 模块说明：Token 相关类型定义�? */
 
 import { AccessGrantedVia } from './access.types';
 
@@ -12,6 +11,8 @@ export interface StoredTokenData {
   userId: string | null;
   /** 文档 ID */
   documentId: string;
+  /** �����ָ�� */
+  fingerprint: string;
   /** 授权方式 */
   grantedVia: AccessGrantedVia;
   /** 创建时间（ISO 字符串） */
@@ -42,7 +43,7 @@ export interface TokenVerifyResult {
 export interface TokenConfig {
   /** Token 有效期（秒） */
   ttl: number;
-  /** 密码最大尝试次数 */
+  /** 密码最大尝试次�?*/
   maxAttempts: number;
   /** 尝试计数重置秒数 */
   attemptsTtl: number;
@@ -52,7 +53,7 @@ export interface TokenConfig {
  * 默认 Token 配置
  */
 export const DEFAULT_TOKEN_CONFIG: TokenConfig = {
-  ttl: 86400,
+  ttl: 604800,
   maxAttempts: 5,
   attemptsTtl: 900,
 };

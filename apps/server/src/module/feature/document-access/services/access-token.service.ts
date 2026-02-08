@@ -1,6 +1,5 @@
 /**
- * 模块说明：文档访问 Token 服务。
- */
+ * 模块说明：文档访�?Token 服务�? */
 
 import { Injectable } from '@nestjs/common';
 import * as crypto from 'node:crypto';
@@ -21,7 +20,12 @@ export class AccessTokenService {
 
   /**
    * 生成访问 Token
-   * @param params 生成参数
+   * @param documentId 文档 ID
+   * @param userId 用户 ID（可选）
+   * @param grantedVia 访问授权方式
+   * @param ip 请求 IP
+   * @param userAgent 请求 User-Agent
+   * @returns 生成的访问 Token
    */
   async generateToken(params: {
     documentId: string;
@@ -30,15 +34,19 @@ export class AccessTokenService {
     ip: string;
     userAgent: string;
   }): Promise<string> {
-    const token = crypto.randomBytes(32).toString('hex');
+    const tokenRandom = crypto.randomBytes(32).toString('hex');
+    const tokenTimestamp = this.buildTimestampHex();
+    const token = `${tokenRandom}${tokenTimestamp}`;
     const tokenHash = this.hashToken(token);
     const key = this.buildTokenKey(params.documentId, tokenHash);
     const now = Date.now();
     const expiresAt = now + DEFAULT_TOKEN_CONFIG.ttl * 1000;
+    const fingerprint = this.buildFingerprint(params.userAgent, params.ip);
 
     const data: StoredTokenData = {
       documentId: params.documentId,
       userId: params.userId ?? null,
+      fingerprint,
       grantedVia: params.grantedVia,
       ip: params.ip,
       userAgent: params.userAgent,
@@ -55,7 +63,11 @@ export class AccessTokenService {
    * @param documentId 文档 ID
    * @param token 原始 Token
    */
-  async verifyToken(documentId: string, token: string): Promise<TokenVerifyResult> {
+  async verifyToken(
+    documentId: string,
+    token: string,
+    clientInfo: { ip: string; userAgent: string },
+  ): Promise<TokenVerifyResult> {
     if (!token) {
       return { valid: false, reason: 'invalid' };
     }
@@ -72,6 +84,17 @@ export class AccessTokenService {
     if (expiresAt && Date.now() > expiresAt) {
       await this.redisService.del(key);
       return { valid: false, reason: 'expired' };
+    }
+
+    const fingerprint = this.buildFingerprint(clientInfo.userAgent, clientInfo.ip);
+    if (data.fingerprint && data.fingerprint !== fingerprint) {
+      return { valid: false, reason: 'invalid' };
+    }
+    if (data.ip && data.ip !== clientInfo.ip) {
+      return { valid: false, reason: 'invalid' };
+    }
+    if (data.userAgent && data.userAgent !== clientInfo.userAgent) {
+      return { valid: false, reason: 'invalid' };
     }
 
     return { valid: true, data };
@@ -108,8 +131,7 @@ export class AccessTokenService {
   }
 
   /**
-   * 检查暴力破解限制
-   * @param documentId 文档 ID
+   * 检查暴力破解限�?   * @param documentId 文档 ID
    * @param ip 请求 IP
    */
   async checkRateLimit(
@@ -161,6 +183,22 @@ export class AccessTokenService {
    */
   private hashToken(token: string): string {
     return crypto.createHash('sha256').update(token).digest('hex');
+  }
+
+  /**
+   * 构建设备指纹当客户端信息用于增强安全性
+   * @param userAgent User-Agent ��Ϣ
+   * @param ip 请求 IP
+   */
+  private buildFingerprint(userAgent: string, ip: string): string {
+    return crypto.createHash('sha256').update(`${userAgent}|${ip}`).digest('hex');
+  }
+
+  /**
+   *
+   */
+  private buildTimestampHex(): string {
+    return BigInt(Date.now()).toString(16).padStart(16, '0');
   }
 
   /**

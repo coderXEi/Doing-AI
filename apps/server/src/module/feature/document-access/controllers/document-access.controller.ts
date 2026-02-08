@@ -1,6 +1,5 @@
 /**
- * 模块说明：文档访问验证 API 控制器。
- */
+ * 模块说明：文档访问验证 API 控制器? */
 
 import {
   Body,
@@ -52,8 +51,7 @@ class SetPasswordDto {
 }
 
 /**
- * 文档访问验证控制器
- */
+ * 文档访问验证控制器 */
 @Controller('documents/:documentId')
 export class DocumentAccessController {
   constructor(
@@ -73,6 +71,7 @@ export class DocumentAccessController {
   async checkAccess(
     @Param('documentId') documentId: string,
     @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
   ): Promise<AccessVerifyResponse> {
     const cookieName = this.getCookieTokenName(documentId);
     const cookieToken = request.cookies?.[cookieName];
@@ -86,8 +85,17 @@ export class DocumentAccessController {
       userAgent: request.headers['user-agent'] || '',
     };
 
-    const response = await this.accessVerifyEngine.verify(ctx);
-    return this.stripInternalFields(response);
+    const result = await this.accessVerifyEngine.verify(ctx);
+    // Token 存在但验证失败时，清除浏览器中残留的无效 Cookie
+    if (cookieToken && !result.accessible) {
+      response.clearCookie(cookieName, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        path: '/',
+      });
+    }
+    return this.stripInternalFields(result);
   }
 
   /**
@@ -123,23 +131,52 @@ export class DocumentAccessController {
       response.cookie(cookieName, verifyResult._token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
-        maxAge: 86400 * 1000,
+        sameSite: 'lax',
+        maxAge: 604800 * 1000,
         path: '/',
       });
     }
 
     return this.stripInternalFields(verifyResult);
   }
+  /**
+   * 获取文档分享设置
+   * @param documentId 文档 ID
+   * @param request 请求对象
+   */
+  @Get('share/settings')
+  @UseGuards(JwtAuthGuard)
+  async getShareSettings(
+    @Param('documentId') documentId: string,
+    @Req() request: Request,
+  ): Promise<{
+    isPublic: boolean;
+    shareScope: 'space_all' | 'public_all';
+    passwordSet: boolean;
+    passwordHint: string | null;
+  }> {
+    const userId = this.getUserId(request);
+    const document = await this.documentService.findDocumentEntityById(documentId);
+    if (!document || document.userId !== userId) {
+      throw new ForbiddenException('无权限查看该文档的分享设置');
+    }
+
+    const settings = await this.shareSettingsService.getByDocumentId(documentId);
+    return {
+      isPublic: settings?.isPublic ?? false,
+      shareScope: (settings?.shareScope ?? 'space_all') as 'space_all' | 'public_all',
+      passwordSet: !!settings?.passwordHash,
+      passwordHint: settings?.passwordHint ?? null,
+    };
+  }
 
   /**
    * 设置分享密码
    * @param documentId 文档 ID
-   * @param body 请求体
-   * @param request 请求对象
+   * @param body 请求�?   * @param request 请求对象
    */
   @Put('share/password')
-  // TODO: 如项目使用其他 AuthGuard，请替换 JwtAuthGuard
+  // TODO: 如项目使用其�?AuthGuard，请替换 JwtAuthGuard
   @UseGuards(JwtAuthGuard)
   async setSharePassword(
     @Param('documentId') documentId: string,
@@ -164,7 +201,7 @@ export class DocumentAccessController {
    * @param request 请求对象
    */
   @Delete('share/password')
-  // TODO: 如项目使用其他 AuthGuard，请替换 JwtAuthGuard
+  // TODO: 如项目使用其它AuthGuard，请替换 JwtAuthGuard
   @UseGuards(JwtAuthGuard)
   async removeSharePassword(
     @Param('documentId') documentId: string,
@@ -192,7 +229,7 @@ export class DocumentAccessController {
   }
 
   /**
-   * 获取客户端 IP
+   * 获取客户IP
    * @param request 请求对象
    */
   private getClientIp(request: Request): string {
@@ -220,8 +257,6 @@ export class DocumentAccessController {
    * @param request 请求对象
    */
   private getUserId(request: Request): string | undefined {
-    console.log('request.session:', (request as any).session);
-    console.log('request.user:', (request as any).user);
     const sessionUserId = (request as any).session?.user?.id;
     if (sessionUserId) return sessionUserId;
     const user = (request as any).user;

@@ -36,7 +36,10 @@ export class TokenChecker implements AccessChecker {
   ): Promise<AccessVerifyInternalResponse | null> {
     if (!ctx.cookieToken) return null;
 
-    const result = await this.accessTokenService.verifyToken(ctx.documentId, ctx.cookieToken);
+    const result = await this.accessTokenService.verifyToken(ctx.documentId, ctx.cookieToken, {
+      ip: ctx.ip,
+      userAgent: ctx.userAgent,
+    });
 
     if (!result.valid) {
       return null;

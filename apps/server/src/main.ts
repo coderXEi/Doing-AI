@@ -4,6 +4,7 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { mw as requestIpMw } from 'request-ip';
 import { NestFactory } from '@nestjs/core';
+import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 import { HttpExceptionsFilter } from './common/filters/http-exceptions-filter';
 import { ValidationPipe, Module, Global, Logger } from '@nestjs/common';
@@ -57,6 +58,9 @@ async function bootstrap() {
   // Enable global validation
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
   app.useGlobalFilters(new HttpExceptionsFilter());
+
+  // 解析 Cookie，用于访问令牌校验
+  app.use(cookieParser());
 
   // Harden common web security concerns
   // Note: When using the Nest static module in development, keep crossOriginResourcePolicy false to avoid static asset CORS issues

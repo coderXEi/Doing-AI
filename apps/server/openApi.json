@@ -468,6 +468,26 @@
         }
       }
     },
+    "/api/documents/{documentId}/share/settings": {
+      "get": {
+        "operationId": "DocumentAccessController_getShareSettings",
+        "parameters": [
+          {
+            "name": "documentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
     "/api/documents/{documentId}/share/password": {
       "put": {
         "operationId": "DocumentAccessController_setSharePassword",
