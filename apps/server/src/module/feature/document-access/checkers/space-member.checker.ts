@@ -17,7 +17,7 @@ import {
 @Injectable()
 export class SpaceMemberChecker implements AccessChecker {
   /** 优先级（越小越先执行） */
-  readonly priority = 2;
+  readonly priority = 3;
   /** 检查器名称 */
   readonly name = 'SpaceMemberChecker';
 

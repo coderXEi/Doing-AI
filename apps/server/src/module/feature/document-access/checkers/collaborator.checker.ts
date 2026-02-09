@@ -17,7 +17,7 @@ import {
 @Injectable()
 export class CollaboratorChecker implements AccessChecker {
   /** 优先级（越小越先执行） */
-  readonly priority = 3;
+  readonly priority = 4;
   /** 检查器名称 */
   readonly name = 'CollaboratorChecker';
 

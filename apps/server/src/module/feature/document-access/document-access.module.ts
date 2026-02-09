@@ -8,6 +8,7 @@ import { DocumentModule } from 'src/module/feature/document/document.module';
 import { DocumentAccessController } from './controllers/document-access.controller';
 import { AccessTokenService } from './services/access-token.service';
 import { OwnerChecker } from './checkers/owner.checker';
+import { ShareStatusChecker } from './checkers/share-status.checker';
 import { TokenChecker } from './checkers/token.checker';
 import { SpaceMemberChecker } from './checkers/space-member.checker';
 import { CollaboratorChecker } from './checkers/collaborator.checker';
@@ -26,6 +27,7 @@ import { AccessVerifyEngine, ACCESS_CHECKERS } from './engine/access-verify.engi
     AccessTokenService,
     AccessVerifyEngine,
     OwnerChecker,
+    ShareStatusChecker,
     TokenChecker,
     SpaceMemberChecker,
     CollaboratorChecker,
@@ -35,6 +37,7 @@ import { AccessVerifyEngine, ACCESS_CHECKERS } from './engine/access-verify.engi
       provide: ACCESS_CHECKERS,
       useFactory: (
         ownerChecker: OwnerChecker,
+        shareStatusChecker: ShareStatusChecker,
         tokenChecker: TokenChecker,
         spaceMemberChecker: SpaceMemberChecker,
         collaboratorChecker: CollaboratorChecker,
@@ -42,6 +45,7 @@ import { AccessVerifyEngine, ACCESS_CHECKERS } from './engine/access-verify.engi
         shareScopeChecker: ShareScopeChecker,
       ) => [
         ownerChecker,
+        shareStatusChecker,
         tokenChecker,
         spaceMemberChecker,
         collaboratorChecker,
@@ -50,6 +54,7 @@ import { AccessVerifyEngine, ACCESS_CHECKERS } from './engine/access-verify.engi
       ],
       inject: [
         OwnerChecker,
+        ShareStatusChecker,
         TokenChecker,
         SpaceMemberChecker,
         CollaboratorChecker,

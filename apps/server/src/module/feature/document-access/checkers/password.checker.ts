@@ -23,7 +23,7 @@ import { ShareSettingsService } from '../services/share-settings.service';
 @Injectable()
 export class PasswordChecker implements AccessChecker {
   /** 优先级（越小越先执行） */
-  readonly priority = 4;
+  readonly priority = 5;
   /** 检查器名称 */
   readonly name = 'PasswordChecker';
 

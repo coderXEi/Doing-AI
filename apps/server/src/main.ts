@@ -7,7 +7,7 @@ import { NestFactory } from '@nestjs/core';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 import { HttpExceptionsFilter } from './common/filters/http-exceptions-filter';
-import { ValidationPipe, Module, Global, Logger } from '@nestjs/common';
+import { ValidationPipe, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';

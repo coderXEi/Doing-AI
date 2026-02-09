@@ -2,6 +2,7 @@
  * 模块说明：文档访问验证 API 控制器? */
 
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -15,7 +16,15 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
-import { IsNotEmpty, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import {
+  IsBoolean,
+  IsIn,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
 import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { DocumentService } from 'src/module/feature/document/document.service';
 import { NotRequireAuth } from 'src/module/system/user/user.decorator';
@@ -23,6 +32,7 @@ import { AccessVerifyEngine } from '../engine/access-verify.engine';
 import { AccessContext, AccessVerifyInternalResponse, AccessVerifyResponse } from '../types';
 import { ShareSettingsService } from '../services/share-settings.service';
 import { AccessTokenService } from '../services/access-token.service';
+import { ShareScope } from 'src/module/feature/document/entities/document.entity';
 
 /**
  * 密码验证 DTO
@@ -48,6 +58,21 @@ class SetPasswordDto {
   @IsString()
   @MaxLength(100)
   hint?: string;
+}
+
+/**
+ * 鏇存柊鍒嗕韩璁剧疆 DTO
+ */
+class UpdateShareSettingsDto {
+  /** 鏄惁鍏紑 */
+  @IsOptional()
+  @IsBoolean()
+  isPublic?: boolean;
+
+  /** 鍒嗕韩鑼冨洿 */
+  @IsOptional()
+  @IsIn(['space_all', 'public_all'])
+  shareScope?: 'space_all' | 'public_all';
 }
 
 /**
@@ -171,6 +196,59 @@ export class DocumentAccessController {
   }
 
   /**
+   * 鏇存柊鏂囨。鍒嗕韩璁剧疆
+   * @param documentId 鏂囨。 ID
+   * @param body 璇锋眰浣?   * @param request 璇锋眰瀵硅薄
+   */
+  @Put('share/settings')
+  @UseGuards(JwtAuthGuard)
+  async updateShareSettings(
+    @Param('documentId') documentId: string,
+    @Body() body: UpdateShareSettingsDto,
+    @Req() request: Request,
+  ): Promise<{
+    success: boolean;
+    settings: {
+      isPublic: boolean;
+      shareScope: 'space_all' | 'public_all';
+      passwordSet: boolean;
+      passwordHint: string | null;
+    };
+  }> {
+    if (body.isPublic === undefined && body.shareScope === undefined) {
+      throw new BadRequestException('No share settings provided');
+    }
+
+    const userId = this.getUserId(request);
+    const document = await this.documentService.findDocumentEntityById(documentId);
+    if (!document || document.userId !== userId) {
+      throw new ForbiddenException('无权限修改该文档的分享设置');
+    }
+
+    if (body.shareScope) {
+      await this.shareSettingsService.updateShareScope(documentId, body.shareScope as ShareScope);
+    }
+
+    if (body.isPublic !== undefined) {
+      await this.shareSettingsService.togglePublicShare(documentId, body.isPublic);
+      if (!body.isPublic) {
+        await this.accessTokenService.revokeAllTokens(documentId);
+      }
+    }
+
+    const settings = await this.shareSettingsService.getByDocumentId(documentId);
+    return {
+      success: true,
+      settings: {
+        isPublic: settings?.isPublic ?? false,
+        shareScope: (settings?.shareScope ?? 'space_all') as 'space_all' | 'public_all',
+        passwordSet: !!settings?.passwordHash,
+        passwordHint: settings?.passwordHint ?? null,
+      },
+    };
+  }
+
+  /**
    * 设置分享密码
    * @param documentId 文档 ID
    * @param body 请求�?   * @param request 请求对象
@@ -224,7 +302,7 @@ export class DocumentAccessController {
    * @param response 验证结果
    */
   private stripInternalFields(response: AccessVerifyInternalResponse): AccessVerifyResponse {
-    const { _token, ...rest } = response;
+    const { ...rest } = response;
     return rest;
   }
 

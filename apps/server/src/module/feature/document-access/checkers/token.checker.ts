@@ -19,7 +19,7 @@ import { AccessTokenService } from '../services/access-token.service';
 @Injectable()
 export class TokenChecker implements AccessChecker {
   /** 优先级（越小越先执行） */
-  readonly priority = 1;
+  readonly priority = 2;
   /** 检查器名称 */
   readonly name = 'TokenChecker';
 

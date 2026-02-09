@@ -1,6 +1,5 @@
 /**
- * 模块说明：分享范围检查器。
- */
+ * 模块说明：分享范围检查器? */
 
 import { Injectable } from '@nestjs/common';
 import {
@@ -18,15 +17,13 @@ import {
  */
 @Injectable()
 export class ShareScopeChecker implements AccessChecker {
-  /** 优先级（越小越先执行） */
-  readonly priority = 5;
+  /** 优先级（越小越先执行�?*/
+  readonly priority = 6;
   /** 检查器名称 */
   readonly name = 'ShareScopeChecker';
 
   /**
-   * 检查分享范围
-   * @param ctx 验证上下文
-   * @param document 文档数据
+   * 检查分享范围   * @param ctx 验证上下文   * @param document 文档数据
    * @param settings 分享设置
    */
   async check(
@@ -34,14 +31,6 @@ export class ShareScopeChecker implements AccessChecker {
     document: DocumentEntity,
     settings: ShareSettingsEntity,
   ): Promise<AccessVerifyInternalResponse | null> {
-    if (!settings.isPublic) {
-      return {
-        accessible: false,
-        code: AccessCode.SHARE_DISABLED,
-        message: '分享已关闭',
-      };
-    }
-
     if (settings.shareScope === 'public_all') {
       return {
         accessible: true,
@@ -60,7 +49,7 @@ export class ShareScopeChecker implements AccessChecker {
     }
 
     if (settings.shareScope === 'space_all' && ctx.userId) {
-      // TODO: 当前阶段空间成员校验预留，暂时放行
+      // TODO: ��ǰ�׶οռ��ԱУ��Ԥ������ʱ����
       return {
         accessible: true,
         code: AccessCode.GRANTED,
