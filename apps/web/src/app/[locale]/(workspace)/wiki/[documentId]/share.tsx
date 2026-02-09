@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -30,42 +31,103 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-// ✅ 分享范围只包含「开启状态下」的两种选项
+// 分享范围只包含「开启状态下」的两种选项
 type ShareScope = 'space_all' | 'public_all';
 type PasswordStatus = 'none' | 'set';
 type PanelView = 'main' | 'scope' | 'password';
 
 export function SharePanel({ documentId }: { documentId: string }) {
+  const t = useTranslations('workspace.wiki.sharePanel');
   const [shareLink] = useState('https://doing-ai.yuque.com/or...');
   const [isCopied, setIsCopied] = useState(false);
 
-  // ✅ 两个独立维度：开关 + 范围
+  // 两个独立维度：开关 + 范围
   const [isPublicShare, setIsPublicShare] = useState(true);
   const [shareScope, setShareScope] = useState<ShareScope>('space_all');
 
   const [passwordStatus, setPasswordStatus] = useState<PasswordStatus>('none');
   const [passwordValue, setPasswordValue] = useState('');
-  // const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [currentView, setCurrentView] = useState<PanelView>('main');
   const [showQrCode, setShowQrCode] = useState(false);
 
-  // ✅ 用于记住关闭前的分享范围，重新开启时恢复
+  // 用于记住关闭前的分享范围，重新开启时恢复
   const [lastShareScope, setLastShareScope] = useState<ShareScope>('space_all');
 
+  useEffect(() => {
+    if (!documentId) return;
+    let canceled = false;
+
+    const loadShareSettings = async () => {
+      try {
+        const token = window.localStorage.getItem('token');
+        const res = await fetch(`/api/documents/${documentId}/share/settings`, {
+          method: 'GET',
+          credentials: 'include',
+          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        });
+
+        if (!res.ok) return;
+
+        const payload = await res.json();
+        const data = payload?.data ?? payload;
+        if (canceled) return;
+
+        const scope = (data?.shareScope || 'space_all') as ShareScope;
+        const isPublic = !!data?.isPublic;
+        const passwordSet = !!data?.passwordSet;
+
+        setIsPublicShare(isPublic);
+        setShareScope(scope);
+        setLastShareScope(scope);
+        setPasswordStatus(passwordSet ? 'set' : 'none');
+      } catch {
+        // 获取分享设置失败时，保持默认状态
+      }
+    };
+
+    loadShareSettings();
+
+    return () => {
+      canceled = true;
+    };
+  }, [documentId]);
+
+  const updateShareSettings = async (payload: { isPublic?: boolean; shareScope?: ShareScope }) => {
+    if (!documentId) {
+      throw new Error('missing_document_id');
+    }
+    const token = window.localStorage.getItem('token');
+    const res = await fetch(`/api/documents/${documentId}/share/settings`, {
+      method: 'PUT',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      throw new Error('request_failed');
+    }
+
+    return res.json();
+  };
+
   const shareScopeMap: Record<ShareScope, string> = {
-    space_all: '空间所有成员可访问',
-    public_all: '所有人可见',
+    space_all: t('scopeMap.space_all'),
+    public_all: t('scopeMap.public_all'),
   };
 
   const scopeDescMap: Record<ShareScope, string> = {
-    space_all: '空间内的所有成员都可以查看此文档',
-    public_all: '任何人通过链接都可以访问此文档',
+    space_all: t('scopeDesc.space_all'),
+    public_all: t('scopeDesc.public_all'),
   };
 
-  // ✅ 获取当前状态的描述文案
+  // 获取当前状态的描述文案
   const getStatusDescription = () => {
-    if (!isPublicShare) return '仅协作者可访问此文档';
+    if (!isPublicShare) return t('shareClosedDesc');
     return shareScopeMap[shareScope];
   };
 
@@ -73,21 +135,19 @@ export function SharePanel({ documentId }: { documentId: string }) {
     try {
       await navigator.clipboard.writeText(shareLink);
       setIsCopied(true);
+      toast.success(t('copyLinkSuccess'));
       setTimeout(() => setIsCopied(false), 2000);
     } catch (err) {
-      console.error('复制失败', err);
+      console.error('Copy link failed', err);
+      toast.error(t('copyLinkError'));
     }
   };
 
   const validatePassword = () => {
     if (passwordValue.length < 6) {
-      setPasswordError('密码长度不能少于6位');
+      setPasswordError(t('passwordMinLength'));
       return false;
     }
-    // if (passwordValue !== confirmPassword) {
-    //   setPasswordError('两次输入的密码不一致');
-    //   return false;
-    // }
     setPasswordError('');
     return true;
   };
@@ -95,7 +155,7 @@ export function SharePanel({ documentId }: { documentId: string }) {
   const handleSavePassword = async () => {
     if (!validatePassword()) return;
     if (!documentId) {
-      toast.error('文档信息缺失，无法设置密码');
+      toast.error(t('documentMissing'));
       return;
     }
 
@@ -117,15 +177,15 @@ export function SharePanel({ documentId }: { documentId: string }) {
 
       setPasswordStatus('set');
       setCurrentView('main');
-      toast.success('密码设置成功');
+      toast.success(t('passwordSetSuccess'));
     } catch {
-      toast.error('密码设置失败，请稍后重试');
+      toast.error(t('passwordSetError'));
     }
   };
 
   const handleClearPassword = async () => {
     if (!documentId) {
-      toast.error('文档信息缺失，无法清除密码');
+      toast.error(t('documentMissing'));
       return;
     }
 
@@ -142,33 +202,48 @@ export function SharePanel({ documentId }: { documentId: string }) {
       }
 
       setPasswordValue('');
-      // setConfirmPassword('');
       setPasswordStatus('none');
       setPasswordError('');
       setCurrentView('main');
-      toast.success('密码已清除');
+      toast.success(t('passwordClearSuccess'));
     } catch {
-      toast.error('清除密码失败，请稍后重试');
+      toast.error(t('passwordClearError'));
     }
   };
 
-  const handleSaveShareScope = (newScope: ShareScope) => {
-    setShareScope(newScope);
+  const handleSaveShareScope = async (newScope: ShareScope) => {
+    if (newScope === shareScope) return;
+    try {
+      await updateShareSettings({ shareScope: newScope });
+      setShareScope(newScope);
+      setLastShareScope(newScope);
+      toast.success(t('shareScopeUpdateSuccess'));
+    } catch {
+      toast.error(t('shareScopeUpdateError'));
+    }
   };
 
-  // ✅ 关闭分享：只切换开关，不修改 shareScope
-  const handleClosePublicShare = () => {
-    setLastShareScope(shareScope); // 记住当前范围
-    setIsPublicShare(false);
-    setPasswordStatus('none');
-    setPasswordValue('');
-    // setConfirmPassword('');
+  // 关闭分享：只切换开关，不修改 shareScope
+  const handleClosePublicShare = async () => {
+    try {
+      await updateShareSettings({ isPublic: false });
+      setLastShareScope(shareScope);
+      setIsPublicShare(false);
+    } catch {
+      toast.error(t('shareCloseError'));
+    }
   };
 
-  // ✅ 重新开启：恢复上次的分享范围
-  const handleReopenPublicShare = () => {
-    setIsPublicShare(true);
-    setShareScope(lastShareScope); // 恢复之前的范围
+  // 重新开启：恢复上次的分享范围
+  const handleReopenPublicShare = async () => {
+    try {
+      await updateShareSettings({ isPublic: true, shareScope: lastShareScope });
+      setIsPublicShare(true);
+      setShareScope(lastShareScope);
+      toast.success(t('shareEnabledNotice'));
+    } catch {
+      toast.error(t('shareReopenError'));
+    }
   };
 
   const handleBackToMain = () => {
@@ -176,7 +251,9 @@ export function SharePanel({ documentId }: { documentId: string }) {
     setPasswordError('');
   };
 
-  // 主视图
+  // ────────────────────────────────────────
+  //  主视图
+  // ────────────────────────────────────────
   const renderMainView = () => (
     <>
       {/* 头部状态栏 */}
@@ -195,14 +272,14 @@ export function SharePanel({ documentId }: { documentId: string }) {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-0.5">
               <h3 className="text-sm font-semibold tracking-tight">
-                {isPublicShare ? '公开分享' : '分享已关闭'}
+                {isPublicShare ? t('publicShare') : t('shareClosed')}
               </h3>
               {isPublicShare && (
                 <Badge
                   variant="secondary"
                   className="text-[10px] h-4 px-1.5 rounded-full font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-500 border-emerald-500/20"
                 >
-                  已开启
+                  {t('shareEnabled')}
                 </Badge>
               )}
             </div>
@@ -218,7 +295,7 @@ export function SharePanel({ documentId }: { documentId: string }) {
           <div className="space-y-2.5">
             <Label className="text-xs font-medium flex items-center gap-1.5 text-foreground/80">
               <Link2 className="w-3.5 h-3.5" />
-              分享链接
+              {t('shareLink')}
             </Label>
             <div className="flex gap-2">
               <div className="relative flex-1">
@@ -233,7 +310,7 @@ export function SharePanel({ documentId }: { documentId: string }) {
                     variant="ghost"
                     className="h-7 w-7 text-muted-foreground hover:text-foreground hover:bg-background/80"
                     onClick={handleCopyLink}
-                    title="复制链接"
+                    title={t('copyLink')}
                   >
                     {isCopied ? (
                       <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -246,7 +323,7 @@ export function SharePanel({ documentId }: { documentId: string }) {
                     variant="ghost"
                     className="h-7 w-7 text-muted-foreground hover:text-foreground hover:bg-background/80"
                     onClick={() => setShowQrCode(!showQrCode)}
-                    title="显示二维码"
+                    title={t('qrCode')}
                   >
                     <QrCode className="w-3.5 h-3.5" />
                   </Button>
@@ -262,11 +339,9 @@ export function SharePanel({ documentId }: { documentId: string }) {
                     <QrCode className="w-12 h-12 text-slate-200" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-sm font-semibold">手机扫码访问</h4>
+                    <h4 className="text-sm font-semibold">{t('scanToAccess')}</h4>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      使用微信、浏览器或其他扫码工具
-                      <br />
-                      扫描二维码即可快速访问文档
+                      {t('scanDescription')}
                     </p>
                   </div>
                 </div>
@@ -278,7 +353,9 @@ export function SharePanel({ documentId }: { documentId: string }) {
 
           {/* 设置选项列表 */}
           <div className="space-y-2.5">
-            <Label className="text-xs font-medium text-foreground/80 px-0 block">分享设置</Label>
+            <Label className="text-xs font-medium text-foreground/80 px-0 block">
+              {t('shareSettings')}
+            </Label>
 
             <div className="space-y-1">
               {/* 分享范围 */}
@@ -290,7 +367,7 @@ export function SharePanel({ documentId }: { documentId: string }) {
                   <div className="w-8 h-8 rounded-lg bg-muted/60 flex items-center justify-center shrink-0 group-hover:bg-background/80 transition-all">
                     <Settings className="w-4 h-4 text-muted-foreground group-hover:text-foreground" />
                   </div>
-                  <span className="text-sm font-medium">分享范围</span>
+                  <span className="text-sm font-medium">{t('shareScope')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-muted-foreground group-hover:text-foreground/70 transition-colors">
@@ -309,7 +386,7 @@ export function SharePanel({ documentId }: { documentId: string }) {
                   <div className="w-8 h-8 rounded-lg bg-muted/60 flex items-center justify-center shrink-0 group-hover:bg-background/80 transition-all">
                     <Lock className="w-4 h-4 text-muted-foreground group-hover:text-foreground" />
                   </div>
-                  <span className="text-sm font-medium">密码访问</span>
+                  <span className="text-sm font-medium">{t('passwordAccess')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   {passwordStatus === 'set' ? (
@@ -317,11 +394,11 @@ export function SharePanel({ documentId }: { documentId: string }) {
                       variant="outline"
                       className="text-[10px] h-5 px-2 rounded-full border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30"
                     >
-                      已开启
+                      {t('passwordSet')}
                     </Badge>
                   ) : (
                     <span className="text-xs text-muted-foreground group-hover:text-foreground/70 transition-colors">
-                      未设置
+                      {t('passwordNotSet')}
                     </span>
                   )}
                   <ChevronRight className="w-4 h-4 text-muted-foreground/50 group-hover:translate-x-0.5 transition-transform" />
@@ -336,15 +413,15 @@ export function SharePanel({ documentId }: { documentId: string }) {
           <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-gradient-to-br from-muted/40 to-muted/20 flex items-center justify-center ring-1 ring-border/40">
             <Globe className="w-8 h-8 text-muted-foreground/60" />
           </div>
-          <h3 className="text-sm font-semibold mb-1.5">公开分享已关闭</h3>
+          <h3 className="text-sm font-semibold mb-1.5">{t('shareClosedTitle')}</h3>
           <p className="text-xs text-muted-foreground/90 mb-6 max-w-[280px] mx-auto leading-relaxed">
-            该文档仅协作者可访问
+            {t('shareClosedDesc')}
             <br />
-            此前生成的分享链接已失效
+            {t('shareClosedNote')}
           </p>
           <Button size="sm" onClick={handleReopenPublicShare} className="h-9 px-6 shadow-sm">
             <Globe className="w-4 h-4 mr-1.5" />
-            重新开启公开分享
+            {t('reopenShare')}
           </Button>
         </div>
       )}
@@ -361,20 +438,20 @@ export function SharePanel({ documentId }: { documentId: string }) {
                   size="sm"
                   className="w-full h-8 text-xs text-destructive bg-destructive/10 hover:bg-destructive/15 transition-all font-medium"
                 >
-                  关闭公开分享
+                  {t('closePublicShare')}
                 </Button>
               </DialogTrigger>
               <DialogContent className="sm:max-w-[400px]">
                 <DialogHeader>
-                  <DialogTitle className="text-base">确认关闭公开分享？</DialogTitle>
+                  <DialogTitle className="text-base">{t('confirmCloseTitle')}</DialogTitle>
                   <DialogDescription className="pt-2 text-sm leading-relaxed">
-                    关闭后该文档将仅协作者可访问，已分享的链接将失效。此操作可以随时撤销。
+                    {t('confirmCloseDesc')}
                   </DialogDescription>
                 </DialogHeader>
                 <DialogFooter className="gap-2 sm:gap-2 mt-4">
                   <DialogClose asChild>
                     <Button type="button" variant="outline" size="sm" className="h-9">
-                      取消
+                      {t('cancel')}
                     </Button>
                   </DialogClose>
                   <DialogClose asChild>
@@ -385,7 +462,7 @@ export function SharePanel({ documentId }: { documentId: string }) {
                       className="h-9"
                       onClick={handleClosePublicShare}
                     >
-                      确认关闭
+                      {t('confirmClose')}
                     </Button>
                   </DialogClose>
                 </DialogFooter>
@@ -397,7 +474,9 @@ export function SharePanel({ documentId }: { documentId: string }) {
     </>
   );
 
-  // 分享范围设置视图
+  // ────────────────────────────────────────
+  //  分享范围设置视图
+  // ────────────────────────────────────────
   const renderScopeView = () => (
     <>
       <div className="px-5 py-3.5 border-b flex items-center gap-3 bg-muted/20">
@@ -410,8 +489,8 @@ export function SharePanel({ documentId }: { documentId: string }) {
           <ChevronLeft className="w-4 h-4" />
         </Button>
         <div className="flex-1 min-w-0">
-          <h3 className="text-sm font-semibold">设置分享范围</h3>
-          <p className="text-[11px] text-muted-foreground/80">选择谁可以访问这个文档</p>
+          <h3 className="text-sm font-semibold">{t('setShareScope')}</h3>
+          <p className="text-[11px] text-muted-foreground/80">{t('selectScope')}</p>
         </div>
       </div>
 
@@ -449,13 +528,15 @@ export function SharePanel({ documentId }: { documentId: string }) {
 
       <div className="px-5 pb-5">
         <Button className="w-full h-9 text-sm shadow-sm" onClick={handleBackToMain}>
-          完成设置
+          {t('done')}
         </Button>
       </div>
     </>
   );
 
-  // 密码设置视图
+  // ────────────────────────────────────────
+  //  密码设置视图
+  // ────────────────────────────────────────
   const renderPasswordView = () => (
     <>
       <div className="px-5 py-3.5 border-b flex items-center gap-3 bg-muted/20">
@@ -469,9 +550,9 @@ export function SharePanel({ documentId }: { documentId: string }) {
         </Button>
         <div className="flex-1 min-w-0">
           <h3 className="text-sm font-semibold">
-            {passwordStatus === 'none' ? '设置访问密码' : '修改访问密码'}
+            {passwordStatus === 'none' ? t('setPassword') : t('modifyPassword')}
           </h3>
-          <p className="text-[11px] text-muted-foreground/80">设置密码后访问者需要验证</p>
+          <p className="text-[11px] text-muted-foreground/80">{t('passwordTip')}</p>
         </div>
       </div>
 
@@ -479,7 +560,7 @@ export function SharePanel({ documentId }: { documentId: string }) {
         <div className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="password" className="text-xs font-medium text-foreground/80">
-              访问密码
+              {t('passwordAccess')}
             </Label>
             <Input
               id="password"
@@ -489,26 +570,10 @@ export function SharePanel({ documentId }: { documentId: string }) {
                 setPasswordValue(e.target.value);
                 setPasswordError('');
               }}
-              placeholder="请输入至少6位密码"
+              placeholder={t('enterPassword')}
               className="h-9 text-sm bg-muted/40 border-muted-foreground/20 focus-visible:ring-primary/30"
             />
           </div>
-          {/* <div className="space-y-2">
-            <Label htmlFor="confirm-password" className="text-xs font-medium text-foreground/80">
-              确认密码
-            </Label>
-            <Input
-              id="confirm-password"
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => {
-                setConfirmPassword(e.target.value);
-                setPasswordError('');
-              }}
-              placeholder="请再次输入密码"
-              className="h-9 text-sm bg-muted/40 border-muted-foreground/20 focus-visible:ring-primary/30"
-            />
-          </div> */}
           {passwordError && (
             <div className="flex items-center gap-2 text-xs text-destructive bg-destructive/10 px-3 py-2.5 rounded-lg border border-destructive/20">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
@@ -521,9 +586,9 @@ export function SharePanel({ documentId }: { documentId: string }) {
           <div className="flex items-start gap-3">
             <Lock className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
             <div className="text-xs text-muted-foreground/90 space-y-1 leading-relaxed">
-              <p>• 密码长度至少6位，建议使用字母和数字组合</p>
-              <p>• 设置后，任何人访问该文档都需要输入密码</p>
-              <p>• 您可以随时修改或清除密码</p>
+              {(t.raw('passwordHints') as string[]).map((hint) => (
+                <p key={hint}>• {hint}</p>
+              ))}
             </div>
           </div>
         </div>
@@ -536,11 +601,11 @@ export function SharePanel({ documentId }: { documentId: string }) {
               className="flex-1 h-9 text-sm border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive hover:border-destructive/50"
               onClick={handleClearPassword}
             >
-              清除密码
+              {t('clearPassword')}
             </Button>
           )}
           <Button className="flex-1 h-9 text-sm shadow-sm" onClick={handleSavePassword}>
-            {passwordStatus === 'none' ? '保存密码' : '更新密码'}
+            {passwordStatus === 'none' ? t('savePassword') : t('updatePassword')}
           </Button>
         </div>
       </div>

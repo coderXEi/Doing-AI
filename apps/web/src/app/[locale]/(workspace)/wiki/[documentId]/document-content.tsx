@@ -51,6 +51,8 @@ export const DocumentContent = ({ documentId }: DocumentContentProps) => {
     token: user.token,
   });
 
+  const canShare = !!page && (page.userId === user?.userId || page.userId === user?.id);
+
   const loading = isPageLoading || !page || !doc || !provider || !isProviderConnected;
 
   return (
@@ -133,18 +135,20 @@ export const DocumentContent = ({ documentId }: DocumentContentProps) => {
           {remoteUsers && <AvatarList remoteUsers={remoteUsers} />}
 
           {/* 分享按钮 + Popover 弹出层 */}
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button variant="outline">{t('share') || '分享'}</Button>
-            </PopoverTrigger>
-            <PopoverContent
-              align="end"
-              sideOffset={8}
-              className="w-[420px] p-0 border-0 rounded-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] bg-transparent overflow-hidden"
-            >
-              <Share documentId={documentId} />
-            </PopoverContent>
-          </Popover>
+          {canShare && (
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="outline">{t('share') || '分享'}</Button>
+              </PopoverTrigger>
+              <PopoverContent
+                align="end"
+                sideOffset={8}
+                className="w-[420px] p-0 border-0 rounded-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] bg-transparent overflow-hidden"
+              >
+                <Share documentId={documentId} />
+              </PopoverContent>
+            </Popover>
+          )}
 
           <Button size="sm" onClick={() => publishMutation.mutate()}>
             {publishMutation.isPending ? (
