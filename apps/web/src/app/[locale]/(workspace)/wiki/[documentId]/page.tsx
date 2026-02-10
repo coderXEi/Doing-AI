@@ -1,12 +1,6 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
-import type { BlockNoteEditor } from '@blocknote/core';
-import { PDFExporter, pdfDefaultSchemaMappings } from '@blocknote/xl-pdf-exporter';
-import { pdf } from '@react-pdf/renderer';
-import { saveAs } from 'file-saver';
 import { LoadingOutlined } from '@ant-design/icons';
 import { useParams } from 'next/navigation';
-import { HocuspocusProvider } from '@hocuspocus/provider';
 import {
   GitGraph,
   BookText,
@@ -17,15 +11,11 @@ import {
   Download,
 } from 'lucide-react';
 import { Spin, Segmented, Divider } from 'antd';
-import * as Y from 'yjs';
-import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
-
-import { debounce } from '@/utils/debounce';
-import { useWikiStore } from '@/stores/wiki';
 
 import { AvatarList } from '../_components/avatar-list';
 import { Editor } from '../_components/editor';
+import { useDocument } from '../_hooks/use-document';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -34,7 +24,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useUser } from '@/provider/workspace';
-import { getToken } from '@/utils/request';
+import { useExportDocument } from '../_hooks/use-export';
 
 const Page = () => {
   const t = useTranslations('workspace.wiki');
@@ -43,151 +33,22 @@ const Page = () => {
 
   const documentId = params?.documentId;
   const {
-    pageDetail,
+    page,
     loading: loadingState,
-    loadPageDetail,
-    publishPage,
-    updatePage,
-  } = useWikiStore();
-  const page = pageDetail && pageDetail.id === documentId ? pageDetail : null;
+    handlePublish,
+    editor,
+    setEditor,
+    saveStatusText,
+    handleTitleInput,
+    provider,
+    doc,
+    isProviderConnected,
+    remoteUsers,
+  } = useDocument({ documentId, user });
 
-  useEffect(() => {
-    if (documentId) {
-      loadPageDetail(documentId);
-    }
-  }, [documentId, loadPageDetail]);
-
-  const handlePublish = async () => {
-    if (!documentId) return;
-    const payload = await publishPage(documentId);
-    if (payload?.version !== undefined) {
-      toast.success(t('publishSuccess', { version: payload.version }));
-      return;
-    }
-    toast.error(t('publishError'));
-  };
-
-  const [editor, setEditor] = useState<BlockNoteEditor<any, any, any> | null>(null);
-
-  const handleExportMarkdown = async () => {
-    if (!editor) {
-      toast.error('Editor not ready');
-      return;
-    }
-    const markdown = await editor.blocksToMarkdownLossy(editor.document);
-    const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
-    saveAs(blob, `${page?.title || 'document'}.md`);
-  };
-
-  const handleExportPDF = async () => {
-    if (!editor) {
-      toast.error('Editor not ready');
-      return;
-    }
-    const toastId = toast.loading('Exporting PDF...');
-    try {
-      // @ts-ignore editor.schema type
-      const exporter = new PDFExporter(editor.schema, pdfDefaultSchemaMappings);
-      const pdfDocument = await exporter.toReactPDFDocument(editor.document);
-
-      const blob = await pdf(pdfDocument).toBlob();
-      saveAs(blob, `${page?.title || 'document'}.pdf`);
-      toast.success('PDF exported successfully', { id: toastId });
-    } catch (error) {
-      console.error('Failed to export PDF:', error);
-      toast.error('Failed to export PDF', { id: toastId });
-    }
-  };
-
-  const [provider, setProvider] = useState<HocuspocusProvider | null>(null);
-  const [doc, setDoc] = useState<Y.Doc | null>(null);
-
-  const [isProviderConnected, setIsProviderConnected] = useState(false);
-  const [remoteUsers, setRemoteUsers] = useState<
-    Map<number, { name: string; color: string; avatar?: string }>
-  >(new Map());
-
-  useEffect(() => {
-    if (!documentId) return;
-
-    const newDoc = new Y.Doc();
-    const newProvider = new HocuspocusProvider({
-      url: process.env.NEXT_PUBLIC_COLLABORATE_WS_URL || '',
-      name: `document-collaborate-${documentId}`,
-      document: newDoc,
-      token: getToken(),
-      onConnect: () => {
-        console.warn('Connected to collaboration server');
-        setIsProviderConnected(true);
-      },
-      onDisconnect: () => {
-        console.warn('Disconnected from collaboration server');
-        setIsProviderConnected(false);
-      },
-      onAuthenticated: () => {
-        console.warn('Authentication successful');
-      },
-      onAuthenticationFailed: (error) => {
-        console.error('Authentication failed:', error);
-        setIsProviderConnected(false);
-      },
-      onAwarenessChange: ({ states }) => {
-        if (!newProvider.awareness) return;
-        // 过滤掉当前用户，只保留远程用户
-        const users = new Map<number, { name: string; color: string; avatar?: string }>();
-        for (const current of states) {
-          const { clientId, user, cursor } = current;
-          if (clientId === newProvider.awareness.clientID) {
-            continue;
-          }
-          if (user) {
-            users.set(clientId, user);
-          }
-        }
-        /** 这里 不写 延迟会导致 加样式实效要点两次, 不知道为啥 */
-        setTimeout(() => {
-          setRemoteUsers(users);
-        }, 500);
-      },
-    });
-
-    setDoc(newDoc);
-    setProvider(newProvider);
-
-    return () => {
-      newProvider.destroy();
-      newDoc.destroy();
-      setIsProviderConnected(false);
-    };
-  }, [documentId]);
-
-  // 标题自动保存 - 800ms 防抖
-  const handleTitleInput = useMemo(() => {
-    return debounce(async (e: React.FormEvent<HTMLDivElement>) => {
-      if (!page) {
-        return;
-      }
-      const title = (e.target as HTMLDivElement).textContent || '';
-
-      // 如果标题为空，不进行保存
-      if (!title.trim()) {
-        return;
-      }
-
-      const updated = await updatePage({
-        id: page.id,
-        title: title.trim(),
-      });
-      if (updated !== undefined) {
-        toast.success(t('titleSaveSuccess'));
-        return;
-      }
-      toast.error(t('titleSaveError'));
-    }, 800);
-  }, [page, t, updatePage]);
+  const { handleExportMarkdown, handleExportPDF } = useExportDocument();
 
   const loading = loadingState.detail || !page || !doc || !provider || !isProviderConnected;
-
   return (
     <Spin
       spinning={loading}
@@ -245,13 +106,19 @@ const Page = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start">
-                <DropdownMenuItem className="cursor-pointer" onClick={handleExportMarkdown}>
+                <DropdownMenuItem
+                  className="cursor-pointer"
+                  onClick={() => handleExportMarkdown({ title: page?.title })}
+                >
                   <FileText className="mr-2 h-4 w-4" />
-                  <span>Export Markdown</span>
+                  <span>{t('documentActions.exportMarkdown')}</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem className="cursor-pointer" onClick={handleExportPDF}>
+                <DropdownMenuItem
+                  className="cursor-pointer"
+                  onClick={() => handleExportPDF({ title: page?.title })}
+                >
                   <Download className="mr-2 h-4 w-4" />
-                  <span>Export PDF</span>
+                  <span>{t('documentActions.exportPDF')}</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -259,6 +126,9 @@ const Page = () => {
         </div>
 
         <div className="flex flex-row items-center gap-3 shrink-0">
+          {saveStatusText && (
+            <div className="text-xs text-neutral-500 dark:text-neutral-400">{saveStatusText}</div>
+          )}
           {remoteUsers && <AvatarList remoteUsers={remoteUsers} />}
           <Button size="sm" variant="secondary" onClick={handlePublish}>
             {t('shareButton')}

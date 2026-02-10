@@ -1,12 +1,7 @@
 import { zh } from '@blocknote/core/locales';
 import type { BlockNoteEditor, PartialBlock } from '@blocknote/core';
 import { filterSuggestionItems } from '@blocknote/core/extensions';
-import {
-  BlockNoteSchema,
-  defaultBlockSpecs,
-  createCodeBlockSpec,
-  defaultInlineContentSpecs,
-} from '@blocknote/core';
+import { defaultBlockSpecs } from '@blocknote/core';
 import {
   SuggestionMenuController,
   useCreateBlockNote,
@@ -28,7 +23,7 @@ import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 
 import * as React from 'react';
-import { useMemo, useEffect, useRef } from 'react';
+import { useMemo, useEffect } from 'react';
 import type { HocuspocusProvider } from '@hocuspocus/provider';
 import type * as Y from 'yjs';
 import { createCustomChatTransport } from './custom-chat-transport';
@@ -36,16 +31,14 @@ import { zh as aiZh } from '@blocknote/xl-ai/locales';
 import { Mention } from '../_components/blocks/mention';
 import { BlockNoteView } from '@blocknote/mantine';
 import { useUser } from '@/provider/workspace';
-import { debounce } from '@/utils/debounce';
 import { cursorRender } from './cursor-render';
-import { codeBlockOptions } from '@blocknote/code-block';
-import { toast } from 'sonner';
-import { useWikiStore } from '@/stores/wiki';
 import '@blocknote/core/fonts/inter.css';
 import '@blocknote/mantine/style.css';
 import '@blocknote/xl-ai/style.css';
 import { styles } from './editor.style';
 import { getToken } from '@/utils/request';
+
+import { editorSchema } from './editor-schema';
 
 interface EditorProps {
   pageId: string;
@@ -59,17 +52,6 @@ interface EditorProps {
   >;
   onEditorReady: (editor: BlockNoteEditor<any, any, any>) => void;
 }
-
-const schema = BlockNoteSchema.create({
-  inlineContentSpecs: {
-    ...defaultInlineContentSpecs,
-    mention: Mention,
-  },
-  blockSpecs: {
-    ...defaultBlockSpecs,
-    codeBlock: createCodeBlockSpec(codeBlockOptions),
-  },
-});
 
 // Slash menu with the AI option added
 function SuggestionMenuWithAI(props: { editor: BlockNoteEditor<any, any, any> }) {
@@ -158,7 +140,6 @@ export function Editor(props: EditorProps) {
   } = props;
   const user = useUser();
   const t = useTranslations('workspace.wiki');
-  const saveDocumentContent = useWikiStore((state) => state.saveDocumentContent);
 
   // 获取真实用户名 - 优先使用 nickName，其次是 userName
   const userName = user?.nickName || user?.userName || user?.email || t('anonymous');
@@ -179,7 +160,7 @@ export function Editor(props: EditorProps) {
 
   const editor = useCreateBlockNote(
     {
-      schema,
+      schema: editorSchema,
       dictionary: {
         ...zh,
         ai: aiZh,
@@ -220,26 +201,6 @@ export function Editor(props: EditorProps) {
     [pageId, provider, doc, userName, randomColor],
   );
 
-  // 自动保存文档内容 - 带防抖（1秒）
-  const saveContentRef = useRef<ReturnType<typeof debounce> | null>(null);
-
-  // 创建防抖保存函数
-  useEffect(() => {
-    saveContentRef.current = debounce(async (content: any) => {
-      try {
-        await saveDocumentContent(pageId, content);
-        toast.success(t('titleSaveSuccess'));
-        console.log('Document content auto-saved');
-      } catch (error) {
-        console.error('Failed to auto-save document content:', error);
-      }
-    }, 1000);
-
-    return () => {
-      saveContentRef.current = null;
-    };
-  }, [pageId, saveDocumentContent, t]);
-
   // 监听编辑器内容变化
   useEffect(() => {
     if (!editor) return;
@@ -249,20 +210,11 @@ export function Editor(props: EditorProps) {
       onEditorReady(editor);
     }
 
-    const handleChange = () => {
-      const content = editor.document;
-      if (saveContentRef.current && content) {
-        saveContentRef.current(content);
-      }
-    };
-
-    editor.onEditorContentChange(handleChange);
-
     // BlockNote 的 onEditorContentChange 返回的是 unsubscribe 函数
     return () => {
       // 由于 BlockNote 的 API，这里不需要显式取消订阅
     };
-  }, [editor]);
+  }, [editor, onEditorReady]);
 
   return (
     <BlockNoteView

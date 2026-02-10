@@ -95,9 +95,11 @@
         "copy": "复制",
         "move": "移动",
         "export": "导出",
-      "pin": "置顶文档",
-      "unpin": "取消置顶",
-      "delete": "删除"
+        "exportMarkdown": "导出 Markdown",
+        "exportPDF": "导出 PDF",
+        "pin": "置顶文档",
+        "unpin": "取消置顶",
+        "delete": "删除"
       },
       "shareButton": "分享",
       "welcome": "🎉 欢迎！",

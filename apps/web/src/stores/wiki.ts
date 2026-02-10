@@ -1,6 +1,7 @@
 'use client';
 
 import { create } from 'zustand';
+import type { BlockNoteEditor } from '@blocknote/core';
 import * as srv from '@/services/document';
 
 type WikiPage = Document.DocumentEntity;
@@ -19,7 +20,11 @@ interface WikiState {
   trashPages: WikiPage[];
   pageDetail: WikiPage | null;
   pageDetailId: string | null;
+
   loading: LoadingState;
+  editor: BlockNoteEditor<any, any, any> | null;
+
+  setEditor: (editor: BlockNoteEditor<any, any, any> | null) => void;
 
   loadPages: () => Promise<void>;
   loadPinnedPages: () => Promise<void>;
@@ -31,7 +36,10 @@ interface WikiState {
   removePage: (id: string) => Promise<void>;
   togglePin: (id: string, pinned: boolean) => Promise<void>;
   publishPage: (id: string) => Promise<Document.feature.publish.Response['data'] | undefined>;
-  saveDocumentContent: (id: string, jsonContent: any) => Promise<void>;
+  saveDocumentContent: (
+    id: string,
+    jsonContent: any,
+  ) => Promise<Document.feature.saveContent.Response['data'] | undefined>;
 
   initStore: () => Promise<void>;
 }
@@ -54,6 +62,9 @@ export const useWikiStore = create<WikiState>((set, get) => ({
     detail: false,
     publish: false,
   },
+  editor: null,
+
+  setEditor: (editor) => set({ editor }),
 
   loadPages: async () => {
     set((state) => ({ loading: { ...state.loading, pages: true } }));
@@ -204,7 +215,8 @@ export const useWikiStore = create<WikiState>((set, get) => ({
   },
 
   saveDocumentContent: async (id, jsonContent) => {
-    await srv.saveDocumentContent(id, jsonContent);
+    const res = await srv.saveDocumentContent(id, jsonContent);
+    return (res as Document.feature.saveContent.Response | undefined)?.data ?? undefined;
   },
 
   initStore: async () => {

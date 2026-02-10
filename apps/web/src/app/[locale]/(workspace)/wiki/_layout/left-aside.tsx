@@ -11,8 +11,10 @@ import {
   Pin,
   PinOff,
   FolderOpen,
+  FileText,
+  Download,
 } from 'lucide-react';
-import { usePathname } from 'next/navigation';
+import { useParams, usePathname } from 'next/navigation';
 import { useRouter } from '@bprogress/next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -34,6 +36,7 @@ import {
 import { useUser } from '@/provider/workspace';
 
 import { useWikiStore } from '@/stores/wiki';
+import { useExportDocument } from '../_hooks/use-export';
 
 const styles = createStaticStyles(({ css }) => {
   return {
@@ -73,12 +76,16 @@ const styles = createStaticStyles(({ css }) => {
 });
 
 export function LeftAside() {
+  const params: any = useParams();
+  const documentId = params?.documentId;
   const user = useUser();
   const { toggleCollapsed } = useLayoutSizeValue();
 
   const t = useTranslations('workspace.wiki');
 
   const { pages, pinnedPages, loading, createPage, removePage, togglePin } = useWikiStore();
+
+  const { handleExportMarkdown, handleExportPDF } = useExportDocument();
 
   const router = useRouter();
   const pathname = usePathname();
@@ -298,9 +305,12 @@ export function LeftAside() {
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <div className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-all">
+                      <button
+                        type="button"
+                        className="opacity-0 group-hover:opacity-100 data-[state=open]:opacity-100 p-1 rounded hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-all outline-none"
+                      >
                         <EllipsisVertical className="w-4 h-4" />
-                      </div>
+                      </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="w-56" align="end">
                       <DropdownMenuItem>
@@ -339,6 +349,23 @@ export function LeftAside() {
                             {t('documentActions.pin')}
                           </>
                         )}
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        className="cursor-pointer"
+                        onClick={() =>
+                          handleExportMarkdown({ documentId: item.id, title: item.title })
+                        }
+                      >
+                        <FileText className="mr-2 h-4 w-4" />
+                        <span>{t('documentActions.exportMarkdown')}</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        className="cursor-pointer"
+                        onClick={() => handleExportPDF({ documentId: item.id, title: item.title })}
+                      >
+                        <Download className="mr-2 h-4 w-4" />
+                        <span>{t('documentActions.exportPDF')}</span>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
