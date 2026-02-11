@@ -1,5 +1,5 @@
 /**
- * 模块说明：文档访�?Token 服务�? */
+ * 模块说明：文档访问 Token 服务 */
 
 import { Injectable } from '@nestjs/common';
 import * as crypto from 'node:crypto';
@@ -18,8 +18,7 @@ import {
 export class AccessTokenService {
   constructor(private readonly redisService: RedisService) {}
 
-  /**
-   * 生成访问 Token
+  /**生成访问 Token
    * @param documentId 文档 ID
    * @param userId 用户 ID（可选）
    * @param grantedVia 访问授权方式

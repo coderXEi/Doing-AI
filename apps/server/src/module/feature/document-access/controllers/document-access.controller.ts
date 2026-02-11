@@ -25,6 +25,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { DocumentService } from 'src/module/feature/document/document.service';
 import { NotRequireAuth } from 'src/module/system/user/user.decorator';
@@ -39,6 +40,7 @@ import { ShareScope } from 'src/module/feature/document/entities/document.entity
  */
 class VerifyPasswordDto {
   /** 访问密码 */
+  @ApiProperty({ description: '访问密码' })
   @IsString()
   @IsNotEmpty()
   password: string;
@@ -49,11 +51,13 @@ class VerifyPasswordDto {
  */
 class SetPasswordDto {
   /** 访问密码 */
+  @ApiProperty({ description: '访问密码', minLength: 6 })
   @IsString()
   @MinLength(6)
   password: string;
 
   /** 密码提示 */
+  @ApiPropertyOptional({ description: '密码提示', maxLength: 100 })
   @IsOptional()
   @IsString()
   @MaxLength(100)
@@ -65,11 +69,16 @@ class SetPasswordDto {
  */
 class UpdateShareSettingsDto {
   /** 是否公开 */
+  @ApiPropertyOptional({ description: '是否公开' })
   @IsOptional()
   @IsBoolean()
   isPublic?: boolean;
 
   /** 分享范围 */
+  @ApiPropertyOptional({
+    description: '分享范围',
+    enum: ['space_all', 'public_all'],
+  })
   @IsOptional()
   @IsIn(['space_all', 'public_all'])
   shareScope?: 'space_all' | 'public_all';
@@ -313,14 +322,6 @@ export class DocumentAccessController {
    * @param request 请求对象
    */
   private getClientIp(request: Request): string {
-    const forwarded = request.headers['x-forwarded-for'];
-    if (typeof forwarded === 'string' && forwarded.trim().length > 0) {
-      return forwarded.split(',')[0].trim();
-    }
-    const realIp = request.headers['x-real-ip'];
-    if (typeof realIp === 'string' && realIp.trim().length > 0) {
-      return realIp.trim();
-    }
     return request.ip || '';
   }
 

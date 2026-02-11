@@ -5757,15 +5757,50 @@
       },
       "VerifyPasswordDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "password": {
+            "type": "string",
+            "description": "访问密码"
+          }
+        },
+        "required": [
+          "password"
+        ]
       },
       "UpdateShareSettingsDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "isPublic": {
+            "type": "boolean",
+            "description": "是否公开"
+          },
+          "shareScope": {
+            "type": "string",
+            "description": "分享范围",
+            "enum": [
+              "space_all",
+              "public_all"
+            ]
+          }
+        }
       },
       "SetPasswordDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "password": {
+            "type": "string",
+            "description": "访问密码",
+            "minLength": 6
+          },
+          "hint": {
+            "type": "string",
+            "description": "密码提示",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "password"
+        ]
       },
       "LoginDto": {
         "type": "object",

@@ -59,6 +59,22 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
   app.useGlobalFilters(new HttpExceptionsFilter());
 
+  const trustProxyConfig = config.get<string>('app.trustProxy') ?? process.env.TRUST_PROXY ?? '';
+  const resolvedTrustProxy = (() => {
+    const trimmed = trustProxyConfig.trim();
+    if (trimmed) {
+      if (trimmed === 'true') return true;
+      if (trimmed === 'false') return false;
+      if (/^\d+$/.test(trimmed)) return Number(trimmed);
+      return trimmed
+        .split(',')
+        .map((value) => value.trim())
+        .filter(Boolean);
+    }
+    return process.env.NODE_ENV === 'production' ? 1 : 'loopback';
+  })();
+  app.set('trust proxy', resolvedTrustProxy);
+
   // 解析 Cookie，用于访问令牌校验
   app.use(cookieParser());
 

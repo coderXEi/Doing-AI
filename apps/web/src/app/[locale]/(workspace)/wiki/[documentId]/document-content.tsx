@@ -181,6 +181,7 @@ export const DocumentContent = ({ documentId }: DocumentContentProps) => {
               {page?.icon && <span className="text-4xl">{page.icon}</span>}
               <div
                 contentEditable
+                suppressContentEditableWarning
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     e.preventDefault();
@@ -188,8 +189,9 @@ export const DocumentContent = ({ documentId }: DocumentContentProps) => {
                 }}
                 className="flex-1 outline-none rounded px-2 -mx-2 transition-all"
                 onInput={handleTitleInput}
-                dangerouslySetInnerHTML={{ __html: page?.title ?? '' }}
-              />
+              >
+                {page?.title ?? ''}
+              </div>
             </h1>
             <Editor
               key={page?.id}

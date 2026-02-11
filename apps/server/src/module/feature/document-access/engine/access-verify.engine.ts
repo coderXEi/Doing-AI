@@ -3,10 +3,8 @@
  */
 
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import {
-  DocumentService,
-  ShareSettingsService,
-} from 'src/module/feature/document/document.service';
+import { DocumentService } from 'src/module/feature/document/document.service';
+import { ShareSettingsService } from '../services/share-settings.service';
 import {
   AccessChecker,
   AccessCode,

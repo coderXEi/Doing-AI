@@ -3,10 +3,13 @@
  */
 
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { CommonModule } from 'src/module/common/common.module';
 import { DocumentModule } from 'src/module/feature/document/document.module';
+import { DocumentShareSettingsEntity } from 'src/module/feature/document/entities/document.entity';
 import { DocumentAccessController } from './controllers/document-access.controller';
 import { AccessTokenService } from './services/access-token.service';
+import { ShareSettingsService } from './services/share-settings.service';
 import { OwnerChecker } from './checkers/owner.checker';
 import { ShareStatusChecker } from './checkers/share-status.checker';
 import { TokenChecker } from './checkers/token.checker';
@@ -19,12 +22,14 @@ import { AccessVerifyEngine, ACCESS_CHECKERS } from './engine/access-verify.engi
 @Module({
   imports: [
     DocumentModule,
+    TypeOrmModule.forFeature([DocumentShareSettingsEntity]),
     // TODO: 若项目中 Redis/数据库模块路径不同，请根据实际调整
     CommonModule,
   ],
   controllers: [DocumentAccessController],
   providers: [
     AccessTokenService,
+    ShareSettingsService,
     AccessVerifyEngine,
     OwnerChecker,
     ShareStatusChecker,

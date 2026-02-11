@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { DocumentService, ShareSettingsService } from './document.service';
+import { DocumentService } from './document.service';
 import { DocumentController } from './document.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DocumentBlockEntity } from './entities/document-block.entity';
@@ -16,7 +16,7 @@ import { DocumentCollaborateEntity } from './entities/document-collaborate.entit
     ]),
   ],
   controllers: [DocumentController],
-  providers: [DocumentService, ShareSettingsService],
-  exports: [DocumentService, ShareSettingsService],
+  providers: [DocumentService],
+  exports: [DocumentService],
 })
 export class DocumentModule {}
