@@ -102,6 +102,7 @@ export default antfu(
       'react/no-forward-ref': 'off',
       'react/no-context-provider': 'off',
       'react/no-use-context': 'off',
+      'react/no-implicit-key': 'off',
       'react/no-unnecessary-use-prefix': 'off',
       'react/display-name': 'off',
       'react-hooks-extra/no-direct-set-state-in-use-effect': 'off',

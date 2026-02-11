@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { HocuspocusProvider } from '@hocuspocus/provider';
 import * as Y from 'yjs';
 import dayjs from 'dayjs';
+import { getToken } from '@/utils/request';
 
 import { useWikiStore } from '@/stores/wiki';
 import { debounce } from '@/utils/debounce';
@@ -67,19 +68,12 @@ export function useDocument({ documentId, user }: UseDocumentOptions) {
 
   useEffect(() => {
     if (!documentId) return;
-
-    // 获取用户认证 token
-    const getUserToken = (): string => {
-      const token = user.token || localStorage.getItem('token');
-      return token || '';
-    };
-
     const newDoc = new Y.Doc();
     const newProvider = new HocuspocusProvider({
       url: process.env.NEXT_PUBLIC_COLLABORATE_WS_URL || '',
       name: `document-collaborate-${documentId}`,
       document: newDoc,
-      token: getUserToken(),
+      token: getToken(),
       onConnect: () => {
         console.warn('Connected to collaboration server');
         setIsProviderConnected(true);
