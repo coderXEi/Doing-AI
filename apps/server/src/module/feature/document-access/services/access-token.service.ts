@@ -131,7 +131,8 @@ export class AccessTokenService {
   }
 
   /**
-   * 检查暴力破解限�?   * @param documentId 文档 ID
+   * 检查暴力破解限制
+   * @param documentId 文档 ID
    * @param ip 请求 IP
    */
   async checkRateLimit(

@@ -61,15 +61,15 @@ class SetPasswordDto {
 }
 
 /**
- * 鏇存柊鍒嗕韩璁剧疆 DTO
+ * 更新分享设置 DTO
  */
 class UpdateShareSettingsDto {
-  /** 鏄惁鍏紑 */
+  /** 是否公开 */
   @IsOptional()
   @IsBoolean()
   isPublic?: boolean;
 
-  /** 鍒嗕韩鑼冨洿 */
+  /** 分享范围 */
   @IsOptional()
   @IsIn(['space_all', 'public_all'])
   shareScope?: 'space_all' | 'public_all';
@@ -196,9 +196,10 @@ export class DocumentAccessController {
   }
 
   /**
-   * 鏇存柊鏂囨。鍒嗕韩璁剧疆
-   * @param documentId 鏂囨。 ID
-   * @param body 璇锋眰浣?   * @param request 璇锋眰瀵硅薄
+   * 更新文档分享设置
+   * @param documentId 文档 ID
+   * @param body 请求体
+   * @param request 请求对象
    */
   @Put('share/settings')
   @UseGuards(JwtAuthGuard)
@@ -251,10 +252,11 @@ export class DocumentAccessController {
   /**
    * 设置分享密码
    * @param documentId 文档 ID
-   * @param body 请求�?   * @param request 请求对象
+   * @param body 请求体
+   * @param request 请求对象
    */
   @Put('share/password')
-  // TODO: 如项目使用其�?AuthGuard，请替换 JwtAuthGuard
+  // TODO: 如项目使用AuthGuard，请替换 JwtAuthGuard
   @UseGuards(JwtAuthGuard)
   async setSharePassword(
     @Param('documentId') documentId: string,
