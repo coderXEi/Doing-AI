@@ -5,7 +5,7 @@
       "wiki": "文档",
       "chat": "聊天",
       "knowledge": "知识库",
-      "discover": "发现",
+      "marketplace": "扩展市场",
       "settings": "设置",
       "logout": "退出登录"
     },
@@ -55,6 +55,118 @@
         "delete": "删除"
       }
     },
+    "marketplace": {
+      "title": "扩展市场",
+      "subtitle": "扩展",
+      "searchPlaceholder": "搜索扩展...",
+      "newExtension": "新建扩展",
+      "tabs": {
+        "allExtensions": "所有扩展",
+        "featured": "精选",
+        "official": "官方",
+        "installed": "已安装",
+        "categories": "分类"
+      },
+      "sections": {
+        "allExtensions": "所有扩展",
+        "featuredExtensions": "精选扩展",
+        "officialExtensions": "官方扩展",
+        "installedExtensions": "已安装扩展",
+        "browseCategories": "浏览分类"
+      },
+      "summary": {
+        "extensions": "个扩展",
+        "noExtensions": "暂无扩展",
+        "noExtensionsFound": "未找到扩展"
+      },
+      "pagination": {
+        "previous": "上一页",
+        "next": "下一页",
+        "pageInfo": "第 {current} 页，共 {total} 页"
+      },
+      "category": {
+        "select": "选择分类",
+        "allCategories": "所有分类"
+      },
+      "extension": {
+        "download": "下载",
+        "install": "添加",
+        "uninstall": "移除",
+        "viewDetails": "查看详情",
+        "downloads": "次下载",
+        "version": "版本",
+        "author": "作者",
+        "category": "分类",
+        "tags": "标签",
+        "license": "许可证",
+        "repository": "仓库",
+        "homepage": "主页",
+        "official": "官方",
+        "verified": "已验证",
+        "featured": "精选"
+      },
+      "create": {
+        "title": "创建新扩展",
+        "name": "扩展名称",
+        "displayName": "显示名称",
+        "description": "描述",
+        "author": "作者",
+        "version": "版本",
+        "repositoryUrl": "仓库地址",
+        "homepageUrl": "主页地址",
+        "authorUrl": "作者地址",
+        "license": "许可证",
+        "category": "分类",
+        "tags": "标签",
+        "featured": "精选",
+        "official": "官方",
+        "verified": "已验证",
+        "cancel": "取消",
+        "submit": "创建扩展",
+        "aiConfiguration": "AI 配置",
+        "systemPrompt": "系统提示词",
+        "skills": "技能",
+        "model": "模型",
+        "provider": "提供商",
+        "systemRole": "系统角色",
+        "openingMessage": "开场白",
+        "openingQuestions": "开场问题"
+      },
+      "detail": {
+        "title": "扩展详情",
+        "close": "关闭",
+        "install": "添加",
+        "uninstall": "移除",
+        "download": "下载",
+        "description": "描述",
+        "installation": "添加",
+        "changelog": "更新日志",
+        "reviews": "评价",
+        "noDescription": "暂无描述。",
+        "aiConfiguration": "AI 配置",
+        "systemPrompt": "系统提示词",
+        "skills": "技能",
+        "model": "模型",
+        "provider": "提供商",
+        "systemRole": "系统角色",
+        "openingMessage": "开场白",
+        "openingQuestions": "开场问题"
+      },
+      "errors": {
+        "fetchFailed": "获取扩展列表失败",
+        "fetchCategoriesFailed": "获取分类列表失败",
+        "downloadFailed": "下载扩展 {name} 失败",
+        "installFailed": "添加扩展 {name} 失败",
+        "uninstallFailed": "移除扩展 {name} 失败",
+        "createFailed": "创建扩展失败"
+      },
+      "success": {
+        "download": "下载扩展 {name} 成功",
+        "install": "添加扩展 {name} 成功",
+        "uninstall": "移除扩展 {name} 成功",
+        "create": "创建扩展成功"
+      }
+    },
     "wiki": {
       "titleSaveSuccess": "保存成功",
       "titleSaveError": "标题保存失败",
@@ -67,21 +179,19 @@
       "confirmDeleteCancel": "取消",
       "toastMovedToTrash": "文档已移至回收站",
       "toastRestored": "文档已恢复",
-    "toastPermanentDeleted": "文档已永久删除",
-    "toastPinned": "文档已置顶",
-    "toastUnpinned": "已取消置顶",
-    "noPinnedDocuments": "暂无置顶文档",
-    "toastLogout": "退出登录！",
+      "toastPermanentDeleted": "文档已永久删除",
+      "toastLogout": "退出登录！",
+      "noPinnedDocuments": "暂无快速访问",
       "profileWorkspace": "工作区",
       "mainMenu": {
         "search": "搜索"
       },
-    "sections": {
-      "main": "主菜单",
-      "pinned": "置顶",
-      "favorites": "收藏",
-      "documents": "文档"
-    },
+      "sections": {
+        "main": "主菜单",
+        "favorites": "收藏",
+        "documents": "文档",
+        "pinned": "置顶"
+      },
       "favorites": {
         "loomMobileApp": "Loom Mobile App",
         "mondayRedesign": "Monday Redesign",
@@ -97,8 +207,8 @@
         "export": "导出",
         "exportMarkdown": "导出 Markdown",
         "exportPDF": "导出 PDF",
-        "pin": "置顶文档",
         "unpin": "取消置顶",
+        "pin": "置顶文档",
         "delete": "删除"
       },
       "shareButton": "分享",

@@ -5444,6 +5444,559 @@
           }
         ]
       }
+    },
+    "/api/ai/marketplace": {
+      "get": {
+        "operationId": "MarketplaceController_findAll",
+        "summary": "获取扩展列表",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "页码",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "每页数量",
+            "schema": {
+              "default": 20,
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "分类",
+            "schema": {
+              "example": "AI Assistant",
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "扩展类型",
+            "schema": {
+              "example": "plugin",
+              "enum": [
+                "plugin",
+                "mcp",
+                "agent"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "状态",
+            "schema": {
+              "example": "active",
+              "enum": [
+                "active",
+                "inactive",
+                "draft",
+                "archived"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "featured",
+            "required": false,
+            "in": "query",
+            "description": "是否精选",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "official",
+            "required": false,
+            "in": "query",
+            "description": "是否官方",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "搜索关键词",
+            "schema": {
+              "example": "chatgpt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "排序字段",
+            "schema": {
+              "example": "createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "description": "排序方向",
+            "schema": {
+              "example": "DESC",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Marketplace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "MarketplaceController_create",
+        "summary": "创建扩展",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePluginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Marketplace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/marketplace/categories/list": {
+      "get": {
+        "operationId": "MarketplaceController_listCategories",
+        "summary": "获取分类列表",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Marketplace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/marketplace/featured/list": {
+      "get": {
+        "operationId": "MarketplaceController_listFeatured",
+        "summary": "获取精选扩展",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Marketplace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/marketplace/popular/list": {
+      "get": {
+        "operationId": "MarketplaceController_listPopular",
+        "summary": "获取热门扩展",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Marketplace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/marketplace/installed": {
+      "get": {
+        "operationId": "MarketplaceController_listInstalled",
+        "summary": "获取已安装扩展",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "页码",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "每页数量",
+            "schema": {
+              "default": 20,
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "分类",
+            "schema": {
+              "example": "AI Assistant",
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "扩展类型",
+            "schema": {
+              "example": "plugin",
+              "enum": [
+                "plugin",
+                "mcp",
+                "agent"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "状态",
+            "schema": {
+              "example": "active",
+              "enum": [
+                "active",
+                "inactive",
+                "draft",
+                "archived"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "featured",
+            "required": false,
+            "in": "query",
+            "description": "是否精选",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "official",
+            "required": false,
+            "in": "query",
+            "description": "是否官方",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "搜索关键词",
+            "schema": {
+              "example": "chatgpt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "排序字段",
+            "schema": {
+              "example": "createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "description": "排序方向",
+            "schema": {
+              "example": "DESC",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Marketplace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/marketplace/{id}/download": {
+      "post": {
+        "operationId": "MarketplaceController_recordDownload",
+        "summary": "记录下载",
+        "description": "注意：当前仅记录下载次数，未实现实际文件下载功能。点击下载按钮会增加扩展的 usageCount 计数",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Marketplace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/marketplace/{id}/install": {
+      "post": {
+        "operationId": "MarketplaceController_install",
+        "summary": "添加扩展",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Marketplace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "MarketplaceController_uninstall",
+        "summary": "移除扩展",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Marketplace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ai/marketplace/{id}": {
+      "get": {
+        "operationId": "MarketplaceController_findOne",
+        "summary": "获取扩展详情",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Marketplace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "MarketplaceController_update",
+        "summary": "更新扩展",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePluginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Marketplace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "MarketplaceController_remove",
+        "summary": "删除扩展",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AI Marketplace"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
     }
   },
   "info": {
@@ -7374,6 +7927,416 @@
           "sessionId",
           "content"
         ]
+      },
+      "CreatePluginDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "扩展名称",
+            "example": "ChatGPT Assistant"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "显示名称",
+            "example": "ChatGPT Assistant"
+          },
+          "description": {
+            "type": "string",
+            "description": "扩展描述",
+            "example": "A powerful ChatGPT assistant Extension"
+          },
+          "category": {
+            "type": "string",
+            "description": "扩展分类",
+            "example": "AI Assistant"
+          },
+          "type": {
+            "type": "string",
+            "description": "扩展类型",
+            "enum": [
+              "plugin",
+              "mcp",
+              "agent"
+            ],
+            "example": "plugin"
+          },
+          "version": {
+            "type": "string",
+            "description": "扩展版本",
+            "example": "1.0.0",
+            "default": "1.0.0"
+          },
+          "author": {
+            "type": "string",
+            "description": "作者",
+            "example": "John Doe"
+          },
+          "authorUrl": {
+            "type": "string",
+            "description": "作者链接",
+            "example": "https://johndoe.com"
+          },
+          "homepageUrl": {
+            "type": "string",
+            "description": "主页链接",
+            "example": "https://Extension-homepage.com"
+          },
+          "repositoryUrl": {
+            "type": "string",
+            "description": "仓库链接",
+            "example": "https://github.com/user/Extension"
+          },
+          "license": {
+            "type": "string",
+            "description": "许可证",
+            "example": "MIT"
+          },
+          "systemPrompt": {
+            "type": "string",
+            "description": "系统提示词",
+            "example": "You are a helpful AI assistant"
+          },
+          "skill": {
+            "type": "string",
+            "description": "技能",
+            "example": "This Extension helps with..."
+          },
+          "skills": {
+            "description": "技能列表",
+            "example": [
+              "问答",
+              "翻译"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "type": "string",
+            "description": "来源",
+            "example": "custom"
+          },
+          "config": {
+            "type": "object",
+            "description": "扩展配置",
+            "example": {
+              "key": "value"
+            }
+          },
+          "pluginConfig": {
+            "type": "object",
+            "description": "扩展配置（兼容字段）",
+            "example": {
+              "key": "value"
+            }
+          },
+          "extensionConfig": {
+            "type": "object",
+            "description": "扩展配置（兼容字段）",
+            "example": {
+              "key": "value"
+            }
+          },
+          "fewShots": {
+            "type": "object",
+            "description": "示例对话",
+            "example": {
+              "examples": []
+            }
+          },
+          "model": {
+            "type": "string",
+            "description": "模型名称",
+            "example": "gpt-4"
+          },
+          "params": {
+            "type": "object",
+            "description": "模型参数",
+            "example": {
+              "temperature": 0.7
+            }
+          },
+          "provider": {
+            "type": "string",
+            "description": "提供商",
+            "example": "openai"
+          },
+          "systemRole": {
+            "type": "string",
+            "description": "系统角色",
+            "example": "You are a helpful assistant"
+          },
+          "openingMessage": {
+            "type": "string",
+            "description": "开场白",
+            "example": "Hello! How can I help you?"
+          },
+          "openingQuestions": {
+            "description": "开场问题",
+            "example": [
+              "What can I help you with?"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "description": "标签",
+            "example": [
+              "ai",
+              "assistant",
+              "chatgpt"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "featured": {
+            "type": "boolean",
+            "description": "是否精选",
+            "example": false,
+            "default": false
+          },
+          "official": {
+            "type": "boolean",
+            "description": "是否官方",
+            "example": false,
+            "default": false
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "是否已验证",
+            "example": false,
+            "default": false
+          },
+          "publishedAt": {
+            "type": "string",
+            "description": "发布时间",
+            "example": "2023-01-01T00:00:00Z"
+          }
+        },
+        "required": [
+          "name",
+          "version"
+        ]
+      },
+      "UpdatePluginDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "扩展名称",
+            "example": "ChatGPT Assistant"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "显示名称",
+            "example": "ChatGPT Assistant"
+          },
+          "description": {
+            "type": "string",
+            "description": "扩展描述",
+            "example": "A powerful ChatGPT assistant Extension"
+          },
+          "category": {
+            "type": "string",
+            "description": "扩展分类",
+            "example": "AI Assistant"
+          },
+          "type": {
+            "type": "string",
+            "description": "扩展类型",
+            "enum": [
+              "plugin",
+              "mcp",
+              "agent"
+            ],
+            "example": "plugin"
+          },
+          "version": {
+            "type": "string",
+            "description": "扩展版本",
+            "example": "1.0.0"
+          },
+          "author": {
+            "type": "string",
+            "description": "作者",
+            "example": "John Doe"
+          },
+          "authorUrl": {
+            "type": "string",
+            "description": "作者链接",
+            "example": "https://johndoe.com"
+          },
+          "homepageUrl": {
+            "type": "string",
+            "description": "主页链接",
+            "example": "https://Extension-homepage.com"
+          },
+          "repositoryUrl": {
+            "type": "string",
+            "description": "仓库链接",
+            "example": "https://github.com/user/Extension"
+          },
+          "license": {
+            "type": "string",
+            "description": "许可证",
+            "example": "MIT"
+          },
+          "systemPrompt": {
+            "type": "string",
+            "description": "系统提示词",
+            "example": "You are a helpful AI assistant"
+          },
+          "skill": {
+            "type": "string",
+            "description": "技能",
+            "example": "This Extension helps with..."
+          },
+          "skills": {
+            "description": "技能列表",
+            "example": [
+              "问答",
+              "翻译"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "type": "string",
+            "description": "来源",
+            "example": "custom"
+          },
+          "config": {
+            "type": "object",
+            "description": "扩展配置",
+            "example": {
+              "key": "value"
+            }
+          },
+          "pluginConfig": {
+            "type": "object",
+            "description": "扩展配置（兼容字段）",
+            "example": {
+              "key": "value"
+            }
+          },
+          "extensionConfig": {
+            "type": "object",
+            "description": "扩展配置（兼容字段）",
+            "example": {
+              "key": "value"
+            }
+          },
+          "fewShots": {
+            "type": "object",
+            "description": "示例对话",
+            "example": {
+              "examples": []
+            }
+          },
+          "model": {
+            "type": "string",
+            "description": "模型名称",
+            "example": "gpt-4"
+          },
+          "params": {
+            "type": "object",
+            "description": "模型参数",
+            "example": {
+              "temperature": 0.7
+            }
+          },
+          "provider": {
+            "type": "string",
+            "description": "提供商",
+            "example": "openai"
+          },
+          "systemRole": {
+            "type": "string",
+            "description": "系统角色",
+            "example": "You are a helpful assistant"
+          },
+          "openingMessage": {
+            "type": "string",
+            "description": "开场白",
+            "example": "Hello! How can I help you?"
+          },
+          "openingQuestions": {
+            "description": "开场问题",
+            "example": [
+              "What can I help you with?"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "description": "标签",
+            "example": [
+              "ai",
+              "assistant",
+              "chatgpt"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "downloadCount": {
+            "type": "number",
+            "description": "下载次数",
+            "example": 100
+          },
+          "rating": {
+            "type": "number",
+            "description": "评分",
+            "example": 4.5
+          },
+          "ratingCount": {
+            "type": "number",
+            "description": "评分数量",
+            "example": 20
+          },
+          "status": {
+            "type": "string",
+            "description": "扩展状态",
+            "enum": [
+              "active",
+              "inactive",
+              "draft",
+              "archived"
+            ],
+            "example": "active"
+          },
+          "featured": {
+            "type": "boolean",
+            "description": "是否精选",
+            "example": false
+          },
+          "official": {
+            "type": "boolean",
+            "description": "是否官方",
+            "example": false
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "是否已验证",
+            "example": false
+          },
+          "publishedAt": {
+            "type": "string",
+            "description": "发布时间",
+            "example": "2023-01-01T00:00:00Z"
+          }
+        }
       }
     }
   }
