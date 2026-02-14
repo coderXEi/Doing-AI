@@ -7,6 +7,7 @@ import { ChatModule } from './chat/chat.module';
 import { WorkFlowModule } from './workflow/workflow.module';
 import { ExtensionModule } from './extension/extension.module';
 import { RunnerModule } from './runner/runner.module';
+import { MarketplaceModule } from './marketplace/marketplace.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { RunnerModule } from './runner/runner.module';
     WorkFlowModule,
     ExtensionModule,
     RunnerModule,
+    MarketplaceModule,
   ],
   exports: [
     ProviderModule,
@@ -28,6 +30,7 @@ import { RunnerModule } from './runner/runner.module';
     WorkFlowModule,
     ExtensionModule,
     RunnerModule,
+    MarketplaceModule,
   ],
 })
 export class AiModule {}

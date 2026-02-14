@@ -5,7 +5,7 @@
       "wiki": "Wiki",
       "chat": "Chat",
       "knowledge": "Knowledge",
-      "discover": "Discover",
+      "marketplace": "Marketplace",
       "settings": "Settings",
       "logout": "Logout"
     },
@@ -30,7 +30,7 @@
       "emptySubtitle": "Send the first message to create a session",
       "inputPlaceholder": "Type a message, press ⌘ ↵ to send...",
       "usage": "Usage {count}",
-      "assistantName": "Do",
+      "assistantName": "Do AI",
       "scrollToBottom": "Jump to latest",
       "sidebar": {
         "title": "Super Agent",
@@ -50,6 +50,121 @@
         "newSession": "New Chat",
         "emptyHint": "Send a message to create a session",
         "untitledSession": "New Session"
+      },
+      "documentActions": {
+        "delete": "Delete"
+      }
+    },
+    "marketplace": {
+      "title": "Marketplace",
+      "subtitle": "Extensions",
+      "searchPlaceholder": "Search extensions...",
+      "newExtension": "New Extension",
+      "tabs": {
+        "allExtensions": "All Extensions",
+        "featured": "Featured",
+        "official": "Official",
+        "installed": "Installed",
+        "categories": "Categories"
+      },
+      "sections": {
+        "allExtensions": "All Extensions",
+        "featuredExtensions": "Featured Extensions",
+        "officialExtensions": "Official Extensions",
+        "installedExtensions": "Installed Extensions",
+        "browseCategories": "Browse Categories"
+      },
+      "summary": {
+        "extensions": "extensions",
+        "noExtensions": "No extensions yet",
+        "noExtensionsFound": "No extensions found"
+      },
+      "pagination": {
+        "previous": "Previous",
+        "next": "Next",
+        "pageInfo": "Page {current} of {total}"
+      },
+      "category": {
+        "select": "Select category",
+        "allCategories": "All Categories"
+      },
+      "extension": {
+        "download": "Download",
+        "install": "Add",
+        "uninstall": "Remove",
+        "viewDetails": "View Details",
+        "downloads": "downloads",
+        "version": "Version",
+        "author": "Author",
+        "category": "Category",
+        "tags": "Tags",
+        "license": "License",
+        "repository": "Repository",
+        "homepage": "Homepage",
+        "official": "Official",
+        "verified": "Verified",
+        "featured": "Featured"
+      },
+      "create": {
+        "title": "Create New Extension",
+        "name": "Extension Name",
+        "displayName": "Display Name",
+        "description": "Description",
+        "author": "Author",
+        "version": "Version",
+        "repositoryUrl": "Repository URL",
+        "homepageUrl": "Homepage URL",
+        "authorUrl": "Author URL",
+        "license": "License",
+        "category": "Category",
+        "tags": "Tags",
+        "featured": "Featured",
+        "official": "Official",
+        "verified": "Verified",
+        "cancel": "Cancel",
+        "submit": "Create Extension",
+        "aiConfiguration": "AI Configuration",
+        "systemPrompt": "System Prompt",
+        "skills": "Skills",
+        "model": "Model",
+        "provider": "Provider",
+        "systemRole": "System Role",
+        "openingMessage": "Opening Message",
+        "openingQuestions": "Opening Questions"
+      },
+      "detail": {
+        "title": "Extension Details",
+        "close": "Close",
+        "install": "Add",
+        "uninstall": "Remove",
+        "download": "Download",
+        "description": "Description",
+        "installation": "Add",
+        "changelog": "Changelog",
+        "reviews": "Reviews",
+        "noDescription": "No description available.",
+        "aiConfiguration": "AI Configuration",
+        "systemPrompt": "System Prompt",
+        "skills": "Skills",
+        "model": "Model",
+        "provider": "Provider",
+        "systemRole": "System Role",
+        "openingMessage": "Opening Message",
+        "openingQuestions": "Opening Questions"
+      },
+      "errors": {
+        "fetchFailed": "Failed to fetch extension list",
+        "fetchCategoriesFailed": "Failed to fetch categories",
+        "downloadFailed": "Failed to download extension {name}",
+        "installFailed": "Failed to add extension {name}",
+        "uninstallFailed": "Failed to remove extension {name}",
+        "createFailed": "Failed to create extension"
+      },
+      "success": {
+        "download": "Successfully downloaded extension {name}",
+        "install": "Successfully added extension {name}",
+        "uninstall": "Successfully removed extension {name}",
+        "create": "Successfully created extension"
       }
     },
     "wiki": {
@@ -65,21 +180,21 @@
       "confirmDeleteCancel": "Cancel",
       "toastMovedToTrash": "Document moved to trash",
       "toastRestored": "Document restored",
-    "toastPermanentDeleted": "Document permanently deleted",
-    "toastPinned": "Document pinned",
-    "toastUnpinned": "Document unpinned",
-    "noPinnedDocuments": "No pinned documents",
-    "toastLogout": "Signed out!",
+      "toastPermanentDeleted": "Document permanently deleted",
+      "toastPinned": "Document pinned",
+      "toastUnpinned": "Document unpinned",
+      "noPinnedDocuments": "No pinned documents",
+      "toastLogout": "Signed out!",
       "profileWorkspace": "Workspace",
       "mainMenu": {
         "search": "Search"
       },
-    "sections": {
-      "main": "MAIN",
-      "pinned": "PINNED",
-      "favorites": "FAVS",
-      "documents": "DOCUMENTS"
-    },
+      "sections": {
+        "main": "MAIN",
+        "pinned": "PINNED",
+        "favorites": "FAVS",
+        "documents": "DOCUMENTS"
+      },
       "favorites": {
         "loomMobileApp": "Loom Mobile App",
         "mondayRedesign": "Monday Redesign",
@@ -93,9 +208,11 @@
         "copy": "Copy",
         "move": "Move",
         "export": "Export",
-      "pin": "Pin document",
-      "unpin": "Unpin document",
-      "delete": "Delete"
+        "exportMarkdown": "Export Markdown",
+        "exportPDF": "Export PDF",
+        "pin": "Pin document",
+        "unpin": "Unpin document",
+        "delete": "Delete"
       },
       "shareButton": "Share",
       "welcome": "🎉 Welcome!",

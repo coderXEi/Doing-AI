@@ -3,8 +3,8 @@ import { LeftAside } from './_layout/left-aside';
 import { Aside } from './_layout/right-aside';
 import { useEffect } from 'react';
 import { Splitter } from 'antd';
-import { useChatStore } from '@/stores/chat';
 import { useLayoutSize, SizeContext } from '@/hooks/use-layout-size';
+import { useWikiStore } from '@/stores/wiki';
 
 const { Panel } = Splitter;
 
@@ -14,11 +14,16 @@ const defaultSizes = {
 };
 
 export default function WikiLayout({ children }: { children: React.ReactNode }) {
+  const { initStore } = useWikiStore();
   const { sizes, sizing, onChangeSizing, sizeState, collapsed, onResize, toggleCollapsed } =
     useLayoutSize({
       defaultLeft: defaultSizes.left,
       defaultRight: defaultSizes.right,
     });
+
+  useEffect(() => {
+    initStore();
+  }, [initStore]);
 
   return (
     <SizeContext.Provider

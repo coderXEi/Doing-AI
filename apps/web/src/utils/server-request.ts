@@ -4,8 +4,11 @@ import { cookies, headers } from 'next/headers';
 
 export async function getToken() {
   const cookieStore = await cookies();
-  const token = cookieStore.get('token')?.value ?? cookieStore.get('Authorization')?.value;
-  return token;
+  const sessionCookie = cookieStore.getAll().find((cookie) => cookie.name.endsWith('session_data'));
+  if (sessionCookie?.value) {
+    return sessionCookie.value;
+  }
+  return cookieStore.get('token')?.value ?? cookieStore.get('Authorization')?.value;
 }
 
 export async function serverRequest() {

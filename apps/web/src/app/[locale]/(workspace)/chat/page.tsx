@@ -11,7 +11,7 @@ import {
   PanelRight,
   PanelRightClose,
 } from 'lucide-react';
-import Image from 'next/image';
+import Robot from '@/components/robot';
 import { useQuery } from '@tanstack/react-query';
 import { useChatStore } from '@/stores/chat';
 import { createSession } from '@/services/session';
@@ -61,7 +61,7 @@ const App: React.FC = () => {
     },
   });
 
-  const { runChat, loading, streamText } = useRunnerChat({
+  const { runChat, cancel, loading, streamText } = useRunnerChat({
     onStream: (data: any) => {
       // console.log('onStream', data);
       if (!data?.token) return;
@@ -142,13 +142,7 @@ const App: React.FC = () => {
       <header className="h-16 flex items-center justify-between px-3 border-b border-gray-50/50 dark:border-border/50 backdrop-blur-md bg-white/80 dark:bg-background/80 sticky top-0 z-10">
         <div className="flex items-center gap-4 min-w-0">
           <div className="w-11 h-11 flex items-center justify-center text-2xl shadow-2xl">
-            <Image
-              src={'/images/chat.png'}
-              className="shrink-0 rounded-full"
-              width={35}
-              height={35}
-              alt="Avatar"
-            />
+            <Robot status="default" size={55} />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -211,6 +205,7 @@ const App: React.FC = () => {
         value={inputText}
         onChange={setInputText}
         onSend={sendMessage}
+        onAbort={cancel}
         isSending={loading}
         disabled={loading}
       />

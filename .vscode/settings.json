@@ -10,5 +10,12 @@
   "[typescriptreact]": {
     "editor.defaultFormatter": "vscode.typescript-language-features"
   },
- "css.validate": true,
+  "css.validate": true,
+  "i18n-ally.enabledFrameworks": [
+    "next-intl"
+  ],
+  "i18n-ally.keystyle": "nested",
+  "i18n-ally.localesPaths": [
+    "apps/web/src/i18n/locales"
+  ]
 }

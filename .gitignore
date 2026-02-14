@@ -69,3 +69,6 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 .devcontainer
 !.devcontainer/docker-compose.yml
 !.devcontainer/devcontainer.json
+
+# Different AI skills
+.agent

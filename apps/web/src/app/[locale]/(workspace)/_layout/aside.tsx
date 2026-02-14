@@ -13,10 +13,10 @@ import {
   LayoutDashboard,
   Settings,
   Book,
-  Store,
   FolderPen,
   MessageSquare,
   LogOut,
+  Store,
 } from 'lucide-react';
 import { logout } from '@/services/user';
 import { ModeToggle } from '@/components/mode-toggle';
@@ -162,8 +162,8 @@ export const Aside = () => {
         icon: <FolderPen className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
       },
       {
-        label: t('discover'),
-        key: '/discover',
+        label: t('marketplace'),
+        key: '/marketplace',
         icon: <Store className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
       },
     ],

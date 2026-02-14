@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { useUser } from '@/provider/workspace';
+import Robot from '@/components/robot';
 import '@ant-design/x-markdown/themes/light.css';
 import '@ant-design/x-markdown/themes/dark.css';
 
@@ -79,21 +80,14 @@ const AssistantBubble: React.FC<{
 
   return (
     <div className="flex flex-col gap-4 w-full">
-      <div className="flex items-center gap-4">
+      <div className="flex items-center">
         {avatar || (
           <div className="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-2xl">
-            <Image
-              src={'/images/chat.png'}
-              className="shrink-0 rounded-full"
-              width={35}
-              height={35}
-              alt="Avatar"
-            />
+            <Robot status={isStreaming ? 'running' : 'default'} size={55} />
           </div>
         )}
         <span className="text-[13px] font-bold text-gray-400 dark:text-gray-500 tracking-wide">
-          {t('assistantName')}{' '}
-          {isStreaming && <span className="text-blue-500 animate-pulse">●</span>}
+          {t('assistantName')}
         </span>
       </div>
       <div

@@ -41,10 +41,6 @@ interface ChatState {
   // UI State
   chatAsideCollapsed: boolean;
   sessionAsideCollapsed: boolean;
-
-  // Actions - UI
-  toggleChatAsideCollapsed: (collapsed?: boolean) => void;
-  toggleSessionAsideCollapsed: (collapsed?: boolean) => void;
 }
 
 export const useChatStore = create<ChatState>((set, get) => ({
@@ -201,13 +197,5 @@ export const useChatStore = create<ChatState>((set, get) => ({
 
     // 4. 同步 URL
     syncParamToUrl(params);
-  },
-
-  toggleChatAsideCollapsed: (collapsed?: boolean) => {
-    set((state) => ({ chatAsideCollapsed: collapsed ?? !state.chatAsideCollapsed }));
-  },
-
-  toggleSessionAsideCollapsed: (collapsed?: boolean) => {
-    set((state) => ({ sessionAsideCollapsed: collapsed ?? !state.sessionAsideCollapsed }));
   },
 }));

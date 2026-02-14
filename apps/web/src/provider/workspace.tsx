@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { createContext, useContext } from 'react';
 import AntdProvider from '@/provider/antd';
+import { jwtClient } from 'better-auth/client/plugins';
 
 import { createAuthClient } from 'better-auth/client';
 
@@ -11,6 +12,7 @@ const BASE_URL =
 
 export const authClient = createAuthClient({
   baseURL: `${BASE_URL}${process.env.NEXT_PUBLIC_API_URL_PREFIX}/auth`,
+  plugins: [jwtClient()],
 });
 
 export const { signIn, signOut, signUp, useSession } = authClient;
@@ -26,8 +28,6 @@ interface User {
 const UserContext = createContext<User | null>(null);
 
 export function WorkspaceProvider({ user, children }: { user: User; children: ReactNode }) {
-  console.log('🚀 ~ log  ~:user', user);
-
   return (
     <UserContext.Provider value={user}>
       <AntdProvider>{children}</AntdProvider>
