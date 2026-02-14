@@ -236,11 +236,15 @@ export class DocumentAccessController {
     }
 
     if (body.shareScope) {
-      await this.shareSettingsService.updateShareScope(documentId, body.shareScope as ShareScope);
+      await this.shareSettingsService.updateShareScope(
+        documentId,
+        body.shareScope as ShareScope,
+        userId,
+      );
     }
 
     if (body.isPublic !== undefined) {
-      await this.shareSettingsService.togglePublicShare(documentId, body.isPublic);
+      await this.shareSettingsService.togglePublicShare(documentId, body.isPublic, userId);
       if (!body.isPublic) {
         await this.accessTokenService.revokeAllTokens(documentId);
       }
@@ -278,8 +282,7 @@ export class DocumentAccessController {
       throw new ForbiddenException('无权限设置分享密码');
     }
 
-    await this.shareSettingsService.getOrCreate(documentId, userId);
-    await this.shareSettingsService.setPassword(documentId, body.password, body.hint);
+    await this.shareSettingsService.setPassword(documentId, body.password, body.hint, userId);
 
     return { success: true, message: '密码设置成功' };
   }
@@ -302,7 +305,7 @@ export class DocumentAccessController {
       throw new ForbiddenException('无权限移除分享密码');
     }
 
-    await this.shareSettingsService.removePassword(documentId);
+    await this.shareSettingsService.removePassword(documentId, userId);
     await this.accessTokenService.revokeAllTokens(documentId);
 
     return { success: true, message: '密码已清除' };

@@ -13,7 +13,7 @@ export interface DocumentEntity {
   /** 文档标题 */
   title: string;
   /** 文档内容 */
-  content: any;
+  content: unknown;
   /** 文档图标 */
   icon?: string;
   /** 文档封面 */

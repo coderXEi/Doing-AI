@@ -1,7 +1,7 @@
 /**
  * 模块说明：文档访问 Token 服务 */
 
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import * as crypto from 'node:crypto';
 import { RedisService } from 'src/module/common/redis/redis.service';
 import {
@@ -16,6 +16,8 @@ import {
  */
 @Injectable()
 export class AccessTokenService {
+  private readonly logger = new Logger(AccessTokenService.name);
+
   constructor(private readonly redisService: RedisService) {}
 
   /**生成访问 Token
@@ -53,8 +55,16 @@ export class AccessTokenService {
       expiresAt: new Date(expiresAt).toISOString(),
     };
 
-    await this.redisService.set(key, data, DEFAULT_TOKEN_CONFIG.ttl * 1000);
-    return token;
+    try {
+      await this.redisService.set(key, data, DEFAULT_TOKEN_CONFIG.ttl * 1000);
+      return token;
+    } catch (error) {
+      this.logger.error(
+        `Failed to store access token for document ${params.documentId}`,
+        (error as Error)?.stack,
+      );
+      throw error;
+    }
   }
 
   /**
@@ -73,7 +83,16 @@ export class AccessTokenService {
 
     const tokenHash = this.hashToken(token);
     const key = this.buildTokenKey(documentId, tokenHash);
-    const data = (await this.redisService.get(key)) as StoredTokenData | null;
+    let data: StoredTokenData | null = null;
+    try {
+      data = (await this.redisService.get(key)) as StoredTokenData | null;
+    } catch (error) {
+      this.logger.error(
+        `Failed to fetch access token for document ${documentId}`,
+        (error as Error)?.stack,
+      );
+      return { valid: false, reason: 'invalid' };
+    }
 
     if (!data) {
       return { valid: false, reason: 'not_found' };
@@ -81,7 +100,14 @@ export class AccessTokenService {
 
     const expiresAt = data.expiresAt ? new Date(data.expiresAt).getTime() : 0;
     if (expiresAt && Date.now() > expiresAt) {
-      await this.redisService.del(key);
+      try {
+        await this.redisService.del(key);
+      } catch (error) {
+        this.logger.error(
+          `Failed to delete expired access token for document ${documentId}`,
+          (error as Error)?.stack,
+        );
+      }
       return { valid: false, reason: 'expired' };
     }
 
@@ -108,7 +134,14 @@ export class AccessTokenService {
     if (!token) return;
     const tokenHash = this.hashToken(token);
     const key = this.buildTokenKey(documentId, tokenHash);
-    await this.redisService.del(key);
+    try {
+      await this.redisService.del(key);
+    } catch (error) {
+      this.logger.error(
+        `Failed to revoke access token for document ${documentId}`,
+        (error as Error)?.stack,
+      );
+    }
   }
 
   /**
@@ -120,13 +153,20 @@ export class AccessTokenService {
     const pattern = `doc_access:${documentId}:*`;
     let cursor = '0';
 
-    do {
-      const [nextCursor, keys] = await client.scan(cursor, 'MATCH', pattern, 'COUNT', 200);
-      if (keys && keys.length > 0) {
-        await client.del(...keys);
-      }
-      cursor = nextCursor;
-    } while (cursor !== '0');
+    try {
+      do {
+        const [nextCursor, keys] = await client.scan(cursor, 'MATCH', pattern, 'COUNT', 200);
+        if (keys && keys.length > 0) {
+          await client.del(...keys);
+        }
+        cursor = nextCursor;
+      } while (cursor !== '0');
+    } catch (error) {
+      this.logger.error(
+        `Failed to revoke all access tokens for document ${documentId}`,
+        (error as Error)?.stack,
+      );
+    }
   }
 
   /**
@@ -139,8 +179,17 @@ export class AccessTokenService {
     ip: string,
   ): Promise<{ allowed: boolean; remainingAttempts: number }> {
     const key = this.buildAttemptsKey(documentId, ip);
-    const currentRaw = await this.redisService.getClient().get(key);
-    const current = currentRaw ? Number.parseInt(currentRaw, 10) : 0;
+    let current = 0;
+    try {
+      const currentRaw = await this.redisService.getClient().get(key);
+      current = currentRaw ? Number.parseInt(currentRaw, 10) : 0;
+    } catch (error) {
+      this.logger.error(
+        `Failed to read rate limit counter for document ${documentId}`,
+        (error as Error)?.stack,
+      );
+      return { allowed: true, remainingAttempts: DEFAULT_TOKEN_CONFIG.maxAttempts };
+    }
     const max = DEFAULT_TOKEN_CONFIG.maxAttempts;
 
     if (Number.isNaN(current) || current < max) {
@@ -160,11 +209,19 @@ export class AccessTokenService {
    */
   async incrementAttempts(documentId: string, ip: string): Promise<number> {
     const key = this.buildAttemptsKey(documentId, ip);
-    const count = await this.redisService.getClient().incr(key);
-    if (count === 1) {
-      await this.redisService.getClient().expire(key, DEFAULT_TOKEN_CONFIG.attemptsTtl);
+    try {
+      const count = await this.redisService.getClient().incr(key);
+      if (count === 1) {
+        await this.redisService.getClient().expire(key, DEFAULT_TOKEN_CONFIG.attemptsTtl);
+      }
+      return count;
+    } catch (error) {
+      this.logger.error(
+        `Failed to increment rate limit counter for document ${documentId}`,
+        (error as Error)?.stack,
+      );
+      return 0;
     }
-    return count;
   }
 
   /**
@@ -174,7 +231,14 @@ export class AccessTokenService {
    */
   async resetAttempts(documentId: string, ip: string): Promise<void> {
     const key = this.buildAttemptsKey(documentId, ip);
-    await this.redisService.del(key);
+    try {
+      await this.redisService.del(key);
+    } catch (error) {
+      this.logger.error(
+        `Failed to reset rate limit counter for document ${documentId}`,
+        (error as Error)?.stack,
+      );
+    }
   }
 
   /**

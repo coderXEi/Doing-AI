@@ -114,14 +114,20 @@ export const DocumentContent = ({ documentId }: DocumentContentProps) => {
               <DropdownMenuContent align="start">
                 <DropdownMenuItem
                   className="cursor-pointer"
-                  onClick={() => exportMarkdown(editor, page?.title)}
+                  onClick={() => {
+                    if (!editor || !page?.title) return;
+                    exportMarkdown(editor, page.title);
+                  }}
                 >
                   <FileText className="mr-2 h-4 w-4" />
                   <span>Export Markdown</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   className="cursor-pointer"
-                  onClick={() => exportPdf(editor, page?.title)}
+                  onClick={() => {
+                    if (!editor || !page?.title) return;
+                    exportPdf(editor, page.title);
+                  }}
                 >
                   <Download className="mr-2 h-4 w-4" />
                   <span>Export PDF</span>
