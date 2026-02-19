@@ -116,16 +116,33 @@ export class AccessVerifyEngine {
       createdBy: string | null;
     } | null,
   ): ShareSettingsEntity {
+    if (!settings) {
+      // 明确表示分享设置不存在
+      return {
+        exists: false,
+        id: doc.id,
+        documentId: doc.id,
+        isPublic: false,
+        shareScope: ShareScope.SPACE_ALL,
+        passwordHash: null,
+        passwordHint: null,
+        createdAt: null,
+        updatedAt: null,
+        createdBy: null,
+      };
+    }
+    // 分享设置存在，返回实际值
     return {
-      id: settings?.documentId ?? doc.id,
-      documentId: settings?.documentId ?? doc.id,
-      isPublic: settings?.isPublic ?? false,
-      shareScope: settings?.shareScope ?? ShareScope.SPACE_ALL,
-      passwordHash: settings?.passwordHash ?? null,
-      passwordHint: settings?.passwordHint ?? null,
-      createdAt: settings?.createdAt ?? new Date(0),
-      updatedAt: settings?.updatedAt ?? new Date(0),
-      createdBy: settings?.createdBy ?? doc.userId,
+      exists: true,
+      id: settings.documentId,
+      documentId: settings.documentId,
+      isPublic: settings.isPublic,
+      shareScope: settings.shareScope,
+      passwordHash: settings.passwordHash,
+      passwordHint: settings.passwordHint,
+      createdAt: settings.createdAt,
+      updatedAt: settings.updatedAt,
+      createdBy: settings.createdBy,
     };
   }
 

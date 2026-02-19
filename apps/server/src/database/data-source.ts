@@ -17,7 +17,7 @@ export const databaseConfig: DataSourceOptions = {
   timezone: '+08:00',
   entities: [join(__dirname, '../**/*.entity{.ts,.js}')],
   // migrations: [join(__dirname, './migrations/**/*{.ts,.js}')],
-  synchronize: false, // 显式设置为 false
+  synchronize: process.env.NODE_ENV === 'development', // 开发环境开启自动同步，生产环境关闭
   dropSchema: false,
   ...dbConfig,
 };

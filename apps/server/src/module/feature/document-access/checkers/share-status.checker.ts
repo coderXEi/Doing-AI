@@ -33,7 +33,8 @@ export class ShareStatusChecker implements AccessChecker {
     document: DocumentEntity,
     settings: ShareSettingsEntity,
   ): Promise<AccessVerifyInternalResponse | null> {
-    if (!settings.isPublic) {
+    // 分享设置不存在或未开启公开分享，都视为分享已关闭
+    if (!settings.exists || !settings.isPublic) {
       return {
         accessible: false,
         code: AccessCode.SHARE_DISABLED,

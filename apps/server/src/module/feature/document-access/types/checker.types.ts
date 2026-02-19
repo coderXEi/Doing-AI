@@ -39,6 +39,8 @@ export interface DocumentEntity {
  * 数据库查询出的分享设置实体
  */
 export interface ShareSettingsEntity {
+  /** 分享设置是否存在 */
+  exists: boolean;
   /** 记录 ID */
   id: string;
   /** 文档 ID */
@@ -52,11 +54,11 @@ export interface ShareSettingsEntity {
   /** 密码提示 */
   passwordHint: string | null;
   /** 创建时间 */
-  createdAt: Date;
+  createdAt: Date | null;
   /** 更新时间 */
-  updatedAt: Date;
+  updatedAt: Date | null;
   /** 创建者 ID */
-  createdBy: string;
+  createdBy: string | null;
 }
 
 /**
