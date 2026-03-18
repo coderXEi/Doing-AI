@@ -1,12 +1,13 @@
 import createMDX from '@next/mdx';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import path from 'node:path';
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   turbopack: {
-    root: '../../',
+    root: path.join(__dirname, '../..'),
   },
   async rewrites() {
     const apiHost = process.env.NEXT_PUBLIC_PROXY_API_URL;
