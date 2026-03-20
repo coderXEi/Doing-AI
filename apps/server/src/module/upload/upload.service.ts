@@ -259,7 +259,7 @@ export class UploadService {
 
     // Full file service path
     const fileName = path.join(this.config.get('app.file.serveRoot'), relativeFilePath);
-    const url = path.join(this.config.get('app.file.domain'), fileName);
+    const url = `${this.config.get('app.file.domain')}${fileName}`;
     return {
       fileName,
       newFileName,

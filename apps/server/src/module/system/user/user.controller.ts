@@ -76,7 +76,7 @@ export class UserController {
   @UseInterceptors(FileInterceptor('avatarfile'))
   async avatar(@UploadedFile() avatarfile: Express.Multer.File, @User() user: UserDto) {
     const res = await this.uploadService.singleFileUpload(avatarfile);
-    return ResultData.ok({ imgUrl: res.fileName });
+    return ResultData.ok({ imgUrl: res.url });
   }
 
   @ApiOperation({
