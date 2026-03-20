@@ -944,7 +944,7 @@ export class UserService {
     if (updatePwdDto.oldPassword === updatePwdDto.newPassword) {
       return ResultData.fail(500, '新密码不能与旧密码相同');
     }
-    if (bcrypt.compareSync(user.user.password, updatePwdDto.oldPassword)) {
+    if (!bcrypt.compareSync(updatePwdDto.oldPassword, user.user.password)) {
       return ResultData.fail(500, '修改密码失败，旧密码错误');
     }
 

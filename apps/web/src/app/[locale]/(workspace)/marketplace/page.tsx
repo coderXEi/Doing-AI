@@ -1,15 +1,14 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { Package, Star, Shield, CheckCircle, LayoutGrid, Search, Plus } from 'lucide-react';
+import { Package, Star, Shield, CheckCircle, LayoutGrid, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
 import { Select, Button } from 'antd';
-import { ExtensionMarketplaceService, ExtensionTypeMap } from '@/services/marketplace';
+import { ExtensionMarketplaceService } from '@/services/marketplace';
 import type { ExtensionMarketplace, ExtensionQueryParams } from '@/services/marketplace';
 import ExtensionCard from './_components/extension-card';
 import ExtensionDetailModal from './_components/extension-detail-modal';
-import CreateExtensionModal from './_components/create-extension-modal';
 
 // --- Main Component ---
 const ExtensionMarketplacePage: React.FC = () => {
@@ -19,7 +18,6 @@ const ExtensionMarketplacePage: React.FC = () => {
   const [extensions, setExtensions] = useState<ExtensionMarketplace[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
-  const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [showDetailDialog, setShowDetailDialog] = useState(false);
   const [selectedExtension, setSelectedExtension] = useState<ExtensionMarketplace | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
@@ -224,70 +222,6 @@ const ExtensionMarketplacePage: React.FC = () => {
     setShowDetailDialog(true);
   };
 
-  // 处理创建扩展
-  const handleCreateExtension = async (data: Partial<ExtensionMarketplace>) => {
-    try {
-      const normalizedSkills = Array.isArray(data.skills)
-        ? data.skills.filter(Boolean)
-        : (data.skill || '')
-            .split(/[,\n，]/)
-            .map((item) => item.trim())
-            .filter(Boolean);
-      const mergedConfig = data.config ?? data.extensionConfig;
-
-      // 确保必需字段存在
-      const createData = {
-        name: data.name || '',
-        displayName: data.displayName || undefined,
-        description: data.description || undefined,
-        category: data.category || undefined,
-        type: ExtensionTypeMap.extension,
-        author: data.author || '',
-        version: data.version || '1.0.0',
-        repositoryUrl: data.repositoryUrl || '',
-        homepageUrl: data.homepageUrl || '',
-        authorUrl: data.authorUrl || '',
-        license: data.license || '',
-        tags: data.tags || [],
-        featured: data.featured || false,
-        official: data.official || false,
-        verified: data.verified || false,
-        // AI 相关字段
-        systemPrompt: data.systemPrompt || undefined,
-        skill: normalizedSkills.join(', ') || data.skill || undefined,
-        skills: normalizedSkills.length > 0 ? normalizedSkills : undefined,
-        model: data.model || undefined,
-        provider: data.provider || undefined,
-        systemRole: data.systemRole || undefined,
-        openingMessage: data.openingMessage || undefined,
-        openingQuestions: data.openingQuestions || undefined,
-        source: data.source || undefined,
-        config: mergedConfig || undefined,
-        pluginConfig: mergedConfig || undefined,
-        extensionConfig: mergedConfig || undefined,
-        fewShots: data.fewShots || undefined,
-        params: data.params || undefined,
-      };
-
-      const response = await ExtensionMarketplaceService.createExtension(createData);
-
-      // 验证响应是否成功
-      if (response.code === 200 && response.data) {
-        toast.success(t('success.create'));
-
-        // 刷新扩展列表
-        const listMode = activeTab === 'installed' ? 'installed' : 'marketplace';
-        fetchExtensions(latestQueryRef.current, listMode);
-      } else {
-        throw new Error(response.msg || '创建扩展失败');
-      }
-    } catch (error) {
-      console.error('Failed to create extension:', error);
-      toast.error(t('errors.createFailed'));
-      throw error;
-    }
-  };
-
   const visibleExtensions = extensions;
   const sectionTitle = sectionTitleMap[activeTab] || t('sections.allExtensions');
   const summaryText = useMemo(() => {
@@ -327,14 +261,6 @@ const ExtensionMarketplacePage: React.FC = () => {
             </button>
           </div>
         </div>
-
-        <button
-          className="flex items-center gap-2 px-4 py-2 bg-foreground text-background rounded-xl text-sm font-bold hover:bg-foreground/90 transition-all active:scale-95 shadow-lg"
-          onClick={() => setShowCreateDialog(true)}
-        >
-          <Plus className="w-4 h-4" />
-          {t('newExtension')}
-        </button>
       </header>
 
       <div className="px-8 border-b flex items-center gap-8 h-14 overflow-x-auto scrollbar-hide">
@@ -445,13 +371,6 @@ const ExtensionMarketplacePage: React.FC = () => {
         visible={showDetailDialog}
         onClose={() => setShowDetailDialog(false)}
         onInstall={handleInstall}
-      />
-
-      {/* Create Extension Modal */}
-      <CreateExtensionModal
-        visible={showCreateDialog}
-        onClose={() => setShowCreateDialog(false)}
-        onCreate={handleCreateExtension}
       />
     </div>
   );

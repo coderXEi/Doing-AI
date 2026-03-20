@@ -7,6 +7,7 @@
       "knowledge": "Knowledge",
       "marketplace": "Marketplace",
       "settings": "Settings",
+      "profile": "Profile",
       "logout": "Logout"
     },
     "dashboard": {
@@ -309,6 +310,60 @@
         "shareClosedDesc": "This document is only accessible to collaborators",
         "shareClosedNote": "Previously generated share links are now invalid",
         "reopenShare": "Re-enable Public Sharing"
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Manage your account and preferences",
+      "notifications": "Notifications",
+      "appearance": "Appearance",
+      "profile": {
+        "title": "Profile",
+        "description": "Update your profile information and avatar",
+        "basicInfo": "Basic Information",
+        "nickName": "Nickname",
+        "nickNameRequired": "Please enter your nickname",
+        "nickNamePlaceholder": "Enter nickname",
+        "userName": "Username",
+        "userNameRequired": "Please enter your username",
+        "userNamePlaceholder": "Username cannot be changed",
+        "email": "Email",
+        "emailRequired": "Please enter your email",
+        "emailInvalid": "Please enter a valid email address",
+        "emailPlaceholder": "Enter email",
+        "phone": "Phone Number",
+        "phonePlaceholder": "Enter phone number",
+        "phoneInvalid": "Please enter a valid phone number",
+        "avatar": "Avatar",
+        "uploadAvatar": "Upload Avatar",
+        "clickAvatarToChange": "Click avatar to change",
+        "avatarFormat": "Support JPG, PNG format, file size less than 2MB",
+        "save": "Save Changes",
+        "updateSuccess": "Profile updated successfully",
+        "updateError": "Update failed, please try again",
+        "avatarUpdateSuccess": "Avatar updated successfully",
+        "avatarUpdateError": "Failed to update avatar",
+        "changeAvatar": "Change Avatar"
+      },
+      "account": {
+        "title": "Account Security",
+        "description": "Manage your password and account security settings",
+        "changePassword": "Change Password",
+        "oldPassword": "Current Password",
+        "oldPasswordRequired": "Please enter your current password",
+        "oldPasswordPlaceholder": "Enter current password",
+        "newPassword": "New Password",
+        "newPasswordRequired": "Please enter your new password",
+        "newPasswordPlaceholder": "Enter new password",
+        "confirmPassword": "Confirm Password",
+        "confirmPasswordRequired": "Please confirm your new password",
+        "confirmPasswordPlaceholder": "Enter new password again",
+        "passwordMismatch": "The new passwords do not match",
+        "passwordMinLength": "Password must be at least 6 characters",
+        "passwordSameAsOld": "New password cannot be the same as current password",
+        "passwordUpdateSuccess": "Password updated successfully",
+        "passwordUpdateError": "Failed to update password",
+        "submit": "Update Password"
       }
     }
   }

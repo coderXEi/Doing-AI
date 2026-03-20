@@ -22,7 +22,6 @@ export function getToken() {
   if (sessionKey) return cookies[sessionKey];
 }
 
-// Centralised axios configuration ensures every request uses the same base URL and timeout.
 const config: CreateAxiosDefaults = {
   baseURL: process.env.NEXT_PUBLIC_API_URL_PREFIX,
   timeout: 5000,
@@ -30,7 +29,6 @@ const config: CreateAxiosDefaults = {
 
 export const request = axios.create(config);
 
-// Attach the bearer token to every request when present so protected endpoints stay accessible.
 request.interceptors.request.use((config) => {
   const token = getToken();
   if (token) {
@@ -46,20 +44,23 @@ request.interceptors.response.use(
       return response;
     }
 
-    if (response.data.code === 200) {
-      return response.data;
+    const { data } = response;
+
+    if (data.code === 200) {
+      return data;
     }
-    if (response.data.code === 403) {
+
+    if (data.code === 403) {
       window.location.href = '/signin';
-      return Promise.reject(response.data);
     }
+
+    return Promise.reject(data);
   },
   (error) => {
     console.log('🚀 ~ log error ~:', error);
 
-    // Force re-authentication when the token expires to maintain a clean session state.
     if (error.response?.status === 401) {
-      window.location.href = '/signin'; // Redirect to sign-in page
+      window.location.href = '/signin';
     }
     return Promise.reject(error);
   },

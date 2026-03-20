@@ -45,6 +45,7 @@ const SignIn = () => {
   const clearAuth = async () => {
     await authClient.signOut();
     localStorage.removeItem('token');
+    document.cookie = 'token=; path=/; max-age=0; SameSite=Lax';
   };
 
   const onSignIn = async (values: any) => {
@@ -64,6 +65,8 @@ const SignIn = () => {
         position: 'top-center',
       });
       localStorage.setItem('token', res.data.token);
+      document.cookie = `token=${res.data.token}; path=/; max-age=604800; SameSite=Lax`;
+
       setSigninLoading(false);
       const redirectUrl = searchParams?.get('redirect') || '/wiki';
       router.push(redirectUrl);

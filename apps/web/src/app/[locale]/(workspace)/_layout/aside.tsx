@@ -191,7 +191,7 @@ export const Aside = () => {
       setSelectedKeys(prefixMatch ? [prefixMatch.key] : []);
     }
 
-    setSettingSelectedKeys(pathname === '/setting' ? ['/setting'] : []);
+    setSettingSelectedKeys(pathname.startsWith('/settings') ? ['/settings/profile'] : []);
   }, [t, pathname]);
 
   const onSignOut = async () => {
@@ -202,6 +202,7 @@ export const Aside = () => {
       // Ignore logout errors and clear local session regardless.
     } finally {
       localStorage.removeItem('token');
+      document.cookie = 'token=; path=/; max-age=0; SameSite=Lax';
       router.push(`/signin?redirect=${window.location.pathname}`);
     }
   };
@@ -267,7 +268,7 @@ export const Aside = () => {
           items={[
             {
               label: t('settings'),
-              key: '/setting',
+              key: '/settings/profile',
               icon: <Settings className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
             },
           ]}
