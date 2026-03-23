@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Spin, Segmented, Divider } from 'antd';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 
 import { AvatarList } from '../_components/avatar-list';
 import { Editor } from '../_components/editor';
@@ -23,13 +24,17 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useUser } from '@/provider/workspace';
 import { useExportDocument } from '../_hooks/use-export';
+import data from '@emoji-mart/data';
+import Picker from '@emoji-mart/react';
 
 const Page = () => {
   const t = useTranslations('workspace.wiki');
   const params: any = useParams();
   const user = useUser();
+  const [openEmojiPicker, setOpenEmojiPicker] = useState(false);
 
   const documentId = params?.documentId;
   const {
@@ -40,6 +45,7 @@ const Page = () => {
     setEditor,
     saveStatusText,
     handleTitleInput,
+    handleIconChange,
     provider,
     doc,
     isProviderConnected,
@@ -54,9 +60,12 @@ const Page = () => {
       spinning={loading}
       indicator={<LoadingOutlined spin />}
       size="large"
-      className="min-h-screen flex items-center justify-center"
+      classNames={{
+        root: 'min-h-screen flex items-center justify-center',
+        container: 'w-full',
+      }}
     >
-      <header className="sticky top-0 z-40 bg-white dark:bg-neutral-900 flex flex-row justify-between items-center h-14 px-3 border-b border-neutral-200 dark:border-neutral-700">
+      <header className="sticky w-full top-0 z-40 bg-white dark:bg-neutral-900 flex flex-row justify-between items-center h-14 px-3 border-b border-neutral-200 dark:border-neutral-700">
         <div className="flex flex-row items-center gap-4 flex-1 min-w-0">
           <div className="flex flex-row items-center gap-2 flex-1 min-w-0">
             <Segmented
@@ -161,7 +170,28 @@ const Page = () => {
                 padding: '48px 54px 16px',
               }}
             >
-              {page?.icon && <span className="text-4xl">{page.icon}</span>}
+              {page?.icon && (
+                <Popover open={openEmojiPicker} onOpenChange={setOpenEmojiPicker}>
+                  <PopoverTrigger asChild>
+                    <span
+                      className="text-4xl cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded px-1"
+                      onClick={() => setOpenEmojiPicker(true)}
+                    >
+                      {page.icon}
+                    </span>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0">
+                    <Picker
+                      data={data}
+                      locale="zh"
+                      onEmojiSelect={(emoji: any) => {
+                        handleIconChange(emoji.native);
+                        setOpenEmojiPicker(false);
+                      }}
+                    />
+                  </PopoverContent>
+                </Popover>
+              )}
               <div
                 contentEditable
                 onKeyDown={(e) => {
