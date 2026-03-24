@@ -10,8 +10,9 @@ import {
   FileText,
   Download,
 } from 'lucide-react';
-import { Spin, Segmented, Divider } from 'antd';
-import { useTranslations } from 'next-intl';
+import { Spin, Segmented, Divider, Popover } from 'antd';
+import { useLocale, useTranslations } from 'next-intl';
+import { useTheme } from 'next-themes';
 import { useState } from 'react';
 
 import { AvatarList } from '../_components/avatar-list';
@@ -24,7 +25,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useUser } from '@/provider/workspace';
 import { useExportDocument } from '../_hooks/use-export';
 import data from '@emoji-mart/data';
@@ -32,6 +32,8 @@ import Picker from '@emoji-mart/react';
 
 const Page = () => {
   const t = useTranslations('workspace.wiki');
+  const locale = useLocale();
+  const { theme } = useTheme();
   const params: any = useParams();
   const user = useUser();
   const [openEmojiPicker, setOpenEmojiPicker] = useState(false);
@@ -171,25 +173,31 @@ const Page = () => {
               }}
             >
               {page?.icon && (
-                <Popover open={openEmojiPicker} onOpenChange={setOpenEmojiPicker}>
-                  <PopoverTrigger asChild>
-                    <span
-                      className="text-4xl cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded px-1"
-                      onClick={() => setOpenEmojiPicker(true)}
-                    >
-                      {page.icon}
-                    </span>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0">
+                <Popover
+                  open={openEmojiPicker}
+                  onOpenChange={setOpenEmojiPicker}
+                  trigger="click"
+                  styles={{
+                    container: {
+                      padding: 0,
+                    },
+                  }}
+                  content={
                     <Picker
                       data={data}
-                      locale="zh"
+                      locale={locale}
+                      theme={theme ?? 'light'}
+                      previewPosition="none"
                       onEmojiSelect={(emoji: any) => {
                         handleIconChange(emoji.native);
                         setOpenEmojiPicker(false);
                       }}
                     />
-                  </PopoverContent>
+                  }
+                >
+                  <span className="text-4xl cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded px-1">
+                    {page.icon}
+                  </span>
                 </Popover>
               )}
               <div
