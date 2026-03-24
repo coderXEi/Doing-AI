@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   Plus,
   ChevronDown,
@@ -11,21 +11,19 @@ import {
   PanelLeftClose,
 } from 'lucide-react';
 
-// --- Precise Stylized Icons for Action Cards ---
-const FileIconBase = ({ gradient, children }: { gradient: string; children: React.ReactNode }) => (
-  <div className="relative w-11 h-13 flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
-    {/* Shadow layer */}
-    <div className={`absolute -bottom-1 left-1 right-1 h-2 bg-black/5 blur-md rounded-full`} />
-    {/* Main Shape */}
-    <div
-      className={`w-full h-full ${gradient} rounded-lg relative overflow-hidden flex items-center justify-center`}
-    >
-      {/* Folded corner effect */}
-      <div className="absolute top-0 right-0 w-4 h-4 bg-white/30 rounded-bl-lg" />
-      {children}
+function FileIconBase({ gradient, children }: { gradient: string; children: React.ReactNode }) {
+  return (
+    <div className="relative w-11 h-13 flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
+      <div className={`absolute -bottom-1 left-1 right-1 h-2 bg-black/5 blur-md rounded-full`} />
+      <div
+        className={`w-full h-full ${gradient} rounded-lg relative overflow-hidden flex items-center justify-center`}
+      >
+        <div className="absolute top-0 right-0 w-4 h-4 bg-white/30 rounded-bl-lg" />
+        {children}
+      </div>
     </div>
-  </div>
-);
+  );
+}
 
 const NewDocIcon = () => (
   <FileIconBase gradient="bg-gradient-to-br from-[#d946ef] to-[#a21caf]">
@@ -47,15 +45,11 @@ const UploadFolderIcon = () => (
   </FileIconBase>
 );
 
-// --- Main Application ---
-const App: React.FC = () => {
-  const [activeNav, setActiveNav] = useState<'chat' | 'knowledge'>('knowledge');
+const App = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   return (
     <div className="flex h-screen w-full bg-white dark:bg-neutral-950 overflow-hidden font-['Inter',sans-serif] text-[#1a1d21] dark:text-neutral-100 select-none">
-      {/* --- Global Module Switcher (Far Left) --- */}
-      {/* --- Knowledge Base Sidebar --- */}
       <aside
         className={`h-full flex flex-col bg-[#f8f9fa] dark:bg-neutral-900 border-r border-gray-200/60 dark:border-neutral-800 transition-all duration-300 ease-in-out relative ${sidebarOpen ? 'w-[280px]' : 'w-0 overflow-hidden'}`}
       >
@@ -74,7 +68,6 @@ const App: React.FC = () => {
         </div>
 
         <div className="flex-1 px-2 space-y-1">
-          {/* Menu Items */}
           <div className="flex items-center gap-3 p-2.5 px-3 rounded-xl bg-gray-200/50 cursor-pointer group">
             <div className="w-4 h-4 flex items-center justify-center">
               <ChevronRight className="w-3.5 h-3.5 text-gray-500 fill-gray-500" />
@@ -98,7 +91,6 @@ const App: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Usage Stats */}
         <div className="p-5 border-t border-gray-200/30 space-y-5">
           <div className="space-y-2">
             <div className="flex items-center justify-between text-[11px] font-semibold text-gray-400 dark:text-neutral-500 uppercase tracking-tight">
@@ -127,7 +119,6 @@ const App: React.FC = () => {
         </div>
       </aside>
 
-      {/* --- Panel Toggle Handle --- */}
       <div
         onClick={() => setSidebarOpen(!sidebarOpen)}
         className="absolute top-1/2 -translate-y-1/2 left-[280px] z-10 w-4 h-12 flex items-center justify-center group cursor-pointer transition-all duration-300 ease-in-out"
@@ -140,14 +131,11 @@ const App: React.FC = () => {
         </div>
       </div>
 
-      {/* --- Main Content Area --- */}
       <main className="flex-1 bg-white dark:bg-neutral-950 overflow-y-auto z-0">
         <div className="max-w-4xl mx-auto px-12 pt-20">
           <h2 className="text-[32px] font-bold mb-12 text-[#111] dark:text-neutral-100">开始</h2>
 
-          {/* Action Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* New Document Card */}
             <div className="group relative h-[160px] p-6 border border-gray-100 dark:border-neutral-800 rounded-[20px] bg-white dark:bg-neutral-900 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.03)] dark:shadow-[0_2px_15px_-3px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.4)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
               <span className="text-[16px] font-semibold text-gray-700 dark:text-neutral-200 tracking-tight">
                 新建文稿
@@ -157,7 +145,6 @@ const App: React.FC = () => {
               </div>
             </div>
 
-            {/* Upload File Card */}
             <div className="group relative h-[160px] p-6 border border-gray-100 dark:border-neutral-800 rounded-[20px] bg-white dark:bg-neutral-900 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.03)] dark:shadow-[0_2px_15px_-3px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.4)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
               <span className="text-[16px] font-semibold text-gray-700 dark:text-neutral-200 tracking-tight">
                 上传文件
@@ -167,7 +154,6 @@ const App: React.FC = () => {
               </div>
             </div>
 
-            {/* Upload Folder Card */}
             <div className="group relative h-[160px] p-6 border border-gray-100 dark:border-neutral-800 rounded-[20px] bg-white dark:bg-neutral-900 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.03)] dark:shadow-[0_2px_15px_-3px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.4)] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
               <span className="text-[16px] font-semibold text-gray-700 dark:text-neutral-200 tracking-tight">
                 上传文件夹

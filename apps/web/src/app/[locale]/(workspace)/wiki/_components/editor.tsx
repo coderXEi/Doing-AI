@@ -53,7 +53,6 @@ interface EditorProps {
   onEditorReady: (editor: BlockNoteEditor<any, any, any>) => void;
 }
 
-// Slash menu with the AI option added
 function SuggestionMenuWithAI(props: { editor: BlockNoteEditor<any, any, any> }) {
   return (
     <SuggestionMenuController
@@ -98,30 +97,6 @@ function CustomAIMenu() {
           | 'user-reviewing'
           | 'closed',
       ) => {
-        if (aiResponseStatus === 'user-input') {
-          // Returns different items based on whether the AI Menu was
-          // opened via the Formatting Toolbar or the Slash Menu.
-          // if (editor.getSelection()) {
-          //   return [
-          //     // Gets the default AI Menu items
-          //     ...getDefaultAIMenuItems(editor, aiResponseStatus),
-          //     // Adds our custom item to make the text more casual.
-          //     // Only appears when the AI Menu is opened via the
-          //     // Formatting Toolbar.
-          //     makeInformal(editor),
-          //   ];
-          // } else {
-          //   return [
-          //     // Gets the default AI Menu items
-          //     ...getDefaultAIMenuItems(editor, aiResponseStatus),
-          //     // Adds our custom item to find related topics. Only
-          //     // appears when the AI Menu is opened via the Slash
-          //     // Menu.
-          //     addRelatedTopics(editor),
-          //   ];
-          // }
-        }
-        // for other states, return the default items
         return getDefaultAIMenuItems(editor, aiResponseStatus);
       }}
     />
@@ -141,9 +116,10 @@ export function Editor(props: EditorProps) {
   const user = useUser();
   const t = useTranslations('workspace.wiki');
 
-  // 获取真实用户名 - 优先使用 nickName，其次是 userName
+  // 优先展示昵称，其次回退到用户名和邮箱。
   const userName = user?.nickName || user?.userName || user?.email || t('anonymous');
   const userAvatar = user?.avatar || '';
+  const blockNoteTheme = theme === 'dark' ? 'dark' : 'light';
 
   const randomColor = useMemo(() => {
     const storedColor = sessionStorage.getItem('user-color');
@@ -179,7 +155,7 @@ export function Editor(props: EditorProps) {
         }),
       ],
       collaboration: {
-        // @ts-ignore
+        // @ts-expect-error BlockNote 对 provider.awareness 的类型约束比 Hocuspocus 更窄。
         provider,
         fragment: doc.getXmlFragment(`document-collaborate-${pageId}`),
         user: {
@@ -190,7 +166,6 @@ export function Editor(props: EditorProps) {
         },
         renderCursor: cursorRender,
       },
-      // 添加这个配置来改善响应性
       domAttributes: {
         editor: {
           class: 'focus:outline-none',
@@ -205,23 +180,18 @@ export function Editor(props: EditorProps) {
   useEffect(() => {
     if (!editor) return;
 
-    // 将 editor 传递给父组件
     if (onEditorReady) {
       onEditorReady(editor);
     }
 
-    // BlockNote 的 onEditorContentChange 返回的是 unsubscribe 函数
-    return () => {
-      // 由于 BlockNote 的 API，这里不需要显式取消订阅
-    };
+    return undefined;
   }, [editor, onEditorReady]);
 
   return (
     <BlockNoteView
       className={styles.edit}
       editor={editor}
-      // @ts-ignore
-      theme={theme || 'light'}
+      theme={blockNoteTheme}
       formattingToolbar={false}
       slashMenu={false}
     >

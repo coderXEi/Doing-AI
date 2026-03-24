@@ -9,15 +9,7 @@ import { useRouter } from '@bprogress/next/app';
 import { useUser, authClient } from '@/provider/workspace';
 import { createStaticStyles } from 'antd-style';
 import { Avatar, Button, Divider, Menu, Popover } from 'antd';
-import {
-  LayoutDashboard,
-  Settings,
-  Book,
-  FolderPen,
-  MessageSquare,
-  LogOut,
-  Store,
-} from 'lucide-react';
+import { LayoutDashboard, Settings, Book, MessageSquare, LogOut, Store } from 'lucide-react';
 import { logout } from '@/services/user';
 import { ModeToggle } from '@/components/mode-toggle';
 
@@ -156,11 +148,11 @@ export const Aside = () => {
         key: '/chat',
         icon: <MessageSquare className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
       },
-      {
-        label: t('knowledge'),
-        key: '/knowledge',
-        icon: <FolderPen className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
-      },
+      // {
+      //   label: t('knowledge'),
+      //   key: '/knowledge',
+      //   icon: <FolderPen className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
+      // },
       {
         label: t('marketplace'),
         key: '/marketplace',
@@ -170,7 +162,6 @@ export const Aside = () => {
     [t],
   );
 
-  // 处理菜单点击事件
   const onMenuClick = ({ key }: { key: string }) => {
     if (key && key !== '#' && key !== pathname) {
       router.push(key);
@@ -179,12 +170,10 @@ export const Aside = () => {
 
   useEffect(() => {
     const currentPath = pathname;
-    // 检查是否有完全匹配的路径
     const exactMatch = links.find((link) => link.key === currentPath);
     if (exactMatch) {
       setSelectedKeys([currentPath]);
     } else {
-      // 检查是否有路径前缀匹配
       const prefixMatch = links.find(
         (link) => link.key !== '#' && currentPath.startsWith(link.key),
       );
@@ -199,7 +188,7 @@ export const Aside = () => {
       await logout();
       await authClient.signOut();
     } catch (error) {
-      // Ignore logout errors and clear local session regardless.
+      // 登出失败时仍继续清理本地会话，避免界面停留在脏状态。
     } finally {
       localStorage.removeItem('token');
       document.cookie = 'token=; path=/; max-age=0; SameSite=Lax';
