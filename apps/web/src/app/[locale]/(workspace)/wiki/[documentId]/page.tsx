@@ -9,6 +9,8 @@ import {
   PanelRight,
   FileText,
   Download,
+  Trash,
+  SmilePlus,
 } from 'lucide-react';
 import { Spin, Segmented, Divider, Popover } from 'antd';
 import { useLocale, useTranslations } from 'next-intl';
@@ -166,40 +168,69 @@ const Page = () => {
         {!loading && (
           <>
             <h1
-              className="flex flex-row items-center gap-4 py-8 sm:py-12 text-3xl sm:text-4xl font-bold"
+              className="flex flex-row items-center gap-4 py-8 sm:py-12 text-3xl sm:text-4xl font-bold group"
               style={{
                 marginBottom: 0,
                 padding: '48px 54px 16px',
               }}
             >
-              {page?.icon && (
-                <Popover
-                  open={openEmojiPicker}
-                  onOpenChange={setOpenEmojiPicker}
-                  trigger="click"
-                  styles={{
-                    container: {
-                      padding: 0,
-                    },
-                  }}
-                  content={
-                    <Picker
-                      data={data}
-                      locale={locale}
-                      theme={theme ?? 'light'}
-                      previewPosition="none"
-                      onEmojiSelect={(emoji: any) => {
-                        handleIconChange(emoji.native);
-                        setOpenEmojiPicker(false);
+              <Popover
+                open={openEmojiPicker}
+                onOpenChange={setOpenEmojiPicker}
+                trigger="click"
+                styles={{
+                  container: {
+                    padding: 0,
+                  },
+                }}
+                content={
+                  <Picker
+                    data={data}
+                    locale={locale}
+                    theme={theme ?? 'light'}
+                    previewPosition="none"
+                    onEmojiSelect={(emoji: any) => {
+                      handleIconChange(emoji.native);
+                      setOpenEmojiPicker(false);
+                    }}
+                  />
+                }
+              >
+                {page?.icon ? (
+                  <div className="flex items-center">
+                    <div className="relative group/icon">
+                      <span className="text-4xl cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded px-1">
+                        {page.icon}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className="flex text-xs items-center gap-2 text-gray-400 hover:text-gray-600 cursor-pointer 
+                    dark:hover:text-neutral-300 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleIconChange('');
                       }}
-                    />
-                  }
-                >
-                  <span className="text-4xl cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded px-1">
-                    {page.icon}
-                  </span>
-                </Popover>
-              )}
+                    >
+                      <span>
+                        <Trash size={12} />
+                      </span>
+                      <span className="">删除图标</span>
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className="flex text-xs items-center gap-2 text-gray-400 hover:text-gray-600 cursor-pointer 
+                    dark:hover:text-neutral-300 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    <span>
+                      <SmilePlus size={12} />
+                    </span>
+                    <span className="">选择图标</span>
+                  </button>
+                )}
+              </Popover>
               <div
                 contentEditable
                 onKeyDown={(e) => {
