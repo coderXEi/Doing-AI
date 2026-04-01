@@ -225,6 +225,23 @@ export function useDocument({ documentId, user }: UseDocumentOptions) {
     }, 800);
   }, [page, updatePage]);
 
+  const handleIconChange = useMemo(() => {
+    return async (icon: string) => {
+      if (!page) return;
+
+      setSaveStatus({ status: 'saving' });
+      const updated = await updatePage({
+        id: page.id,
+        icon,
+      });
+      if (updated !== undefined) {
+        setSaveStatus({ status: 'saved', savedAt: updated?.updateTime ?? undefined });
+        return;
+      }
+      console.error('Failed to update icon');
+    };
+  }, [page, updatePage]);
+
   const saveStatusText = useMemo(() => {
     if (!saveStatus) return null;
     if (saveStatus.status === 'saving') {
@@ -247,6 +264,7 @@ export function useDocument({ documentId, user }: UseDocumentOptions) {
     setEditor,
     saveStatusText,
     handleTitleInput,
+    handleIconChange,
     provider,
     doc,
     isProviderConnected,

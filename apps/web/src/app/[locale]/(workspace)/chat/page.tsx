@@ -2,15 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import {
-  LayoutGrid,
-  Share2,
-  Menu,
-  Hash,
-  PanelLeft,
-  PanelRight,
-  PanelRightClose,
-} from 'lucide-react';
+import { Hash, PanelRight } from 'lucide-react';
 import Robot from '@/components/robot';
 import { useQuery } from '@tanstack/react-query';
 import { useChatStore } from '@/stores/chat';
@@ -27,7 +19,6 @@ export function isChatDefault(list: any): boolean {
   return list?.config?.isDefault === true;
 }
 
-// --- Main Application Component ---
 const App: React.FC = () => {
   const [inputText, setInputText] = useState('');
 
@@ -63,7 +54,6 @@ const App: React.FC = () => {
 
   const { runChat, cancel, loading, streamText } = useRunnerChat({
     onStream: (data: any) => {
-      // console.log('onStream', data);
       if (!data?.token) return;
       setStreaming((prev) => ({
         ...prev!,
@@ -138,7 +128,6 @@ const App: React.FC = () => {
 
   return (
     <main className="flex-1 flex flex-col h-full bg-white dark:bg-background border-x border-gray-100 dark:border-border relative min-w-0">
-      {/* Header */}
       <header className="h-16 flex items-center justify-between px-3 border-b border-gray-50/50 dark:border-border/50 backdrop-blur-md bg-white/80 dark:bg-background/80 sticky top-0 z-10">
         <div className="flex items-center gap-4 min-w-0">
           <div className="w-11 h-11 flex items-center justify-center text-2xl shadow-2xl">
@@ -164,18 +153,6 @@ const App: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-1">
-          {/* <button
-            type="button"
-            className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
-          >
-            <LayoutGrid className="w-5 h-5" strokeWidth={1.75} />
-          </button> */}
-          {/* <button
-            type="button"
-            className="p-2.5 hover:bg-gray-100 rounded-lg text-gray-500 transition-all active:scale-90"
-          >
-            <Share2 className="w-5 h-5" strokeWidth={1.75} />
-          </button> */}
           <button
             type="button"
             onClick={() => toggleCollapsed('right')}
@@ -183,16 +160,9 @@ const App: React.FC = () => {
           >
             <PanelRight className="text-neutral-400 size-5 dark:text-neutral-500" />
           </button>
-          {/* <button
-            type="button"
-            className="p-2.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-lg text-gray-500 dark:text-neutral-400 transition-all active:scale-90"
-          >
-            <Menu className="w-5 h-5" strokeWidth={1.75} />
-          </button> */}
         </div>
       </header>
 
-      {/* Messages List */}
       <MessageList
         /** @ts-ignore */
         messages={uiMessages || []}
@@ -200,7 +170,6 @@ const App: React.FC = () => {
         isLoadingMessages={isLoadingMessages}
       />
 
-      {/* Input Area */}
       <InputArea
         value={inputText}
         onChange={setInputText}

@@ -10,10 +10,8 @@ import type { ExtensionMarketplace, ExtensionQueryParams } from '@/services/mark
 import ExtensionCard from './_components/extension-card';
 import ExtensionDetailModal from './_components/extension-detail-modal';
 
-// --- Main Component ---
 const ExtensionMarketplacePage: React.FC = () => {
   const t = useTranslations('workspace.marketplace');
-  // 状态管理
   const [activeTab, setActiveTab] = useState('allExtensions');
   const [extensions, setExtensions] = useState<ExtensionMarketplace[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
@@ -48,7 +46,6 @@ const ExtensionMarketplacePage: React.FC = () => {
     categories: t('sections.browseCategories'),
   };
 
-  // 获取扩展列表
   const fetchExtensions = useCallback(
     async (params: ExtensionQueryParams, mode: 'marketplace' | 'installed') => {
       const requestId = ++requestIdRef.current;
@@ -83,7 +80,6 @@ const ExtensionMarketplacePage: React.FC = () => {
     [],
   );
 
-  // 获取分类列表
   const fetchCategories = async () => {
     try {
       const response = await ExtensionMarketplaceService.getCategories();
@@ -97,18 +93,15 @@ const ExtensionMarketplacePage: React.FC = () => {
     latestQueryRef.current = queryParams;
   }, [queryParams]);
 
-  // 初始化数据
   useEffect(() => {
     fetchCategories();
   }, []);
 
-  // 查询参数变化时拉取列表
   useEffect(() => {
     const listMode = activeTab === 'installed' ? 'installed' : 'marketplace';
     fetchExtensions(queryParams, listMode);
   }, [fetchExtensions, activeTab, queryParams]);
 
-  // 处理搜索
   const handleSearch = () => {
     const normalizedSearch = searchTerm.trim();
     setQueryParams((prev) => ({
@@ -118,7 +111,6 @@ const ExtensionMarketplacePage: React.FC = () => {
     }));
   };
 
-  // 处理分页
   const handlePageChange = (page: number) => {
     setQueryParams((prev) => ({ ...prev, page }));
   };
@@ -172,16 +164,13 @@ const ExtensionMarketplacePage: React.FC = () => {
     }));
   };
 
-  // 处理下载
-  // 注意：当前实现仅记录下载次数，未实现实际的文件下载功能
-  // 用户点击下载按钮后，会调用后端API增加扩展的下载计数
+  // 当前仅记录下载次数，实际文件下载仍由后端能力补齐。
   const handleDownload = async (extension: ExtensionMarketplace) => {
     try {
-      // Wait for backend confirmation before refreshing to avoid optimistic mismatch.
+      // 等待后端确认后再刷新，避免下载次数出现乐观更新偏差。
       await ExtensionMarketplaceService.recordDownload(extension.id);
       toast.success(t('success.download', { name: extension.name }));
 
-      // 刷新扩展列表以更新下载次数
       const listMode = activeTab === 'installed' ? 'installed' : 'marketplace';
       fetchExtensions(latestQueryRef.current, listMode);
     } catch (error) {
@@ -216,7 +205,6 @@ const ExtensionMarketplacePage: React.FC = () => {
     }
   };
 
-  // 处理查看详情
   const handleViewDetails = (extension: ExtensionMarketplace) => {
     setSelectedExtension(extension);
     setShowDetailDialog(true);
