@@ -6,7 +6,10 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CommonModule } from 'src/module/common/common.module';
 import { DocumentModule } from 'src/module/feature/document/document.module';
-import { DocumentShareSettingsEntity } from 'src/module/feature/document/entities/document.entity';
+import {
+  DocumentEntity,
+  DocumentShareSettingsEntity,
+} from 'src/module/feature/document/entities/document.entity';
 import { DocumentAccessController } from './controllers/document-access.controller';
 import { AccessTokenService } from './services/access-token.service';
 import { ShareSettingsService } from './services/share-settings.service';
@@ -32,7 +35,7 @@ const ACCESS_CHECKER_PROVIDERS = [
 @Module({
   imports: [
     DocumentModule,
-    TypeOrmModule.forFeature([DocumentShareSettingsEntity]),
+    TypeOrmModule.forFeature([DocumentEntity, DocumentShareSettingsEntity]),
     // TODO: 若项目中 Redis/数据库模块路径不同，请根据实际调整
     CommonModule,
   ],
