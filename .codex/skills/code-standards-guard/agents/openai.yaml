@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Standards Guard"
+  short_description: "Keep AI code changes safe and consistent."
+  default_prompt: "Use $code-standards-guard to apply coding standards and verification rules before editing code."
