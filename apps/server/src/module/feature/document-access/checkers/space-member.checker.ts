@@ -1,42 +1,65 @@
 /**
- * 模块说明：空间成员检查器（预留）。
+ * 妯″潡璇存槑锛氱┖闂存垚鍛樻鏌ュ櫒锛堥鐣欙級銆?
  */
 
 import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import {
   AccessChecker,
+  AccessCode,
   AccessContext,
+  AccessGrantedVia,
   AccessVerifyInternalResponse,
   DocumentEntity,
   ShareSettingsEntity,
 } from '../types';
+import { SpaceMemberEntity } from '../../spaces/entities/spaces-members.entity';
 
 /**
- * 空间成员检查器（预留扩展点）
+ * 绌洪棿鎴愬憳妫€鏌ュ櫒锛堥鐣欐墿灞曠偣锛?
  */
 @Injectable()
 export class SpaceMemberChecker implements AccessChecker {
-  /** 优先级（越小越先执行） */
+  /** 浼樺厛绾э紙瓒婂皬瓒婂厛鎵ц锛?*/
   readonly priority = 3;
-  /** 检查器名称 */
+  /** 妫€鏌ュ櫒鍚嶇О */
   readonly name = 'SpaceMemberChecker';
 
+  constructor(
+    @InjectRepository(SpaceMemberEntity)
+    private readonly spaceMemberRepo: Repository<SpaceMemberEntity>,
+  ) {}
+
   /**
-   * 空间成员校验（预留）
-   * @param ctx 验证上下文
-   * @param document 文档数据
-   * @param settings 分享设置
+   * 绌洪棿鎴愬憳鏍￠獙锛堥鐣欙級
+   * @param ctx 楠岃瘉涓婁笅鏂?
+   * @param document 鏂囨。鏁版嵁
+   * @param settings 鍒嗕韓璁剧疆
    */
   async check(
     ctx: AccessContext,
     document: DocumentEntity,
     settings: ShareSettingsEntity,
   ): Promise<AccessVerifyInternalResponse | null> {
-    // TODO: 后期实现空间成员检查
-    // 1. 检查 document.spaceId 是否存在
-    // 2. 检查 ctx.userId 是否为该空间成员
-    // 3. 若是空间成员，返回 GRANTED, grantedVia: SPACE_MEMBER
-    // 4. 若不是，返回 null 交给下一个检查器
-    return null;
+    if (settings.shareScope !== 'space_all') return null;
+    if (!ctx.userId || !document.spaceId) return null;
+
+    const membership = await this.spaceMemberRepo.findOne({
+      where: {
+        spaceId: Number(document.spaceId),
+        userId: ctx.userId,
+      },
+      select: ['id'],
+    });
+
+    if (!membership) return null;
+
+    return {
+      accessible: true,
+      code: AccessCode.GRANTED,
+      message: '绌洪棿鎴愬憳璁块棶閫氳繃',
+      grantedVia: AccessGrantedVia.SPACE_MEMBER,
+    };
   }
 }

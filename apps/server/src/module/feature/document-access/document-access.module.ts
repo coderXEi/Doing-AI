@@ -1,5 +1,5 @@
 /**
- * 模块说明：文档访问验证模块。
+ * 妯″潡璇存槑锛氭枃妗ｈ闂獙璇佹ā鍧椼€?
  */
 
 import { Module } from '@nestjs/common';
@@ -10,6 +10,7 @@ import {
   DocumentEntity,
   DocumentShareSettingsEntity,
 } from 'src/module/feature/document/entities/document.entity';
+import { SpaceMemberEntity } from '../spaces/entities/spaces-members.entity';
 import { DocumentAccessController } from './controllers/document-access.controller';
 import { AccessTokenService } from './services/access-token.service';
 import { ShareSettingsService } from './services/share-settings.service';
@@ -35,8 +36,8 @@ const ACCESS_CHECKER_PROVIDERS = [
 @Module({
   imports: [
     DocumentModule,
-    TypeOrmModule.forFeature([DocumentEntity, DocumentShareSettingsEntity]),
-    // TODO: 若项目中 Redis/数据库模块路径不同，请根据实际调整
+    TypeOrmModule.forFeature([DocumentEntity, DocumentShareSettingsEntity, SpaceMemberEntity]),
+    // TODO: 鑻ラ」鐩腑 Redis/鏁版嵁搴撴ā鍧楄矾寰勪笉鍚岋紝璇锋牴鎹疄闄呰皟鏁?
     CommonModule,
   ],
   controllers: [DocumentAccessController],
