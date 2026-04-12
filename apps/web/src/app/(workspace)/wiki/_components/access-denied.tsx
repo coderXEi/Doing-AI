@@ -23,7 +23,7 @@ const codeMessageMap: Record<string, string> = {
 };
 
 export const AccessDenied = ({ code, message }: AccessDeniedProps) => {
-  const description = message || (code ? codeMessageMap[code] : '') || '无法访问该文档。';
+  const description = message || (code ? codeMessageMap[code] : '未知错误') || '无法访问该文档。';
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 px-6">
