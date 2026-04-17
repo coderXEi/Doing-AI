@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "types": ["jest", "node"],
     "module": "commonjs",
     "declaration": true,
     "removeComments": true,
@@ -22,6 +21,5 @@
     "paths": {
       "src/*": ["src/*"]
     }
-  },
-  "include": ["src/**/*", "test/**/*"]
+  }
 }

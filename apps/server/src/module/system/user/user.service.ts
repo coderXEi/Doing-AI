@@ -1,5 +1,5 @@
 import { Repository, In, Not } from 'typeorm';
-import { Injectable, BadRequestException, Logger } from '@nestjs/common';
+import { Injectable, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { JwtService } from '@nestjs/jwt';
 import { RedisService } from 'src/module/common/redis/redis.service';
@@ -42,8 +42,6 @@ import { Captcha } from 'src/common/decorators/captcha.decorator';
 
 @Injectable()
 export class UserService {
-  private readonly logger = new Logger(UserService.name);
-
   constructor(
     @InjectRepository(UserEntity)
     private readonly userRepo: Repository<UserEntity>,
@@ -76,7 +74,7 @@ export class UserService {
     const postEntity = this.sysUserWithPostEntityRep.createQueryBuilder('postEntity');
     const postValues = createUserDto.postIds.map((id) => {
       return {
-        userId: res.userId,
+        userId: res.id,
         postId: id,
       };
     });
@@ -85,7 +83,7 @@ export class UserService {
     const roleEntity = this.sysUserWithRoleEntityRep.createQueryBuilder('roleEntity');
     const roleValues = createUserDto.roleIds.map((id) => {
       return {
-        userId: res.userId,
+        userId: res.id,
         roleId: id,
       };
     });
@@ -136,7 +134,7 @@ export class UserService {
         if (deptIds.length > 0) {
           entity.where('user.deptId IN (:...deptIds)', { deptIds });
         } else if (dataScopeSelf) {
-          entity.where('user.userId = :userId', { userId: user.userId });
+          entity.where('user.id = :userId', { userId: user.id });
         }
       }
     }
@@ -205,11 +203,11 @@ export class UserService {
   }
 
   @Cacheable(CacheEnum.SYS_USER_KEY, '{userId}')
-  async findOne(userId: number) {
+  async findOne(userId: string) {
     const data = await this.userRepo.findOne({
       where: {
         delFlag: '0',
-        userId,
+        id: userId,
       },
     });
 
@@ -258,9 +256,9 @@ export class UserService {
    * @returns ResultData
    */
   @CacheEvict(CacheEnum.SYS_USER_KEY, '{updateUserDto.userId}')
-  async update(updateUserDto: UpdateUserDto, userId: number) {
+  async update(updateUserDto: UpdateUserDto, userId: string) {
     // Cannot modify super admin
-    if (updateUserDto.userId === 1) throw new BadRequestException('非法操作！'); // "Illegal operation!"
+    if (updateUserDto.userId === SYS_USER_TYPE.SYS) throw new BadRequestException('非法操作！'); // "Illegal operation!"
 
     // TODO: Filter out super admin role assignment
     updateUserDto.roleIds = updateUserDto.roleIds.filter((v) => v != 1);
@@ -324,13 +322,13 @@ export class UserService {
     delete (updateUserDto as any).postIds;
 
     // Update user record
-    const data = await this.userRepo.update({ userId: updateUserDto.userId }, updateUserDto);
+    const data = await this.userRepo.update({ id: updateUserDto.userId }, updateUserDto);
 
     return ResultData.ok(data);
   }
 
   @CacheEvict(CacheEnum.SYS_USER_KEY, '{userId}')
-  clearCacheByUserId(userId: number) {
+  clearCacheByUserId(userId: string) {
     return userId;
   }
 
@@ -339,103 +337,135 @@ export class UserService {
    */
   @Captcha('user')
   async login(user: LoginDto, clientInfo: ClientInfoDto) {
-    try {
-      this.logger.log(`User login attempt: ${user.userName}`);
+    const data = await this.userRepo.findOne({
+      where: {
+        userName: user.userName,
+      },
+      select: ['id', 'password'],
+    });
+    this.clearCacheByUserId(data.id);
 
-      const data = await this.userRepo.findOne({
-        where: {
-          userName: user.userName,
-        },
-        select: ['userId', 'password'],
-      });
-
-      if (!data) {
-        this.logger.warn(`Login failed: user not found - ${user.userName}`);
-        return ResultData.fail(500, `帐号或密码错误`);
-      }
-
-      if (!bcrypt.compareSync(user.password, data.password)) {
-        this.logger.warn(`Login failed: incorrect password - ${user.userName}`);
-        return ResultData.fail(500, `帐号或密码错误`);
-      }
-
-      this.clearCacheByUserId(data.userId);
-
-      const userData = await this.getUserinfo(data.userId);
-
-      if (userData.delFlag === DelFlagEnum.DELETE) {
-        this.logger.warn(`Login failed: user disabled - ${user.userName}`);
-        return ResultData.fail(500, `您已被禁用，如需正常使用请联系管理员`);
-      }
-      if (userData.status === StatusEnum.STOP) {
-        this.logger.warn(`Login failed: user suspended - ${user.userName}`);
-        return ResultData.fail(500, `您已被停用，如需正常使用请联系管理员`);
-      }
-
-      /**
-       * Update user login info
-       */
-      const loginDate = new Date();
-      await this.userRepo.update(
-        {
-          userId: data.userId,
-        },
-        {
-          loginDate,
-          loginIp: clientInfo.ipaddr,
-        },
-      );
-
-      const uuid = GenerateUUID();
-      const token = this.createToken({ uuid, userId: userData.userId });
-      const permissions = await this.getUserPermissions(userData.userId);
-      const deptData = await this.sysDeptEntityRep.findOne({
-        where: {
-          deptId: userData.deptId,
-        },
-        select: ['deptName'],
-      });
-
-      /**
-       * Set company/department name
-       */
-      userData['deptName'] = deptData.deptName || '';
-      const roles = userData.roles.map((item) => item.roleKey);
-
-      const userInfo = {
-        browser: clientInfo.browser,
-        ipaddr: clientInfo.ipaddr,
-        loginLocation: clientInfo.loginLocation,
-        loginTime: loginDate,
-        os: clientInfo.os,
-        permissions,
-        roles,
-        token: uuid,
-        user: userData,
-        userId: userData.userId,
-        userName: userData.userName,
-        deptId: userData.deptId,
-      };
-
-      await this.updateRedisToken(uuid, userInfo);
-
-      this.logger.log(`User login successful: ${user.userName}`);
-      return ResultData.ok(
-        {
-          token,
-        },
-        '登录成功',
-      );
-    } catch (error) {
-      this.logger.error(`Login error for user ${user.userName}:`, error);
-      return ResultData.fail(500, `登录失败：${error.message}`);
+    if (!(data && bcrypt.compareSync(user.password, data.password))) {
+      return ResultData.fail(500, `帐号或密码错误`); // "Invalid account or password"
     }
+
+    const userData = await this.getUserinfo(data.id);
+
+    if (userData.delFlag === DelFlagEnum.DELETE) {
+      return ResultData.fail(500, `您已被禁用，如需正常使用请联系管理员`); // "Your account is disabled, please contact admin"
+    }
+    if (userData.status === StatusEnum.STOP) {
+      return ResultData.fail(500, `您已被停用，如需正常使用请联系管理员`); // "Your account is suspended, please contact admin"
+    }
+
+    /**
+     * Update user login info
+     */
+    const loginDate = new Date();
+    await this.userRepo.update(
+      {
+        id: data.id,
+      },
+      {
+        loginDate,
+        loginIp: clientInfo.ipaddr,
+      },
+    );
+
+    const uuid = GenerateUUID();
+    const token = this.createToken({ uuid, userId: userData.id });
+    const permissions = await this.getUserPermissions(userData.id);
+    const deptData = await this.sysDeptEntityRep.findOne({
+      where: {
+        deptId: userData.deptId,
+      },
+      select: ['deptName'],
+    });
+
+    /**
+     * Set company/department name
+     */
+    userData['deptName'] = deptData.deptName || '';
+    const roles = userData.roles.map((item) => item.roleKey);
+
+    const userInfo = {
+      browser: clientInfo.browser,
+      ipaddr: clientInfo.ipaddr,
+      loginLocation: clientInfo.loginLocation,
+      loginTime: loginDate,
+      os: clientInfo.os,
+      permissions,
+      roles,
+      token,
+      user: userData,
+      userId: userData.id,
+      userName: userData.userName,
+      deptId: userData.deptId,
+    };
+
+    await this.updateRedisToken(uuid, userInfo);
+
+    return ResultData.ok(
+      {
+        token,
+      },
+      '登录成功',
+    );
+  }
+
+  async getFullInfo(userId: string) {
+    /** 优先去缓存获取 */
+    const userData = await this.getUserinfo(userId);
+    /** TODO. throw */
+    if (userData.delFlag === DelFlagEnum.DELETE) {
+      return ResultData.fail(500, `您已被禁用，如需正常使用请联系管理员`);
+    }
+    if (userData.status === StatusEnum.STOP) {
+      return ResultData.fail(500, `您已被停用，如需正常使用请联系管理员`);
+    }
+    /**
+     * Update user login info
+     */
+    const loginDate = new Date();
+    await this.userRepo.update(
+      {
+        id: userId,
+      },
+      {
+        loginDate,
+      },
+    );
+
+    const permissions = await this.getUserPermissions(userData.id);
+    const deptData = await this.sysDeptEntityRep.findOne({
+      where: {
+        deptId: userData.deptId,
+      },
+      select: ['deptName'],
+    });
+
+    /**
+     * Set company/department name
+     */
+    userData['deptName'] = deptData.deptName || '';
+    const roles = userData.roles.map((item) => item.roleKey);
+
+    const userInfo = {
+      loginTime: loginDate,
+      permissions,
+      roles,
+      user: userData,
+      userId: userData.id,
+      userName: userData.userName,
+      deptId: userData.deptId,
+    };
+    return userInfo;
   }
 
   /**
    * Refresh user roles and permissions stored in Redis
    */
-  async updateRedisUserRolesAndPermissions(uuid: string, userId: number) {
+  async updateRedisUserRolesAndPermissions(uuid: string, userId: string) {
     const userData = await this.getUserinfo(userId);
 
     const permissions = await this.getUserPermissions(userId);
@@ -472,7 +502,7 @@ export class UserService {
    * @param userIds list of user IDs
    * @returns unique role IDs
    */
-  async getRoleIds(userIds: Array<number>) {
+  async getRoleIds(userIds: Array<string>) {
     const roleList = await this.sysUserWithRoleEntityRep.find({
       where: {
         userId: In(userIds),
@@ -488,7 +518,7 @@ export class UserService {
    * @param userId user ID
    * @returns permission array
    */
-  async getUserPermissions(userId: number) {
+  async getUserPermissions(userId: string) {
     // Super admin has all permissions (optionally uncomment)
     // if (userId === 1) {
     //   return ['*:*:*'];
@@ -505,13 +535,13 @@ export class UserService {
    * Get full user information including department, roles, and posts
    */
   async getUserinfo(
-    userId: number,
+    userId: string,
   ): Promise<
     { dept: SysDeptEntity; roles: Array<SysRoleEntity>; posts: Array<SysPostEntity> } & UserEntity
   > {
     const entity = this.userRepo.createQueryBuilder('user');
     entity.where({
-      userId,
+      id: userId,
       delFlag: DelFlagEnum.NORMAL,
     });
     // Join department details
@@ -574,7 +604,7 @@ export class UserService {
     // eslint-disable-next-line no-self-assign
     user['userName'] = user.userName;
     user['nickName'] = user.userName;
-    await this.userRepo.save({ ...user, loginDate, userType: SYS_USER_TYPE.CUSTOM });
+    await this.userRepo.save({ ...user, loginDate, userType: SYS_USER_TYPE.CLIENT });
     return ResultData.ok();
   }
 
@@ -584,7 +614,7 @@ export class UserService {
    * @param payload data claims to encode
    * @returns signed JWT string
    */
-  createToken(payload: { uuid: string; userId: number }): string {
+  createToken(payload: { uuid: string; userId: string }): string {
     const accessToken = this.jwtService.sign(payload);
     return accessToken;
   }
@@ -611,7 +641,7 @@ export class UserService {
    * @returns ResultData
    */
   async resetPwd(body: ResetPwdDto) {
-    if (body.userId === 1) {
+    if (body.userId === SYS_USER_TYPE.SYS) {
       return ResultData.fail(500, '系统用户不能重置密码'); // "System user password cannot be reset"
     }
     if (body.password) {
@@ -619,7 +649,7 @@ export class UserService {
     }
     await this.userRepo.update(
       {
-        userId: body.userId,
+        id: body.userId,
       },
       {
         password: body.password,
@@ -633,10 +663,12 @@ export class UserService {
    * @param ids user IDs to delete
    * @returns ResultData
    */
-  async remove(ids: number[]) {
+  async remove(ids: string[]) {
+    console.log('🚀 ~ log ids ~:', ids);
+
     // Skip deletion of system role users
     const data = await this.userRepo.update(
-      { userId: In(ids), userType: Not(SYS_USER_TYPE.SYS) },
+      { id: In(ids), userType: Not(SYS_USER_TYPE.SYS) },
       {
         delFlag: '1',
       },
@@ -649,7 +681,7 @@ export class UserService {
    * @param id
    * @returns
    */
-  async authRole(userId: number) {
+  async authRole(userId: string) {
     const allRoles = await this.roleService.findRoles({
       where: {
         delFlag: '0',
@@ -659,7 +691,7 @@ export class UserService {
     const user = await this.userRepo.findOne({
       where: {
         delFlag: '0',
-        userId,
+        id: userId,
       },
     });
 
@@ -732,7 +764,7 @@ export class UserService {
   async changeStatus(changeStatusDto: ChangeStatusDto) {
     const userData = await this.userRepo.findOne({
       where: {
-        userId: changeStatusDto.userId,
+        id: changeStatusDto.userId,
       },
       select: ['userType'],
     });
@@ -741,7 +773,7 @@ export class UserService {
     }
 
     const res = await this.userRepo.update(
-      { userId: changeStatusDto.userId },
+      { id: changeStatusDto.userId },
       {
         status: changeStatusDto.status,
       },
@@ -780,7 +812,7 @@ export class UserService {
     const entity = this.userRepo.createQueryBuilder('user');
     entity.where('user.delFlag = :delFlag', { delFlag: '0' });
     entity.andWhere('user.status = :status', { status: '0' });
-    entity.andWhere('user.userId IN (:...userIds)', { userIds });
+    entity.andWhere('user.id IN (:...userIds)', { userIds });
     if (query.userName) {
       entity.andWhere(`user.userName LIKE "%${query.userName}%"`);
     }
@@ -816,7 +848,7 @@ export class UserService {
     entity.where('user.delFlag = :delFlag', { delFlag: '0' });
     entity.andWhere('user.status = :status', { status: '0' });
     entity.andWhere({
-      userId: Not(In(userIds)),
+      id: Not(In(userIds)),
     });
     if (query.userName) {
       entity.andWhere(`user.userName LIKE "%${query.userName}%"`);
@@ -895,7 +927,7 @@ export class UserService {
    * @returns
    */
   async updateProfile(user: UserType, updateProfileDto: UpdateProfileDto) {
-    await this.userRepo.update({ userId: user.user.userId }, updateProfileDto);
+    await this.userRepo.update({ id: user.user.id }, updateProfileDto);
     const userData = await this.redisService.get(`${CacheEnum.LOGIN_TOKEN_KEY}${user.token}`);
     userData.user = Object.assign(userData.user, updateProfileDto);
     await this.redisService.set(`${CacheEnum.LOGIN_TOKEN_KEY}${user.token}`, userData);
@@ -912,12 +944,12 @@ export class UserService {
     if (updatePwdDto.oldPassword === updatePwdDto.newPassword) {
       return ResultData.fail(500, '新密码不能与旧密码相同');
     }
-    if (bcrypt.compareSync(user.user.password, updatePwdDto.oldPassword)) {
+    if (!bcrypt.compareSync(updatePwdDto.oldPassword, user.user.password)) {
       return ResultData.fail(500, '修改密码失败，旧密码错误');
     }
 
     const password = await bcrypt.hashSync(updatePwdDto.newPassword, bcrypt.genSaltSync(10));
-    await this.userRepo.update({ userId: user.user.userId }, { password });
+    await this.userRepo.update({ id: user.user.id }, { password });
     return ResultData.ok();
   }
 
