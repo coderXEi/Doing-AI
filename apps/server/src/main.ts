@@ -4,10 +4,9 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { mw as requestIpMw } from 'request-ip';
 import { NestFactory } from '@nestjs/core';
-import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 import { HttpExceptionsFilter } from './common/filters/http-exceptions-filter';
-import { ValidationPipe, Logger } from '@nestjs/common';
+import { ValidationPipe, Module, Global, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
@@ -58,25 +57,6 @@ async function bootstrap() {
   // Enable global validation
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
   app.useGlobalFilters(new HttpExceptionsFilter());
-
-  const trustProxyConfig = config.get<string>('app.trustProxy') ?? process.env.TRUST_PROXY ?? '';
-  const resolvedTrustProxy = (() => {
-    const trimmed = trustProxyConfig.trim();
-    if (trimmed) {
-      if (trimmed === 'true') return true;
-      if (trimmed === 'false') return false;
-      if (/^\d+$/.test(trimmed)) return Number(trimmed);
-      return trimmed
-        .split(',')
-        .map((value) => value.trim())
-        .filter(Boolean);
-    }
-    return process.env.NODE_ENV === 'production' ? 1 : 'loopback';
-  })();
-  app.set('trust proxy', resolvedTrustProxy);
-
-  // 解析 Cookie，用于访问令牌校验
-  app.use(cookieParser());
 
   // Harden common web security concerns
   // Note: When using the Nest static module in development, keep crossOriginResourcePolicy false to avoid static asset CORS issues

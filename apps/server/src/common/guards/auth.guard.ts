@@ -51,26 +51,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
       });
     }
 
-    const session: UserSession = await auth.api.getSession({
-      headers,
-    });
-
     if (notRequireAuth) {
-      if (session?.user?.id) {
-        request.session = session;
-        try {
-          const fullInfo: any = await this.userService.getFullInfo(session?.user.id);
-          request.user = {
-            ...fullInfo,
-            user: {
-              ...fullInfo.user,
-              userId: session?.user.id,
-            },
-          };
-        } catch {
-          // Ignore hydration errors for unauthenticated routes
-        }
-      }
       await this.jumpActivate(ctx);
       return true;
     }
@@ -81,21 +62,22 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
       return true;
     }
 
-    if (session?.user?.id) {
-      request.session = session;
-      try {
-        const fullInfo: any = await this.userService.getFullInfo(session?.user.id);
-        request.user = {
-          ...fullInfo,
-          user: {
-            ...fullInfo.user,
-            userId: session?.user.id,
-          },
-        };
-      } catch {
-        // Ignore hydration errors and fall back to JWT token auth
-      }
-    }
+    // const session: UserSession = await auth.api.getSession({
+    //   headers,
+    // });
+
+    // if (session?.user?.id) {
+    //   request.session = session;
+    //   const fullInfo: any = await this.userService.getFullInfo(session?.user.id);
+    //   request.user = {
+    //     ...fullInfo,
+    //     user: {
+    //       ...fullInfo.user,
+    //       userId: session?.user.id,
+    //     },
+    //   };
+    //   return true;
+    // }
 
     // 回退到 JWT Token 认证
     const req = ctx.switchToHttp().getRequest();
