@@ -185,16 +185,6 @@ export class DocumentService {
   }
 
   /**
-   * @description 获取文档实体（内部使用）
-   * @descCN 返回文档实体或 null，不抛出异常
-   * @param id - Document ID
-   */
-  async findDocumentEntityById(id: string): Promise<DocumentEntity | null> {
-    const doc = await this.documentRepo.findOne({ where: { id, delFlag: '0' } });
-    return doc;
-  }
-
-  /**
    * @description Get document list
    * @descCN 获取文档列表
    * @param query - Query parameters
