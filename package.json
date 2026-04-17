@@ -16,11 +16,13 @@
     "build": "pnpm install --filter server && pnpm --filter server build:test",
     "docker:start": "docker compose -p doing -f .devcontainer/docker-compose.yml up -d",
     "docker:stop": "docker compose -p doing -f .devcontainer/docker-compose.yml down",
+    "cleanup": "./scripts/cleanup-dev.sh",
     "lint:script": "eslint . --cache",
     "prettier": "prettier --write \"**/*.{js,jsx,cjs,ts,tsx,mjs,mts,md,vue,scss,css,less,html,json}\"",
     "format": "npm run prettier && npm run lint:fix",
     "lint:fix": "eslint . --fix",
     "lint": "npm run lint:script && npm run tsc",
+    "packages:build": "pnpm -r --filter \"./packages/*\" run build",
     "tsc": "pnpm --filter=./apps/* tsc"
   },
   "keywords": [],

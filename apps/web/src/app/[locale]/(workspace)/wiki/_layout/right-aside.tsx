@@ -205,13 +205,13 @@ export function Aside() {
       </div>
 
       {/* PINNED 分组 */}
-      <div className="px-3 flex-1 overflow-hidden">
-        <div className="text-xs font-medium text-neutral-400 dark:text-neutral-600 uppercase tracking-wider mb-3">
+      <div className="px-2 flex-1 overflow-hidden">
+        <div className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wide mb-2 px-1.5">
           {t('sections.pinned')}
         </div>
-        <div className="space-y-1 max-h-40 overflow-y-auto">
+        <div className="space-y-[2px] max-h-40 overflow-y-auto">
           {pinnedPages.length === 0 ? (
-            <div className="text-xs text-neutral-400 dark:text-neutral-500 px-3 py-2">
+            <div className="text-xs text-neutral-400 dark:text-neutral-500 px-2 py-[3px]">
               {t('noPinnedDocuments')}
             </div>
           ) : (
@@ -219,54 +219,55 @@ export function Aside() {
               <div
                 key={item.id}
                 className={cn(
-                  'group flex items-center justify-between px-3 py-2 rounded-lg hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors cursor-pointer',
-                  activeDocId === item.id && 'bg-blue-50 dark:bg-neutral-800/50',
+                  'group flex items-center justify-between px-2 py-[3px] rounded-md cursor-pointer transition-all duration-150',
+                  'hover:bg-neutral-100/80 dark:hover:bg-neutral-800/60',
+                  activeDocId === item.id && 'bg-neutral-100/60 dark:bg-neutral-800/40',
                 )}
               >
                 <div
-                  className="flex items-center gap-3 flex-1 min-w-0"
+                  className="flex items-center gap-2 flex-1 min-w-0"
                   onClick={() => router.push(`/wiki/${item.id}`)}
                 >
-                  <span className="text-base shrink-0">{item.icon}</span>
-                  <span className="text-sm text-neutral-700 dark:text-neutral-300 truncate">
+                  <span className="text-[14px] shrink-0 opacity-90">{item.icon}</span>
+                  <span className="text-[13px] text-neutral-600 dark:text-neutral-300 truncate font-normal">
                     {item.title}
                   </span>
                 </div>
                 <button
                   type="button"
-                  className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-all"
+                  className="opacity-0 group-hover:opacity-100 p-[2px] rounded hover:bg-neutral-200/70 dark:hover:bg-neutral-700/70 transition-all duration-150"
                   onClick={(e) => {
                     e.stopPropagation();
                     handleTogglePin(item.id, true);
                   }}
                   title={t('documentActions.unpin')}
                 >
-                  <PinOff className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
+                  <PinOff className="w-3 h-3 text-neutral-400 dark:text-neutral-500" />
                 </button>
               </div>
             ))
           )}
         </div>
 
-        <div className="mt-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="text-xs font-medium text-neutral-400 dark:text-neutral-600 uppercase tracking-wider">
+        <div className="mt-4">
+          <div className="flex items-center justify-between mb-1.5 px-1.5">
+            <div className="text-[11px] font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wide">
               {t('sections.documents')}
             </div>
             <button
               type="button"
               onClick={handleCreate}
-              className="p-1 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="p-[2px] rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors duration-150"
               title={t('newDocument')}
             >
-              <Plus className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
+              <Plus className="w-3 h-3 text-neutral-400 dark:text-neutral-500" />
             </button>
           </div>
-          <div className="space-y-1 max-h-96 overflow-y-auto">
+          <div className="space-y-[2px] max-h-96 overflow-y-auto">
             {loading.pages ? (
-              <div className="space-y-2">
+              <div className="space-y-[2px]">
                 {[...Array.from({ length: 3 })].map((_, i) => (
-                  <div key={i} className="flex items-center gap-2 px-3 py-2">
+                  <div key={i} className="flex items-center gap-2 px-2 py-[3px]">
                     <Skeleton.Avatar size="small" shape="square" active />
                     <Skeleton.Input size="small" active className="w-30" />
                   </div>
@@ -277,24 +278,25 @@ export function Aside() {
                 <div
                   key={item.id}
                   className={cn(
-                    'flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/50 group',
-                    activeDocId === item.id && 'bg-blue-50 dark:bg-neutral-800/50',
+                    'flex items-center justify-between px-2 py-[3px] rounded-md cursor-pointer transition-all duration-150 group',
+                    'hover:bg-neutral-100/80 dark:hover:bg-neutral-800/60',
+                    activeDocId === item.id && 'bg-neutral-100/60 dark:bg-neutral-800/40',
                   )}
                 >
                   <div
-                    className="flex items-center gap-3 flex-1 min-w-0"
+                    className="flex items-center gap-2 flex-1 min-w-0"
                     onClick={() => router.push(`/wiki/${item.id}`)}
                   >
-                    <span className="text-base shrink-0">{item.icon}</span>
-                    <span className="text-sm text-neutral-700 dark:text-neutral-300 truncate">
+                    <span className="text-[14px] shrink-0 opacity-90">{item.icon}</span>
+                    <span className="text-[13px] text-neutral-600 dark:text-neutral-300 truncate font-normal">
                       {item.title}
                     </span>
                   </div>
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <div className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-all">
-                        <EllipsisVertical className="w-4 h-4" />
+                      <div className="opacity-0 group-hover:opacity-100 p-[2px] rounded hover:bg-neutral-200/70 dark:hover:bg-neutral-700/70 transition-all duration-150">
+                        <EllipsisVertical className="w-3 h-3 text-neutral-400 dark:text-neutral-500" />
                       </div>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="w-56" align="end">

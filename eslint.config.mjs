@@ -197,6 +197,13 @@ export default antfu(
   {
     files: ['apps/desktop/src/main/**/*.ts', 'apps/desktop/src/preload/**/*.ts'],
   },
+  // packages/code-block 特定配置 - 使用双引号
+  {
+    files: ['packages/code-block/**/*.{ts,tsx,js,jsx}'],
+    rules: {
+      '@stylistic/quotes': ['error', 'double', { avoidEscape: true }],
+    },
+  },
   // Prettier 配置 (放在最后，覆盖其他格式化规则)
   eslintPluginPrettierRecommended,
 );
