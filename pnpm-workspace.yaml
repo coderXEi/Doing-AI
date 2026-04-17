@@ -1,3 +1,6 @@
+overrides:
+  "@react-pdf/layout": "4.4.2"
+  "@react-pdf/image": "3.0.2"
 packages:
   - packages/*
   - apps/*
