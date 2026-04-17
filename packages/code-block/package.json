@@ -1,14 +1,17 @@
 {
-  "name": "@doing-ai/code-block",
-  "private": false,
+  "name": "@do-hub/code-block",
   "sideEffects": false,
   "license": "MPL-2.0",
-  "version": "0.46.3",
+  "version": "0.47.2",
   "files": [
     "dist",
     "types",
     "src"
   ],
+   "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "keywords": [
     "react",
     "javascript",
@@ -60,7 +63,7 @@
     "vitest": "^2.1.9"
   },
   "peerDependencies": {
-    "@blocknote/core": "workspace:^"
+    "@blocknote/core": "^0.47"
   },
   "eslintConfig": {
     "extends": [
