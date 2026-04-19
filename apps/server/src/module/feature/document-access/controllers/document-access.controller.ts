@@ -190,7 +190,8 @@ export class DocumentAccessController {
     passwordHint: string | null;
   }> {
     const userId = this.getUserId(request);
-    const document = await this.documentService.findDocumentEntityById(documentId);
+    const result = await this.documentService.findDocumentById(documentId);
+    const document = result.data;
     if (!document || document.userId !== userId) {
       throw new ForbiddenException('无权限查看该文档的分享设置');
     }
@@ -230,7 +231,8 @@ export class DocumentAccessController {
     }
 
     const userId = this.getUserId(request);
-    const document = await this.documentService.findDocumentEntityById(documentId);
+    const result = await this.documentService.findDocumentById(documentId);
+    const document = result.data;
     if (!document || document.userId !== userId) {
       throw new ForbiddenException('无权限修改该文档的分享设置');
     }
@@ -277,7 +279,8 @@ export class DocumentAccessController {
     @Req() request: Request,
   ): Promise<{ success: boolean; message: string }> {
     const userId = this.getUserId(request);
-    const document = await this.documentService.findDocumentEntityById(documentId);
+    const result = await this.documentService.findDocumentById(documentId);
+    const document = result.data;
     if (!document || document.userId !== userId) {
       throw new ForbiddenException('无权限设置分享密码');
     }
@@ -300,7 +303,8 @@ export class DocumentAccessController {
     @Req() request: Request,
   ): Promise<{ success: boolean; message: string }> {
     const userId = this.getUserId(request);
-    const document = await this.documentService.findDocumentEntityById(documentId);
+    const result = await this.documentService.findDocumentById(documentId);
+    const document = result.data;
     if (!document || document.userId !== userId) {
       throw new ForbiddenException('无权限移除分享密码');
     }

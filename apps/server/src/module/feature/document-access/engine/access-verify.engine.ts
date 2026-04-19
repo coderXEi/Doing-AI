@@ -46,7 +46,7 @@ export class AccessVerifyEngine {
    */
   async verify(ctx: AccessContext): Promise<AccessVerifyInternalResponse> {
     this.logger.log(`Access verify context: documentId=${ctx.documentId}, userId=${ctx.userId}`);
-    const documentEntity = await this.documentService.findDocumentEntityById(ctx.documentId);
+    const documentEntity = await this.documentService.findDocumentById(ctx.documentId);
     if (!documentEntity) {
       return {
         accessible: false,
@@ -56,8 +56,8 @@ export class AccessVerifyEngine {
     }
 
     const settingsEntity = await this.shareSettingsService.getByDocumentId(ctx.documentId);
-    const document = this.mapDocumentEntity(documentEntity);
-    const settings = this.mapShareSettingsEntity(documentEntity, settingsEntity || null);
+    const document = this.mapDocumentEntity(documentEntity.data);
+    const settings = this.mapShareSettingsEntity(documentEntity.data, settingsEntity || null);
 
     for (const checker of this.sortedCheckers) {
       const result = await checker.check(ctx, document, settings);
