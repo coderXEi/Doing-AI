@@ -4,7 +4,7 @@ import {
   createCodeBlockSpec,
   defaultInlineContentSpecs,
 } from '@blocknote/core';
-import { codeBlockOptions } from '@blocknote/code-block';
+import { codeBlockOptions } from '@do-hub/code-block';
 import { Mention } from './blocks/mention';
 
 export const editorSchema = BlockNoteSchema.create({

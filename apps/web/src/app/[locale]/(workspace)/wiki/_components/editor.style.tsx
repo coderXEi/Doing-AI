@@ -4,6 +4,8 @@ export const styles = createStaticStyles(({ css }) => {
   return {
     edit: css`
       &.bn-mantine[data-color-scheme='light'] {
+        --wiki-code-block-bg-fallback: #f7f6f3;
+        --wiki-code-block-text-fallback: #24292f;
         /* Light mode colors */
         --bn-colors-editor-text: #3f3f3f;
         --bn-colors-editor-background: #ffffff;
@@ -44,9 +46,12 @@ export const styles = createStaticStyles(({ css }) => {
           sans-serif;
         --bn-border-radius: 6px;
       }
+
       &.bn-mantine[data-color-scheme='dark'] {
+        --wiki-code-block-bg-fallback: #161616;
+        --wiki-code-block-text-fallback: #e6edf3;
         --bn-colors-editor-text: #e0e0e0;
-        --bn-colors-editor-background: #1f1f1f;
+        --bn-colors-editor-background: #171717;
         --bn-colors-menu-text: #e0e0e0;
         --bn-colors-menu-background: #1f1f1f;
         --bn-colors-tooltip-text: #e0e0e0;
@@ -79,34 +84,43 @@ export const styles = createStaticStyles(({ css }) => {
         --bn-colors-highlights-pink-text: #ff6bb8;
         --bn-colors-highlights-pink-background: #4a2a3a;
       }
+
       /** global **/
+
       .bn-suggestion-menu {
         padding: 6px;
       }
+
       .bn-side-menu .mantine-UnstyledButton-root:not(.mantine-Menu-item) svg {
         width: 20px;
         height: 20px;
       }
+
       .bn-suggestion-menu-item {
         margin-bottom: 4px;
       }
+
       .bn-block-content[data-content-type='toggleListItem'] .bn-inline-content::before {
         white-space: nowrap;
       }
+
       .bn-suggestion-menu-item {
         height: 44px;
         padding: 2px 8px;
         border-radius: var(--bn-border-radius);
       }
+
       .bn-mt-suggestion-menu-item-title {
         font-size: 14px;
         line-height: 22px;
       }
+
       .bn-mt-suggestion-menu-item-subtitle {
         font-size: 12px;
         color: var(--bn-colors-highlights-gray-text);
         line-height: 20px;
       }
+
       .bn-mt-suggestion-menu-item-section[data-position='left'] {
         background-color: var(--bn-colors-editor-background);
         border: 1px solid var(--bn-colors-border);
@@ -116,33 +130,72 @@ export const styles = createStaticStyles(({ css }) => {
         height: 28px;
         border-radius: var(--bn-border-radius);
       }
+
       .bn-mt-suggestion-menu-item-section[data-position='right'] {
         .mantine-Badge-root {
           font-weight: 400;
           border-radius: var(--bn-border-radius);
           background-color: var(--bn-colors-disabled-background);
         }
+
         .bn-suggestion-menu-label {
           font-size: 12px;
           color: var(--bn-colors-highlights-gray-text);
         }
       }
+
       /* AI  */
+
       .bn-combobox {
         .bn-combobox-input .mantine-Input-input.mantine-TextInput-input {
           height: 40px !important;
-          .bn-mantine .bn-mt-input-large .mantine-TextInput-input {
-          }
         }
+
         .bn-suggestion-menu-item {
           height: 34px;
           gap: 2px;
           padding: 2px 8px;
           border-radius: var(--bn-border-radius);
         }
+
         .bn-suggestion-menu-item {
           margin-bottom: 0px;
         }
+      }
+
+      /* Code block theming */
+
+      .bn-block-content[data-content-type='codeBlock'] pre,
+      .bn-block-content[data-content-type='codeBlock'] {
+        background-color: var(--prosemirror-highlight-bg, var(--wiki-code-block-bg-fallback));
+        color: var(--prosemirror-highlight, var(--wiki-code-block-text-fallback));
+      }
+
+      /* Code block padding, margin, border-radius, and font-size adjustments */
+
+      .bn-block-content[data-content-type='codeBlock'] pre {
+        padding: 22px 16px 46px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .bn-block-content[data-content-type='codeBlock'] {
+        margin: 6px 0;
+        border-radius: 8px;
+        position: relative;
+      }
+
+      &.bn-mantine[data-color-scheme='light'] .bn-block-content[data-content-type='codeBlock'] pre,
+      &.bn-mantine[data-color-scheme='light'] .bn-block-content[data-content-type='codeBlock'] {
+        background-color: var(--wiki-code-block-bg-fallback);
+      }
+
+      &.bn-mantine[data-color-scheme='light']
+        .bn-block-content[data-content-type='codeBlock']
+        > div
+        > select {
+        color: #333333;
       }
     `,
   };
