@@ -18,6 +18,33 @@ import {
 export class AccessTokenService {
   private readonly logger = new Logger(AccessTokenService.name);
 
+  /**
+   * Lua 脚本：原子递增尝试次数并返回剩余信息
+   *
+   * 将 INCR + EXPIRE + 计算 remaining + 获取 TTL 合并为一个原子操作，
+   * 避免并发请求在 checkRateLimit（GET）和 incrementAttempts（INCR）之间产生竞态。
+   *
+   * 返回值: [newCount, remaining, retryAfterSeconds]
+   * - newCount: 递增后的总尝试次数
+   * - remaining: 剩余尝试次数（max - newCount，下限 0）
+   * - retryAfterSeconds: 锁定剩余秒数（从 Redis TTL 读取）
+   */
+  private static readonly ATOMIC_INCREMENT_SCRIPT = `
+    local key = KEYS[1]
+    local max = tonumber(ARGV[1])
+    local ttl = tonumber(ARGV[2])
+
+    local new_count = redis.call('INCR', key)
+    if new_count == 1 then
+      redis.call('EXPIRE', key, ttl)
+    end
+
+    local remaining = math.max(max - new_count, 0)
+    local remaining_ttl = redis.call('TTL', key)
+
+    return {new_count, remaining, remaining_ttl > 0 and remaining_ttl or 0}
+  `;
+
   constructor(private readonly redisService: RedisService) {}
 
   /**生成访问 Token
@@ -203,21 +230,61 @@ export class AccessTokenService {
   }
 
   /**
-   * 增加密码尝试次数
+   * 原子递增密码尝试次数
+   *
+   * 使用 Lua 脚本将 INCR + EXPIRE + remaining 计算 + TTL 读取合并为单次原子操作，
+   * 解决并发请求下 checkRateLimit 与 incrementAttempts 之间的竞态问题。
+   *
    * @param documentId 文档 ID
    * @param ip 请求 IP
+   * @returns 包含 count（总尝试次数）、remaining（剩余次数）、retryAfterSeconds（锁定剩余秒数）的对象
    */
-  async incrementAttempts(documentId: string, ip: string): Promise<number> {
+  async atomicIncrementAttempts(
+    documentId: string,
+    ip: string,
+  ): Promise<{ count: number; remaining: number; retryAfterSeconds: number }> {
     const key = this.buildAttemptsKey(documentId, ip);
     try {
-      const count = await this.redisService.getClient().incr(key);
-      if (count === 1) {
-        await this.redisService.getClient().expire(key, DEFAULT_TOKEN_CONFIG.attemptsTtl);
-      }
-      return count;
+      const result = (await this.redisService
+        .getClient()
+        .eval(
+          AccessTokenService.ATOMIC_INCREMENT_SCRIPT,
+          1,
+          key,
+          DEFAULT_TOKEN_CONFIG.maxAttempts.toString(),
+          DEFAULT_TOKEN_CONFIG.attemptsTtl.toString(),
+        )) as number[];
+
+      return {
+        count: result[0],
+        remaining: result[1],
+        retryAfterSeconds: result[2],
+      };
     } catch (error) {
       this.logger.error(
-        `Failed to increment rate limit counter for document ${documentId}`,
+        `Failed to atomically increment attempts for document ${documentId}`,
+        (error as Error)?.stack,
+      );
+      return { count: 0, remaining: 0, retryAfterSeconds: 0 };
+    }
+  }
+
+  /**
+   * 获取锁定剩余秒数
+   * 当密码尝试次数达到上限后，从 Redis TTL 读取实际剩余锁定时间
+   * @param documentId 文档 ID
+   * @param ip 请求 IP
+   * @returns 剩余秒数（未锁定时返回 0）
+   */
+  async getAttemptsRemainingTtl(documentId: string, ip: string): Promise<number> {
+    const key = this.buildAttemptsKey(documentId, ip);
+    try {
+      const ttl = await this.redisService.getClient().ttl(key);
+      // ttl = -1 表示 key 存在但无过期时间，-2 表示 key 不存在
+      return ttl > 0 ? ttl : 0;
+    } catch (error) {
+      this.logger.error(
+        `Failed to get attempts TTL for document ${documentId}`,
         (error as Error)?.stack,
       );
       return 0;

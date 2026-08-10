@@ -4,6 +4,7 @@ import { LoadingOutlined } from '@ant-design/icons';
 import { Spin } from 'antd';
 import { useParams } from 'next/navigation';
 
+// 访问拒绝
 import { AccessDenied } from '@/app/(workspace)/wiki/_components/access-denied';
 import { PasswordGate } from '@/app/(workspace)/wiki/_components/password-gate';
 import { useDocumentAccess } from '@/app/(workspace)/wiki/hooks/use-document-access';
@@ -14,9 +15,11 @@ const Page = () => {
   const rawDocumentId = params?.documentId;
   const documentId = Array.isArray(rawDocumentId) ? rawDocumentId[0] : rawDocumentId;
 
-  const { phase, response, meta, isVerifying, verifyPassword } = useDocumentAccess({
-    documentId: documentId ?? '',
-  });
+  const { phase, response, meta, isVerifying, lockedRemaining, verifyPassword } = useDocumentAccess(
+    {
+      documentId: documentId ?? '',
+    },
+  );
 
   if (!documentId) {
     return <AccessDenied message="文档不存在" />;
@@ -40,6 +43,7 @@ const Page = () => {
         documentIcon={meta?.documentIcon}
         passwordHint={meta?.passwordHint}
         isVerifying={isVerifying}
+        lockedRemaining={lockedRemaining}
         onSubmit={verifyPassword}
       />
     );

@@ -309,7 +309,8 @@
         "shareClosedTitle": "Public Sharing Disabled",
         "shareClosedDesc": "This document is only accessible to collaborators",
         "shareClosedNote": "Previously generated share links are now invalid",
-        "reopenShare": "Re-enable Public Sharing"
+        "reopenShare": "Re-enable Public Sharing",
+        "loadSettingsError": "Failed to load share settings. Please try again later."
       }
     },
     "settings": {

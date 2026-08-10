@@ -1,5 +1,5 @@
 /**
- * 妯″潡璇存槑锛氱┖闂存垚鍛樻鏌ュ櫒锛堥鐣欙級銆?
+ * 模块说明：空间成员检查器（预留）。
  */
 
 import { Injectable } from '@nestjs/common';
@@ -17,13 +17,13 @@ import {
 import { SpaceMemberEntity } from '../../spaces/entities/spaces-members.entity';
 
 /**
- * 绌洪棿鎴愬憳妫€鏌ュ櫒锛堥鐣欐墿灞曠偣锛?
+ * 空间成员检查器（预留扩展点）
  */
 @Injectable()
 export class SpaceMemberChecker implements AccessChecker {
-  /** 浼樺厛绾э紙瓒婂皬瓒婂厛鎵ц锛?*/
+  /** 优先级（越小越先执行） */
   readonly priority = 3;
-  /** 妫€鏌ュ櫒鍚嶇О */
+  /** 检查器名称 */
   readonly name = 'SpaceMemberChecker';
 
   constructor(
@@ -32,10 +32,10 @@ export class SpaceMemberChecker implements AccessChecker {
   ) {}
 
   /**
-   * 绌洪棿鎴愬憳鏍￠獙锛堥鐣欙級
-   * @param ctx 楠岃瘉涓婁笅鏂?
-   * @param document 鏂囨。鏁版嵁
-   * @param settings 鍒嗕韓璁剧疆
+   * 空间成员校验（预留）
+   * @param ctx 验证上下文
+   * @param document 文档数据
+   * @param settings 分享设置
    */
   async check(
     ctx: AccessContext,
@@ -58,7 +58,7 @@ export class SpaceMemberChecker implements AccessChecker {
     return {
       accessible: true,
       code: AccessCode.GRANTED,
-      message: '绌洪棿鎴愬憳璁块棶閫氳繃',
+      message: '空间成员访问通过',
       grantedVia: AccessGrantedVia.SPACE_MEMBER,
     };
   }

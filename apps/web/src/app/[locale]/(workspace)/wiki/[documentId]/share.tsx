@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { request } from '@/utils/request';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -54,35 +55,46 @@ export function SharePanel({ documentId }: { documentId: string }) {
   // 用于记住关闭前的分享范围，重新开启时恢复
   const [lastShareScope, setLastShareScope] = useState<ShareScope>('space_all');
 
+  /*
+    用于处理竞态问题
+    1. 组件卸载后 请求才返回结果
+    2. 当快速切换文档时 防止旧请求覆盖新请求结果
+    3. 当react18+ 开启 严格模式 组件挂载会触发两次effect 挂载-卸载-挂载由此
+  第一次effect 创建时canceled被设为true，第二次effect会创建新cancled 为false
+  第一次请求返回时 会被cancled拦截，于是正常处理第二次的请求
+  但其实仍然缺少取消请求的环节 AbortController
+  */
   useEffect(() => {
     if (!documentId) return;
     let canceled = false;
 
     const loadShareSettings = async () => {
       try {
-        const token = window.localStorage.getItem('token');
-        const res = await fetch(`/api/documents/${documentId}/share/settings`, {
-          method: 'GET',
-          credentials: 'include',
-          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-        });
+        const res = await request.get<{
+          data?: {
+            shareScope?: ShareScope;
+            isPublic?: boolean;
+            passwordSet?: boolean;
+          };
+        }>(`/documents/${documentId}/share/settings`);
 
-        if (!res.ok) return;
-
-        const payload = await res.json();
-        const data = payload?.data ?? payload;
         if (canceled) return;
 
-        const scope = (data?.shareScope || 'space_all') as ShareScope;
-        const isPublic = !!data?.isPublic;
-        const passwordSet = !!data?.passwordSet;
-
+        const payload = res.data;
+        const settings = (payload?.data ?? payload) as
+          | { shareScope?: ShareScope; isPublic?: boolean; passwordSet?: boolean }
+          | undefined;
+        const scope = (settings?.shareScope || 'space_all') as ShareScope;
+        const isPublic = !!settings?.isPublic;
+        const passwordSet = !!settings?.passwordSet;
+        // 是否公开 、分享范围、上一次分享范围、密码是否设置
         setIsPublicShare(isPublic);
         setShareScope(scope);
         setLastShareScope(scope);
         setPasswordStatus(passwordSet ? 'set' : 'none');
       } catch {
-        // 获取分享设置失败时，保持默认状态
+        // 获取分享设置失败时，保持默认状态并提示用户
+        toast.error(t('loadSettingsError'));
       }
     };
 
@@ -97,22 +109,7 @@ export function SharePanel({ documentId }: { documentId: string }) {
     if (!documentId) {
       throw new Error('missing_document_id');
     }
-    const token = window.localStorage.getItem('token');
-    const res = await fetch(`/api/documents/${documentId}/share/settings`, {
-      method: 'PUT',
-      credentials: 'include',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-      body: JSON.stringify(payload),
-    });
-
-    if (!res.ok) {
-      throw new Error('request_failed');
-    }
-
-    return res.json();
+    return request.put(`/documents/${documentId}/share/settings`, payload);
   };
 
   const shareScopeMap: Record<ShareScope, string> = {
@@ -136,6 +133,7 @@ export function SharePanel({ documentId }: { documentId: string }) {
       await navigator.clipboard.writeText(shareLink);
       setIsCopied(true);
       toast.success(t('copyLinkSuccess'));
+      // 2s后取消已复制状态
       setTimeout(() => setIsCopied(false), 2000);
     } catch (err) {
       console.error('Copy link failed', err);
@@ -151,7 +149,7 @@ export function SharePanel({ documentId }: { documentId: string }) {
     setPasswordError('');
     return true;
   };
-
+  // 设置保存密码
   const handleSavePassword = async () => {
     if (!validatePassword()) return;
     if (!documentId) {
@@ -160,29 +158,19 @@ export function SharePanel({ documentId }: { documentId: string }) {
     }
 
     try {
-      const token = window.localStorage.getItem('token');
-      const res = await fetch(`/api/documents/${documentId}/share/password`, {
-        method: 'PUT',
-        credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({ password: passwordValue }),
+      await request.put(`/documents/${documentId}/share/password`, {
+        password: passwordValue,
       });
 
-      if (!res.ok) {
-        throw new Error('request_failed');
-      }
-
       setPasswordStatus('set');
+      // 修改密码后默认视图回调main
       setCurrentView('main');
       toast.success(t('passwordSetSuccess'));
     } catch {
       toast.error(t('passwordSetError'));
     }
   };
-
+  // 清楚访问密码
   const handleClearPassword = async () => {
     if (!documentId) {
       toast.error(t('documentMissing'));
@@ -190,16 +178,7 @@ export function SharePanel({ documentId }: { documentId: string }) {
     }
 
     try {
-      const token = window.localStorage.getItem('token');
-      const res = await fetch(`/api/documents/${documentId}/share/password`, {
-        method: 'DELETE',
-        credentials: 'include',
-        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-      });
-
-      if (!res.ok) {
-        throw new Error('request_failed');
-      }
+      await request.delete(`/documents/${documentId}/share/password`);
 
       setPasswordValue('');
       setPasswordStatus('none');

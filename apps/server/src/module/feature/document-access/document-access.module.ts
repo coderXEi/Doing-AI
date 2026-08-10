@@ -1,7 +1,3 @@
-/**
- * 妯″潡璇存槑锛氭枃妗ｈ闂獙璇佹ā鍧椼€?
- */
-
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CommonModule } from 'src/module/common/common.module';
@@ -37,7 +33,7 @@ const ACCESS_CHECKER_PROVIDERS = [
   imports: [
     DocumentModule,
     TypeOrmModule.forFeature([DocumentEntity, DocumentShareSettingsEntity, SpaceMemberEntity]),
-    // TODO: 鑻ラ」鐩腑 Redis/鏁版嵁搴撴ā鍧楄矾寰勪笉鍚岋紝璇锋牴鎹疄闄呰皟鏁?
+    // TODO:
     CommonModule,
   ],
   controllers: [DocumentAccessController],

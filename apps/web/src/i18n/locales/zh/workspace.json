@@ -305,7 +305,8 @@
         "shareClosedTitle": "公开分享已关闭",
         "shareClosedDesc": "该文档仅协作者可访问",
         "shareClosedNote": "此前生成的分享链接已失效",
-        "reopenShare": "重新开启公开分享"
+        "reopenShare": "重新开启公开分享",
+        "loadSettingsError": "获取分享设置失败，请稍后重试"
       }
     },
     "settings": {

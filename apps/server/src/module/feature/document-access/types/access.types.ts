@@ -108,6 +108,8 @@ export interface AccessMeta {
   passwordHint?: string;
   /** 剩余尝试次数 */
   remainingAttempts?: number;
+  /** 锁定剩余秒数（达到尝试上限后返回） */
+  retryAfterSeconds?: number;
 }
 
 /**

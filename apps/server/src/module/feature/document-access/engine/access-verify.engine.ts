@@ -54,11 +54,11 @@ export class AccessVerifyEngine {
         message: '文档不存在',
       };
     }
-
+    // 获取分享设置
     const settingsEntity = await this.shareSettingsService.getByDocumentId(ctx.documentId);
     const document = this.mapDocumentEntity(documentEntity.data);
     const settings = this.mapShareSettingsEntity(documentEntity.data, settingsEntity || null);
-
+    //  由于for of语言层面的迭代 await 会正确暂停循环体，串行执行检查
     for (const checker of this.sortedCheckers) {
       const result = await checker.check(ctx, document, settings);
       if (result) {
