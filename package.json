@@ -14,7 +14,7 @@
     "test:web": "pnpm run -C apps/web start:test",
     "e2e:server": "pnpm run -C apps/server test:e2e",
     "build": "pnpm install --filter server && pnpm --filter server build:test",
-    "docker:start": "docker compose -p doing -f .devcontainer/docker-compose.yml up -d",
+    "docker:start": "docker compose -p doing -f .devcontainer/docker-compose.yml up -d postgresql redis",
     "docker:stop": "docker compose -p doing -f .devcontainer/docker-compose.yml down",
     "cleanup": "./scripts/cleanup-dev.sh",
     "lint:script": "eslint . --cache",

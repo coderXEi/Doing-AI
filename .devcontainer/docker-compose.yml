@@ -31,9 +31,26 @@ services:
     networks:
       - doing-network
 
+  # 开发容器：仅供 VS Code「Reopen in Container」使用（依赖 postgresql / redis）
+  # 日常开发请用 `pnpm run docker:start`，它只启动 postgresql 与 redis
+  app:
+    image: mcr.microsoft.com/devcontainers/typescript-node:22
+    container_name: doing-app
+    init: true
+    command: sleep infinity
+    depends_on:
+      - postgresql
+      - redis
+    volumes:
+      # 容器内单独装依赖，避免用 Linux 版覆盖宿主机的 node_modules
+      - app_node_modules:/workspaces/${localWorkspaceFolderBasename:-doing-ai}/node_modules
+    networks:
+      - doing-network
+
 volumes:
   postgres_data:
   redis_data:
+  app_node_modules:
 
 networks:
   doing-network:

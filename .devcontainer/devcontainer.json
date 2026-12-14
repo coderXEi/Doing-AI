@@ -2,7 +2,8 @@
   "name": "doing",
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
-  "postCreateCommand": "pnpm install",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "postCreateCommand": "corepack enable && pnpm install",
   "customizations": {
     "vscode": {
       "extensions": ["dbaeumer.vscode-eslint"]
