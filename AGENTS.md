@@ -92,6 +92,7 @@ pnpm run docker:logs    # Tail container logs
 - **Linting**: ESLint via `eslint.config.mjs`; run `pnpm run lint` or auto-fix with `pnpm run lint:fix`.
 - **Formatting**: Prettier via `prettier.config.mjs`; run `pnpm run prettier` to format everything.
 - **Type checking**: `pnpm run tsc` runs `tsc --noEmit` across all apps in parallel.
+- **Editor TypeScript**: `.vscode/settings.json` points `typescript.tsdk` at the workspace TypeScript (`node_modules/typescript/lib`, currently 5.9.3). Keep it in sync with the version CI uses — VS Code's bundled compiler may be newer (e.g. 6.x), and TypeScript 6+ **no longer auto-loads `node_modules/@types`**, plus new `ignoreDeprecations` values (e.g. `"6.0"`) are rejected by 5.x (`error TS5103`). If a global type like `describe`/`jest` is unresolved in the IDE, declare it explicitly in the package's tsconfig `types` array (see `apps/server/tsconfig.json`).
 - **Combined check**: `pnpm run lint` = lint script + TypeScript type check.
 - **Pre-commit**: lint-staged runs Prettier + ESLint automatically on staged files (`.lintstagedrc.mjs`).
 

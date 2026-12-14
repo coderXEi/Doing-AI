@@ -10,6 +10,7 @@
     "target": "ES2021",
     "sourceMap": true,
     "outDir": "./dist",
+    "types": ["node", "jest", "express", "multer", "supertest", "mime-types", "lodash"],
     "baseUrl": "./",
     "incremental": true,
     "skipLibCheck": true,
