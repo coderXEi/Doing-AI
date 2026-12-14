@@ -4,6 +4,7 @@ onlyBuiltDependencies:
 overrides:
   "@react-pdf/layout": "4.4.2"
   "@react-pdf/image": "3.0.2"
+  "graphql-ws": "6.2.0"
 packages:
   - "packages/*"
   - "apps/*"
