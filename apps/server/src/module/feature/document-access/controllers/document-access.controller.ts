@@ -30,7 +30,12 @@ import { JwtAuthGuard } from 'src/common/guards/auth.guard';
 import { DocumentService } from 'src/module/feature/document/document.service';
 import { NotRequireAuth } from 'src/module/system/user/user.decorator';
 import { AccessVerifyEngine } from '../engine/access-verify.engine';
-import { AccessContext, AccessVerifyInternalResponse, AccessVerifyResponse } from '../types';
+import {
+  AccessCode,
+  AccessContext,
+  AccessVerifyInternalResponse,
+  AccessVerifyResponse,
+} from '../types';
 import { ShareSettingsService } from '../services/share-settings.service';
 import { AccessTokenService } from '../services/access-token.service';
 import { ShareScope } from 'src/module/feature/document/entities/document.entity';
@@ -120,8 +125,9 @@ export class DocumentAccessController {
     };
 
     const result = await this.accessVerifyEngine.verify(ctx);
-    // Token 存在但验证失败时，清除浏览器中残留的无效 Cookie
-    if (cookieToken && !result.accessible) {
+    // 仅当 Token 确实过期或凭据不可信时清除 Cookie。
+    // 网络环境变化（REVERIFY_REQUIRED）不应直接丢弃 Token，用户重新验证后会覆盖它。
+    if (cookieToken && this.shouldClearCookie(result.code)) {
       response.clearCookie(cookieName, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
@@ -286,6 +292,8 @@ export class DocumentAccessController {
     }
 
     await this.shareSettingsService.setPassword(documentId, body.password, body.hint, userId);
+    // 修改分享密码后立即吊销旧 Token，避免旧 Cookie 在有效期内继续访问
+    await this.accessTokenService.revokeAllTokens(documentId);
 
     return { success: true, message: '密码设置成功' };
   }
@@ -330,6 +338,21 @@ export class DocumentAccessController {
    */
   private getClientIp(request: Request): string {
     return request.ip || '';
+  }
+
+  /**
+   * 判断当前结果是否需要清除浏览器中的文档访问 Cookie
+   *
+   * - TOKEN_EXPIRED / TOKEN_REJECTED：Token 已不可用
+   * - PASSWORD_REQUIRED：没有可用 Token，或密码已变更
+   * - 其他结果（尤其是 REVERIFY_REQUIRED）保留 Cookie，避免网络变化导致重复验证
+   */
+  private shouldClearCookie(code: AccessCode): boolean {
+    return (
+      code === AccessCode.TOKEN_EXPIRED ||
+      code === AccessCode.TOKEN_REJECTED ||
+      code === AccessCode.PASSWORD_REQUIRED
+    );
   }
 
   /**

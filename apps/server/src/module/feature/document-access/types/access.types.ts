@@ -22,6 +22,10 @@ export enum AccessCode {
   SHARE_DISABLED = 'SHARE_DISABLED',
   /** Token 已过期 */
   TOKEN_EXPIRED = 'TOKEN_EXPIRED',
+  /** Token 有效，但设备环境变化，需要重新验证 */
+  REVERIFY_REQUIRED = 'REVERIFY_REQUIRED',
+  /** Token 凭据不可信（例如设备密钥不匹配） */
+  TOKEN_REJECTED = 'TOKEN_REJECTED',
   /** 请求频率超限 */
   RATE_LIMITED = 'RATE_LIMITED',
   /** 服务端错误 */
@@ -110,6 +114,8 @@ export interface AccessMeta {
   remainingAttempts?: number;
   /** 锁定剩余秒数（达到尝试上限后返回） */
   retryAfterSeconds?: number;
+  /** 环境风险原因（IP/UA 变化等） */
+  riskReasons?: string[];
 }
 
 /**

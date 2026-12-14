@@ -13,6 +13,10 @@ interface PasswordGateProps {
   isVerifying: boolean;
   /** 锁定剩余秒数（0 表示未锁定） */
   lockedRemaining?: number;
+  /** 环境变化等需要重新验证时的提示 */
+  reverifyMessage?: string;
+  /** 密码验证失败的内联错误（网络异常 / 密码错误等） */
+  errorMessage?: string;
   onSubmit: (password: string) => void;
 }
 
@@ -31,6 +35,8 @@ export const PasswordGate = ({
   passwordHint,
   isVerifying,
   lockedRemaining = 0,
+  reverifyMessage,
+  errorMessage,
   onSubmit,
 }: PasswordGateProps) => {
   const [password, setPassword] = useState('');
@@ -110,6 +116,16 @@ export const PasswordGate = ({
               </div>
             ) : (
               <>
+                {reverifyMessage && (
+                  <div className="rounded-xl border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-sm text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300">
+                    {reverifyMessage}
+                  </div>
+                )}
+                {errorMessage && (
+                  <div className="rounded-xl border border-red-200/70 bg-red-50/80 px-4 py-3 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300">
+                    {errorMessage}
+                  </div>
+                )}
                 <div className="space-y-2">
                   <Label htmlFor="password" className="text-sm text-slate-600 dark:text-slate-300">
                     访问密码

@@ -1,14 +1,25 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
+
 import type {
-  AccessVerifyResponse,
-  AccessPhase,
   AccessDocumentData,
   AccessMeta,
+  AccessPhase,
+  AccessVerifyResponse,
 } from '@/types/document-access';
-import { AccessCode } from '@/types/document-access';
+import {
+  checkDocumentAccess,
+  describeAccessError,
+  isAbortError,
+  verifyDocumentPassword,
+} from '../services/document-access';
+import { resolveAccessTransition } from './access-transitions';
+import type { AccessSource } from './access-transitions';
+
+const accessKey = (documentId: string) => ['document-access', documentId] as const;
 
 export interface UseDocumentAccessOptions {
   documentId: string;
@@ -20,31 +31,40 @@ export interface UseDocumentAccessResult {
   document: AccessDocumentData | null;
   meta: AccessMeta | null;
   isVerifying: boolean;
+  /** 是否正在请求访问校验接口（含重试） */
+  isChecking: boolean;
   /** 锁定剩余秒数（0 表示未锁定） */
   lockedRemaining: number;
+  /** 密码验证过程中的内联错误（网络异常 / 密码错误等） */
+  verifyError: string | null;
   verifyPassword: (password: string) => Promise<void>;
   retryAccess: () => Promise<void>;
 }
 
+/**
+ * 文档访问控制 Hook。
+ *
+ * 设计要点：
+ * 1. 校验走 `useQuery`，密码验证走 `useMutation`，不再手写 fetch；
+ * 2. `AccessCode -> 阶段/提示` 统一由 `access-transitions` 策略表决定，替代 if 链；
+ * 3. 网络异常与业务拒绝分离：请求失败进入 `network_error`，只有后端明确返回
+ *    LOGIN_REQUIRED / NOT_FOUND / SHARE_DISABLED 等业务码才进入 `denied`；
+ * 4. 密码验证失败不改变阶段、不丢输入，错误通过 `verifyError` 内联展示。
+ */
 export const useDocumentAccess = ({
   documentId,
 }: UseDocumentAccessOptions): UseDocumentAccessResult => {
   const [phase, setPhase] = useState<AccessPhase>('checking');
   const [response, setResponse] = useState<AccessVerifyResponse | null>(null);
-  const [document, setDocument] = useState<AccessDocumentData | null>(null);
-  const [meta, setMeta] = useState<AccessMeta | null>(null);
-  const [isVerifying, setIsVerifying] = useState(false);
   const [lockedRemaining, setLockedRemaining] = useState(0);
+  const [verifyError, setVerifyError] = useState<string | null>(null);
 
-  // 倒计时定时器引用
   const lockTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // 记录已消费的响应时间戳，避免同一份数据重复弹 toast
+  const appliedAtRef = useRef(0);
 
-  /**
-   * 启动锁定倒计时
-   * 后端返回 retryAfterSeconds 后，前端每秒递减直至 0，期间禁用输入
-   */
   const startLockCountdown = useCallback((seconds: number) => {
-    // 清除已有的倒计时
+    if (seconds <= 0) return;
     if (lockTimerRef.current) {
       clearInterval(lockTimerRef.current);
     }
@@ -63,7 +83,6 @@ export const useDocumentAccess = ({
     }, 1000);
   }, []);
 
-  // 组件卸载时清理倒计时
   useEffect(() => {
     return () => {
       if (lockTimerRef.current) {
@@ -72,147 +91,120 @@ export const useDocumentAccess = ({
     };
   }, []);
 
-  const applyResponse = useCallback(
-    (data: AccessVerifyResponse) => {
+  /** 应用一次访问结果：更新阶段、启动倒计时并给出提示 */
+  const applyTransition = useCallback(
+    (data: AccessVerifyResponse, source: AccessSource) => {
+      const next = resolveAccessTransition(data);
+
       setResponse(data);
-      setDocument(data.document ?? null);
-      setMeta(data.meta ?? null);
+      setPhase(next.phase);
 
-      if (data.accessible) {
-        setPhase('granted');
-        toast.success('验证通过');
+      if (next.startsLockCountdown) {
+        startLockCountdown(data.meta?.retryAfterSeconds ?? 0);
+      }
+
+      const notification = next.notify?.(data, source);
+      if (!notification) {
+        setVerifyError(null);
         return;
       }
 
-      if (data.code === AccessCode.PASSWORD_REQUIRED) {
-        setPhase('password_required');
-        toast.info('请输入访问密码', {
-          description: data.meta?.passwordHint || '需要密码才能访问该文档。',
-        });
+      // 密码验证阶段的错误改为内联展示：保留用户已输入密码，也避免 toast 与表单双重提示
+      const keepInline =
+        source === 'verify' &&
+        (next.phase === 'password_required' || next.phase === 'reverify_required');
+
+      if (keepInline) {
+        setVerifyError(notification.title);
         return;
       }
 
-      if (data.code === AccessCode.RATE_LIMITED) {
-        setPhase('password_required');
-        const retryAfter = data.meta?.retryAfterSeconds ?? 0;
-        if (retryAfter > 0) {
-          startLockCountdown(retryAfter);
-        }
-        toast.error(data.message || '密码错误次数过多，已被临时锁定');
-        return;
-      }
-
-      setPhase('denied');
-      toast.error(data.message || '访问被拒绝');
+      setVerifyError(null);
+      toast[notification.type](
+        notification.title,
+        notification.description ? { description: notification.description } : undefined,
+      );
     },
-    [setPhase, startLockCountdown],
+    [startLockCountdown],
   );
 
-  const checkAccess = useCallback(async () => {
+  const accessQuery = useQuery({
+    queryKey: accessKey(documentId),
+    queryFn: ({ signal }) => checkDocumentAccess(documentId, signal),
+    enabled: Boolean(documentId),
+    retry: false,
+    refetchOnWindowFocus: false,
+    staleTime: 0,
+    gcTime: 0,
+  });
+
+  const { data, dataUpdatedAt, error, isError, isPending, isFetching, refetch } = accessQuery;
+
+  // 成功响应 -> 状态机迁移（同一份数据只消费一次）
+  useEffect(() => {
+    if (!data || appliedAtRef.current === dataUpdatedAt) return;
+    appliedAtRef.current = dataUpdatedAt;
+    applyTransition(data, 'check');
+  }, [data, dataUpdatedAt, applyTransition]);
+
+  // 传输层失败 -> network_error；业务拒绝由 applyTransition 判定
+  useEffect(() => {
     if (!documentId) return;
-    setPhase('checking');
-
-    try {
-      const token = window.localStorage.getItem('token');
-      const res = await fetch(`/api/documents/${documentId}/access`, {
-        method: 'GET',
-        credentials: 'include',
-        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-      });
-
-      if (!res.ok) {
-        throw new Error('request_failed');
-      }
-
-      const data = (await res.json()) as AccessVerifyResponse;
-      applyResponse(data);
-    } catch {
-      setPhase('denied');
-      toast.error('网络错误，请稍后重试');
+    if (isPending) {
+      setPhase('checking');
+      return;
     }
-  }, [documentId, applyResponse]);
+    if (isError) {
+      if (isAbortError(error)) return;
+      setResponse(null);
+      setPhase('network_error');
+    }
+  }, [documentId, isPending, isError, error]);
+
+  const verifyMutation = useMutation({
+    mutationFn: (password: string) => verifyDocumentPassword(documentId, password),
+    onMutate: () => {
+      setVerifyError(null);
+    },
+    onSuccess: (result) => {
+      applyTransition(result, 'verify');
+    },
+    onError: (mutationError) => {
+      // 不切换阶段：网络抖动不应让用户丢失已输入的密码
+      setVerifyError(describeAccessError(mutationError));
+    },
+  });
+
+  const { mutateAsync: submitPassword } = verifyMutation;
 
   const verifyPassword = useCallback(
     async (password: string) => {
       if (!documentId) return;
-      setIsVerifying(true);
-
       try {
-        const token = window.localStorage.getItem('token');
-        const res = await fetch(`/api/documents/${documentId}/access/verify-password`, {
-          method: 'POST',
-          credentials: 'include',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
-          body: JSON.stringify({ password }),
-        });
-
-        if (!res.ok) {
-          throw new Error('request_failed');
-        }
-
-        const data = (await res.json()) as AccessVerifyResponse;
-        setResponse(data);
-        setDocument(data.document ?? null);
-        setMeta(data.meta ?? null);
-
-        if (data.accessible) {
-          setPhase('granted');
-          toast.success('验证成功', {
-            description: '密码正确，正在加载文档...',
-          });
-          return;
-        }
-
-        if (data.code === AccessCode.PASSWORD_INCORRECT) {
-          setPhase('password_required');
-          const remaining = data.meta?.remainingAttempts;
-          toast.error(
-            remaining !== undefined ? `${data.message}，剩余 ${remaining} 次尝试` : data.message,
-          );
-          return;
-        }
-
-        if (data.code === AccessCode.RATE_LIMITED) {
-          setPhase('password_required');
-          const retryAfter = data.meta?.retryAfterSeconds ?? 0;
-          if (retryAfter > 0) {
-            startLockCountdown(retryAfter);
-          }
-          toast.error(data.message || '密码错误次数过多，已被临时锁定');
-          return;
-        }
-
-        setPhase('denied');
-        toast.error(data.message || '访问被拒绝');
+        await submitPassword(password);
       } catch {
-        setPhase('denied');
-        toast.error('网络错误，请稍后重试');
-      } finally {
-        setIsVerifying(false);
+        // 错误已由 onError 收敛到 verifyError
       }
     },
-    [documentId, startLockCountdown],
+    [documentId, submitPassword],
   );
 
   const retryAccess = useCallback(async () => {
-    await checkAccess();
-  }, [checkAccess]);
-
-  useEffect(() => {
     if (!documentId) return;
-    void checkAccess();
-  }, [documentId, checkAccess]);
+    appliedAtRef.current = 0;
+    setPhase('checking');
+    await refetch();
+  }, [documentId, refetch]);
 
   return {
     phase,
     response,
-    document,
-    meta,
-    isVerifying,
+    document: response?.document ?? null,
+    meta: response?.meta ?? null,
+    isVerifying: verifyMutation.isPending,
+    isChecking: isFetching,
     lockedRemaining,
+    verifyError,
     verifyPassword,
     retryAccess,
   };

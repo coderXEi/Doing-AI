@@ -28,7 +28,6 @@ import type { HocuspocusProvider } from '@hocuspocus/provider';
 import type * as Y from 'yjs';
 import { createCustomChatTransport } from './custom-chat-transport';
 import { zh as aiZh } from '@blocknote/xl-ai/locales';
-import { Mention } from '../_components/blocks/mention';
 import { BlockNoteView } from '@blocknote/mantine';
 import { useUser } from '@/provider/workspace';
 import { cursorRender } from './cursor-render';

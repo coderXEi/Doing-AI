@@ -310,7 +310,11 @@
         "shareClosedDesc": "This document is only accessible to collaborators",
         "shareClosedNote": "Previously generated share links are now invalid",
         "reopenShare": "Re-enable Public Sharing",
-        "loadSettingsError": "Failed to load share settings. Please try again later."
+        "loadSettingsError": "Failed to load share settings. Please try again later.",
+        "loadSettingsErrorShort": "Failed to load share settings",
+        "retry": "Retry",
+        "sharePanelRenderError": "The share panel failed to render. Close and reopen it.",
+        "sharePanelRenderErrorHint": "If the problem persists, refresh the page and try again."
       }
     },
     "settings": {

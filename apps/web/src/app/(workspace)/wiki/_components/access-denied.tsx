@@ -18,6 +18,8 @@ const codeMessageMap: Record<string, string> = {
   MEMBERSHIP_REQUIRED: '仅空间成员可访问该文档。',
   SHARE_DISABLED: '分享已关闭，无法访问该文档。',
   TOKEN_EXPIRED: '访问已过期，请重新验证。',
+  REVERIFY_REQUIRED: '设备环境发生变化，请重新验证后继续访问。',
+  TOKEN_REJECTED: '访问凭据无效，请重新验证。',
   RATE_LIMITED: '尝试次数过多，请稍后再试。',
   SERVER_ERROR: '服务暂时不可用，请稍后再试。',
 };

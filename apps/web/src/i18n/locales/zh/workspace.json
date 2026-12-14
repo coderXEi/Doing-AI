@@ -306,7 +306,11 @@
         "shareClosedDesc": "该文档仅协作者可访问",
         "shareClosedNote": "此前生成的分享链接已失效",
         "reopenShare": "重新开启公开分享",
-        "loadSettingsError": "获取分享设置失败，请稍后重试"
+        "loadSettingsError": "获取分享设置失败，请稍后重试",
+        "loadSettingsErrorShort": "获取分享设置失败",
+        "retry": "重试",
+        "sharePanelRenderError": "分享面板渲染失败，请关闭后重新打开",
+        "sharePanelRenderErrorHint": "如果问题持续出现，请刷新页面后重试"
       }
     },
     "settings": {
