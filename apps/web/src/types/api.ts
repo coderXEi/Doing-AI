@@ -31,6 +31,22 @@ export interface CurrentUserRes {
 }
 
 /**
+ * Personal-center payloads (mirrors `apps/server` `UpdateProfileDto` / `UpdatePwdDto`).
+ */
+export interface UpdateProfilePayload {
+  nickName?: string;
+  email?: string;
+  phonenumber?: string;
+  sex?: string;
+  avatar?: string;
+}
+
+export interface UpdatePwdPayload {
+  oldPassword: string;
+  newPassword: string;
+}
+
+/**
  * Application related models.
  */
 export type ApplicationType = 'vanilla' | 'react' | 'vue';

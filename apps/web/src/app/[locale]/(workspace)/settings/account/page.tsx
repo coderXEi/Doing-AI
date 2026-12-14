@@ -40,7 +40,9 @@ export default function AccountPage() {
         message.error(res?.msg || t('passwordUpdateError'));
       }
     } catch (error: any) {
-      const errorMsg = error?.response?.data?.msg || error?.message || t('passwordUpdateError');
+      // `request` 拦截器会以 `{ code, msg }` 作为 reject 值，兼容原始 axios 错误结构
+      const errorMsg =
+        error?.msg || error?.response?.data?.msg || error?.message || t('passwordUpdateError');
       message.error(errorMsg);
     } finally {
       setLoading(false);
