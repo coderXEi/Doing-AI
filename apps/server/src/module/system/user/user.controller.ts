@@ -49,10 +49,11 @@ export class UserController {
     private readonly uploadService: UploadService,
   ) {}
 
+  // 个人中心接口属于自助操作：只要求登录态（AuthGuard），不校验权限点，
+  // 否则没有后台管理权限的普通用户无法修改自己的资料、头像与密码。
   @ApiOperation({
     summary: '个人中心-用户信息',
   })
-  @RequirePermission('system:user:query')
   @Get('/profile')
   profile(@User() user: UserDto) {
     return ResultData.ok(user.user);
@@ -61,7 +62,6 @@ export class UserController {
   @ApiOperation({
     summary: '个人中心-修改用户信息',
   })
-  @RequirePermission('system:user:edit')
   @Put('/profile')
   @Operlog({ businessType: BusinessType.UPDATE })
   updateProfile(@User() user: UserDto, @Body() updateProfileDto: UpdateProfileDto) {
@@ -71,7 +71,6 @@ export class UserController {
   @ApiOperation({
     summary: '个人中心-上传用户头像',
   })
-  @RequirePermission('system:user:edit')
   @Post('/profile/avatar')
   @UseInterceptors(FileInterceptor('avatarfile'))
   async avatar(@UploadedFile() avatarfile: Express.Multer.File, @User() user: UserDto) {
@@ -82,7 +81,6 @@ export class UserController {
   @ApiOperation({
     summary: '个人中心-修改密码',
   })
-  @RequirePermission('system:user:edit')
   @Operlog({ businessType: BusinessType.UPDATE })
   @Put('/profile/updatePwd')
   updatePwd(@User() user: UserDto, @Body() updatePwdDto: UpdatePwdDto) {
