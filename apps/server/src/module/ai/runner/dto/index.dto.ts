@@ -1,16 +1,19 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsOptional, IsNumber, IsArray } from 'class-validator';
+import { IsArray, IsNumber, IsOptional, IsString } from 'class-validator';
 
 export class RunModelDto {
-  @ApiProperty({ description: '服务商 provider' })
+  @ApiProperty({ description: '服务商 provider', required: false })
+  @IsOptional()
   @IsString()
-  provider: string;
+  provider?: string;
 
-  @ApiProperty({ description: '模型 ID' })
+  @ApiProperty({ description: '模型 ID', required: false })
+  @IsOptional()
   @IsString()
-  model: string;
+  model?: string;
 
-  @ApiProperty({ description: '用户输入的 prompt' })
+  @ApiProperty({ description: '用户输入的 prompt', required: false })
+  @IsOptional()
   @IsString()
   prompt: string;
 
@@ -27,20 +30,23 @@ export class RunModelDto {
   @ApiProperty({ description: '消息上下文', required: false })
   @IsOptional()
   @IsArray()
-  messages?: [];
+  messages?: any[];
 
+  @ApiProperty({ description: '工具定义', required: false })
   @IsOptional()
   toolDefinitions?: any;
 }
 
 /**
- * Chat request DTO - for SSE chat endpoint
- * Server will manage message creation automatically
+ * Chat request DTO - for SSE chat endpoint.
+ * Provider/model are optional: when omitted the server uses the user's saved
+ * preference and falls back to the first available enabled model.
  */
 export class ChatRequestDto {
-  @ApiProperty({ description: 'Chat ID' })
+  @ApiProperty({ description: 'Chat ID', required: false })
+  @IsOptional()
   @IsString()
-  chatId: string;
+  chatId?: string;
 
   @ApiProperty({ description: 'Session ID' })
   @IsString()
@@ -50,12 +56,12 @@ export class ChatRequestDto {
   @IsString()
   content: string;
 
-  @ApiProperty({ description: 'Provider ID', required: false, default: 'deepseek' })
+  @ApiProperty({ description: 'Provider ID', required: false })
   @IsOptional()
   @IsString()
   provider?: string;
 
-  @ApiProperty({ description: 'Model name', required: false, default: 'deepseek-chat' })
+  @ApiProperty({ description: 'Model ID', required: false })
   @IsOptional()
   @IsString()
   model?: string;
@@ -64,4 +70,9 @@ export class ChatRequestDto {
   @IsOptional()
   @IsNumber()
   temperature?: number;
+
+  @ApiProperty({ description: 'Max tokens', required: false })
+  @IsOptional()
+  @IsNumber()
+  maxTokens?: number;
 }

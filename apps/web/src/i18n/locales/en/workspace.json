@@ -54,6 +54,15 @@
       },
       "documentActions": {
         "delete": "Delete"
+      },
+      "sendFailed": "Send failed, please try again",
+      "modelSelector": {
+        "placeholder": "Select model",
+        "loading": "Loading models...",
+        "noModels": "No models configured",
+        "saving": "Saving...",
+        "saveFailed": "Failed to save model selection",
+        "noApiKey": "API key not configured"
       }
     },
     "marketplace": {

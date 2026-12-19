@@ -33,8 +33,10 @@ export class AxiosService {
    * @returns []
    */
   async getDeepSeekModelList() {
-    console.log('🚀 ~ log process.env.DEEPSEEK_API_KEY ~:', process.env.DEEPSEEK_API_KEY);
-
+    const apiKey = process.env.DEEPSEEK_API_KEY;
+    if (!apiKey) {
+      return '未知';
+    }
     try {
       const response = await this.httpService.axiosRef({
         method: 'get',
@@ -42,7 +44,7 @@ export class AxiosService {
         url: 'https://api.deepseek.com/models',
         headers: {
           Accept: 'application/json',
-          Authorization: `Bearer sk-de8c4daf194b4f489225d33093bc7805`,
+          Authorization: `Bearer ${apiKey}`,
         },
       });
       console.log('🚀 ~ log response ~:', response);

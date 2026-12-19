@@ -85,6 +85,25 @@ export const constantRoutes = [
   }
 ]
 
+// Static admin-only routes that do not depend on sys_menu seed data
+export const aiAdminRoutes = [
+  {
+    path: '/ai',
+    component: Layout,
+    name: 'AiManage',
+    roles: ['admin'],
+    meta: { title: 'AI 管理', icon: 'skill' },
+    children: [
+      {
+        path: 'provider',
+        component: () => import('@/views/ai/provider/index.vue'),
+        name: 'AiProvider',
+        meta: { title: 'Provider 配置', icon: 'server' }
+      }
+    ]
+  }
+]
+
 // Dynamic routes loaded according to user permissions
 export const dynamicRoutes = [
   {

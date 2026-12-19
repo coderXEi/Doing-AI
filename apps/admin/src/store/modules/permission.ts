@@ -1,5 +1,5 @@
 import auth from '@/plugins/auth'
-import router, { constantRoutes, dynamicRoutes } from '@/router'
+import router, { aiAdminRoutes, constantRoutes, dynamicRoutes } from '@/router'
 import { getRouters } from '@/api/menu'
 import Layout from '@/layout/index'
 import ParentView from '@/components/ParentView'
@@ -44,11 +44,13 @@ const usePermissionStore = defineStore(
             const defaultRoutes = filterAsyncRouter(defaultData)
             const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
             asyncRoutes.forEach(route => { router.addRoute(route) })
-            this.setRoutes(rewriteRoutes)
-            this.setSidebarRouters(constantRoutes.concat(sidebarRoutes))
-            this.setDefaultRoutes(sidebarRoutes)
+            const aiRoutes = filterDynamicRoutes(aiAdminRoutes)
+            const allRoutes = rewriteRoutes.concat(aiRoutes)
+            this.setRoutes(allRoutes)
+            this.setSidebarRouters(constantRoutes.concat(sidebarRoutes, aiRoutes))
+            this.setDefaultRoutes(sidebarRoutes.concat(aiRoutes))
             this.setTopbarRoutes(defaultRoutes)
-            resolve(rewriteRoutes)
+            resolve(allRoutes)
           })
         })
       }

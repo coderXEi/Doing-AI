@@ -23,10 +23,18 @@ interface OperationProps {
   isSending?: boolean;
   hasContent?: boolean;
   disabled?: boolean;
+  usageCount?: number;
 }
 
 const Operation = memo<OperationProps>(
-  ({ onSend, onAbort, isSending = false, hasContent = false, disabled = false }) => {
+  ({
+    onSend,
+    onAbort,
+    isSending = false,
+    hasContent = false,
+    disabled = false,
+    usageCount = 0,
+  }) => {
     const t = useTranslations('workspace.chat');
     const handleSendClick = () => {
       if (isSending) {
@@ -95,7 +103,7 @@ const Operation = memo<OperationProps>(
 
           <div className="ml-3 flex items-center gap-2 bg-white border border-gray-200 px-3 py-1.5 rounded-2xl shadow-sm text-[12px] text-gray-600 font-bold whitespace-nowrap">
             <span className="text-base leading-none">😜</span>
-            <span>{t('usage', { count: 922 })}</span>
+            <span>{t('usage', { count: usageCount })}</span>
           </div>
         </div>
 

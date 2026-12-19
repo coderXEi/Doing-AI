@@ -22,12 +22,6 @@ type UseRunnerChatOptions = {
 const isAbortError = (error: unknown) =>
   error instanceof Error && (error.name === 'AbortError' || error.name === 'CanceledError');
 
-const getCookieValue = (name: string) => {
-  const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const match = document.cookie.match(new RegExp(`(?:^|; )${escapedName}=([^;]*)`));
-  return match ? decodeURIComponent(match[1]) : undefined;
-};
-
 export const useRunnerChat = (options: UseRunnerChatOptions) => {
   const [loading, setLoading] = useState(false);
   const [prompt, setPrompt] = useState('');
@@ -86,6 +80,14 @@ export const useRunnerChat = (options: UseRunnerChatOptions) => {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
 
+        const contentType = response.headers.get('content-type') || '';
+        if (!contentType.includes('text/event-stream')) {
+          const errorBody = await response.json().catch(() => null);
+          throw new Error(
+            errorBody?.msg || errorBody?.message || `Request failed: ${response.status}`,
+          );
+        }
+
         if (!response.body) {
           throw new Error('Response body is null');
         }
@@ -94,6 +96,13 @@ export const useRunnerChat = (options: UseRunnerChatOptions) => {
           readableStream: response.body,
         })) {
           let data;
+          if (chunk.event === 'error') {
+            let errorPayload: any = null;
+            try {
+              errorPayload = JSON.parse(chunk.data);
+            } catch {}
+            throw new Error(errorPayload?.detail || errorPayload?.error || 'Stream error');
+          }
           if (chunk.event === 'message') {
             try {
               data = JSON.parse(chunk.data);

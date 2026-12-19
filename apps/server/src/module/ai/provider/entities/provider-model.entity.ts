@@ -8,7 +8,6 @@ export class ProviderModelEntity extends BasePrimaryUidEntity {
     length: 64,
     name: 'model_id',
     comment: '模型ID | Model ID',
-    unique: true,
   })
   public modelId: string;
 

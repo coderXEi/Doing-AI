@@ -5,14 +5,18 @@ import { useTranslations } from 'next-intl';
 import { Hash, PanelRight } from 'lucide-react';
 import Robot from '@/components/robot';
 import { useQuery } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { useChatStore } from '@/stores/chat';
 import { createSession } from '@/services/session';
 import { fetchMessages } from '@/services/message';
+import { fetchUsage } from '@/services/provider';
 
 import type { Message } from './_components/conversation/list';
 import MessageList from './_components/conversation/list';
 import InputArea from './_components/input-area';
+import ModelSelector from './_components/model-selector';
 import { useRunnerChat } from './_hooks/use-runner-chat';
+import { useModelSelection } from './_hooks/use-model-selection';
 import { useLayoutSizeValue } from '@/hooks/use-layout-size';
 
 export function isChatDefault(list: any): boolean {
@@ -31,6 +35,20 @@ const App: React.FC = () => {
   const [streaming, setStreaming] = useState<Message | null>(null);
   const prevMessagesLengthRef = React.useRef<number>(0);
   const { toggleCollapsed, collapsed } = useLayoutSizeValue();
+  const {
+    providers: modelProviders,
+    selection: modelSelection,
+    loading: modelsLoading,
+    saving: modelSaving,
+    selectModel,
+  } = useModelSelection();
+
+  const { data: usageData, refetch: refetchUsage } = useQuery({
+    queryKey: ['ai-usage-summary'],
+    queryFn: () => fetchUsage({ page: 1, pageSize: 1 }),
+    staleTime: 15_000,
+  });
+  const usageCount = Number((usageData as any)?.data?.summary?.totalTokens || 0);
 
   const {
     data: messages = [],
@@ -61,7 +79,7 @@ const App: React.FC = () => {
       }));
     },
     onFinally: async () => {
-      await refetchMessages();
+      await Promise.all([refetchMessages(), refetchUsage()]);
       setStreaming(null);
       setPrompt(null);
     },
@@ -83,6 +101,10 @@ const App: React.FC = () => {
   const sendMessage = async () => {
     const content = inputText.trim();
     if (!content) return;
+    if (!modelSelection) {
+      toast.error(t('modelSelector.noModels'));
+      return;
+    }
     prevMessagesLengthRef.current = messages.length;
     setPrompt({
       id: 'PROMPT',
@@ -120,8 +142,11 @@ const App: React.FC = () => {
         sessionId,
         content,
         chatId: activeChat?.id,
-        provider: 'deepseek',
-        model: 'deepseek-chat',
+        provider: modelSelection.provider,
+        model: modelSelection.model,
+        temperature: modelSelection.temperature ?? undefined,
+      }).catch((error: any) => {
+        toast.error(error?.message || t('sendFailed'));
       });
     } catch (error) {}
   };
@@ -139,10 +164,13 @@ const App: React.FC = () => {
                 {activeChat?.title || t('titleFallback')}
               </span>
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] bg-gray-50 text-gray-500 px-2 py-0.5 rounded-lg border border-gray-200 flex items-center gap-1.5 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 ring-2 ring-emerald-400/20" />
-                  gpt-4
-                </span>
+                <ModelSelector
+                  providers={modelProviders}
+                  selected={modelSelection}
+                  loading={modelsLoading}
+                  saving={modelSaving}
+                  onChange={selectModel}
+                />
                 <span className="text-[10px] bg-gray-50 text-gray-500 px-2 py-0.5 rounded-lg border border-gray-200 flex items-center gap-1.5 font-medium">
                   <Hash className="w-3 h-3 text-gray-400" />
                   {messages.length}
@@ -177,6 +205,7 @@ const App: React.FC = () => {
         onAbort={cancel}
         isSending={loading}
         disabled={loading}
+        usageCount={usageCount}
       />
     </main>
   );

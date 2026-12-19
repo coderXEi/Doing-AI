@@ -148,8 +148,6 @@ export function Editor(props: EditorProps) {
             headers: {
               Authorization: `Bearer ${getToken()}`,
             },
-            provider: 'deepseek',
-            model: 'deepseek-chat',
           }),
         }),
       ],

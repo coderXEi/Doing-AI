@@ -54,6 +54,15 @@
       },
       "documentActions": {
         "delete": "删除"
+      },
+      "sendFailed": "发送失败，请重试",
+      "modelSelector": {
+        "placeholder": "选择模型",
+        "loading": "加载模型中...",
+        "noModels": "未配置可用模型",
+        "saving": "保存中...",
+        "saveFailed": "保存模型选择失败",
+        "noApiKey": "未配置 API Key"
       }
     },
     "marketplace": {

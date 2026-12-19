@@ -8,6 +8,7 @@ import { WorkFlowModule } from './workflow/workflow.module';
 import { ExtensionModule } from './extension/extension.module';
 import { RunnerModule } from './runner/runner.module';
 import { MarketplaceModule } from './marketplace/marketplace.module';
+import { UsageModule } from './usage/usage.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { MarketplaceModule } from './marketplace/marketplace.module';
     ExtensionModule,
     RunnerModule,
     MarketplaceModule,
+    UsageModule,
   ],
   exports: [
     ProviderModule,
@@ -31,6 +33,7 @@ import { MarketplaceModule } from './marketplace/marketplace.module';
     ExtensionModule,
     RunnerModule,
     MarketplaceModule,
+    UsageModule,
   ],
 })
 export class AiModule {}

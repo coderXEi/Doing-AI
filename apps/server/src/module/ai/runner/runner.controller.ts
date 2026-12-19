@@ -1,71 +1,148 @@
-import { Controller, Post, Body, Res, HttpException, HttpStatus, UseGuards } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBody, ApiBearerAuth } from '@nestjs/swagger';
+import { Body, Controller, HttpException, HttpStatus, Logger, Post, Res } from '@nestjs/common';
+import { ApiBearerAuth, ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Response } from 'express';
-import { JwtAuthGuard } from 'src/common/guards/auth.guard';
-import { NotRequireAuth, User, UserDto } from 'src/module/system/user/user.decorator';
-import { RunModelDto, ChatRequestDto } from './dto/index.dto';
-import { ChatDeepSeek } from '@langchain/deepseek';
-// import { ChatZhipuAI } from '@langchain/community/chat_models/zhipuai';
-import { AxiosService } from 'src/module/common/axios/axios.service';
-import { ProviderService } from '../provider/provider.service';
-import { MessageService } from '../message/message.service';
-import { augmentAgent } from '@do-kit/agents';
-import { providerAdapter } from '@do-kit/agents/augment';
+import { User, UserDto } from 'src/module/system/user/user.decorator';
 import { Stream } from 'src/common/decorators/stream.decorator';
+import { augmentAgent } from '@do-kit/agents';
 import { createAgentGraph } from '@do-kit/strategy';
+import { ChatRequestDto, RunModelDto } from './dto/index.dto';
+import { MessageService } from '../message/message.service';
+import { ProviderService } from '../provider/provider.service';
+import { UsageService } from '../usage/usage.service';
+import { AiUsageStatus } from '../usage/entities/usage-log.entity';
+
+interface TokenUsage {
+  promptTokens: number;
+  completionTokens: number;
+  totalTokens: number;
+}
 
 @ApiTags('AI Runner')
 @Controller('ai/runner')
 @ApiBearerAuth()
 export class RunnerController {
+  private readonly logger = new Logger(RunnerController.name);
+
   constructor(
-    private readonly axiosService: AxiosService,
     private readonly providerService: ProviderService,
     private readonly messageService: MessageService,
+    private readonly usageService: UsageService,
   ) {}
+
+  private resolveUserId(user: any): string {
+    return String(user?.user?.userId || user?.userId || user?.user?.id || user?.id || '');
+  }
+
+  private toPositiveNumber(value: unknown): number {
+    const n = Number(value);
+    return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+  }
+
+  private extractUsage(chunk: any): TokenUsage {
+    const candidates = [
+      chunk?.usage,
+      chunk?.usage_metadata,
+      chunk?.metadata?.usage,
+      chunk?.data?.usage,
+      chunk?.data?.chunk?.message?.response_metadata?.usage,
+      chunk?.message?.response_metadata?.usage,
+    ];
+
+    for (const raw of candidates) {
+      if (!raw || typeof raw !== 'object') continue;
+
+      const promptTokens = this.toPositiveNumber(
+        raw.prompt_tokens ?? raw.promptTokens ?? raw.input_tokens ?? raw.inputTokens,
+      );
+      const completionTokens = this.toPositiveNumber(
+        raw.completion_tokens ?? raw.completionTokens ?? raw.output_tokens ?? raw.outputTokens,
+      );
+      const totalTokens =
+        this.toPositiveNumber(raw.total_tokens ?? raw.totalTokens) ||
+        promptTokens + completionTokens;
+
+      if (promptTokens || completionTokens || totalTokens) {
+        return { promptTokens, completionTokens, totalTokens };
+      }
+    }
+
+    return { promptTokens: 0, completionTokens: 0, totalTokens: 0 };
+  }
+
+  private estimateTokens(text: string): number {
+    if (!text) return 0;
+    return Math.max(1, Math.ceil(text.length / 3));
+  }
+
+  private mergeUsage(current: TokenUsage, next: TokenUsage): TokenUsage {
+    return {
+      promptTokens: Math.max(current.promptTokens, next.promptTokens),
+      completionTokens: Math.max(current.completionTokens, next.completionTokens),
+      totalTokens: Math.max(
+        current.totalTokens,
+        next.totalTokens,
+        current.promptTokens + current.completionTokens,
+        next.promptTokens + next.completionTokens,
+      ),
+    };
+  }
 
   /**
    * @description Run model with augmentation
    * @descCN 增强运行模型
-   * @param body - Run model request data
-   * @returns Augmented response
    */
   @Post('/augment/rewrite')
-  @Stream({
-    type: 'raw',
-  })
-  async runnerSimpleWrite(@Body() body: RunModelDto) {
+  @Stream({ type: 'raw' })
+  async runnerSimpleWrite(@Body() body: RunModelDto, @User() user: UserDto) {
+    const { provider, model, messages, toolDefinitions, prompt } = body;
+    const startedAt = Date.now();
     try {
-      const model = providerAdapter('deepseek');
-      const deepseek = model();
-      const { provider, model: modelType, messages, toolDefinitions } = body;
-      if (!provider) {
-        throw new HttpException('Provider ID is required', HttpStatus.BAD_REQUEST);
-      }
+      const resolved = await this.providerService.resolveChatModel({
+        userId: this.resolveUserId(user),
+        provider,
+        model,
+        maxTokens: body.max_tokens,
+      });
 
       const result = augmentAgent({
-        model: deepseek(modelType),
+        model: resolved.llm,
         messages,
         toolDefinitions,
       });
 
-      const response = result.toUIMessageStreamResponse();
-      return response;
-    } catch (error) {
-      throw new HttpException('Failed to run augmented model', HttpStatus.INTERNAL_SERVER_ERROR);
+      const promptText = `${JSON.stringify(messages ?? [])}\n${prompt ?? ''}`;
+      const promptTokens = this.estimateTokens(promptText);
+      await this.usageService.recordUsage({
+        userId: this.resolveUserId(user),
+        provider: resolved.provider,
+        model: resolved.model,
+        promptTokens,
+        completionTokens: 0,
+        totalTokens: promptTokens,
+        pricing: resolved.modelEntity?.pricing ?? null,
+        latencyMs: Date.now() - startedAt,
+        status: AiUsageStatus.SUCCESS,
+        metadata: { endpoint: 'augment', estimated: true },
+      });
+
+      return result.toUIMessageStreamResponse();
+    } catch (error: any) {
+      if (error instanceof HttpException) throw error;
+      throw new HttpException(
+        error?.message || 'Failed to run augmented model',
+        HttpStatus.INTERNAL_SERVER_ERROR,
+      );
     }
   }
 
   /**
    * @description Chat endpoint with SSE - Server manages message creation
    * @descCN 聊天端点 (SSE) - 服务端管理消息创建
-   * 1. Create user message
-   * 2. Load history messages as context
-   * 3. Call AI and stream response
-   * 4. After completion, create AI message
-   * @param body - Chat request data
-   * @param user - User object
-   * @returns SSE stream with AI response
+   * 1. Resolve provider/model from DB or user preference
+   * 2. Create user message
+   * 3. Load history messages as context
+   * 4. Call AI and stream response
+   * 5. After completion, create AI message and record token/cost usage
    */
   @ApiOperation({ summary: 'Chat with AI (SSE, server manages messages)' })
   @ApiBody({ type: ChatRequestDto })
@@ -75,14 +152,27 @@ export class RunnerController {
     @User() user: UserDto,
     @Res() response: Response,
   ): Promise<any> {
-    const {
-      sessionId,
-      content,
-      provider = 'deepseek',
-      model = 'deepseek-chat',
+    const { sessionId, content, provider, model, temperature, maxTokens, chatId } = body;
+    if (!sessionId) {
+      throw new HttpException('Session ID is required', HttpStatus.BAD_REQUEST);
+    }
+    if (!content?.trim()) {
+      throw new HttpException('Content is required', HttpStatus.BAD_REQUEST);
+    }
+
+    const userId = this.resolveUserId(user);
+    const resolved = await this.providerService.resolveChatModel({
+      userId,
+      provider,
+      model,
       temperature,
-      chatId,
-    } = body;
+      maxTokens,
+    });
+
+    const actualProvider = resolved.provider;
+    const actualModel = resolved.model;
+    const trimmedContent = content.trim();
+    const startedAt = Date.now();
 
     response.writeHead(200, {
       'Content-Type': 'text/event-stream',
@@ -91,224 +181,136 @@ export class RunnerController {
       Connection: 'keep-alive',
     });
 
-    if (!sessionId) {
-      throw new HttpException('Session ID is required', HttpStatus.BAD_REQUEST);
-    }
-    if (!content?.trim()) {
-      throw new HttpException('Content is required', HttpStatus.BAD_REQUEST);
-    }
+    let historyMessages: Array<{
+      role: 'system' | 'user' | 'assistant' | 'tool';
+      content: string;
+    }> = [];
+    let usage: TokenUsage = { promptTokens: 0, completionTokens: 0, totalTokens: 0 };
+    let fullContent = '';
+    let usageRecorded = false;
+
+    const recordUsage = async (status: AiUsageStatus, errorMessage?: string) => {
+      if (usageRecorded) return;
+      usageRecorded = true;
+
+      let promptTokens = usage.promptTokens;
+      let completionTokens = usage.completionTokens;
+      let totalTokens = usage.totalTokens;
+      let estimated = false;
+
+      if (!promptTokens && !completionTokens && !totalTokens) {
+        const promptText = [
+          ...historyMessages.map((message) => message.content || ''),
+          trimmedContent,
+        ].join('\n');
+        promptTokens = this.estimateTokens(promptText);
+        completionTokens = this.estimateTokens(fullContent);
+        totalTokens = promptTokens + completionTokens;
+        estimated = true;
+      } else if (!totalTokens) {
+        totalTokens = promptTokens + completionTokens;
+      }
+
+      await this.usageService.recordUsage({
+        userId,
+        provider: actualProvider,
+        model: actualModel,
+        sessionId,
+        chatId: chatId ?? null,
+        promptTokens,
+        completionTokens,
+        totalTokens,
+        pricing: resolved.modelEntity?.pricing ?? null,
+        latencyMs: Date.now() - startedAt,
+        status,
+        errorMessage: errorMessage ?? null,
+        metadata: { endpoint: 'chat', estimated },
+      });
+    };
 
     try {
-      // 1. Create user message
       await this.messageService.createMessage(
         {
           role: 'user',
-          content: content.trim(),
+          content: trimmedContent,
           sessionId,
-          provider,
-          model,
+          provider: actualProvider,
+          model: actualModel,
           chatId,
         },
         user,
       );
 
-      // 2. Load history messages for context
       const historyResult = await this.messageService.listMessages(
         { sessionId, page: 1, pageSize: 50 },
         user,
       );
-      const historyMessages = ((historyResult as any)?.data?.items || []).map((msg: any) => ({
-        role: msg.role,
-        content: msg.content || '',
+      historyMessages = ((historyResult as any)?.data?.items || []).map((message: any) => ({
+        role: message.role as 'system' | 'user' | 'assistant' | 'tool',
+        content: message.content || '',
       }));
-      const llm = new ChatDeepSeek({
-        model,
-        temperature: temperature ?? 0,
-      });
-      let fullContent = '';
+
       const stream = await createAgentGraph(
         {
-          input: content.trim(),
+          input: trimmedContent,
           messages: historyMessages,
         },
         {
-          model: llm,
+          model: resolved.llm,
           history: historyMessages,
         },
       );
+
       try {
         for await (const chunk of await stream) {
-          fullContent += chunk?.token || '';
+          const extracted = this.extractUsage(chunk);
+          if (extracted.promptTokens || extracted.completionTokens || extracted.totalTokens) {
+            usage = this.mergeUsage(usage, extracted);
+          }
+          if (chunk?.token) {
+            fullContent += chunk.token;
+          }
           response.write(`event:message\n` + `data:${JSON.stringify(chunk)}\n\n`);
         }
+
         response.write(`event:done\n` + `data:[DONE]\n\n`);
+
         if (fullContent) {
           await this.messageService.createMessage(
             {
               role: 'assistant',
               content: fullContent,
               sessionId,
-              provider,
-              model,
+              provider: actualProvider,
+              model: actualModel,
               chatId,
             },
             user,
           );
         }
-      } catch (err) {
-        console.error('[LLM Stream Error]', err);
+
+        await recordUsage(AiUsageStatus.SUCCESS);
+      } catch (err: any) {
+        this.logger.error(`[LLM Stream Error] ${err?.message || err}`, err?.stack);
         response.write(
           `event:error\n` +
-            `data:${JSON.stringify({ error: 'stream_error', detail: err.message })}\n\n`,
+            `data:${JSON.stringify({ error: 'stream_error', detail: err?.message || String(err) })}\n\n`,
         );
-      } finally {
-        response.end();
+        await recordUsage(AiUsageStatus.ERROR, err?.message || 'stream_error');
       }
     } catch (error: any) {
-      console.error('[Chat Error]', error);
-      throw new HttpException(
-        error.message || 'Failed to process chat',
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
+      this.logger.error(`[Chat Error] ${error?.message || error}`, error?.stack);
+      try {
+        response.write(
+          `event:error\n` +
+            `data:${JSON.stringify({ error: 'chat_error', detail: error?.message || 'Failed to process chat' })}\n\n`,
+        );
+      } catch {
+        // Response may already be closed.
+      }
+      await recordUsage(AiUsageStatus.ERROR, error?.message || 'Failed to process chat');
+    } finally {
+      response.end();
     }
   }
-  /**
-   * @description Run model with Server-Sent Events
-   * @descCN SSE运行模型
-   * @param body - Run model request data
-   * @returns SSE stream
-   */
-  // @NotRequireAuth()
-  // @Post('/sse')
-  // @Stream()
-  // async runnerSimpleSse(@Body() body: RunModelDto): Promise<any> {
-  //   try {
-  //     const { providerId, model, prompt, temperature } = body;
-  //     if (!providerId) {
-  //       throw new HttpException('Provider ID is required', HttpStatus.BAD_REQUEST);
-  //     }
-
-  //     const llm = await this.createLLM(providerId, model, temperature);
-  //     const stream = await llm.stream(prompt);
-  //     return stream;
-  //   } catch (error) {
-  //     throw new HttpException('Failed to run SSE model', HttpStatus.INTERNAL_SERVER_ERROR);
-  //   }
-  // }
-
-  /**
-   * @description Run model simply
-   * @descCN 简单运行模型
-   * @param body - Run model request data
-   * @returns Model response
-   */
-  // @NotRequireAuth()
-  // @ApiOperation({ summary: 'Run model simply' })
-  // @ApiBody({ type: RunModelDto, required: true })
-  // @Post()
-  // async runnerSimple(@Body() body: RunModelDto): Promise<any> {
-  //   const { providerId, model, prompt, temperature } = body;
-  //   if (!providerId) {
-  //     throw new HttpException('Provider ID is required', HttpStatus.BAD_REQUEST);
-  //   }
-  //   if (!model) {
-  //     throw new HttpException('Model is required', HttpStatus.BAD_REQUEST);
-  //   }
-
-  //   try {
-  //     const llm = await this.createLLM(providerId, model, temperature);
-  //     return await llm.invoke(prompt);
-  //   } catch (error: any) {
-  //     throw new HttpException('Failed to run model', HttpStatus.INTERNAL_SERVER_ERROR);
-  //   }
-  // }
-
-  /**
-   * @description Run model with streaming response
-   * @descCN 流式运行模型
-   * @param body - Run model request data
-   * @param res - Express response object
-   * @returns Streaming response
-   */
-  // @NotRequireAuth()
-  // @ApiOperation({ summary: 'Run model with streaming' })
-  // @ApiBody({ type: RunModelDto, required: true })
-  // @Post('/stream')
-  // async runnerSimpleStream(@Body() body: RunModelDto, @Res() res: Response) {
-  //   const { providerId, model, prompt, temperature } = body;
-  //   if (!providerId) {
-  //     res.status(400).end('providerId missing');
-  //     return;
-  //   }
-
-  //   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-  //   res.setHeader('Transfer-Encoding', 'chunked');
-  //   res.setHeader('Cache-Control', 'no-cache');
-  //   res.setHeader('Connection', 'keep-alive');
-
-  //   const stream = new Readable({ read() {} });
-
-  //   (async () => {
-  //     try {
-  //       const llm = await this.createLLM(providerId, model, temperature);
-  //       for await (const chunk of await llm.stream(prompt)) {
-  //         stream.push(`${JSON.stringify(chunk)}\n`);
-  //       }
-  //     } catch (err) {
-  //       console.error('[LLM Stream Error]', err);
-  //       stream.push(`${JSON.stringify({ error: 'stream_error', detail: err.message })}\n`);
-  //     } finally {
-  //       stream.push(null);
-  //     }
-  //   })();
-
-  //   stream.pipe(res);
-  // }
-
-  /**
-   * @description Create LLM instance based on provider ID
-   * @descCN 根据提供商ID创建LLM实例
-   * @param providerId - Provider ID
-   * @param model - Model name
-   * @param temperature - Temperature parameter
-   * @returns LLM instance
-   */
-  // private async createLLM(providerId: string, model: string, temperature?: number) {
-  //   let apiKey: string | undefined;
-  //   let provider: any = null;
-
-  //   try {
-  //     provider = await this.providerService.getProviderByProviderId(providerId);
-  //     if (provider) {
-  //       apiKey = provider.settings?.apiKey;
-  //     }
-  //   } catch (error) {
-  //     console.warn(`Failed to fetch provider ${providerId} from database:`, error);
-  //   }
-
-  //   switch (providerId.toLowerCase()) {
-  //     case 'deepseek': {
-  //       const dsApiKey = apiKey || process.env.DEEPSEEK_API_KEY;
-  //       return new ChatDeepSeek({
-  //         apiKey: dsApiKey,
-  //         model,
-  //         temperature: temperature ?? 0,
-  //       });
-  //     }
-
-  //     case 'glm':
-  //     case 'zhipu':
-  //     case 'zhipuai': {
-  //       const glmApiKey = apiKey || process.env.ZHIPU_API_KEY;
-  //       return new ChatZhipuAI({
-  //         zhipuAIApiKey: glmApiKey,
-  //         model,
-  //         temperature: temperature ?? 0,
-  //       });
-  //     }
-
-  //     default:
-  //       throw new Error(`Unsupported provider: ${providerId}`);
-  //   }
-  // }
 }
