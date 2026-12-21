@@ -12,6 +12,8 @@ import { Avatar, Button, Divider, Menu, Popover } from 'antd';
 import { LayoutDashboard, Settings, Book, MessageSquare, LogOut, Store } from 'lucide-react';
 import { logout } from '@/services/user';
 import { ModeToggle } from '@/components/mode-toggle';
+import { useWorkspaceChrome } from '@/provider/workspace-chrome';
+import { cn } from '@/lib/utils';
 
 const styles = createStaticStyles(({ css }) => {
   return {
@@ -120,6 +122,7 @@ type MenuItem = Required<any>['items'][number];
 
 export const Aside = () => {
   const user = useUser();
+  const { navigationHidden } = useWorkspaceChrome();
   const router = useRouter();
   const pathname = usePathname();
   const t = useTranslations('workspace.sidebar');
@@ -236,56 +239,66 @@ export const Aside = () => {
   );
 
   return (
-    <div className="py-4 h-full border-r border-neutral-100 dark:border-neutral-700 flex flex-col justify-between">
-      <div className="flex flex-col items-center">
-        <div className="flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
-          <LogoIcon />
+    <div
+      data-workspace-navigation=""
+      aria-hidden={navigationHidden || undefined}
+      inert={navigationHidden}
+      className={cn(
+        'h-full shrink-0 overflow-hidden transition-[width] duration-300 ease-in-out',
+        navigationHidden ? 'w-0' : 'w-[61px]',
+      )}
+    >
+      <div className="py-4 h-full w-[61px] border-r border-neutral-100 dark:border-neutral-700 flex flex-col justify-between">
+        <div className="flex flex-col items-center">
+          <div className="flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
+            <LogoIcon />
+          </div>
+          <Menu
+            selectedKeys={selectedKeys}
+            mode="inline"
+            inlineCollapsed={true}
+            items={links}
+            onClick={onMenuClick}
+          />
         </div>
-        <Menu
-          selectedKeys={selectedKeys}
-          mode="inline"
-          inlineCollapsed={true}
-          items={links}
-          onClick={onMenuClick}
-        />
-      </div>
-      <div className="flex flex-col items-center">
-        <Menu
-          selectedKeys={settingSelectedKeys}
-          mode="inline"
-          inlineCollapsed={true}
-          items={[
-            {
-              label: t('settings'),
-              key: '/settings/profile',
-              icon: <Settings className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
-            },
-          ]}
-          onClick={onMenuClick}
-        />
-        <Popover
-          trigger="click"
-          placement="rightBottom"
-          classNames={{
-            container: styles.popover,
-          }}
-          arrow={false}
-          content={popoverContent}
-        >
-          <button
-            type="button"
-            aria-label="User menu"
-            className={`shrink-0 rounded-full mt-2 ${styles.avatar}`}
+        <div className="flex flex-col items-center">
+          <Menu
+            selectedKeys={settingSelectedKeys}
+            mode="inline"
+            inlineCollapsed={true}
+            items={[
+              {
+                label: t('settings'),
+                key: '/settings/profile',
+                icon: <Settings className="text-neutral-700 dark:text-neutral-200 shrink-0" />,
+              },
+            ]}
+            onClick={onMenuClick}
+          />
+          <Popover
+            trigger="click"
+            placement="rightBottom"
+            classNames={{
+              container: styles.popover,
+            }}
+            arrow={false}
+            content={popoverContent}
           >
-            <Image
-              src={avatarSrc}
-              className="shrink-0 rounded-full"
-              width={40}
-              height={40}
-              alt="Avatar"
-            />
-          </button>
-        </Popover>
+            <button
+              type="button"
+              aria-label="User menu"
+              className={`shrink-0 rounded-full mt-2 ${styles.avatar}`}
+            >
+              <Image
+                src={avatarSrc}
+                className="shrink-0 rounded-full"
+                width={40}
+                height={40}
+                alt="Avatar"
+              />
+            </button>
+          </Popover>
+        </div>
       </div>
     </div>
   );

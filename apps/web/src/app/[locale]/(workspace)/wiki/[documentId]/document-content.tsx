@@ -60,7 +60,7 @@ export const DocumentContent = ({ documentId }: DocumentContentProps) => {
       spinning={loading}
       indicator={<LoadingOutlined spin />}
       size="large"
-      className="min-h-screen flex items-center justify-center"
+      className="block min-h-screen w-full"
     >
       <header className="sticky top-0 z-40 bg-white dark:bg-neutral-900 flex flex-row justify-between items-center h-14 px-3 border-b border-neutral-200 dark:border-neutral-700">
         <div className="flex flex-row items-center gap-4 flex-1 min-w-0">
