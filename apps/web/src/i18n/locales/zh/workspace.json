@@ -8,7 +8,9 @@
       "marketplace": "扩展市场",
       "settings": "设置",
       "profile": "个人信息",
-      "logout": "退出登录"
+      "logout": "退出登录",
+      "expandSidebar": "展开侧边栏",
+      "collapseSidebar": "收起侧边栏"
     },
     "dashboard": {
       "title": "仪表盘",

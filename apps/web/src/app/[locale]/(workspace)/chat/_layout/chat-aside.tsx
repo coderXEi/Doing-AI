@@ -22,10 +22,12 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import Robot from '@/components/robot';
+import { SIDEBAR_SHORTCUT_LABEL } from '../../_layout/sidebar-expand-handle';
 
 const ChatAside = () => {
   const [showCustomChatsList, setShowCustomChatsList] = useState(true);
   const t = useTranslations('workspace.chat');
+  const tSidebar = useTranslations('workspace.sidebar');
   const { builtinChats, chats, active, loading, updateActive, loadChats } = useChatStore();
   const { toggleCollapsed } = useLayoutSizeValue();
 
@@ -76,6 +78,9 @@ const ChatAside = () => {
           <button
             onClick={() => toggleCollapsed('left')}
             type="button"
+            aria-label={tSidebar('collapseSidebar')}
+            aria-keyshortcuts="Control+Alt+Comma"
+            title={`${tSidebar('collapseSidebar')} (${SIDEBAR_SHORTCUT_LABEL})`}
             className="p-2.5 hover:bg-gray-100 dark:hover:bg-neutral-800 rounded-lg text-gray-500 dark:text-neutral-400 transition-all active:scale-90"
           >
             <PanelLeft className="text-neutral-400 size-5 dark:text-neutral-500" />

@@ -8,7 +8,9 @@
       "marketplace": "Marketplace",
       "settings": "Settings",
       "profile": "Profile",
-      "logout": "Logout"
+      "logout": "Logout",
+      "expandSidebar": "Expand sidebar",
+      "collapseSidebar": "Collapse sidebar"
     },
     "dashboard": {
       "title": "Dashboard",
